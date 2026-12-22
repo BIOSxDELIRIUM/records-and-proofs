@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "If you use these configurations or certificates, please cite this repository."
-title: "Records and proofs: Heilbronn configurations with exact checks and Lean certificates"
+message: "If you use these results, configurations or certificates, please cite this repository."
+title: "Records and proofs: two optimal Grassmannian packings and Heilbronn configurations with exact checks"
+abstract: "Computer-assisted proofs that 50 four-dimensional subspaces of R^9 and 70 of R^11 meet the orthoplex bound, checked in integer arithmetic, and best known configurations for the Heilbronn triangle problem with exact checks, some with Lean certificates."
 type: dataset
 authors:
   - name: "BIOS × Delirium Research Lab"

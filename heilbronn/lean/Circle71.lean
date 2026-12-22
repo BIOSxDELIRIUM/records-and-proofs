@@ -43,6 +43,10 @@ theorem inside : (pts.all fun p => decide (p.1 * p.1 + p.2 * p.2 ≤ S * S)) = t
 /-- the public record of 2026-12-21, same container and scaling -/
 def recM : Int := 81909943277294828138259853248596
 theorem beats : recM < M := by decide
-theorem record : (∀ a b c, [a, b, c].Sublist pts → M ≤ det a b c ∨ M ≤ -det a b c) ∧ recM < M := ⟨fun _ _ _ h => all3_sound triples_ok h, beats⟩
+/-- everything this file claims, in one statement: the number of points, the container, every triple, and the comparison -/
+theorem record : pts.length = 71 ∧
+    (pts.all fun p => decide (p.1 * p.1 + p.2 * p.2 ≤ S * S)) = true ∧
+    (∀ a b c, [a, b, c].Sublist pts → M ≤ det a b c ∨ M ≤ -det a b c) ∧ recM < M :=
+  ⟨count, inside, fun _ _ _ h => all3_sound triples_ok h, beats⟩
 end Circle71
 #print axioms Circle71.record

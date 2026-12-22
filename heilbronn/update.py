@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Refresh points/, lean/ and the README table from the public Heilbronn table.
 
-GitHub runs this every day (.github/workflows/refresh.yml), so the list always shows what the
-lab holds now: new records appear, records improved by other people disappear.
+GitHub runs this every three hours (.github/workflows/refresh.yml): new entries of the lab appear,
+entries improved by other people disappear. Between two runs the list can be out of date.
+An entry counts as the lab's when the credit line of the table names BIOSxDELIRIUM.
 
     python3 heilbronn/update.py PATH_TO_A_CLONE_OF_heilbronn-site
 """
@@ -22,7 +23,7 @@ LAB = "BIOSxDELIRIUM"
 
 
 def standing(site):
-    for path in sorted((site / "data/canonical").glob("*/n*.json")):
+    for path in sorted((site / "data/canonical").glob("*/n*.json"), key=lambda p: (p.parent.name, int(p.stem[1:]))):
         d = json.loads(path.read_text())
         if LAB in ((d.get("credit") or {}).get("found") or {}).get("name", ""):
             value = d["value"]["decimal"]

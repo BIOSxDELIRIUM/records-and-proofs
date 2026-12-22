@@ -1,5 +1,10 @@
 name: verify
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
+  workflow_run:                             # the push made by "refresh" does not start workflows by itself
+    workflows: [refresh]
+    types: [completed]
 permissions:
   contents: read
 jobs:
@@ -17,8 +22,10 @@ jobs:
       - run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - run: |
+      - shell: bash                         # with pipefail: an error anywhere in a file stops the job
+        run: |
           for f in heilbronn/lean/*.lean; do
-            lean "$f" | tee out.txt
-            grep -q "depends on axioms: \[propext\]" out.txt || { echo "certificate failed: $f"; exit 1; }
+            lean "$f" 2>&1 | tee out.txt
+            grep -q "record' depends on axioms: \[propext\]$" out.txt || { echo "certificate failed: $f"; exit 1; }
+            if grep -qE "error|sorry" out.txt; then echo "certificate incomplete: $f"; exit 1; fi
           done

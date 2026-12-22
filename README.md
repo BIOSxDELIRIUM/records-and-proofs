@@ -2,25 +2,36 @@
 
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
-World records of the BIOS × Delirium Research Lab, each with a check that anyone can run.
-Found and verified by the lab with Claude Opus 5.6.
+Results of the BIOS × Delirium Research Lab in discrete geometry, each with a check that anyone can run.
+Found and verified by the lab with Claude Opus 5.6. Nothing here has been refereed yet.
+
+| result | how to check it | what you have to trust |
+|---|---|---|
+| [two solved packing problems](orthoplex) | `python3 orthoplex/verify.py` | the proof on that page, a program of about 320 lines, integer arithmetic of Python; no Lean |
+| [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
+| Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
 
 ## Two solved packing problems
 
-**Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. No arrangement is better, so these cases are closed: unlike a record, the answer cannot be beaten. Before, this was known only up to 49 and 69 subspaces.
+**Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. By the orthoplex bound of Conway, Hardin and Sloane (1996) no arrangement is better, so these cases are closed: unlike a record, the answer cannot be beaten.
+
+Before, packings that agree with the bound to ten decimals were listed only up to 49 subspaces (N. J. A. Sloane's collection, 1997) and 69 subspaces (B. Meadows, November 2026), see [Henry Cohn's table](https://cohn.mit.edu/grassmannian). We found no earlier packing of 50 or 70, but our literature search was short.
 
 ```
 python3 orthoplex/verify.py
 ```
 
-prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). Statements, proof and an upper bound for all dimensions: [orthoplex](orthoplex).
+prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). Statements, the full proof, sources and a limit for the number of subspaces in every dimension: [orthoplex](orthoplex).
 
-## Heilbronn triangle problem: <!--count-->80<!--/count--> standing records
+## Heilbronn triangle problem
+
+<!--count-->67<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->22 December 2026<!--/day--> the lab held <!--count-->80<!--/count--> of its entries (<!--shapes-->circle 15, convex 23, square 6, triangle 36<!--/shapes-->).
-This page follows that table: GitHub refreshes it every day, records improved by other people drop out.
+On <!--day-->22 December 2026<!--/day--> the lab held <!--count-->67<!--/count--> of its entries (<!--shapes-->circle 14, convex 12, square 6, triangle 35<!--/shapes-->). The [leaderboard](https://math.tejstead.com/heilbronn/leaderboard/) of the site splits them between two spellings of our name.
+These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
+This page follows the table: GitHub refreshes it every three hours, and entries improved by other people drop out. Between two refreshes the table itself is right and this page may be behind.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
 
 ### Check it yourself
@@ -29,18 +40,22 @@ Every entry was accepted there after the site's own exact check: [merged submiss
 python3 heilbronn/verify.py
 ```
 
-The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value.
+The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value, to the last of about 30 decimals. There is no floating point in it.
 
-For <!--lean-->35<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant. Its kernel checks every triple; the only axiom used is `propext`:
+For <!--lean-->28<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
 
 ```
-lean heilbronn/lean/Circle57.lean
+lean +leanprover/lean4:v4.36.0 heilbronn/lean/Circle57.lean
 ```
+
+The last line of the output must be `'Circle57.record' depends on axioms: [propext]`. The theorem `record` at the end of each file says, for a list of n points with integer coordinates: there are n of them, they lie in the region (for "convex": no point lies outside the stated hull), every triple of them has |det| at least M, and this beats the entry of the public table of 21 December 2026.
+
+Three things are outside Lean. The points in the Lean files are rounded to 17 decimals, so the value proved there is smaller than the one in the table below by up to one part in 10^14. The step from M to the value (division by pi for the circle, by the area of the hull for "convex") is done by `heilbronn/update.py`. And the old entry of the public table is typed in as a number.
 
 ### What is claimed and what is not
 
-- Each value is a proven lower bound: a configuration with this smallest triangle exists, and here it is.
-- None of these entries is claimed to be optimal. A better configuration may exist: at least one entry set by the lab that week was improved by someone else within hours.
+- Each value in the table below is a proven lower bound (the exact value, cut off after 18 decimals): a configuration with this smallest triangle exists, and here it is.
+- None of these entries is claimed to be optimal. Better configurations probably exist for many of them.
 - The search started from the public coordinates of neighbouring n and of the entry that stood at the time. The later versions of the search program were written by an automated evolution loop.
 
 ## Table
@@ -61,7 +76,6 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 71 | 0.001304250396815663 | [yes](heilbronn/lean/Circle71.lean) |
 | 72 | 0.001289251381061559 | [yes](heilbronn/lean/Circle72.lean) |
 | 73 | 0.001268918765727560 | [yes](heilbronn/lean/Circle73.lean) |
-| 76 | 0.001116229869374960 | [yes](heilbronn/lean/Circle76.lean) |
 | 91 | 0.000806108921661618 |  |
 | 92 | 0.000783796412533850 |  |
 | 93 | 0.000773079208988974 |  |
@@ -77,24 +91,13 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 45 | 0.003196852541812617 |  |
 | 46 | 0.003074202822639260 | [yes](heilbronn/lean/Convex46.lean) |
 | 59 | 0.001830259310357899 | [yes](heilbronn/lean/Convex59.lean) |
-| 61 | 0.001692837787728100 | [yes](heilbronn/lean/Convex61.lean) |
-| 70 | 0.001342575787208952 | [yes](heilbronn/lean/Convex70.lean) |
 | 71 | 0.001326182194306882 | [yes](heilbronn/lean/Convex71.lean) |
 | 73 | 0.001289980972108439 | [yes](heilbronn/lean/Convex73.lean) |
 | 74 | 0.001273536016751997 | [yes](heilbronn/lean/Convex74.lean) |
 | 75 | 0.001220800606112480 | [yes](heilbronn/lean/Convex75.lean) |
-| 76 | 0.001175808327442393 | [yes](heilbronn/lean/Convex76.lean) |
-| 77 | 0.001135521280455518 | [yes](heilbronn/lean/Convex77.lean) |
-| 79 | 0.001091518713033517 | [yes](heilbronn/lean/Convex79.lean) |
-| 82 | 0.000987780830102509 |  |
-| 85 | 0.000930012962395952 |  |
 | 91 | 0.000836372465449223 |  |
 | 92 | 0.000813256924386043 |  |
 | 93 | 0.000801500158508243 |  |
-| 94 | 0.000776180544596885 |  |
-| 95 | 0.000746413003091717 |  |
-| 96 | 0.000725600584505346 |  |
-| 97 | 0.000709971102917481 |  |
 
 ### Square
 
@@ -111,7 +114,6 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 
 | n | value | Lean certificate |
 |---|---|---|
-| 100 | 0.000554167364910680 |  |
 | 49 | 0.002321839054244389 | [yes](heilbronn/lean/Triangle49.lean) |
 | 50 | 0.002171762073808898 |  |
 | 51 | 0.002117240648497354 | [yes](heilbronn/lean/Triangle51.lean) |
@@ -127,7 +129,6 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 69 | 0.001166499897173052 | [yes](heilbronn/lean/Triangle69.lean) |
 | 75 | 0.000991023224258428 | [yes](heilbronn/lean/Triangle75.lean) |
 | 76 | 0.000958938176849177 | [yes](heilbronn/lean/Triangle76.lean) |
-| 77 | 0.000933746595673229 | [yes](heilbronn/lean/Triangle77.lean) |
 | 78 | 0.000926750160661754 | [yes](heilbronn/lean/Triangle78.lean) |
 | 79 | 0.000890101570910805 | [yes](heilbronn/lean/Triangle79.lean) |
 | 80 | 0.000858562346937869 |  |
@@ -147,8 +148,9 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 97 | 0.000592737738967947 |  |
 | 98 | 0.000582311343167031 |  |
 | 99 | 0.000568243135471585 |  |
+| 100 | 0.000554167364910680 |  |
 <!--/table-->
 
 ## License
 
-MIT. The coordinates are the ones published in [tejstead/heilbronn-site](https://github.com/tejstead/heilbronn-site) (MIT).
+MIT. The Heilbronn coordinates are the lab's own submissions, in the form published in [tejstead/heilbronn-site](https://github.com/tejstead/heilbronn-site).

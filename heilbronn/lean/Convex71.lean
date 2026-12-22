@@ -49,6 +49,11 @@ theorem hull_holds : (edges.all fun e => pts.all fun p => decide (0 ≤ det e.1 
 def recM : Int := 26509152030576839017908351812555
 def recA : Int := 20000000000000001885954283593371791
 theorem beats : recM * A2 < M * recA := by decide +kernel
-theorem record : (∀ a b c, [a, b, c].Sublist pts → M ≤ det a b c ∨ M ≤ -det a b c) ∧ recM * A2 < M * recA := ⟨fun _ _ _ h => all3_sound triples_ok h, beats⟩
+/-- everything this file claims, in one statement: the number of points, the hull (its corners are points of the list, and no point lies outside), every triple, and the comparison -/
+theorem record : pts.length = 71 ∧
+    (hull.all fun v => pts.contains v) = true ∧
+    (edges.all fun e => pts.all fun p => decide (0 ≤ det e.1 e.2 p)) = true ∧
+    (∀ a b c, [a, b, c].Sublist pts → M ≤ det a b c ∨ M ≤ -det a b c) ∧ recM * A2 < M * recA :=
+  ⟨count, hull_in, hull_holds, fun _ _ _ h => all3_sound triples_ok h, beats⟩
 end Convex71
 #print axioms Convex71.record

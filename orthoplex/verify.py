@@ -5,9 +5,10 @@
     projections P_i satisfy tr(P_i P_j) <= n^2/m for all i != j
 
 with the numbers m, n, N of the certificate. If the last line is THEOREM VERIFIED (exit code 0),
-every printed theorem is proved.
+every printed theorem is proved; without arguments also: these are Theorems 1 and 2 of README.md.
 
-The mathematics is in README.md, the printed names (eta, delta, ...) are the ones used there.
+The mathematics is in README.md, section "From the certificate to an exact solution"; the names printed here
+(eta, delta, ...) are the ones used there.
 Standard library only. Every quantity that enters a decision is a Python integer or a
 Fraction, there is no floating point. Usage: python3 verify.py [cert.json ...]
 Without arguments all files in the folder points next to this program are checked."""
@@ -20,6 +21,7 @@ from fractions import Fraction
 from math import isqrt
 from operator import itemgetter, mul
 
+THEOREMS = [(9, 4, 50), (11, 4, 70), (11, 4, 70)]      # what the folder points must prove, as (m, n, N)
 JDIGITS = 12                                # the Jacobian is rounded down to multiples of 10^-12
 DATA = {'centre_digits', 'centre', 'components', 'inverse_digits', 'inverse', 'radius'}
 PARAMETERS = {'m', 'n', 'N'}                # may be missing in an older certificate, see read_centre
@@ -268,7 +270,7 @@ def verify(path, say=print):
     bound('delta', '<=', delta, 'defect |I - J~ A|')
     norm_s = sqrt_up(Fraction(sum(x * x for row in full for x in row), 10**(2 * inverse_digits)))
     alpha = sqrt_up(norm_s * (1 + delta))
-    bound('alpha', '<=', alpha, 'norm of the right inverse |A|')
+    bound('alpha', '<=', alpha, 'operator norm of the approximate right inverse A')
 
     # the ball, the second derivatives on it, the fixed point
     reach = alpha * rho
@@ -299,20 +301,24 @@ def verify(path, say=print):
     say('Proved: there are %d subspaces of dimension %d in R^%d with tr(P_i P_j) <= %s for all i != j.' % (count, n, m, target))
     say('So the orthoplex bound %s for the least squared chordal distance is met for N = %s.' % (
         n - target, ', '.join(str(k) for k in range(dimension + 2, count + 1))))
+    return m, n, count
 
 
 def main():
     paths = sys.argv[1:] or sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'points', '*.json')))
-    good = len(paths) > 0
+    good, proved = len(paths) > 0, []
     for path in paths:
         start = time.time()
         print('---- ' + os.path.basename(path))
         try:
-            verify(path)
+            proved.append(verify(path))
             print('time: %d s' % (time.time() - start), flush=True)
         except Exception as e:              # anything unexpected is a failure as well
             print('rejected: %s: %s' % (type(e).__name__, e), flush=True)
             good = False
+    if not sys.argv[1:] and sorted(proved) != sorted(THEOREMS):
+        print('the folder points does not prove Theorems 1 and 2')
+        good = False
     print('THEOREM VERIFIED' if good else 'FAILED')
     return 0 if good else 1
 
