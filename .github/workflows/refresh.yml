@@ -1,0 +1,20 @@
+name: refresh
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: git clone -q --depth 1 https://github.com/tejstead/heilbronn-site /tmp/site
+      - run: python3 heilbronn/update.py /tmp/site
+      - run: python3 heilbronn/verify.py
+      - run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="BIOSxDELIRIUM" -c user.email="329351929+BIOSxDELIRIUM@users.noreply.github.com" commit -q -m "Refresh from the public table"
+          git push -q

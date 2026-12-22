@@ -1,13 +1,16 @@
 # Records and proofs
 
+[![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
+
 World records of the BIOS × Delirium Research Lab, each with a check that anyone can run.
 Found and verified by the lab with Claude Opus 5.6.
 
-## Heilbronn triangle problem: 80 standing records
+## Heilbronn triangle problem: <!--count-->80<!--/count--> standing records
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On 22 December 2026 the lab held 80 of its entries (circle 15, convex 23, square 6, triangle 36).
+On <!--day-->22 December 2026<!--/day--> the lab held <!--count-->80<!--/count--> of its entries (<!--shapes-->circle 15, convex 23, square 6, triangle 36<!--/shapes-->).
+This page follows that table: GitHub refreshes it every day, records improved by other people drop out.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
 
 ### Check it yourself
@@ -18,7 +21,7 @@ python3 heilbronn/verify.py
 
 The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value.
 
-For 35 entries there is also a certificate for the Lean 4.36 proof assistant. Its kernel checks every triple; the only axiom used is `propext`:
+For <!--lean-->35<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant. Its kernel checks every triple; the only axiom used is `propext`:
 
 ```
 lean heilbronn/lean/Circle57.lean
@@ -34,6 +37,7 @@ lean heilbronn/lean/Circle57.lean
 
 Values use the normalisation of the public table. Coordinates are in [heilbronn/points](heilbronn/points).
 
+<!--table-->
 ### Circle
 
 | n | value | Lean certificate |
@@ -97,6 +101,7 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 
 | n | value | Lean certificate |
 |---|---|---|
+| 100 | 0.000554167364910680 |  |
 | 49 | 0.002321839054244389 | [yes](heilbronn/lean/Triangle49.lean) |
 | 50 | 0.002171762073808898 |  |
 | 51 | 0.002117240648497354 | [yes](heilbronn/lean/Triangle51.lean) |
@@ -132,7 +137,7 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 97 | 0.000592737738967947 |  |
 | 98 | 0.000582311343167031 |  |
 | 99 | 0.000568243135471585 |  |
-| 100 | 0.000554167364910680 |  |
+<!--/table-->
 
 ## License
 
