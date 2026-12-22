@@ -42,7 +42,7 @@ def hull : List P := [(-51327095748702044, -19941700390044862), (-49763122705644
 def edges : List (P × P) := hull.zip (hull.tail ++ hull.take 1)
 /-- twice the area of the hull polygon (shoelace) -/
 def A2 : Int := (edges.map fun e => e.1.1 * e.2.2 - e.2.1 * e.1.2).foldl (· + ·) 0
-theorem hull_in : (hull.all fun v => pts.contains v) = true := by decide +kernel
+theorem hull_in : (hull.all fun v => pts.any fun p => decide (p.1 = v.1) && decide (p.2 = v.2)) = true := by decide +kernel
 /-- all points lie on the left of every hull edge, so the polygon is convex and contains them -/
 theorem hull_holds : (edges.all fun e => pts.all fun p => decide (0 ≤ det e.1 e.2 p)) = true := by decide +kernel
 /-- the public record of 2026-12-21, same scaling: smallest |det| over doubled hull area -/
@@ -51,7 +51,7 @@ def recA : Int := 20000000000000001885954283593371791
 theorem beats : recM * A2 < M * recA := by decide +kernel
 /-- everything this file claims, in one statement: the number of points, the hull (its corners are points of the list, and no point lies outside), every triple, and the comparison -/
 theorem record : pts.length = 71 ∧
-    (hull.all fun v => pts.contains v) = true ∧
+    (hull.all fun v => pts.any fun p => decide (p.1 = v.1) && decide (p.2 = v.2)) = true ∧
     (edges.all fun e => pts.all fun p => decide (0 ≤ det e.1 e.2 p)) = true ∧
     (∀ a b c, [a, b, c].Sublist pts → M ≤ det a b c ∨ M ≤ -det a b c) ∧ recM * A2 < M * recA :=
   ⟨count, hull_in, hull_holds, fun _ _ _ h => all3_sound triples_ok h, beats⟩
