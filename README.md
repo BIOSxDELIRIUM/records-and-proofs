@@ -5,6 +5,16 @@
 World records of the BIOS × Delirium Research Lab, each with a check that anyone can run.
 Found and verified by the lab with Claude Opus 5.6.
 
+## Two solved packing problems
+
+**Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. No arrangement is better, so these cases are closed: unlike a record, the answer cannot be beaten. Before, this was known only up to 49 and 69 subspaces.
+
+```
+python3 orthoplex/verify.py
+```
+
+prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). Statements, proof and an upper bound for all dimensions: [orthoplex](orthoplex).
+
 ## Heilbronn triangle problem: <!--count-->80<!--/count--> standing records
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
