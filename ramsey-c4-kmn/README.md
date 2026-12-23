@@ -1,6 +1,6 @@
 # Proofs of Theorems F and G
 
-This page contains Sections 8 and 9 of the paper [Ramsey numbers of the four-cycle versus complete bipartite graphs](README.md). The references are listed there. As in the paper, $p=\lceil\sqrt n\rceil$ and $s=n-(p-1)^2$.
+This page contains Sections 8 and 9 of the paper [Ramsey numbers of the four-cycle versus complete bipartite graphs](../ramsey-c4-k3n/README.md). The references are listed there. As in the paper, $p=\lceil\sqrt n\rceil$ and $s=n-(p-1)^2$.
 
 **Theorem F.** Let $n\ge17$ and let $p$ and $s$ be as above. (a) If $s\le p-1$, then $R(C_4,K_{4,n})\le n+4p$. (b) If $s\ge p$ and $n\ge1025$, then $R(C_4,K_{4,n})\le n+4p+2$.
 

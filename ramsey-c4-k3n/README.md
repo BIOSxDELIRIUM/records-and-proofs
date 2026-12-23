@@ -403,11 +403,11 @@ At most $2q(|H|+|Z|)$ edges have an end in $H\cup Z$. At most $q(|H|+|Z|)$ edges
 
 ## 8. $K_{4,n}$: proof of Theorem F
 
-The proof is on a page of its own: [proofs-F-G.md](proofs-F-G.md). (GitHub displays only a limited number of formulas on one page.)
+The proof is on a page of its own: [proofs of Theorems F and G](../ramsey-c4-kmn/README.md). (GitHub displays only a limited number of formulas on one page.)
 
 ## 9. The constant term for every $m$: proof of Theorem G
 
-The proof is on the same page: [proofs-F-G.md](proofs-F-G.md#9-the-constant-term-for-every-m-proof-of-theorem-g).
+The proof is on the same page: [proofs of Theorems F and G](../ramsey-c4-kmn/README.md#9-the-constant-term-for-every-m-proof-of-theorem-g).
 
 ## 10. The formal proof
 

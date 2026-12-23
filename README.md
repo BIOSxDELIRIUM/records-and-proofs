@@ -33,7 +33,7 @@ So the lower bound of Harborth and Mengersen for K_{m,n} is the exact value for 
 
 The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound known since 1996 is q^2 + q. The upper bound is a case of a general theorem: for n = (p-1)^2 + s with p ≤ s ≤ 2p-1 the bound of Harborth and Mengersen, n + 3p + 2, is attained if and only if there is a (p+1)-regular graph of girth at least 5 on n + 3p + 1 vertices (for s = 2p-1 this needs p even). A further theorem ties the case s = p to Moore graphs: R(C4, K_{3,3081}) = 3251 if and only if the missing Moore graph of degree 57 exists.
 
-**Theorem** (proved on paper, not yet in Lean). For every fixed m ≥ 2 and n → ∞, R(C4, K_{m,n}) ≤ n + m√n + m + δ + o(1), where δ = 0 for even m and δ = 1/2 for odd m. For even m this is best possible. The known bounds have a quadratic function of m in the place of m + δ.
+**Theorem** ([proved on paper](ramsey-c4-kmn), not yet in Lean). For every fixed m ≥ 2 and n → ∞, R(C4, K_{m,n}) ≤ n + m√n + m + δ + o(1), where δ = 0 for even m and δ = 1/2 for odd m. For even m this is best possible. The known bounds have a quadratic function of m in the place of m + δ.
 
 ```
 python3 ramsey-c4-k3n/verify.py
