@@ -34,3 +34,12 @@ jobs:
             grep -q "record' depends on axioms: \[propext\]$" out.txt || { echo "certificate failed: $f"; exit 1; }
             if grep -qE "error|sorry" out.txt; then echo "certificate incomplete: $f"; exit 1; fi
           done
+  ramsey-c4-k3n:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: python3 ramsey-c4-k3n/verify.py

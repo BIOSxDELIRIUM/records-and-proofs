@@ -2,15 +2,28 @@
 
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
-Results of the BIOS × Delirium Research Lab in discrete geometry, each with a check that anyone can run.
+Results of the BIOS × Delirium Research Lab in combinatorics and discrete geometry, each with a check that anyone can run.
 Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. Programs check them; no mathematician has refereed them yet.
 
 | result | how to check it | what you have to trust |
 |---|---|---|
+| [Ramsey numbers of the 4-cycle versus K_{3,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 6 of that page |
 | [two packings that meet the orthoplex bound](orthoplex) | `python3 orthoplex/verify.py` | the proof on that page, a program of about 320 lines, integer arithmetic of Python; no Lean |
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
+
+## Ramsey numbers of the 4-cycle versus K_{3,n}
+
+**Theorem.** R(C4, K_{3,(q-1)^2}) = q^2 + q - 1 for every odd prime power q. Here R(C4, K_{3,n}) is the least N such that every graph on N vertices contains a 4-cycle or has a K_{3,n} in its complement.
+
+The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound known since 1996 is q^2 + q. The upper bound is a case of a general theorem: for n = (p-1)^2 + s with p ≤ s ≤ 2p-1 the bound of Harborth and Mengersen, n + 3p + 2, is attained if and only if there is a (p+1)-regular graph of girth at least 5 on n + 3p + 1 vertices (for s = 2p-1 this needs p even). A third theorem ties the case s = p to Moore graphs: R(C4, K_{3,3081}) = 3251 if and only if the missing Moore graph of degree 57 exists.
+
+```
+python3 ramsey-c4-k3n/verify.py
+```
+
+builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on disk after the first run) and prints the statements with their axioms. `python3 ramsey-c4-k3n/verify.py points` checks only the graphs, in a few seconds. Paper with all proofs: [ramsey-c4-k3n](ramsey-c4-k3n).
 
 ## Two packings that meet the orthoplex bound
 
