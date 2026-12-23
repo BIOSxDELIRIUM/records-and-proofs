@@ -9,6 +9,7 @@ Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. 
 |---|---|---|
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
+| [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
@@ -32,6 +33,10 @@ python3 orthoplex/verify.py
 ```
 
 prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). The same theorem is proved in Lean 4: [lean](lean). Statements, the full proof, sources and a limit for the number of subspaces in every dimension: [orthoplex](orthoplex).
+
+## Proofs for the starred rows
+
+In [Henry Cohn's table](https://cohn.mit.edu/grassmannian) a star says that a value agrees with a bound to ten decimals. For 56 starred rows with more than (m-1)(m+2)/2 + 1 subspaces no proof was named that the bound is met exactly. Now there are proofs for 55 of them: [tight](tight). Most of these packings were found by N. J. A. Sloane, R. H. Hardin and J. H. Conway in the 1990s.
 
 ## 895 packings of subspaces
 

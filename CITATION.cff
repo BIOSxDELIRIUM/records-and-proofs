@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these results, configurations or certificates, please cite this repository."
 title: "Records and proofs: Grassmannian packings and Heilbronn configurations with checks"
-abstract: "For every even m, an explicit set of m^2 subspaces of dimension m/2 in R^m that meets the orthoplex bound, proved in Lean; computer-assisted proofs, also in Lean, that 50 four-dimensional subspaces of R^9 and 70 of R^11 meet it as well; 895 packings that beat values in the table of Grassmannian packings of 23 December 2026; and best known configurations for the Heilbronn triangle problem with exact checks, some with Lean certificates."
+abstract: "For every even m, an explicit set of m^2 subspaces of dimension m/2 in R^m that meets the orthoplex bound, proved in Lean; computer-assisted proofs, also in Lean, that 50 four-dimensional subspaces of R^9 and 70 of R^11 meet it as well; proofs that 55 starred rows of the table of Grassmannian packings meet it; 895 packings that beat values in the table of Grassmannian packings of 23 December 2026; and best known configurations for the Heilbronn triangle problem with exact checks, some with Lean certificates."
 type: dataset
 authors:
   - name: "BIOS × Delirium Research Lab"
