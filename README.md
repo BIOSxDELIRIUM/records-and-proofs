@@ -7,7 +7,7 @@ Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. 
 
 | result | how to check it | what you have to trust |
 |---|---|---|
-| [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 8 of that page |
+| [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 10 of that page; the last theorem below is proved on paper only |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
 | [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |
@@ -27,9 +27,13 @@ This answers a question of M. Harborth and I. Mengersen. They proved the lower b
 
 So the lower bound of Harborth and Mengersen for K_{m,n} is the exact value for every m when q is large.
 
+**Theorem.** Let p be the square root of n, rounded up. If n ≥ 1025, then R(C4, K_{4,n}) ≤ n + 4p + 2; if n ≥ 17 and n ≤ (p-1)^2 + p - 1, then R(C4, K_{4,n}) ≤ n + 4p. The bound of 1996 is n + 4p + 3. Both new bounds are attained, for example R(C4, K_{4,27}) = 51.
+
 **Theorem.** R(C4, K_{3,n}) = q^2 + q - 1 for n = (q-1)^2 and every odd prime power q.
 
 The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound known since 1996 is q^2 + q. The upper bound is a case of a general theorem: for n = (p-1)^2 + s with p ≤ s ≤ 2p-1 the bound of Harborth and Mengersen, n + 3p + 2, is attained if and only if there is a (p+1)-regular graph of girth at least 5 on n + 3p + 1 vertices (for s = 2p-1 this needs p even). A further theorem ties the case s = p to Moore graphs: R(C4, K_{3,3081}) = 3251 if and only if the missing Moore graph of degree 57 exists.
+
+**Theorem** (proved on paper, not yet in Lean). For every fixed m ≥ 2 and n → ∞, R(C4, K_{m,n}) ≤ n + m√n + m + δ + o(1), where δ = 0 for even m and δ = 1/2 for odd m. For even m this is best possible. The known bounds have a quadratic function of m in the place of m + δ.
 
 ```
 python3 ramsey-c4-k3n/verify.py

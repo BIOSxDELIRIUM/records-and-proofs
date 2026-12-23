@@ -2,7 +2,7 @@
 
 **BIOSxDELIRIUM lab**
 
-Version 3, 23 December 2026. New in this version: Theorem E (Section 7) and the case $q=3$ of Theorem D (Section 6). Theorem D for $q\ge4$ was new in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
+Version 4, 23 December 2026. New in this version: Theorems F and G (Sections 8 and 9). Theorem E and the case $q=3$ of Theorem D were new in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
 
 ## Abstract
 
@@ -14,7 +14,13 @@ $$R(C_4,K_{4,q^2-3q+4})=q^2+q+2\qquad\text{for every prime power }q\ge3.$$
 
 The second result answers a question of Harborth and Mengersen (1996). We also show that their lower bound $R(C_4,K_{m,n})\ge q^2+q+2$ for $n=q^2-(m-1)q+\binom{m-1}2+1$ is exact for every $m\ge2$ and every prime power $q\ge200m^3$. For $m\ge5$ and small $q$ the value is open.
 
-For $q=3$ the first formula is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound in this formula is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. All these results are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
+For every fixed $m\ge2$ and $n\to\infty$ we show
+
+$$R(C_4,K_{m,n})\le n+m\sqrt n+m+\delta_m+o(1),\qquad\delta_m=0\text{ for even }m,\quad\delta_m=\tfrac12\text{ for odd }m,$$
+
+and for even $m$ this is best possible. The known bounds have a quadratic function of $m$ in the place of $m+\delta_m$. For $K_{4,n}$ we also improve the bound of 1996 for all $n\ge1025$.
+
+For $q=3$ the first formula is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound in this formula is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. All results except the bound for general $m$ and $n\to\infty$ are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
 
 ## 1. Introduction
 
@@ -78,13 +84,31 @@ For $K_{m,n}$ with arbitrary $m$ the lower bound in [HM96, Theorem 4] is $R(C_4,
 
 So for every fixed $m\ge2$ the number $R(C_4,K_{m,n})$ is known exactly for infinitely many $n$. We made no attempt to optimize $200m^3$.
 
+For $K_{4,n}$ and general $n$ the upper bound of [HM96, Theorem 3(ii)] is $n+4p+3$. It can be replaced by a bound of the same shape as (1):
+
+**Theorem F.** Let $n\ge17$ and let $p$ and $s$ be as above. (a) If $s\le p-1$, then $R(C_4,K_{4,n})\le n+4p$. (b) If $s\ge p$ and $n\ge1025$, then $R(C_4,K_{4,n})\le n+4p+2$.
+
+Part (b) is sharp for $s=p+1$ when $p+1$ is a prime power, by Theorem D. Part (a) is sharp for $n=27$: any four vertices of the Hoffman–Singleton graph have at most 26 common non-neighbours, so $R(C_4,K_{4,27})\ge51=27+4\cdot6$ and therefore $R(C_4,K_{4,27})=51$.
+
+For fixed $m$ and $n\to\infty$ the upper bound of [HM96, Theorem 4] is $n+m\sqrt n+\frac{m^2+3}2+o(1)$. For books [DLLP25, Theorem 1.6] gives $n+m\lfloor\sqrt n\rfloor+\frac{m^2+9m}4$, which also holds for $K_{m,n}$. The right constant is linear in $m$:
+
+**Theorem G.** Let $m\ge2$ and $\varepsilon>0$, and let $\delta_m=0$ for even $m$ and $\delta_m=\frac12$ for odd $m$. If $n$ is large enough (depending on $m$ and $\varepsilon$), then
+
+$$R(C_4,K_{m,n})\le n+m\sqrt n+m+\delta_m+\varepsilon.$$
+
+For every $m$ there are infinitely many $n$ with $R(C_4,K_{m,n})\ge n+m\sqrt n+m-\varepsilon$. So for even $m$
+
+$$\limsup_{n\to\infty}\bigl(R(C_4,K_{m,n})-n-m\sqrt n\bigr)=m.$$
+
+For $m=2$ and $m=3$ the upper bound follows from Theorems 1 and 3(i) of [HM96]. For $m\ge4$ it is new to our knowledge.
+
 *Remarks.* (i) The known values $R(C_4,K_{3,3})=11$ and $R(C_4,K_{3,9})=20$ attain (1), through the Petersen graph and Robertson's graph [Rob64], the smallest 4-regular graph of girth 5; here $p=2$ and $p=3$. The second example has $s=2p-1$ and $p$ odd. So parity matters in this case. (ii) The least order of a $(p+1)$-regular graph of girth 5 is a much studied problem, see the survey [ExJa]. For $p=4$ it is 30, so $R(C_4,K_{3,n})\le n+13$ for $n=14,15$. For $p=5$ it is 40, so $R(C_4,K_{3,n})\le n+16$ for $n=22,23$. (iii) For an odd prime power $q$, [HM96] gives $R(C_4,K_{3,(q-1)^2+1})=q^2+q+2$. So the Ramsey number grows by 3 when $n$ grows by 1, from $(q-1)^2$ to $(q-1)^2+1$. (iv) For $K_{2,n}$ Dybizbański [Dyb13] improved the bound of [HM96] by 1 under a parity condition, see [Dyb12], and the link with the Moore graph of degree 57, $R(C_4,K_{2,3137})=3251$ if and only if it exists, is in [HM96]. For stars see [Chi26].
 
 *Books.* The book $B_n^{(k)}$ consists of $n$ copies of $K_{k+1}$ that share a $K_k$. It contains $K_{k,n}$, so $R(C_4,K_{k,n})\le R(C_4,B_n^{(k)})$. For $n=q^2-kq+t+\binom k2-k$ it is known that $R(C_4,B_n^{(k)})\le q^2+t$, with equality for many prime powers $q$: Li, Lin and Peng [LLP23] proved this for $k=2$, $q\ge4$ and $0\le t\le q-1$, and Dou, Li, Lin and Peng [DLLP25] for $k\ge3$, $0\le t\le(1-\varepsilon)q$ and $q\ge(320k^4)^{k+1}/\varepsilon^{2k}$. The results here are outside these ranges. Theorems D and E are the case $t=q+2$ of this formula for $K_{k,n}$ in place of the book, for $k=4$ and for all $k\ge2$. In Corollary 2 we have $k=3$ and the Ramsey number $q^2+t$ with $t=q-1$, but our $n$ is larger by 2 than the $n$ of the formula.
 
-*What is checked by machine.* Theorems A to E and Corollaries 1 to 4 are proved in Lean (Section 8). The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
+*What is checked by machine.* Theorems A to F and Corollaries 1 to 4 are proved in Lean (Section 10). Theorem G is proved in Section 9 on paper; it is not formalized yet. The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
 
-*Novelty.* We found no source for Theorems A, C, D (with $q\ge4$) and E, for Corollary 2 with $q\ge5$ odd, or for Corollary 4 in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D and E all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
+*Novelty.* We found no source for Theorems A, C, D (with $q\ge4$), E, F and G (with $m\ge4$), for Corollary 2 with $q\ge5$ odd, or for Corollary 4 in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D to G all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
 
 ## 2. Good graphs and the neighbourhood of a vertex
 
@@ -377,7 +401,185 @@ $$|H|\le\sum_{v\in H}e(v)=\sum_ve(v)-\sum_{e(v)<0}e(v)\le q+m|Z|+m(q+1)\le5m^3q.
 
 At most $2q(|H|+|Z|)$ edges have an end in $H\cup Z$. At most $q(|H|+|Z|)$ edges are in a triangle whose third vertex is in $H\cup Z$. At most $2m^2q^2$ edges are in no triangle. These are at most $3q(5m^3q+4m^2q)+2m^2q^2\le20m^3q^2\le q^3/10$ edges, fewer than $|\mathcal E|$. So there is a triangle $xyz$ without a vertex in $H\cup Z$. Its vertices have degree $q+1$, and $|N[\lbrace x,y,z\rbrace]|=3+3(q-1)=3q=g(3)$. So $\lbrace x,y,z\rbrace$ is good. ∎
 
-## 8. The formal proof
+## 8. $K_{4,n}$: proof of Theorem F
+
+$N(v)$, $N[v]=N(v)\cup\lbrace v\rbrace$, $N[T]=\bigcup_{t\in T}N[t]$, $d(v)=\deg(v)$. In a graph without $C_4$ two different vertices have at most one common neighbour, and the neighbours of a vertex induce a matching. $F(v)$ is the set of the vertices outside $N[v]$ that have no common neighbour with $v$, and $f(v)=|F(v)|$.
+
+**Preparations.** Let $q=p+1$. Let $G$ be a graph without $C_4$ on $N$ vertices, $v$ a vertex of degree $d$ with neighbours $u_1,\dots,u_d$. Let $r_i=r_v(u_i)=|N(u_i)\setminus N[v]|$, and let $m_i=1$ if the edge $vu_i$ is in a triangle and $m_i=0$ if not. Then
+
+$$d(u_i)=1+m_i+r_i,\qquad f(v)+\sum_ir_i=N-1-d.\qquad(\mathrm{F1})$$
+
+$N[\lbrace v,u_i\rbrace]$ has $d+1+r_i$ elements. $N[\lbrace v,u_i,u_j,u_k\rbrace]$ has $d+1+r_i+r_j+r_k$ elements, and four neighbours $u_i$ of $v$ cover at most $9+\sum r_i$ vertices (sum over the four). If every four vertices cover at least $h$ vertices, then
+
+$$r_i+r_j+r_k\ge h-1-d,\qquad r_i+r_j+r_k+r_l\ge h-9.\qquad(\mathrm{F2})$$
+
+If any $k$ of $d\ge k$ numbers have sum at least $S$, then all $d$ numbers have sum at least $dS/k$.
+
+### Proof of (a)
+
+Let $1\le s\le p-1=q-2$ and $q\ge6$, and suppose that $G$ is a graph on $N=n+4p=q^2+s$ vertices without $C_4$ and without $K_{4,n}$ in its complement. Then every four vertices cover at least $h=N-n+1=4q-3$ vertices.
+
+**Step 1: all degrees are at most $q$.** By (F1) $\sum r_i\le q^2+s-1-d\le q^2+q-3-d$.
+
+* $d=q+1$. Any three $r_i$ have sum at least $3q-5$. So the third smallest is at least $q-1$, and $\sum r_i\ge(3q-5)+(q-2)(q-1)=q^2-3$. But $\sum r_i\le q^2-4$.
+* $d=q+2$. Any three have sum at least $3q-6$, so $\sum r_i\ge(q+2)(q-2)=q^2-4$. But $\sum r_i\le q^2-5$.
+* $q+3\le d\le3q-4$. Then $\frac d3(4q-4-d)\le q^2+q-3-d$, that is, $d(4q-1-d)\le3q^2+3q-9$. But $(d-q-3)(3q-4-d)\ge0$ gives $d(4q-1-d)\ge(q+3)(3q-4)=3q^2+5q-12$, which is larger.
+* $d\ge3q-3$. Any four have sum at least $4q-12$. So $\frac d4(4q-12)\le q^2+q-3-d$, that is, $d(q-2)\le q^2+q-3$. But $(3q-3)(q-2)=3q^2-9q+6$ is larger.
+
+**Step 2: no vertex has degree at most 2.** Let $d(v)\le2$. If some $x\ne v$ has two neighbours $y,z\ne v$, then $N[\lbrace x,y,z\rbrace]$ has $1+d(x)+r_x(y)+r_x(z)\le1+q+2(q-1)=3q-1$ elements, and $\lbrace v,x,y,z\rbrace$ covers at most $3q+2<4q-3$ vertices. If there is no such $x$, then all degrees are at most 2 and every four vertices cover at most $12<4q-3$ vertices. Both are impossible.
+
+**Step 3: there are no triangles, and all degrees are $q$ or $q-1$.** By Step 1 $r_i=d(u_i)-1-m_i\le q-1$. Let $d(v)=q$. Any three $r_i$ have sum at least $3q-4$, so $r_i=q-1$ for all $i$ except at most one, for which $r_i=q-2$. If $m_i=1$, then $r_i\le q-2$, and the same holds for the third vertex of the triangle, so there would be two exceptions. So $m_i=0$ for all $i$, and all neighbours of $v$ have degree $q$ except at most one, which has degree $q-1$. Let $3\le d(v)\le q-1$. Any three $r_i$ have sum at least $4q-4-d\ge3q-3$. So $d=q-1$, all $r_i=q-1$, $m_i=0$, and all neighbours have degree $q$.
+
+In particular there is an edge $xy$ with $d(x)=d(y)=q$. By (F1) $f(x)\le q^2+s-1-q-(q(q-1)-1)=s$, and in the same way $f(y)\le s$.
+
+**Step 4: the end.** Let $S=N[x]\cup N[y]\cup F(x)\cup F(y)$. Suppose that $zw$ is an edge with $z,w\notin S$. Then each of $x,y$ has a common neighbour with each of $z,w$. These four are different, since $x,y$ have no common neighbour and $z,w$ have none. $|N[x]\cup N[y]|=2q$ and $|N[z]\cup N[w]|\le2q$. So $\lbrace x,y,z,w\rbrace$ covers at most $4q-4$ vertices, a contradiction. So there is no edge outside $S$. The at least $q^2+s-2q-2s=q^2-2q-s$ vertices outside $S$ have at least $q-1$ neighbours each by Step 3, all in $S$. On the other side, $x$ and $y$ have no neighbour outside $S$, the $2q-2$ other vertices of $N[x]\cup N[y]$ have at most $q-1$, and the at most $2s$ vertices of $F(x)\cup F(y)$ at most $q$. So
+
+$$(q^2-2q-s)(q-1)\le(2q-2)(q-1)+2sq,\quad\text{that is,}\quad(q^2-4q+2-s)(q-1)\le2sq.$$
+
+Since $s\le q-2$, the left side is at least $(q^2-5q+4)(q-1)=(q-1)^2(q-4)\ge2(q-1)^2>2q(q-2)$, and the right side is at most $2q(q-2)$. This is a contradiction. ∎
+
+### Proof of (b)
+
+Let $p\le s\le2p-1$ and $q=p+1\ge34$. Suppose that $G$ is a graph on $N=n+4p+2=q^2+2+s$ vertices without $C_4$ and without $K_{4,n}$ in its complement. Put $a=s-q$. Then $N=q^2+q+2+a$ with $-1\le a\le q-3$, and every four vertices cover at least $h=N-n+1=4q-1$ vertices.
+
+**Step 1: all degrees are at most $q+1$.** By (F1) $\sum r_i\le q^2+q+1+a-d\le q^2+2q-2-d$.
+
+* $d=q+2$. Any three have sum at least $3q-4$. So the third smallest is at least $q-1$, and $\sum r_i\ge(3q-4)+(q-1)^2=q^2+q-3$. But $\sum r_i\le q^2+q-4$.
+* $q+3\le d\le3q-2$. Then $\frac d3(4q-2-d)\le q^2+2q-2-d$, that is, $d(4q+1-d)\le3q^2+6q-6$. But $(d-q-3)(3q-2-d)\ge0$ gives $d(4q+1-d)\ge(q+3)(3q-2)=3q^2+7q-6$.
+* $d\ge3q-1$. Then $\frac d4(4q-10)\le q^2+2q-2-d$, that is, $d(4q-6)\le4q^2+8q-8$. But $(3q-1)(4q-6)$ is larger.
+
+So $r_i\le d(u_i)-1\le q$ for all $i$. Write $r_i=q-1+\varepsilon_i$, $\varepsilon_i\le1$. By (F2) any three neighbours satisfy
+
+$$\varepsilon_i+\varepsilon_j+\varepsilon_k\ge q+1-d(v).\qquad(\mathrm{F3})$$
+
+**Step 2: no vertex has degree at most 2.** Let $d(v)\le2$. If some $x\ne v$ has two neighbours $y,z\ne v$, then $\lbrace v,x,y,z\rbrace$ covers at most $3+1+(q+1)+2q=3q+5<4q-1$ vertices. If not, all degrees are at most 2 and four vertices cover at most 12.
+
+**Step 3: usable edges.** Call an edge $vu$ *usable* if $|N[v]\cup N[u]|\le2q+1$ and *very good* if $|N[v]\cup N[u]|\le2q$. Since $|N[v]\cup N[u_i]|=d(v)+q+\varepsilon_i$, all edges at a vertex of degree at most $q$ are usable, and at a vertex $v$ of degree $q+1$ the edge $vu_i$ is usable if $\varepsilon_i\le0$ and very good if $\varepsilon_i\le-1$. Let $d(v)=q+1$. By (F1) $f(v)+\sum\varepsilon_i=a+1\le q-2$. By (F3) either all $\varepsilon_i\in\lbrace 0,1\rbrace$, or some $\varepsilon_i\le-1$. In the second case we call $v$ *exceptional*. Then by (F3) at most one other $\varepsilon_j$ is $\le0$, the remaining at least $q-1$ are 1, and the sum of all is at least $q-2$ by (F3) applied to the two smallest and one more. So $f(v)=0$ and $a=q-3$. If $v$ is not exceptional, then the number of usable edges at $v$ is
+
+$$q+1-\sum\varepsilon_i=q-a+f(v)\ge3.\qquad(\mathrm{F4})$$
+
+**Step 4: there are no exceptional vertices.** Let $v$ be exceptional, $vu$ a very good edge, and let $b$ be the common neighbour of $v$ and $u$ if there is one. We have $a=q-3$ and $N=q^2+2q-1$. By Step 3 $r_v(u)\ge q-3$ (by (F3) $\varepsilon\ge-2$), so $q-2\le d(u)\le q$. By (F3) for $u$, $\sum r_u\ge\frac{d(u)}3(4q-2-d(u))$, and (F1) gives $f(u)\le3q$. Let $S=N[v]\cup N[u]\cup F(u)\cup N[b]$. Then $|S|\le2q+3q+q+2<N$. Let $x\notin S$. Since $F(v)=\varnothing$, $x$ has common neighbours $x_v$ with $v$ and $x_u$ with $u$, and $x_v\ne x_u$ since $x$ is not adjacent to $b$. So $N[\lbrace v,u\rbrace]$ and $N[x]$ have the two different elements $x_v,x_u$ in common.
+
+* If $x$ is exceptional, let $xy$ be a very good edge. Then $\lbrace v,u,x,y\rbrace$ covers at most $2q+2q-2$ vertices, a contradiction.
+* If not, there are at least three usable edges at $x$ (by (F4), or since $d(x)\ge3$). So there is a usable edge $xy$ such that $y\ne x_v$ and $y$ is not adjacent to $x_v$. Then $y\notin N[v]$, and $y$ has a common neighbour $y_v$ with $v$. We have $y_v\ne x_v$. Also $y_v\ne x_u$, since otherwise $x_u$ is adjacent to $v$ and $u$, so $x_u=b$ and $x$ is adjacent to $b$. So $x_v,x_u,y_v$ are three different elements of $N[\lbrace v,u\rbrace]\cap N[\lbrace x,y\rbrace]$, and $\lbrace v,u,x,y\rbrace$ covers at most $2q+(2q+1)-3=4q-2$ vertices, a contradiction.
+
+**Step 5: all degrees are $q$ or $q+1$.** Let $d(v)=q+1$. All $\varepsilon_i\in\lbrace 0,1\rbrace$, so all neighbours of $v$ have degree at least $q$. Let $3\le d(v)\le q-1$. By (F3) any three $\varepsilon_i$ have sum at least 2, so some neighbour $u$ has $\varepsilon=1$ and degree $q+1$. But then its neighbour $v$ has degree at least $q$, a contradiction. With Step 2 the claim follows. We note two consequences.
+
+* A vertex $w$ of degree $q$ is in no triangle. Let $wa'b'$ be a triangle. If $d(a')=q+1$, then $r_{a'}(w)=q-2$, and $a'$ would be exceptional. If $d(a')=d(b')=q$, then $\varepsilon=-1$ for $a'$ and for $b'$ as neighbours of $w$, which contradicts (F3).
+* $f(v)\le q$ for all $v$. If $d(v)=q+1$, then $f(v)\le a+1$. If $d(v)=q$, then by (F3) the two smallest $\varepsilon_i$ have sum at least 0 and the other $q-2$ are equal to 1, so $\sum r_i\ge q(q-1)+q-2$ and $f(v)\le a+3$ by (F1).
+
+**Step 6: two random usable edges.** Let $\mathrm{us}(v)$ be the number of usable edges at $v$. By (F4) and Step 3 $\mathrm{us}(v)\ge3$ for all $v$. Choose a vertex $z$ uniformly at random, and then a usable edge $zw$ at $z$ uniformly at random. Let $b$ be the common neighbour of $z$ and $w$, if there is one. Choose $x$, $y$, $c$ in the same way, independently of $z,w,b$. Consider the events
+
+1. $x\in N[z]\cup F(z)$, or $x\in N[w]\cup F(w)$, or $x\in N[b]$;
+2. $y\in N[z]\cup F(z)$, or $c\in N[z]$;
+3. $y\in F(w)$;
+4. $y\in N[w]$, or $y\in N[b]$, or $c\in N[w]$.
+
+Suppose that none of them happens. Then $x,y,z,w$ are different, and each of $x,y$ has a common neighbour with each of $z,w$. These four are different: a common neighbour of $z,w$ and one of $x,y$ is $b$, which is excluded by 1 and 4, and a common neighbour of $x,y$ and one of $z,w$ is $c$, which is excluded by 2 and 4. So $\lbrace x,y,z,w\rbrace$ covers at most $2(2q+1)-4=4q-2$ vertices, a contradiction. So the probabilities of the events have sum at least 1. We show that the sum is less than 1.
+
+Let $\pi(u)$ be the probability of $w=u$. Then $\pi(u)=\frac1N\sum\frac1{\mathrm{us}(z)}$ over the usable edges $zu$ at $u$. So $\pi(u)\le\frac{q+1}{3N}$, and with $|\pi|^2=\sum\pi(u)^2$ we have $|\pi|^2\le\frac{q+1}{3N}<\frac1{3q}$, because $N\ge q^2+q+1$. The probability of $b=u$ is at most $\pi(u)$: if $z,w,u$ is a triangle, then $d(z)=q+1$, $d(u)=q+1$ by Step 5, so $r_z(u)=q-1$ and $zu$ is usable, and $z$ and $u$ determine $w$.
+
+*Event 1.* $x$ is uniform and independent of $z,w,b$. The sets have at most $2q+1$, $2q+1$ and $q+2$ elements. *Event 2.* $y\in N[z]\cup F(z)$ means $z\in N[y]\cup F(y)$, $c\in N[z]$ means $z\in N[c]$, and $z$ is uniform and independent of $y,c$. So events 1 and 2 have probability at most $\frac{3(2q+1)+2(q+2)}N=\frac{8q+7}N$ together.
+
+*Event 4.* Let $A$ be the adjacency matrix. Two different vertices have at most one common neighbour, so $|A\pi|^2=\pi^TA^2\pi\le(q+1)|\pi|^2+(1-|\pi|^2)\le1+q|\pi|^2\le\frac43$. The probability of $y\in N[w]$ is $\pi^T(I+A)\pi\le|\pi|^2+|\pi||A\pi|\le\frac{q+1}{3N}+\frac2{3\sqrt q}$. The other two parts have at most the same bound. Together at most $\frac{q+1}N+\frac2{\sqrt q}$.
+
+*Event 3.* Let $M$ be the matrix with $M_{uu'}=1$ if $u'\in F(u)$ and 0 otherwise. For $u\ne u'$ we have $M_{uu'}\le1-(A^2)_{uu'}$. So
+
+$$\pi^TM\pi\le1-|\pi|^2-\bigl(|A\pi|^2-\textstyle\sum_ud(u)\pi(u)^2\bigr)\le1+q|\pi|^2-|A\pi|^2.$$
+
+By Cauchy's inequality $|A\pi|^2\ge\frac1N\bigl(\sum_ud(u)\pi(u)\bigr)^2\ge\frac{q^2}N$. So the probability of $y\in F(w)$ is at most $\frac13+\frac{N-q^2}N\le\frac13+\frac{2q-1}N$.
+
+The sum is at most
+
+$$\frac13+\frac2{\sqrt q}+\frac{(8q+7)+(q+1)+(2q-1)}N\le\frac13+\frac2{\sqrt q}+\frac{11q+7}{q^2+q+1}<1\qquad\text{for }q\ge34.$$
+
+This contradiction proves (b). ∎
+
+## 9. The constant term for every $m$: proof of Theorem G
+
+We use $N(v)$, $N[v]$ and $N[T]$ as in Section 6, and $d(v)=\deg(v)$.
+
+**Lower bound.** Let $q$ be a prime power and $n=q^2-(m-1)q+\binom{m-1}2+1$. By [HM96, (21)] $R(C_4,K_{m,n})\ge q^2+q+2=n+m(q+1)-\binom m2$. Since $n=(q-\frac{m-1}2)^2+\frac{m^2-4m+7}4$, we have $m\sqrt n=mq-\frac{m(m-1)}2+O(1/q)$, and the right side is $n+m\sqrt n+m-O(1/q)$.
+
+**Upper bound.** It is enough to prove the following statement.
+
+**(G0)** Let $m\ge2$, $\varepsilon>0$ and let $N$ be large enough. Every $C_4$-free graph $G$ on $N$ vertices has a set $T$ of $m$ vertices with $|N[T]|\le m\sqrt N-\frac{m^2}2+m+\delta_m+\varepsilon$.
+
+(G0) implies the theorem. Let $N=R(C_4,K_{m,n})-1$, and let $G$ be a graph on $N$ vertices without $C_4$ and without $K_{m,n}$ in its complement. Then $|N[T]|\ge N-n+1$ for all $m$-sets $T$. So (G0) with $\varepsilon/2$ gives $N+1\le n+m\sqrt N-\frac{m^2}2+m+\delta_m+\frac\varepsilon2$. This implies first $N-n\le m\sqrt N+O(1)$, then $\sqrt N-\sqrt n=\frac{N-n}{\sqrt N+\sqrt n}\le\frac m2+o(1)$, and then $R(C_4,K_{m,n})=N+1\le n+m\sqrt n+m+\delta_m+\frac\varepsilon2+o(1)$, which is at most $n+m\sqrt n+m+\delta_m+\varepsilon$ for large $n$.
+
+### Proof of (G0)
+
+Suppose that $|N[T]|>m\sqrt N-\frac{m^2}2+m+\delta_m+\varepsilon$ for all $m$-sets $T$. We write $O(\cdot)$ and $o(\cdot)$ for $N\to\infty$ with $m,\varepsilon$ fixed. Let $\bar d$ be the average degree and $|E|=\frac12N\bar d$ the number of edges.
+
+**Step 1: all degrees are $\sqrt N+O(1)$.** Counting pairs with a common neighbour gives $\sum_vd(v)(d(v)-1)\le N(N-1)$. So $\bar d(\bar d-1)\le N-1$ and
+
+$$\bar d\le\sqrt N+\tfrac12.\qquad(\mathrm{G1})$$
+
+Also at least $m$ vertices have degree at most $\sqrt N+1$, if $N$ is large. Let $v$ be any vertex and $T$ consist of $v$ and $m-1$ other vertices of degree at most $\sqrt N+1$. Then $m\sqrt N-O(1)\le|N[T]|\le d(v)+1+(m-1)(\sqrt N+2)$, so $d(v)\ge\sqrt N-O(1)$. For the upper bound, every vertex other than $v$ is adjacent to at most one neighbour of $v$. So $\sum_{u\in N(v)}(d(u)-1)\le N-1$ and $d(v)(\sqrt N-O(1))\le N$, which gives $d(v)\le\sqrt N+O(1)$.
+
+**Step 2: general position.** Let $F(v)$ be the set of the vertices that are not in $N[v]$ and have no common neighbour with $v$. The vertices at distance 2 from $v$ are at least $\sum_{u\in N(v)}(d(u)-2)\ge N-O(\sqrt N)$ many. So $|F(v)|=O(\sqrt N)$ for all $v$. Say that two disjoint sets $A,B$ of vertices are in general position if every $a\in A$ and $b\in B$ are not adjacent and have a common neighbour $p_{ab}$, and all these $|A||B|$ common neighbours are different. Then
+
+$$|N[A]\cap N[B]|\ge|A||B|.\qquad(\mathrm{G2})$$
+
+Let $c>0$ be fixed. If a set of at least $cN$ vertices, or of at least $cN^{3/2}$ edges, or of at least $cN^{3/2}$ triangles is given and $S$ is a set of at most $m$ vertices, then for large $N$ one member of the given set is in general position to $S$. For a member $X$ (one, two or three vertices) this can fail only if
+
+* an element of $X$ is in $N[s]\cup F(s)$ for some $s\in S$, or it is adjacent to a common neighbour of two elements of $S$; there are $O(\sqrt N)$ such vertices, and each is in $O(\sqrt N)$ edges and in $O(\sqrt N)$ triangles;
+* two elements of $X$ have a common neighbour that is adjacent to some $s\in S$; this common neighbour is one of $O(\sqrt N)$ vertices, each of them is the common neighbour of the ends of $O(\sqrt N)$ edges, and an edge is in at most one triangle.
+
+So it fails for $O(\sqrt N)$ vertices, $O(N)$ edges and $O(N)$ triangles.
+
+By (G2), if $X_1,\dots,X_r$ are chosen one after the other, each in general position to the union of the previous ones, then
+
+$$|N[X_1\cup\dots\cup X_r]|\le\sum_i|N[X_i]|-\sum_{i<j}|X_i||X_j|.\qquad(\mathrm{G3})$$
+
+(The new set $N[X_i]$ meets the union of the previous sets $N[X_j]$ in at least $\sum_{j<i}|X_i||X_j|$ vertices.)
+
+**Step 3: edges inside a set.** Let $L$ be a set of $\lambda N$ vertices. Then the number of edges inside $L$ is $e(L)=\frac12\lambda^2N^{3/2}+o(N^{3/2})$, uniformly in $L$. Indeed let $a(x)=|N(x)\cap L|$. Then $\sum_xa(x)=\sum_{y\in L}d(y)=\lambda N^{3/2}+O(N)$, and $\sum_xa(x)^2$ is the number of triples $(x,y,y')$ with $y,y'\in L\cap N(x)$, at most $|L|^2+\sum_{y\in L}d(y)=\lambda^2N^2+O(N^{3/2})$. So $\sum_x(a(x)-\lambda\sqrt N)^2=O(N^{3/2})$. By Cauchy's inequality $\sum_{x\in L}|a(x)-\lambda\sqrt N|=O(N^{5/4})$, and $2e(L)=\sum_{x\in L}a(x)=\lambda^2N^{3/2}+O(N^{5/4})$.
+
+**Step 4: triangles and the average degree.** Let $\theta|E|$ be the number of edges that are in a triangle. If $P$ is the number of pairs of vertices without a common neighbour, then $P\ge(1-\theta)|E|$ and $\sum_vd(v)(d(v)-1)=N(N-1)-2P$. So $N\bar d^2\le\sum_vd(v)^2\le N(N-1)+2\theta|E|=N(N-1)+\theta N\bar d$ and
+
+$$\bar d\le\sqrt N+\tfrac\theta2.\qquad(\mathrm{G4})$$
+
+**Step 5: light edges.** For an edge $xy$ let $w(xy)=|N[x]\cup N[y]|$. This is $d(x)+d(y)-\tau(xy)$, where $\tau(xy)=1$ if $xy$ is in a triangle and $\tau(xy)=0$ if not. Claim: for every $\eta>0$ there is $c>0$ such that for large $N$ at least $cN^{3/2}$ edges satisfy $w(xy)\le2\sqrt N+\eta$.
+
+Suppose that there are fewer than $cN^{3/2}$ such edges, and let $W$ be the smallest integer larger than $2\sqrt N+\eta$. In the following $\kappa_1,\kappa_2,\dots$ are positive numbers that tend to $0$ with $c$ (for fixed $m,\varepsilon,\eta$) as soon as $N$ is large enough for $c$. Let $L$ be the set of the vertices with $d(v)<W/2$. Every edge inside $L$ has $w<W$. So Step 3 gives $|L|\le\kappa_1N$. The other vertices have degree at least $D=\lceil W/2\rceil$. Let $\Phi$ be the set of the vertices of degree $D$, and let $\psi N$ be the number of vertices of degree at least $D+1$. By Step 1
+
+$$\bar d\ge D+\psi-\kappa_2.$$
+
+If $W$ is odd, then $D=\frac{W+1}2>\sqrt N+\frac12+\frac\eta2$, and this contradicts (G1) if $c$ is small. Let $W$ be even. Then $D=\frac W2>\sqrt N+\frac\eta2$. An edge inside $\Phi$ that is in a triangle has $w=2D-1<W$. So there are fewer than $cN^{3/2}$ of them, and by Step 3
+
+$$\theta\le1-(1-\psi)^2+\kappa_3\le2\psi-\psi^2+\kappa_3.$$
+
+Now (G4) gives $\sqrt N+\frac\eta2+\psi-\kappa_2<\bar d\le\sqrt N+\psi-\frac{\psi^2}2+\frac{\kappa_3}2$, so $\frac\eta2+\frac{\psi^2}2<\kappa_2+\frac{\kappa_3}2$. This is a contradiction if $c$ is small.
+
+**Step 6: even $m$.** Let $\eta=\frac{2\varepsilon}m$. By Steps 2 and 5 we can choose $\frac m2$ edges with $w\le2\sqrt N+\eta$ one after the other, each in general position to the previous ones. By (G3) the set $T$ of their ends satisfies
+
+$$|N[T]|\le\tfrac m2(2\sqrt N+\eta)-4\binom{m/2}2=m\sqrt N-\tfrac{m^2}2+m+\varepsilon,$$
+
+a contradiction.
+
+**Step 7: one or three vertices.** Claim: for every $\eta>0$ there is $c>0$ such that for large $N$ (i) at least $cN$ vertices have $d(v)\le\sqrt N+\eta$, or (ii) at least $cN^{3/2}$ triangles $xyz$ have $d(x)+d(y)+d(z)\le3\sqrt N+2+\eta$.
+
+Suppose that both fail. Let $D$ be the smallest integer larger than $\sqrt N+\eta$ and $\rho=D-\sqrt N>\eta$. All but $cN$ vertices have degree at least $D$. Let $j(v)=\max(0,d(v)-D)$ and $J=\frac1N\sum_vj(v)$. Then $\bar d\ge D+J-\kappa_1$, and (G4) gives
+
+$$\theta\ge2\rho+2J-\kappa_2,\qquad\text{so}\quad\rho+J\le\tfrac12+\kappa_2.\qquad(\mathrm{G5})$$
+
+Every edge in a triangle is in exactly one triangle. So the number of triangles is $\frac\theta3|E|$. All but $\kappa_3N^{3/2}$ triangles have three vertices of degree at least $D$ and $d(x)+d(y)+d(z)>3\sqrt N+2+\eta$, that is, $j(x)+j(y)+j(z)>2+\eta-3\rho$. A vertex $v$ is in at most $\frac12d(v)$ triangles, so the sum of $j(x)+j(y)+j(z)$ over all triangles is at most $\frac12(\sqrt N+O(1))NJ$, that is, at most $(J+\kappa_4)|E|$.
+
+* Let $\rho\le\frac13$. Then $2+\eta-3\rho>1$, so $j(x)+j(y)+j(z)\ge2$ for all but $\kappa_3N^{3/2}$ triangles. Hence $\frac23\theta\le J+\kappa_5$ and $\theta\le\frac32J+\kappa_6$. With (G5) $2\rho+\frac12J\le\kappa_7$, which contradicts $\rho>\eta$ if $c$ is small.
+* Let $\rho>\frac13$. By (G5) $\rho\le\frac12+\kappa_2$, so $2+\eta-3\rho>0$ if $c$ is small, and $j(x)+j(y)+j(z)\ge1$ for all but $\kappa_3N^{3/2}$ triangles. Hence $\frac13\theta\le J+\kappa_5$ and $\theta\le3J+\kappa_6$. With (G5) $J\ge2\rho-\kappa_7$, so $\rho+J\ge3\rho-\kappa_7>1-\kappa_7$. This contradicts (G5) if $c$ is small.
+
+**Step 8: odd $m$.** Let $m=2k+1\ge3$ and $\eta=\frac\varepsilon{m}$. If (i) holds, choose $k$ edges with $w\le2\sqrt N+\eta$ and one vertex with $d\le\sqrt N+\eta$ in general position. By (G3)
+
+$$|N[T]|\le k(2\sqrt N+\eta)+\sqrt N+\eta+1-4\binom k2-2k\le m\sqrt N+1-2k^2+\varepsilon.$$
+
+If (ii) holds, choose $k-1$ edges with $w\le2\sqrt N+\eta$ and one triangle $xyz$ from (ii) in general position. As $|N[\lbrace x,y,z\rbrace]|=d(x)+d(y)+d(z)-3\le3\sqrt N-1+\eta$, (G3) gives
+
+$$|N[T]|\le(k-1)(2\sqrt N+\eta)+3\sqrt N-1+\eta-4\binom{k-1}2-6(k-1)\le m\sqrt N+1-2k^2+\varepsilon.$$
+
+In both cases $1-2k^2=1-\frac{(m-1)^2}2=-\frac{m^2}2+m+\frac12$, a contradiction. ∎
+
+## 10. The formal proof
 
 All results above are proved in Lean 4.36.0 with Mathlib v4.36.0. The main statements are
 
@@ -425,6 +627,14 @@ theorem graphRamsey_C4_Kmn (m q n : ℕ) (hm : 2 ≤ m) (hpp : IsPrimePow q) (hq
 theorem graphRamsey_C4_K3_3081 :
     graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 3) (Fin 3081)) = 3251
       ↔ MooreExists 57
+
+-- Theorem F, with n = (p - 1)^2 + s, so p is the square root of n, rounded up
+theorem forces_C4_K4_low (n p s : ℕ) (hp : 5 ≤ p) (h1 : 1 ≤ s) (hs : s + 1 ≤ p) (hn : n = (p - 1) ^ 2 + s) :
+    Forces (cycleGraph 4) (completeBipartiteGraph (Fin 4) (Fin n)) (n + 4 * p)
+theorem forces_C4_K4_high (n p s : ℕ) (hp : 33 ≤ p) (h1 : p ≤ s) (hs : s + 1 ≤ 2 * p) (hn : n = (p - 1) ^ 2 + s) :
+    Forces (cycleGraph 4) (completeBipartiteGraph (Fin 4) (Fin n)) (n + 4 * p + 2)
+theorem graphRamsey_C4_K4_27 :
+    graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 4) (Fin 27)) = 51
 ```
 
 **Table 3.** All statements of the paper and their names in Lean.
@@ -441,12 +651,13 @@ theorem graphRamsey_C4_K3_3081 :
 | Corollary 4 | `graphRamsey_C4_K3_13`, `graphRamsey_C4_K3_24`, `graphRamsey_C4_K3_32` |
 | Theorem D | `graphRamsey_C4_K4_all`, in the notation of [HM96] `harborth_mengersen_equality_all`; the upper bound for every integer $q\ge3$ is `forces_C4_K4_all`, the lower bound, for all $K_{m,n}$, is `not_forces_C4_Kmn`; the names without `_all` are the statements for $q\ge4$ |
 | Theorem E | `graphRamsey_C4_Kmn`, with $n$ written out `graphRamsey_C4_Kmn_explicit`; the upper bound for every integer $q\ge200m^3$ is `forces_C4_Kmn` |
+| Theorem F | (a) `forces_C4_K4_low`, (b) `forces_C4_K4_high`; $R(C_4,K_{4,27})=51$: `graphRamsey_C4_K4_27` |
 | Remark (i) | `ramsey_3`, `ramsey_9` |
 | Hoffman–Singleton theorem | `MooreExists.degree` |
 
 Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth5` and `MooreExists` is defined in Mathlib; `Forces H₁ H₂ N` is the condition in `graphRamsey`; `H ⊑ G` means that `G` contains a copy of `H`, not necessarily induced, and `MooreExists d` is `RegularGirth5 d (d ^ 2 + 1)`. The infimum of the empty set of natural numbers is 0 in Lean, but the right-hand sides are positive, so the sets are not empty. Some statements use `Arrows N n`, which spells out with quantifiers that every graph on $N$ vertices contains a $C_4$ or has a $K_{3,n}$ in its complement; `arrows_iff_simpleGraph` proves that this is the condition in `graphRamsey`. `arrows_iff_le` gives Corollary 2 without the infimum: `Arrows N ((q - 1) ^ 2)` holds exactly when $N\ge q^2+q-1$. The formal Theorem A and Corollary 1 hold for all $s\le2p-1$: for $s<p$ both sides of each equivalence are false.
 
-**Table 4.** The source files in `lean/`, about 7,900 lines. All names begin with `RamseyC4K3_`.
+**Table 4.** The source files in `lean/`, about 9,700 lines. All names begin with `RamseyC4K3_`.
 
 | Files | Content |
 |---|---|
@@ -456,13 +667,14 @@ Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth
 | `Moore...` | Section 5: Theorem C, the Hoffman–Singleton theorem and graph, Corollary 3 |
 | `K4Base`, `K4Upper`, `K4Main`, `K4Three` | Section 6: Steps 1 to 3, Steps 4 to 8, Theorem D for $q\ge4$, the case $q=3$ |
 | `KmnBase`, `KmnUpper`, `KmnMain` | Section 7: Steps 1 to 4, Steps 5 and 6, Theorem E |
+| `K4FBase`, `K4FLow`, `K4FHigh`, `K4FHighSum`, `K4FHoffmanSingleton`, `K4FMain` | Section 8: preparations, (a), Steps 1 to 5 of (b), Step 6 of (b), the value 51, Theorem F |
 | `Values`, `MooreValues`, `Graph` | Corollary 4; the statements for Mathlib's `SimpleGraph` |
 
 The field with $q$ elements is Mathlib's `GaloisField`, the plane is Mathlib's `ℙ K (Fin 3 → K)` with its instance of a projective plane, and the bound on common orthogonal points is Mathlib's `Configuration.ofField.eq_or_eq_of_orthogonal`. The Hoffman–Singleton theorem has been formalized before by others, for example in the TauCeti library. We include our own proof, by the trace of one idempotent matrix, only to make Corollary 3 unconditional.
 
-*Trust.* The sources contain no `sorry`, `admit`, `native_decide` or `axiom`. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem. Three kernels accept the proofs: the Lean kernel in a clean build; the Lean kernel again with `leanchecker --fresh`, which replays the whole import closure including Mathlib; and nanoda, an independent kernel written in Rust, on the exported proofs (more than 32,600 declarations). What a reader has to check is that the statements above say what they should.
+*Trust.* The sources contain no `sorry`, `admit`, `native_decide` or `axiom`. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem. Three kernels accept the proofs: the Lean kernel in a clean build; the Lean kernel again with `leanchecker --fresh`, which replays the whole import closure including Mathlib; and nanoda, an independent kernel written in Rust, on the exported proofs (more than 33,000 declarations). What a reader has to check is that the statements above say what they should.
 
-## 9. Small values found by computer
+## 11. Small values found by computer
 
 The values in Table 5 are not theorems of this paper and are not in Lean. The lower bounds are explicit graphs in `points/`, checked by brute force. "Two programs" means that two separately written programs exhausted all cases for the upper bound and that every unsatisfiable formula has a DRAT proof checked by `drat-trim`. **These programs and certificates are not part of this version. They will be released with a later one. Until then the upper bounds marked "two programs" are claims that a reader cannot check.**
 
@@ -483,7 +695,7 @@ The values in Table 5 are not theorems of this paper and are not in Lean. The lo
 
 *Method.* Let $v$ be a vertex of minimum degree in a good graph. By Lemma 1 its neighbourhood is described by its degree, the matching on $N(v)$ and the numbers $r_i$. The inequalities (2), written out for pairs or triples at $v$, leave a short list of possible neighbourhoods. Each one is a satisfiability problem for the remaining edges, solved by CaDiCaL [BFF24] with a DRAT proof [WHH14]. The second program uses other lemmas, encodings and symmetry breaking and, for $K_{3,n}$, partly generation of the graph outside $N(v)$ with nauty [MP14]. Both programs reproduce known values.
 
-## 10. How to check
+## 12. How to check
 
 ```
 python3 verify.py             witness graphs and polarity graphs, clean Lean build, statements, axioms
@@ -492,18 +704,21 @@ python3 verify.py kernels     the same, then nanoda and leanchecker --fresh (abo
 
 The script needs Python 3.8+ and [elan](https://github.com/leanprover/elan), Lean's version manager. The first run downloads Lean and the prebuilt Mathlib (about 8 GB on disk). It ends with `ALL CHECKS PASSED`. `python3 verify.py points` runs only the part without Lean, in a few seconds. It checks every graph in `points/` from the definition. It also rebuilds the graphs of Section 4 for $q=3,4,5,7,8,9,11$ and finds the largest number of common non-neighbours of three vertices by brute force; it equals $(q-1)^2-1$ each time. For $q\le8$ it does the same for four vertices of the full polarity graph (the lower bound in Theorem D); the number is $q^2-3q+3$.
 
-## 11. Use of AI
+## 13. Use of AI
 
-The mathematics, the programs, the Lean code and this text were produced on 22 and 23 December 2026 by AI agents built on Anthropic's Claude models. Models of two other families, DeepSeek V4.1 and gpt-oss-120b, read the proofs, the formal statements and this text as hostile referees; every objection was compared with the text or tested by computation. A human set the direction of the work. No human mathematician has refereed the paper. For the theorems and corollaries the reader does not have to trust any of this: the Lean proofs can be checked by machine, and only the statements in Section 8 need to be read.
+The mathematics, the programs, the Lean code and this text were produced on 22 and 23 December 2026 by AI agents built on Anthropic's Claude models. Models of two other families, DeepSeek V4.1 and gpt-oss-120b, read the proofs, the formal statements and this text as hostile referees; every objection was compared with the text or tested by computation. A human set the direction of the work. No human mathematician has refereed the paper. For Theorems A to F and the corollaries the reader does not have to trust any of this: the Lean proofs can be checked by machine, and only the statements in Section 10 need to be read. Theorem G has to be checked by reading Section 9.
 
-## 12. Limitations and open questions
+## 14. Limitations and open questions
 
+* Theorem G is not in Lean. DeepSeek V4.1 checked its proof step by step and found one place where $\varepsilon$ had to be $\varepsilon/2$; the text is corrected.
 * The values in Table 5 are not in Lean. Four of the upper bounds rest on case lists derived by hand and by program.
 * The novelty statement is limited to the sources listed in Section 1. Results in this area now appear almost daily.
 * Even $q$. Is $R(C_4,K_{3,49})$ equal to 71 or to 72? By the remark after Theorem B it is 72 if there is an 8-regular graph of girth 5 on 71 vertices.
 * Odd $q$ that are not prime powers. Corollary 1 gives $R(C_4,K_{3,196})\le239$ for $q=15$. We know no matching lower bound.
 * *Between the two bounds.* Theorem C shows that for $s=p$ the value $n+3p+1$ does not occur. For which other $s$ is $R(C_4,K_{3,n})\le n+3p$?
 * Small $q$ in Theorem E. For $m=4$ the condition $q\ge200m^3$ can be replaced by $q\ge3$ (Theorem D). For $m\ge5$ and $q<200m^3$ we do not know the value. How small can $q$ be?
+* Odd $m$ in Theorem G. Is the constant $m$ or $m+\frac12$, or something between? For $m=3$ Theorem A connects this with regular graphs of girth 5 that have few vertices.
+* Can the condition $n\ge1025$ in Theorem F(b) be dropped?
 
 ## References
 

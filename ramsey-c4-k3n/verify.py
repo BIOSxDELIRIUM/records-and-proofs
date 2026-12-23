@@ -81,6 +81,9 @@ theorem at_most_3249 (h : ¬ MooreExists 57) :
 #check @graphRamsey_C4_K4_32
 
 -- Theorem E
+#check @forces_C4_K4_low
+#check @forces_C4_K4_high
+#check @graphRamsey_C4_K4_27
 #check @graphRamsey_C4_Kmn
 #check @graphRamsey_C4_Kmn_explicit
 #check @forces_C4_Kmn
@@ -140,6 +143,9 @@ graphRamsey_C4_K4_all
 harborth_mengersen_equality_all
 forces_C4_K4_all
 graphRamsey_C4_K4_4
+forces_C4_K4_low
+forces_C4_K4_high
+graphRamsey_C4_K4_27
 graphRamsey_C4_Kmn
 graphRamsey_C4_Kmn_explicit
 forces_C4_Kmn
