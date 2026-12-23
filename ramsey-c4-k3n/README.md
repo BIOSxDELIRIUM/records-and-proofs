@@ -18,21 +18,21 @@ All graphs are finite and simple, and "contains" means "contains as a not necess
 
 $$n=(p-1)^2+s,\qquad 1\le s\le2p-1,$$
 
-so that $p=\lceil\sqrt n\,\rceil$. Theorem 3(i) of [HM96] states, for $n\ge3$,
+so that $p=\lceil\sqrt n\rceil$. Theorem 3(i) of [HM96] states, for $n\ge3$,
 
-$$R(C_4,K_{3,n})\le\begin{cases}n+3p,&1\le s\le p-1,\\ n+3p+2,&p\le s\le 2p-1,\end{cases}\qquad(1)$$
+$$R(C_4,K_{3,n})\le\begin{cases}n+3p,&1\le s\le p-1,\cr  n+3p+2,&p\le s\le 2p-1,\end{cases}\qquad(1)$$
 
 with equality for $s=1$ when $p$ is a prime power. Beyond this family, exact values of $R(C_4,K_{3,n})$ were known for $3\le n\le10$ [Lor06] and $n=12$ (Shao, see [Rad26, §3.3.1(g)]). We ask when the second bound in (1) is attained. A *graph of girth at least 5* is a graph without triangles and 4-cycles.
 
-**Theorem A.** *Let $p\ge2$ and $p\le s\le2p-1$; if $s=2p-1$, let $p$ be even. Let $n=(p-1)^2+s$ and $N=n+3p+1$. A graph on $N$ vertices contains no $C_4$ and has no $K_{3,n}$ in its complement if and only if it is $(p+1)$-regular of girth at least 5.*
+**Theorem A.** Let $p\ge2$ and $p\le s\le2p-1$; if $s=2p-1$, let $p$ be even. Let $n=(p-1)^2+s$ and $N=n+3p+1$. A graph on $N$ vertices contains no $C_4$ and has no $K_{3,n}$ in its complement if and only if it is $(p+1)$-regular of girth at least 5.
 
-**Corollary 1.** *Under the assumptions of Theorem A, $R(C_4,K_{3,n})=n+3p+2$ if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices. If $p$ is even and $s$ is odd, then $R(C_4,K_{3,n})\le n+3p+1$.*
+**Corollary 1.** Under the assumptions of Theorem A, $R(C_4,K_{3,n})=n+3p+2$ if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices. If $p$ is even and $s$ is odd, then $R(C_4,K_{3,n})\le n+3p+1$.
 
 The second statement follows from the first: $n+3p+1=p^2+p+2+s$ is then odd, and so is $p+1$. The case $s=2p-1$ is $n=p^2$. With $q=p+1$ it reads $R(C_4,K_{3,(q-1)^2})\le q^2+q-1$ for odd $q\ge3$. This is sharp for prime powers.
 
-**Theorem B.** *For every prime power $q$, $R(C_4,K_{3,(q-1)^2})\ge q^2+q-1$.*
+**Theorem B.** For every prime power $q$, $R(C_4,K_{3,(q-1)^2})\ge q^2+q-1$.
 
-**Corollary 2.** *$R(C_4,K_{3,(q-1)^2})=q^2+q-1$ for every odd prime power $q$. If $q\ge4$ is a power of 2, then $R(C_4,K_{3,(q-1)^2})$ is $q^2+q-1$ or $q^2+q$.*
+**Corollary 2.** $R(C_4,K_{3,(q-1)^2})=q^2+q-1$ for every odd prime power $q$. If $q\ge4$ is a power of 2, then $R(C_4,K_{3,(q-1)^2})$ is $q^2+q-1$ or $q^2+q$.
 
 **Table 1.** The first members of the family.
 
@@ -42,13 +42,13 @@ The second statement follows from the first: $n+3p+1=p^2+p+2+s$ is then odd, and
 | $R(C_4,K_{3,n})$ | 11 | **29** | **55** | **89** | **131** | **181** | **305** | **379** | **551** | **649** | **755** |
 | bound (1) | 12 | 30 | 56 | 90 | 132 | 182 | 306 | 380 | 552 | 650 | 756 |
 
-A *Moore graph of degree $D$* is a $D$-regular graph of girth at least 5 on $D^2+1$ vertices. Hoffman and Singleton [HS60] proved that $D\in\{2,3,7,57\}$ for $D\ge2$; such graphs exist for $D=2,3,7$, and the case $D=57$ is open. For $s=p$ the graphs in Theorem A are the Moore graphs of degree $p+1$. In this case we can go one step further.
+A Moore graph of degree $D$ is a $D$-regular graph of girth at least 5 on $D^2+1$ vertices. Hoffman and Singleton [HS60] proved that $D\in\lbrace 2,3,7,57\rbrace $ for $D\ge2$; such graphs exist for $D=2,3,7$, and the case $D=57$ is open. For $s=p$ the graphs in Theorem A are the Moore graphs of degree $p+1$. In this case we can go one step further.
 
-**Theorem C.** *Let $p\ge3$ and $n=p^2-p+1$, that is, $s=p$. A graph on $n+3p=(p+1)^2$ vertices contains no $C_4$ and has no $K_{3,n}$ in its complement if and only if it is a Moore graph of degree $p+1$ with one vertex deleted.*
+**Theorem C.** Let $p\ge3$ and $n=p^2-p+1$, that is, $s=p$. A graph on $n+3p=(p+1)^2$ vertices contains no $C_4$ and has no $K_{3,n}$ in its complement if and only if it is a Moore graph of degree $p+1$ with one vertex deleted.
 
-**Corollary 3.** *Let $p\ge3$ and $n=p^2-p+1$. If $p\notin\{6,56\}$, then $R(C_4,K_{3,n})\le n+3p=(p+1)^2$. For $p=6$, $R(C_4,K_{3,31})=51$. For $p=56$, $R(C_4,K_{3,3081})=3251$ if a Moore graph of degree 57 exists, and $R(C_4,K_{3,3081})\le3249$ otherwise.*
+**Corollary 3.** Let $p\ge3$ and $n=p^2-p+1$. If $p\notin\lbrace 6,56\rbrace $, then $R(C_4,K_{3,n})\le n+3p=(p+1)^2$. For $p=6$, $R(C_4,K_{3,31})=51$. For $p=56$, $R(C_4,K_{3,3081})=3251$ if a Moore graph of degree 57 exists, and $R(C_4,K_{3,3081})\le3249$ otherwise.
 
-**Corollary 4.** *$R(C_4,K_{3,13})=25$, $R(C_4,K_{3,24})=41$ and $R(C_4,K_{3,32})=51$.*
+**Corollary 4.** $R(C_4,K_{3,13})=25$, $R(C_4,K_{3,24})=41$ and $R(C_4,K_{3,32})=51$.
 
 *Remarks.* (i) The known values $R(C_4,K_{3,3})=11$ and $R(C_4,K_{3,9})=20$ attain (1), through the Petersen graph and Robertson's graph [Rob64], the smallest 4-regular graph of girth 5; here $p=2$ and $p=3$. The second example has $s=2p-1$ and $p$ odd. So parity matters in this case. (ii) The least order of a $(p+1)$-regular graph of girth 5 is a much studied problem, see the survey [ExJa]. For $p=4$ it is 30, so $R(C_4,K_{3,n})\le n+13$ for $n=14,15$. For $p=5$ it is 40, so $R(C_4,K_{3,n})\le n+16$ for $n=22,23$. (iii) For an odd prime power $q$, [HM96] gives $R(C_4,K_{3,(q-1)^2+1})=q^2+q+2$. So the Ramsey number grows by 3 when $n$ grows by 1, from $(q-1)^2$ to $(q-1)^2+1$. (iv) For $K_{2,n}$ Dybizbański [Dyb13] improved the bound of [HM96] by 1 under a parity condition, see [Dyb12], and the link with the Moore graph of degree 57, $R(C_4,K_{2,3137})=3251$ if and only if it exists, is in [HM96]. For stars see [Chi26].
 
@@ -58,26 +58,26 @@ A *Moore graph of degree $D$* is a $D$-regular graph of girth at least 5 on $D^2
 
 ## 2. Good graphs and the neighbourhood of a vertex
 
-For a set $T$ of three vertices of a graph $G$ let $U(T)=\bigl(\bigcup_{t\in T}N(t)\bigr)\setminus T$. The complement of $G$ contains $K_{3,n}$ exactly when some $T$ has at least $n$ vertices outside $T$ adjacent to no vertex of $T$. So call a graph on $N$ vertices *$(N,n)$-good* if it has no $C_4$ and
+For a set $T$ of three vertices of a graph $G$ let $U(T)=\bigl(\bigcup_{t\in T}N(t)\bigr)\setminus T$. The complement of $G$ contains $K_{3,n}$ exactly when some $T$ has at least $n$ vertices outside $T$ adjacent to no vertex of $T$. So call a graph on $N$ vertices $(N,n)$-good if it has no $C_4$ and
 
 $$|U(T)|\ge N-n-2\quad\text{for every set }T\text{ of three vertices.}\qquad(2)$$
 
-Then $R(C_4,K_{3,n})>N$ if and only if an $(N,n)$-good graph exists. A graph has no $C_4$ if and only if any two vertices have at most one common neighbour. Write $N[x]=N(x)\cup\{x\}$.
+Then $R(C_4,K_{3,n})>N$ if and only if an $(N,n)$-good graph exists. A graph has no $C_4$ if and only if any two vertices have at most one common neighbour. Write $N[x]=N(x)\cup\lbrace x\rbrace $.
 
-**Lemma 1.** *Let $G$ be a $C_4$-free graph on $N$ vertices and $v$ a vertex with neighbours $u_1,\dots,u_d$. Let $R_i=N(u_i)\setminus N[v]$, $r_i=|R_i|$, and let $m_i=1$ if $u_i$ has a neighbour in $N(v)$, $m_i=0$ otherwise.*
+**Lemma 1.** Let $G$ be a $C_4$-free graph on $N$ vertices and $v$ a vertex with neighbours $u_1,\dots,u_d$. Let $R_i=N(u_i)\setminus N[v]$, $r_i=|R_i|$, and let $m_i=1$ if $u_i$ has a neighbour in $N(v)$, $m_i=0$ otherwise.
 
-* *(a) Each $u_i$ has at most one neighbour in $N(v)$, and $\deg u_i=1+m_i+r_i$.*
-* *(b) The sets $R_i$ are pairwise disjoint, so $\sum r_i\le N-1-d$.*
-* *(c) $|U(\{v,u_i,u_j\})|=d-2+r_i+r_j$ for $i\ne j$.*
-* *(d) $|U(\{u_i,u_j,u_k\})|=1+\pi+r_i+r_j+r_k$ for distinct $i,j,k$, where $\pi\in\{0,1,2,3\}$ is the number of those of $u_i,u_j,u_k$ that have a neighbour in $N(v)\setminus\{u_i,u_j,u_k\}$.*
+* (a) Each $u_i$ has at most one neighbour in $N(v)$, and $\deg u_i=1+m_i+r_i$.
+* (b) The sets $R_i$ are pairwise disjoint, so $\sum r_i\le N-1-d$.
+* (c) $|U(\lbrace v,u_i,u_j\rbrace )|=d-2+r_i+r_j$ for $i\ne j$.
+* (d) $|U(\lbrace u_i,u_j,u_k\rbrace )|=1+\pi+r_i+r_j+r_k$ for distinct $i,j,k$, where $\pi\in\lbrace 0,1,2,3\rbrace $ is the number of those of $u_i,u_j,u_k$ that have a neighbour in $N(v)\setminus\lbrace u_i,u_j,u_k\rbrace $.
 
-*Proof.* If $u_i$ had two neighbours $u_j,u_k$ in $N(v)$, then $v u_j u_i u_k$ would be a 4-cycle. This gives (a). A vertex $w\in R_i\cap R_j$ gives the 4-cycle $v u_i w u_j$; this gives (b). For (c) and (d) write $N(u_i)$ as the union of $\{v\}$, the possible neighbour of $u_i$ in $N(v)$, and $R_i$. In (c) the vertex $v$ covers $N(v)\setminus\{u_i,u_j\}$. In (d) different vertices $u_i$ have different neighbours in $N(v)$: a common one would have two neighbours in $N(v)$, contrary to (a). So all pieces are disjoint. ∎
+*Proof.* If $u_i$ had two neighbours $u_j,u_k$ in $N(v)$, then $v u_j u_i u_k$ would be a 4-cycle. This gives (a). A vertex $w\in R_i\cap R_j$ gives the 4-cycle $v u_i w u_j$; this gives (b). For (c) and (d) write $N(u_i)$ as the union of $\lbrace v\rbrace $, the possible neighbour of $u_i$ in $N(v)$, and $R_i$. In (c) the vertex $v$ covers $N(v)\setminus\lbrace u_i,u_j\rbrace $. In (d) different vertices $u_i$ have different neighbours in $N(v)$: a common one would have two neighbours in $N(v)$, contrary to (a). So all pieces are disjoint. ∎
 
 By (a) the graph induced on $N(v)$ consists of disjoint edges and isolated vertices. We call $u_i$ *matched* if $m_i=1$. If three vertices of $N(v)$ consist of a matched pair and an unmatched vertex, or of three unmatched vertices, then $\pi=0$.
 
-**Lemma 2.** *In a $(p+1)$-regular graph of girth at least 5, any three vertices $x,y,z$ satisfy $|N[x]\cup N[y]\cup N[z]|\ge3p+2$.*
+**Lemma 2.** In a $(p+1)$-regular graph of girth at least 5, any three vertices $x,y,z$ satisfy $|N[x]\cup N[y]\cup N[z]|\ge3p+2$.
 
-*Proof.* Each of the three sets has $p+2$ elements. For adjacent $x,y$ we have $N[x]\cap N[y]=\{x,y\}$, since there is no triangle, and for other $x\ne y$ we have $|N[x]\cap N[y]|\le1$. If there are 0 or 1 edges among $x,y,z$, the union has at least $3(p+2)-4$ elements. If $x,y$ and $y,z$ are adjacent, then $y$ is the only common neighbour of $x$ and $z$. So the pairwise intersections have 2, 2 and 1 elements, $y$ lies in all three sets, and the union has $3(p+2)-5+1$ elements. ∎
+*Proof.* Each of the three sets has $p+2$ elements. For adjacent $x,y$ we have $N[x]\cap N[y]=\lbrace x,y\rbrace $, since there is no triangle, and for other $x\ne y$ we have $|N[x]\cap N[y]|\le1$. If there are 0 or 1 edges among $x,y,z$, the union has at least $3(p+2)-4$ elements. If $x,y$ and $y,z$ are adjacent, then $y$ is the only common neighbour of $x$ and $z$. So the pairwise intersections have 2, 2 and 1 elements, $y$ lies in all three sets, and the union has $3(p+2)-5+1$ elements. ∎
 
 ## 3. When the bound is attained: proof of Theorem A
 
@@ -96,7 +96,7 @@ $$r_i+r_j\ge3p+1-d,\qquad r_i+r_j+r_k\ge3p-2-\pi\ge3p-5,\qquad\sum r_i\le p^2+p+
 * $d=p+3$. Here $r_i+r_j\ge2p-2$ and $\sum r_i\le p^2-2+s\le p^2+2p-3$. If some $r_x\le p-2$, the other $p+2$ values are at least $p$ and their sum is at least $p^2+2p$, a contradiction. So all $r_i\ge p-1$ and $\sum r_i\ge(p+3)(p-1)=p^2+2p-3$. This forces $s=2p-1$ and $r_i=p-1$ for all $i$. By assumption $p$ is even, so $d$ is odd and $N(v)$ has an unmatched vertex. Take it together with a matched pair, or, if there is no matched pair, take any three vertices of $N(v)$. Then $\pi=0$ and $|U(T)|=1+3(p-1)=3p-2$, a contradiction.
 * $d=p+2$. Here $r_i+r_j\ge2p-1$ and $\sum r_i\le p^2-1+s\le p^2+2p-2$. If all $r_i\ge p$, the sum is at least $p^2+2p$. If some $r_x\le p-1$, it is at least $r_x+(p+1)(2p-1-r_x)\ge(p-1)+(p+1)p=p^2+2p-1$. Both are impossible.
 
-**Step 2: $d=p+1$, and $v$ is in no triangle.** By Step 1 and Lemma 1(a), $r_i\le p-m_i$ for every $v$ and $i$. If $2\le d\le p$, then $r_i+r_j\ge2p+1$, a contradiction. Let $d=0$. By (2) the graph has an edge $xy$, and $|U(\{v,x,y\})|\le(\deg x-1)+(\deg y-1)\le2p<3p-1$. Let $d=1$ and $N(v)=\{u\}$. If $u$ has a neighbour $w\ne v$, then $|U(\{v,u,w\})|\le(\deg u-2)+(\deg w-1)\le2p-1$. If not, then $|U(\{v,u,w\})|\le\deg w\le p+1<3p-1$ for every other vertex $w$. All this contradicts (2). So $d=p+1$. Now $r_i+r_j\ge2p$ gives $r_i=p$ and $m_i=0$ for all $i$. ∎
+**Step 2: $d=p+1$, and $v$ is in no triangle.** By Step 1 and Lemma 1(a), $r_i\le p-m_i$ for every $v$ and $i$. If $2\le d\le p$, then $r_i+r_j\ge2p+1$, a contradiction. Let $d=0$. By (2) the graph has an edge $xy$, and $|U(\lbrace v,x,y\rbrace )|\le(\deg x-1)+(\deg y-1)\le2p<3p-1$. Let $d=1$ and $N(v)=\lbrace u\rbrace $. If $u$ has a neighbour $w\ne v$, then $|U(\lbrace v,u,w\rbrace )|\le(\deg u-2)+(\deg w-1)\le2p-1$. If not, then $|U(\lbrace v,u,w\rbrace )|\le\deg w\le p+1<3p-1$ for every other vertex $w$. All this contradicts (2). So $d=p+1$. Now $r_i+r_j\ge2p$ gives $r_i=p$ and $m_i=0$ for all $i$. ∎
 
 *Proof of Corollary 1.* By Theorem A, $R(C_4,K_{3,n})>n+3p+1$ if and only if the regular graph exists, and by (1) always $R(C_4,K_{3,n})\le n+3p+2$. ∎
 
@@ -106,9 +106,9 @@ $$r_i+r_j\ge3p+1-d,\qquad r_i+r_j+r_k\ge3p-2-\pi\ge3p-5,\qquad\sum r_i\le p^2+p+
 
 Let $K$ be the field with $q$ elements.
 
-**Lemma 3.** *If $q$ is odd, there is $t\in K$ such that $1+t^2$ is not a square in $K$.*
+**Lemma 3.** If $q$ is odd, there is $t\in K$ such that $1+t^2$ is not a square in $K$.
 
-*Proof.* Let $x$ be a non-square. The sets $\{a^2:a\in K\}$ and $\{x-b^2:b\in K\}$ have $(q+1)/2$ elements each, so they meet, and $x=a^2+b^2$. Here $a\ne0$, since $x$ is not a square. Then $1+(b/a)^2=x/a^2$ is not a square. ∎
+*Proof.* Let $x$ be a non-square. The sets $\lbrace a^2:a\in K\rbrace $ and $\lbrace x-b^2:b\in K\rbrace $ have $(q+1)/2$ elements each, so they meet, and $x=a^2+b^2$. Here $a\ne0$, since $x$ is not a square. Then $1+(b/a)^2=x/a^2$ is not a square. ∎
 
 The points of $PG(2,q)$ are the one-dimensional subspaces of $K^3$. Write $x\perp y$ if $x\cdot y=0$ for the standard dot product. We use three facts. There are $q^2+q+1$ points. Every point is orthogonal to exactly $q+1$ points (it may be one of them). Two different points have at most one common orthogonal point.
 
@@ -118,9 +118,9 @@ $$s_1=(0,0,1),\qquad s_2=(1,t,0),\qquad s_3=(-t,1,0).$$
 
 These vectors are pairwise orthogonal, with $s_1\cdot s_1=1$ and $s_2\cdot s_2=s_3\cdot s_3=\beta$. So they are three different points and a basis of $K^3$.
 
-**Lemma 4.** *Let $a,b,c$ be points different from $s_1,s_2,s_3$, and suppose that each of the six points $a,b,c,s_1,s_2,s_3$ is orthogonal to at least one of $a,b,c$. Then $q$ is even and $a,b,c$ have a common orthogonal point.*
+**Lemma 4.** Let $a,b,c$ be points different from $s_1,s_2,s_3$, and suppose that each of the six points $a,b,c,s_1,s_2,s_3$ is orthogonal to at least one of $a,b,c$. Then $q$ is even and $a,b,c$ have a common orthogonal point.
 
-*Proof.* A point $x\notin\{s_1,s_2,s_3\}$ is orthogonal to at most one $s_i$: if $x\perp s_i$ and $x\perp s_j$, then $x$ and the third vertex $s_k$ are both orthogonal to $s_i$ and to $s_j$, so $x=s_k$. Hence, after renaming $a,b,c$, we have $a\perp s_1$, $b\perp s_2$, $c\perp s_3$, and no other orthogonality between $\{a,b,c\}$ and $\{s_1,s_2,s_3\}$. In coordinates,
+*Proof.* A point $x\notin\lbrace s_1,s_2,s_3\rbrace $ is orthogonal to at most one $s_i$: if $x\perp s_i$ and $x\perp s_j$, then $x$ and the third vertex $s_k$ are both orthogonal to $s_i$ and to $s_j$, so $x=s_k$. Hence, after renaming $a,b,c$, we have $a\perp s_1$, $b\perp s_2$, $c\perp s_3$, and no other orthogonality between $\lbrace a,b,c\rbrace $ and $\lbrace s_1,s_2,s_3\rbrace $. In coordinates,
 
 $$a=a_2s_2+a_3s_3,\qquad b=b_1s_1+b_3s_3,\qquad c=c_1s_1+c_2s_2,$$
 
@@ -130,7 +130,7 @@ $$a_2^2+a_3^2=0,\qquad b_1^2+\beta b_3^2=0,\qquad c_1^2+\beta c_2^2=0.$$
 
 Let $q$ be odd. The first and the third equation give $(a_3c_1)^2=\beta(a_2c_2)^2$, so $\beta$ is a square. This contradicts the choice of $t$. Let $q$ be even. Then $\beta=1$ and $0=a_2^2+a_3^2=(a_2+a_3)^2$, so $a_2=a_3$. In the same way $b_1=b_3$ and $c_1=c_2$. So $a,b,c$ are the points $s_2+s_3$, $s_1+s_3$, $s_1+s_2$, and all three are orthogonal to $(1,1,1)$. ∎
 
-*Proof of Theorem B.* Let $G$ be the graph whose vertices are the $q^2+q-2$ points other than $s_1,s_2,s_3$, where different orthogonal points are adjacent. Two different points have at most one common orthogonal point, so $G$ has no $C_4$. Let $a,b,c$ be three vertices of $G$, and let $W$ be the set of points of the plane orthogonal to at least one of them. Each of $a,b,c$ is orthogonal to $q+1$ points, where a point orthogonal to itself is counted, and any two of them to at most one common point. By inclusion–exclusion $|W|\ge3(q+1)-3=3q$, and $|W|\ge3q+1$ if $a,b,c$ have a common orthogonal point. A vertex of $G$ outside $\{a,b,c\}$ that is adjacent to none of $a,b,c$ is a point outside $W'=W\cup\{a,b,c,s_1,s_2,s_3\}$. By Lemma 4, either one of the six points is not in $W$, or $a,b,c$ have a common orthogonal point. In both cases $|W'|\ge3q+1$. So $a,b,c$ have at most $q^2+q+1-(3q+1)=(q-1)^2-1$ common non-neighbours, and the complement of $G$ has no $K_{3,(q-1)^2}$. ∎
+*Proof of Theorem B.* Let $G$ be the graph whose vertices are the $q^2+q-2$ points other than $s_1,s_2,s_3$, where different orthogonal points are adjacent. Two different points have at most one common orthogonal point, so $G$ has no $C_4$. Let $a,b,c$ be three vertices of $G$, and let $W$ be the set of points of the plane orthogonal to at least one of them. Each of $a,b,c$ is orthogonal to $q+1$ points, where a point orthogonal to itself is counted, and any two of them to at most one common point. By inclusion–exclusion $|W|\ge3(q+1)-3=3q$, and $|W|\ge3q+1$ if $a,b,c$ have a common orthogonal point. A vertex of $G$ outside $\lbrace a,b,c\rbrace $ that is adjacent to none of $a,b,c$ is a point outside $W'=W\cup\lbrace a,b,c,s_1,s_2,s_3\rbrace $. By Lemma 4, either one of the six points is not in $W$, or $a,b,c$ have a common orthogonal point. In both cases $|W'|\ge3q+1$. So $a,b,c$ have at most $q^2+q+1-(3q+1)=(q-1)^2-1$ common non-neighbours, and the complement of $G$ has no $K_{3,(q-1)^2}$. ∎
 
 *Proof of Corollary 2.* Combine Theorem B with Corollary 1 and with (1), for $p=q-1$ and $s=2p-1$. ∎
 
@@ -157,7 +157,7 @@ If $\sum r_i=p^2+2p-d$, then every vertex outside $N[v]$ is in some $R_i$, that 
 * $d=p+1$. Here $r_i+r_j\ge2p-1$ and $\sum r_i\le p^2+p-1$. If some $r_x\le p-2$, all others are at least $p+1$ and the sum is at least $p(p+1)$, impossible. So all $r_i\ge p-1$, and at most one of them equals $p-1$. If none does, the sum is at least $p(p+1)$. So exactly one $r_i$ equals $p-1$, all others equal $p$, and the sum is equal to its bound.
 * $d=p$. All degrees are at most $p+2$, so all $r_i\le p+1$ by Lemma 1(a), and $r_i+r_j\ge2p$ gives $r_i\ge p-1$.
 * $2\le d\le p-1$. Here $r_i+r_j\ge2p+1$, so some neighbour $u$ of $v$ has $r\ge p+1$ and degree $p+2$. By the case $d=p+2$ every neighbour of $u$ has degree at least $1+(p-1)=p$. But $v$ is a neighbour of $u$.
-* $d\le1$. If $x,y$ are adjacent, then $N(x)\cup N(y)$ has $\deg x-1+r_x(y)$ elements other than $x,y$. By the cases above this is at most $2p$ if $\deg x\ge p$, and it is at most $p+1$ if $\deg x=1$. If $d=0$, take $T=\{v,x,y\}$ for an edge $xy$; then $|U(T)|\le2p<3p-2$. Let $N(v)=\{u\}$. If $u$ has a neighbour $w\ne v$, take $T=\{v,u,w\}$; then $|U(T)|\le2p$ again. If not, then $|U(\{v,u,w\})|\le\deg w\le p+2<3p-2$ for any other $w$.
+* $d\le1$. If $x,y$ are adjacent, then $N(x)\cup N(y)$ has $\deg x-1+r_x(y)$ elements other than $x,y$. By the cases above this is at most $2p$ if $\deg x\ge p$, and it is at most $p+1$ if $\deg x=1$. If $d=0$, take $T=\lbrace v,x,y\rbrace $ for an edge $xy$; then $|U(T)|\le2p<3p-2$. Let $N(v)=\lbrace u\rbrace $. If $u$ has a neighbour $w\ne v$, take $T=\lbrace v,u,w\rbrace $; then $|U(T)|\le2p$ again. If not, then $|U(\lbrace v,u,w\rbrace )|\le\deg w\le p+2<3p-2$ for any other $w$.
 
 So the vertices fall into classes $A$, $B$, $C$ of degrees $p$, $p+1$, $p+2$, and
 
@@ -169,26 +169,26 @@ Recall that $\deg u=1+m+r_v(u)$, where $m=1$ if the edge $vu$ lies in a triangle
 
 **Step 2: neighbourhoods.**
 
-* (a) *No triangle contains a vertex of $A$.* A vertex $u$ of a triangle has $\deg u=2+r_v(u)\ge p+1$ by (D0), where $v$ is another vertex of the triangle.
-* (b) *$C$ contains no edge, and every edge from $c\in C$ to $u\in B$ lies in a triangle $cuu'$ with $u'\in B$.* By (D2) a neighbour $u$ of $c$ has degree $p$ or $p+1$, and $p+1$ only if $m=1$. The third vertex $u'$ is not in $A$ by (a), and not in $C$.
-* (c) *Every triangle contains a vertex of $C$.* Otherwise by (a) it is $xyz$ with $x,y,z\in B$. Then $\deg y=\deg z=p+1$ gives $r_x(y)=r_x(z)=p-1$. By (D2) only one neighbour of $x$ has this value, a contradiction.
-* (d) *Every $b\in B$ has exactly one neighbour outside $B$.* Let $u_0$ be the neighbour with $r_b(u_0)=p-1$. A neighbour $u\ne u_0$ has degree $p+1$ or $p+2$, and $p+2$ exactly when $bu$ is in a triangle $buw$. In that case $w=u_0$, because otherwise $w$ also has degree $p+2$, contrary to (b). So if $u_0$ is in no triangle with $b$, then $u_0\in A$ and all other neighbours are in $B$. If $bu_0w$ is a triangle, then $u_0\in B$, $w\in C$, and all other neighbours are in $B$, since $u_0$ has at most one neighbour in $N(b)$.
+* (a) No triangle contains a vertex of $A$. A vertex $u$ of a triangle has $\deg u=2+r_v(u)\ge p+1$ by (D0), where $v$ is another vertex of the triangle.
+* (b) $C$ contains no edge, and every edge from $c\in C$ to $u\in B$ lies in a triangle $cuu'$ with $u'\in B$. By (D2) a neighbour $u$ of $c$ has degree $p$ or $p+1$, and $p+1$ only if $m=1$. The third vertex $u'$ is not in $A$ by (a), and not in $C$.
+* (c) Every triangle contains a vertex of $C$. Otherwise by (a) it is $xyz$ with $x,y,z\in B$. Then $\deg y=\deg z=p+1$ gives $r_x(y)=r_x(z)=p-1$. By (D2) only one neighbour of $x$ has this value, a contradiction.
+* (d) Every $b\in B$ has exactly one neighbour outside $B$. Let $u_0$ be the neighbour with $r_b(u_0)=p-1$. A neighbour $u\ne u_0$ has degree $p+1$ or $p+2$, and $p+2$ exactly when $bu$ is in a triangle $buw$. In that case $w=u_0$, because otherwise $w$ also has degree $p+2$, contrary to (b). So if $u_0$ is in no triangle with $b$, then $u_0\in A$ and all other neighbours are in $B$. If $bu_0w$ is a triangle, then $u_0\in B$, $w\in C$, and all other neighbours are in $B$, since $u_0$ has at most one neighbour in $N(b)$.
 
-**Step 3: $A$ contains no edge.** Let $a,a'\in A$ be adjacent. First, *$a$ has no common neighbour with a vertex $x\in A\setminus\{a,a'\}$*: if $c$ is one, then $U(\{a,a',x\})$ is contained in the union of $N(a)\setminus\{a'\}$, $N(a')\setminus\{a\}$ and $N(x)\setminus\{c\}$ and has at most $3(p-1)<3p-2$ elements. Second, $r_a(a')=p-1$, so by (4) every other neighbour $u$ of $a$ has $r_a(u)\ge p+1$ and is in $C$. So $a$ has a neighbour $c\in C$, and in the same way $a'$ has a neighbour $c'\in C$. By (a) $c\ne c'$, by (b) $c$ and $c'$ are not adjacent, so by (D1) they have a common neighbour $u$. By (b) $u\notin C$, and by (d) $u\notin B$. So $u\in A$. If $u=a$ or $u=a'$, there is a triangle $aa'c'$ or $aa'c$, contrary to (a). Otherwise $c$ is a common neighbour of $a$ and $u$, which we have excluded.
+**Step 3: $A$ contains no edge.** Let $a,a'\in A$ be adjacent. First, $a$ has no common neighbour with a vertex $x\in A\setminus\lbrace a,a'\rbrace $: if $c$ is one, then $U(\lbrace a,a',x\rbrace )$ is contained in the union of $N(a)\setminus\lbrace a'\rbrace $, $N(a')\setminus\lbrace a\rbrace $ and $N(x)\setminus\lbrace c\rbrace $ and has at most $3(p-1)<3p-2$ elements. Second, $r_a(a')=p-1$, so by (4) every other neighbour $u$ of $a$ has $r_a(u)\ge p+1$ and is in $C$. So $a$ has a neighbour $c\in C$, and in the same way $a'$ has a neighbour $c'\in C$. By (a) $c\ne c'$, by (b) $c$ and $c'$ are not adjacent, so by (D1) they have a common neighbour $u$. By (b) $u\notin C$, and by (d) $u\notin B$. So $u\in A$. If $u=a$ or $u=a'$, there is a triangle $aa'c'$ or $aa'c$, contrary to (a). Otherwise $c$ is a common neighbour of $a$ and $u$, which we have excluded.
 
 **Step 4: every $c\in C$ is adjacent to every $a\in A$.** If not, they have a common neighbour $u$ by (D1). But $u\notin C$ by (b), $u\notin B$ by (d), and $u\notin A$ by Step 3.
 
 **Step 5: if $x,z\in B$ are adjacent, $x$ has a neighbour $c\in C$ and $z$ has a neighbour $c'\in C$, then $c=c'$.** Suppose $c\ne c'$. By (b) there is a triangle $zz'c'$ with $z'\in B$. By (d) $c$ is adjacent neither to $z$ nor to $z'$; in particular $x\ne z'$. The vertices $x$ and $z'$ are not adjacent, since otherwise $x$ and $c'$ have the common neighbours $z,z'$. By (D1) $c$ and $z'$ have a common neighbour $w$. The vertices $c',z,w$ are different neighbours of $z'$, because $w$ is adjacent to $c$, while $c'$ and $z$ are not.
 
-Let $y$ be one of the $p-1$ neighbours of $x$ other than $c$ and $z$. By (d) $y\in B$. It is not $z'$, and it is not adjacent to $z'$, since otherwise $xyz'z$ is a 4-cycle. So by (D1) $y$ and $z'$ have a common neighbour $f(y)$. Here $f(y)\ne c'$, since otherwise $x$ and $c'$ have the common neighbours $y,z$. Also $f(y)\ne z$, since otherwise $xyz$ is a triangle in $B$, contrary to (c). And $f(y)\ne w$, since otherwise $x$ and $w$ have the common neighbours $y,c$. If $f(y)=f(y')$ with $y\ne y'$, then $x$ and $f(y)$ have the common neighbours $y,y'$. So $f$ is an injective map from a set of $p-1$ elements to $N(z')\setminus\{c',z,w\}$, which has $p-2$ elements. Contradiction.
+Let $y$ be one of the $p-1$ neighbours of $x$ other than $c$ and $z$. By (d) $y\in B$. It is not $z'$, and it is not adjacent to $z'$, since otherwise $xyz'z$ is a 4-cycle. So by (D1) $y$ and $z'$ have a common neighbour $f(y)$. Here $f(y)\ne c'$, since otherwise $x$ and $c'$ have the common neighbours $y,z$. Also $f(y)\ne z$, since otherwise $xyz$ is a triangle in $B$, contrary to (c). And $f(y)\ne w$, since otherwise $x$ and $w$ have the common neighbours $y,c$. If $f(y)=f(y')$ with $y\ne y'$, then $x$ and $f(y)$ have the common neighbours $y,y'$. So $f$ is an injective map from a set of $p-1$ elements to $N(z')\setminus\lbrace c',z,w\rbrace $, which has $p-2$ elements. Contradiction.
 
 **Step 6: there is no edge between $B$ and $C$.** Let $x\in B$ and $c\in C$ be adjacent, and let $xx'c$ be the triangle from (b). Since $\deg x\ge3$, $x$ has a further neighbour $y$, and $y\in B$ by (d). Let $z$ be the neighbour of $y$ outside $B$. Then $z\ne c$, since otherwise $x$ and $c$ have the common neighbours $x',y$. If $z\in A$, then $z$ is adjacent to $c$ by Step 4 and $xyzc$ is a 4-cycle. If $z\in C$, then $z=c$ by Step 5. Both are impossible.
 
-**Step 7: $C$ is empty.** Let $c\in C$. By (b) and Step 6 its $p+2$ neighbours are in $A$. Let $a$ be one of them and $b\ne c$ another neighbour of $a$. By Step 3 $b\notin A$. If $b\in C$, then by Step 4 $b$ and $c$ have all vertices of $A$ as common neighbours. So $b\in B$. Let $a_1\ne a$ be one of the other $p+1$ neighbours of $c$. By (d) it is not adjacent to $b$, so by (D1) they have a common neighbour $g(a_1)$. It is not $a$ by Step 3, so it is in $B$ by (d). By (d) again $g$ is injective. So $p+1\le|N(b)\setminus\{a\}|=p$. Contradiction.
+**Step 7: $C$ is empty.** Let $c\in C$. By (b) and Step 6 its $p+2$ neighbours are in $A$. Let $a$ be one of them and $b\ne c$ another neighbour of $a$. By Step 3 $b\notin A$. If $b\in C$, then by Step 4 $b$ and $c$ have all vertices of $A$ as common neighbours. So $b\in B$. Let $a_1\ne a$ be one of the other $p+1$ neighbours of $c$. By (d) it is not adjacent to $b$, so by (D1) they have a common neighbour $g(a_1)$. It is not $a$ by Step 3, so it is in $B$ by (d). By (d) again $g$ is injective. So $p+1\le|N(b)\setminus\lbrace a\rbrace |=p$. Contradiction.
 
 **Step 8: the end.** All vertices are in $A\cup B$. There is no edge in $A$, and every vertex of $B$ has exactly one neighbour in $A$. Counting the edges between $A$ and $B$ we get $|B|=p|A|$, so $(p+1)|A|=(p+1)^2$ and $|A|=p+1$. Add a new vertex adjacent to all of $A$. The new graph is $(p+1)$-regular on $(p+1)^2+1$ vertices. By (c) $G$ has no triangle. A triangle through the new vertex would need an edge in $A$, and a 4-cycle through it would need a vertex of $B$ with two neighbours in $A$. So the new graph is a Moore graph, and $G$ is this graph minus a vertex. ∎
 
-*Proof of Corollary 3.* If $p\notin\{6,56\}$, there is no Moore graph of degree $p+1$ [HS60], so by Theorem C there is no $((p+1)^2,n)$-good graph, and $R(C_4,K_{3,n})\le(p+1)^2$. If a Moore graph of degree $p+1$ exists, Corollary 1 gives $R(C_4,K_{3,n})=n+3p+2=(p+1)^2+2$. For $p=6$ this is the Hoffman–Singleton graph. ∎
+*Proof of Corollary 3.* If $p\notin\lbrace 6,56\rbrace $, there is no Moore graph of degree $p+1$ [HS60], so by Theorem C there is no $((p+1)^2,n)$-good graph, and $R(C_4,K_{3,n})\le(p+1)^2$. If a Moore graph of degree $p+1$ exists, Corollary 1 gives $R(C_4,K_{3,n})=n+3p+2=(p+1)^2+2$. For $p=6$ this is the Hoffman–Singleton graph. ∎
 
 *End of the proof of Corollary 4.* By Corollary 3 with $p=4$, $R(C_4,K_{3,13})\le25$. The graph on 24 vertices in the file `points/K3_13-gt-24.json` has no $C_4$, and any three of its vertices have at most 12 common non-neighbours. So $R(C_4,K_{3,13})>24$. ∎
 
@@ -236,7 +236,7 @@ theorem graphRamsey_C4_K3_3081 :
 | Theorem B | `not_arrows_lower` |
 | Corollary 2 | `graphRamsey_C4_K3`, `graphRamsey_C4_K3_even` |
 | Theorem C | `good_iff_moore_minus_vertex`; as a statement on existence `simpleGraph_iff_moore` |
-| Corollary 3, $p\notin\{6,56\}$ | `graphRamsey_C4_K3_le_sq` |
+| Corollary 3, $p\notin\lbrace 6,56\rbrace $ | `graphRamsey_C4_K3_le_sq` |
 | Corollary 3, $p=6$ and $p=56$ | `graphRamsey_C4_K3_31`; `graphRamsey_C4_K3_3081`, and $\le3249$ if there is no Moore graph of degree 57: `ramsey_le_of_no_moore` for $q=56$ |
 | Corollary 4 | `graphRamsey_C4_K3_13`, `graphRamsey_C4_K3_24`, `graphRamsey_C4_K3_32` |
 | Remark (i) | `ramsey_3`, `ramsey_9` |
@@ -296,10 +296,10 @@ The mathematics, the programs, the Lean code and this text were produced on 22 a
 
 * The values in Table 4 are not in Lean. Four of the upper bounds rest on case lists derived by hand and by program.
 * The novelty statement is limited to the sources listed in Section 1. Results in this area now appear almost daily.
-* *Even $q$.* Is $R(C_4,K_{3,49})$ equal to 71 or to 72? By the remark after Theorem B it is 72 if there is an 8-regular graph of girth 5 on 71 vertices.
-* *Odd $q$ that are not prime powers.* Corollary 1 gives $R(C_4,K_{3,196})\le239$ for $q=15$. We know no matching lower bound.
+* Even $q$. Is $R(C_4,K_{3,49})$ equal to 71 or to 72? By the remark after Theorem B it is 72 if there is an 8-regular graph of girth 5 on 71 vertices.
+* Odd $q$ that are not prime powers. Corollary 1 gives $R(C_4,K_{3,196})\le239$ for $q=15$. We know no matching lower bound.
 * *Between the two bounds.* Theorem C shows that for $s=p$ the value $n+3p+1$ does not occur. For which other $s$ is $R(C_4,K_{3,n})\le n+3p$?
-* *$K_{4,n}$.* Is there an analogue of Theorem A for the bound of [HM96] on $R(C_4,K_{4,n})$?
+* $K_{4,n}$. Is there an analogue of Theorem A for the bound of [HM96] on $R(C_4,K_{4,n})$?
 
 ## References
 
