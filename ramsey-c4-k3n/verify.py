@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-command check of the results on R(C4, K_{3,n}).
+"""One-command check of the results on R(C4, K_{3,n}) and R(C4, K_{4,n}).
 
   python3 verify.py             the graphs in points/ and the polarity graphs, a clean Lean build, statements, axioms
   python3 verify.py points      only the graphs: no Lean, a few seconds
@@ -65,6 +65,16 @@ theorem at_most_3249 (h : ¬ MooreExists 57) :
 #check @graphRamsey_C4_K3_32
 #check @ramsey_3
 #check @ramsey_9
+
+-- Theorem D
+#print Forces
+#check @graphRamsey_C4_K4
+#check @harborth_mengersen_equality
+#check @forces_C4_K4
+#check @not_forces_C4_Kmn
+#check @graphRamsey_C4_K4_8
+#check @graphRamsey_C4_K4_14
+#check @graphRamsey_C4_K4_32
 """
 THEOREMS = """
 ramsey_C4_K3
@@ -108,6 +118,15 @@ ramsey_7
 ramsey_13
 graphRamsey_C4_K3_7
 graphRamsey_C4_K3_13
+graphRamsey_C4_K4
+harborth_mengersen_equality
+forces_C4_K4
+not_forces_C4_Kmn
+graphRamsey_C4_K4_8
+graphRamsey_C4_K4_14
+graphRamsey_C4_K4_32
+graphRamsey_C4_K4_44
+graphRamsey_C4_K4_58
 """.split()
 
 
@@ -218,6 +237,13 @@ def polarity(q):
         fail("polarity graph for q = %d" % q)
     print("q=%2d: %3d vertices, common neighbours of a pair <= %d, common non-neighbours of a triple <= %d = (q-1)^2-1, so R(C4,K_{3,%d}) >= %d"
           % (q, len(V), common, non, (q - 1) ** 2, q * q + q - 1), flush=True)
+    if q <= 8:  # all points, sets of four vertices: the lower bound in Theorem D
+        nb = [sum(1 << j for j, w in enumerate(pts) if w != v and dot(v, w) == 0) for v in pts]
+        common, non = measure(len(pts), nb, 4)
+        if len(pts) != q * q + q + 1 or common > 1 or non != q * q - 3 * q + 3:
+            fail("full polarity graph for q = %d" % q)
+        print("      %3d vertices, common neighbours of a pair <= %d, common non-neighbours of four vertices <= %d = q^2-3q+3, so R(C4,K_{4,%d}) >= %d"
+              % (len(pts), common, non, q * q - 3 * q + 4, q * q + q + 2), flush=True)
 
 
 # ---------------------------------------------------------------- Lean
@@ -275,7 +301,7 @@ def lean(kernels):
         fail("leanexport\n" + r.stderr[-2000:])
     json.dump({"export_file_path": os.path.join(out, "main.export"), "use_stdin": False,
                "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"], "unpermitted_axiom_hard_error": True,
-               "nat_extension": True, "string_extension": True, "pp_declars": ["graphRamsey_C4_K3"],
+               "nat_extension": True, "string_extension": True, "pp_declars": ["graphRamsey_C4_K3", "harborth_mengersen_equality"],
                "pp_to_stdout": True, "print_success_message": True}, open(os.path.join(out, "nanoda.json"), "w"))
     r = run([os.path.join(bin_dir, "nanoda_bin"), os.path.join(out, "nanoda.json")])
     print(r.stdout.strip()[-1500:])
@@ -295,7 +321,7 @@ if __name__ == "__main__":
         sys.exit(__doc__)
     step("graphs in points/, by brute force from the definition")
     check_points()
-    step("graphs of Theorem B for small q")
+    step("graphs of Theorem B and of the lower bound in Theorem D for small q")
     for q in (3, 4, 5, 7, 8, 9, 11):
         polarity(q)
     if mode != "points":
