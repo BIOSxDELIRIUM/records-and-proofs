@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-command check of the results on R(C4, K_{3,n}) and R(C4, K_{4,n}).
+"""One-command check of the results on R(C4, K_{3,n}), R(C4, K_{4,n}) and R(C4, K_{m,n}).
 
   python3 verify.py             the graphs in points/ and the polarity graphs, a clean Lean build, statements, axioms
   python3 verify.py points      only the graphs: no Lean, a few seconds
@@ -68,6 +68,10 @@ theorem at_most_3249 (h : ¬ MooreExists 57) :
 
 -- Theorem D
 #print Forces
+#check @graphRamsey_C4_K4_all
+#check @harborth_mengersen_equality_all
+#check @forces_C4_K4_all
+#check @graphRamsey_C4_K4_4
 #check @graphRamsey_C4_K4
 #check @harborth_mengersen_equality
 #check @forces_C4_K4
@@ -75,6 +79,11 @@ theorem at_most_3249 (h : ¬ MooreExists 57) :
 #check @graphRamsey_C4_K4_8
 #check @graphRamsey_C4_K4_14
 #check @graphRamsey_C4_K4_32
+
+-- Theorem E
+#check @graphRamsey_C4_Kmn
+#check @graphRamsey_C4_Kmn_explicit
+#check @forces_C4_Kmn
 """
 THEOREMS = """
 ramsey_C4_K3
@@ -127,6 +136,13 @@ graphRamsey_C4_K4_14
 graphRamsey_C4_K4_32
 graphRamsey_C4_K4_44
 graphRamsey_C4_K4_58
+graphRamsey_C4_K4_all
+harborth_mengersen_equality_all
+forces_C4_K4_all
+graphRamsey_C4_K4_4
+graphRamsey_C4_Kmn
+graphRamsey_C4_Kmn_explicit
+forces_C4_Kmn
 """.split()
 
 
@@ -301,7 +317,7 @@ def lean(kernels):
         fail("leanexport\n" + r.stderr[-2000:])
     json.dump({"export_file_path": os.path.join(out, "main.export"), "use_stdin": False,
                "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"], "unpermitted_axiom_hard_error": True,
-               "nat_extension": True, "string_extension": True, "pp_declars": ["graphRamsey_C4_K3", "harborth_mengersen_equality"],
+               "nat_extension": True, "string_extension": True, "pp_declars": ["graphRamsey_C4_K3", "harborth_mengersen_equality_all", "graphRamsey_C4_Kmn"],
                "pp_to_stdout": True, "print_success_message": True}, open(os.path.join(out, "nanoda.json"), "w"))
     r = run([os.path.join(bin_dir, "nanoda_bin"), os.path.join(out, "nanoda.json")])
     print(r.stdout.strip()[-1500:])

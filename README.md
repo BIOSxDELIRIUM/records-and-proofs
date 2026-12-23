@@ -7,7 +7,7 @@ Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. 
 
 | result | how to check it | what you have to trust |
 |---|---|---|
-| [Ramsey numbers of the 4-cycle versus K_{3,n} and K_{4,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 7 of that page |
+| [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 8 of that page |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
 | [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |
@@ -15,13 +15,17 @@ Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. 
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
 
-## Ramsey numbers of the 4-cycle versus K_{3,n} and K_{4,n}
+## Ramsey numbers of the 4-cycle versus K_{m,n}
 
 R(C4, K_{m,n}) is the least N such that every graph on N vertices contains a 4-cycle or has a K_{m,n} in its complement.
 
-**Theorem.** R(C4, K_{4,n}) = q^2 + q + 2 for n = q^2 - 3q + 4 and every prime power q ≥ 4.
+**Theorem.** R(C4, K_{4,n}) = q^2 + q + 2 for n = q^2 - 3q + 4 and every prime power q ≥ 3.
 
 This answers a question of M. Harborth and I. Mengersen. They proved the lower bound in 1996 and wrote that it "seems to be difficult to decide" whether equality always holds. It does. The first new values are 22, 32, 58, 74, 92 for n = 8, 14, 32, 44, 58.
+
+**Theorem.** For every m ≥ 2 and every prime power q ≥ 200m^3, R(C4, K_{m,n}) = q^2 + q + 2 for n = q^2 - (m-1)q + (m-1)(m-2)/2 + 1.
+
+So the lower bound of Harborth and Mengersen for K_{m,n} is the exact value for every m when q is large.
 
 **Theorem.** R(C4, K_{3,n}) = q^2 + q - 1 for n = (q-1)^2 and every odd prime power q.
 

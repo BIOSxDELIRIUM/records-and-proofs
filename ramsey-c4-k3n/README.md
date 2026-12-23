@@ -1,16 +1,20 @@
-# The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five
+# Ramsey numbers of the four-cycle versus complete bipartite graphs
 
 **BIOSxDELIRIUM lab**
 
-*Version 2, 23 December 2026. New in this version: Theorem D (Section 6).*
+Version 3, 23 December 2026. New in this version: Theorem E (Section 7) and the case $q=3$ of Theorem D (Section 6). Theorem D for $q\ge4$ was new in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
 
 ## Abstract
 
 For graphs $G$ and $H$, the Ramsey number $R(G,H)$ is the least $N$ such that every graph on $N$ vertices contains $G$ or has $H$ in its complement. We prove that
 
-$$R(C_4,K_{3,(q-1)^2})=q^2+q-1\qquad\text{for every odd prime power }q.$$
+$$R(C_4,K_{3,(q-1)^2})=q^2+q-1\qquad\text{for every odd prime power }q,$$
 
-For $q=3$ this is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. For $K_{4,n}$ we answer a question of Harborth and Mengersen: $R(C_4,K_{4,q^2-3q+4})=q^2+q+2$ for every prime power $q\ge4$. All these results are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
+$$R(C_4,K_{4,q^2-3q+4})=q^2+q+2\qquad\text{for every prime power }q\ge3.$$
+
+The second result answers a question of Harborth and Mengersen (1996). We also show that their lower bound $R(C_4,K_{m,n})\ge q^2+q+2$ for $n=q^2-(m-1)q+\binom{m-1}2+1$ is exact for every $m\ge2$ and every prime power $q\ge200m^3$. For $m\ge5$ and small $q$ the value is open.
+
+For $q=3$ the first formula is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound in this formula is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. All these results are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
 
 ## 1. Introduction
 
@@ -56,23 +60,31 @@ $$R(C_4,K_{4,n})\le n+4p+3\quad\text{for }n\ge4,\qquad R(C_4,K_{4,n})\ge n+4p+2\
 
 The authors add that they can show equality in the second bound for $n=4$, and continue [HM96, p. 127]: "It seems to be difficult to decide whether equality holds for all $n$ such that $q+1$ is a prime power and $s=q+1$." Their $q$ is our $p$. Now write $q$ for $p+1$. Then $s=p+1$ means $n=(q-2)^2+q=q^2-3q+4$, and $n+4p+2=q^2+q+2$. The answer is yes:
 
-**Theorem D.** Let $q\ge4$ be an integer. Every graph on $q^2+q+2$ vertices contains a $C_4$ or has a $K_{4,q^2-3q+4}$ in its complement. If $q\ge4$ is a prime power, then $R(C_4,K_{4,q^2-3q+4})=q^2+q+2$.
+**Theorem D.** Let $q\ge3$ be an integer. Every graph on $q^2+q+2$ vertices contains a $C_4$ or has a $K_{4,q^2-3q+4}$ in its complement. If $q\ge3$ is a prime power, then $R(C_4,K_{4,q^2-3q+4})=q^2+q+2$.
 
-**Table 2.** The first numbers in Theorem D. For $q=3$ the number is $R(C_4,K_{4,4})=14$ by [HM96].
+The case $q=3$ is $R(C_4,K_{4,4})=14$, the case $n=4$ of [HM96], where no proof is given. For $q=2$ the first statement is false, since $R(C_4,K_{4,2})=9$ [HM96].
 
-| $q$ | 4 | 5 | 7 | 8 | 9 | 11 | 13 | 16 | 17 |
-|---|---|---|---|---|---|---|---|---|---|
-| $n=q^2-3q+4$ | 8 | 14 | 32 | 44 | 58 | 92 | 134 | 212 | 242 |
-| $R(C_4,K_{4,n})$ | **22** | **32** | **58** | **74** | **92** | **134** | **184** | **274** | **308** |
-| upper bound of [HM96] | 23 | 33 | 59 | 75 | 93 | 135 | 185 | 275 | 309 |
+**Table 2.** The first numbers in Theorem D.
+
+| $q$ | 3 | 4 | 5 | 7 | 8 | 9 | 11 | 13 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| $n=q^2-3q+4$ | 4 | 8 | 14 | 32 | 44 | 58 | 92 | 134 | 212 | 242 |
+| $R(C_4,K_{4,n})$ | 14 | **22** | **32** | **58** | **74** | **92** | **134** | **184** | **274** | **308** |
+| upper bound of [HM96] | 15 | 23 | 33 | 59 | 75 | 93 | 135 | 185 | 275 | 309 |
+
+For $K_{m,n}$ with arbitrary $m$ the lower bound in [HM96, Theorem 4] is $R(C_4,K_{m,n})\ge q^2+q+2$, where $q$ is a prime power and $n=q^2-(m-1)q+\binom{m-1}2+1\ge m$. For $m\le3$ equality holds [HM96], for $m=4$ this is Theorem D. For every $m$ equality holds if $q$ is large:
+
+**Theorem E.** Let $m\ge2$ and $q\ge200m^3$ be integers, and let $n=q^2-(m-1)q+\binom{m-1}2+1$. Every graph on $q^2+q+2$ vertices contains a $C_4$ or has a $K_{m,n}$ in its complement. If $q\ge200m^3$ is a prime power, then $R(C_4,K_{m,n})=q^2+q+2$.
+
+So for every fixed $m\ge2$ the number $R(C_4,K_{m,n})$ is known exactly for infinitely many $n$. We made no attempt to optimize $200m^3$.
 
 *Remarks.* (i) The known values $R(C_4,K_{3,3})=11$ and $R(C_4,K_{3,9})=20$ attain (1), through the Petersen graph and Robertson's graph [Rob64], the smallest 4-regular graph of girth 5; here $p=2$ and $p=3$. The second example has $s=2p-1$ and $p$ odd. So parity matters in this case. (ii) The least order of a $(p+1)$-regular graph of girth 5 is a much studied problem, see the survey [ExJa]. For $p=4$ it is 30, so $R(C_4,K_{3,n})\le n+13$ for $n=14,15$. For $p=5$ it is 40, so $R(C_4,K_{3,n})\le n+16$ for $n=22,23$. (iii) For an odd prime power $q$, [HM96] gives $R(C_4,K_{3,(q-1)^2+1})=q^2+q+2$. So the Ramsey number grows by 3 when $n$ grows by 1, from $(q-1)^2$ to $(q-1)^2+1$. (iv) For $K_{2,n}$ Dybizbański [Dyb13] improved the bound of [HM96] by 1 under a parity condition, see [Dyb12], and the link with the Moore graph of degree 57, $R(C_4,K_{2,3137})=3251$ if and only if it exists, is in [HM96]. For stars see [Chi26].
 
-*Books.* The book $B_n^{(k)}$ consists of $n$ copies of $K_{k+1}$ that share a $K_k$. It contains $K_{k,n}$, so $R(C_4,K_{k,n})\le R(C_4,B_n^{(k)})$. For $n=q^2-kq+t+\binom k2-k$ it is known that $R(C_4,B_n^{(k)})\le q^2+t$, with equality for many prime powers $q$: Li, Lin and Peng [LLP23] proved this for $k=2$, $q\ge4$ and $0\le t\le q-1$, and Dou, Li, Lin and Peng [DLLP25] for $k\ge3$, $0\le t\le(1-\varepsilon)q$ and $q\ge(320k^4)^{k+1}/\varepsilon^{2k}$. The results here are outside these ranges. Theorem D is the case $k=4$, $t=q+2$ of this formula. In Corollary 2 we have $k=3$ and the Ramsey number $q^2+t$ with $t=q-1$, but our $n$ is larger by 2 than the $n$ of the formula.
+*Books.* The book $B_n^{(k)}$ consists of $n$ copies of $K_{k+1}$ that share a $K_k$. It contains $K_{k,n}$, so $R(C_4,K_{k,n})\le R(C_4,B_n^{(k)})$. For $n=q^2-kq+t+\binom k2-k$ it is known that $R(C_4,B_n^{(k)})\le q^2+t$, with equality for many prime powers $q$: Li, Lin and Peng [LLP23] proved this for $k=2$, $q\ge4$ and $0\le t\le q-1$, and Dou, Li, Lin and Peng [DLLP25] for $k\ge3$, $0\le t\le(1-\varepsilon)q$ and $q\ge(320k^4)^{k+1}/\varepsilon^{2k}$. The results here are outside these ranges. Theorems D and E are the case $t=q+2$ of this formula for $K_{k,n}$ in place of the book, for $k=4$ and for all $k\ge2$. In Corollary 2 we have $k=3$ and the Ramsey number $q^2+t$ with $t=q-1$, but our $n$ is larger by 2 than the $n$ of the formula.
 
-*What is checked by machine.* Theorems A, B, C and D and Corollaries 1 to 4 are proved in Lean (Section 7). The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
+*What is checked by machine.* Theorems A to E and Corollaries 1 to 4 are proved in Lean (Section 8). The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
 
-*Novelty.* We found no source for Theorems A, C and D, for Corollary 2 with $q\ge5$ odd, or for Corollary 4 in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorem D all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
+*Novelty.* We found no source for Theorems A, C, D (with $q\ge4$) and E, for Corollary 2 with $q\ge5$ odd, or for Corollary 4 in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D and E all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
 
 ## 2. Good graphs and the neighbourhood of a vertex
 
@@ -84,7 +96,7 @@ Then $R(C_4,K_{3,n})>N$ if and only if an $(N,n)$-good graph exists. A graph has
 
 **Lemma 1.** Let $G$ be a $C_4$-free graph on $N$ vertices and $v$ a vertex with neighbours $u_1,\dots,u_d$. Let $R_i=N(u_i)\setminus N[v]$, $r_i=|R_i|$, and let $m_i=1$ if $u_i$ has a neighbour in $N(v)$, $m_i=0$ otherwise.
 
-* (a) Each $u_i$ has at most one neighbour in $N(v)$, and $\deg u_i=1+m_i+r_i$.
+* (a) Each $u_i$ has at most one neighbour in $N(v)$, and $\deg(u_i)=1+m_i+r_i$.
 * (b) The sets $R_i$ are pairwise disjoint, so $\sum r_i\le N-1-d$.
 * (c) $|U(\lbrace v,u_i,u_j\rbrace)|=d-2+r_i+r_j$ for $i\ne j$.
 * (d) $|U(\lbrace u_i,u_j,u_k\rbrace)|=1+\pi+r_i+r_j+r_k$ for distinct $i,j,k$, where $\pi\in\lbrace 0,1,2,3\rbrace$ is the number of those of $u_i,u_j,u_k$ that have a neighbour in $N(v)\setminus\lbrace u_i,u_j,u_k\rbrace$.
@@ -114,7 +126,7 @@ $$r_i+r_j\ge3p+1-d,\qquad r_i+r_j+r_k\ge3p-2-\pi\ge3p-5,\qquad\sum r_i\le p^2+p+
 * $d=p+3$. Here $r_i+r_j\ge2p-2$ and $\sum r_i\le p^2-2+s\le p^2+2p-3$. If some $r_x\le p-2$, the other $p+2$ values are at least $p$ and their sum is at least $p^2+2p$, a contradiction. So all $r_i\ge p-1$ and $\sum r_i\ge(p+3)(p-1)=p^2+2p-3$. This forces $s=2p-1$ and $r_i=p-1$ for all $i$. By assumption $p$ is even, so $d$ is odd and $N(v)$ has an unmatched vertex. Take it together with a matched pair, or, if there is no matched pair, take any three vertices of $N(v)$. Then $\pi=0$ and $|U(T)|=1+3(p-1)=3p-2$, a contradiction.
 * $d=p+2$. Here $r_i+r_j\ge2p-1$ and $\sum r_i\le p^2-1+s\le p^2+2p-2$. If all $r_i\ge p$, the sum is at least $p^2+2p$. If some $r_x\le p-1$, it is at least $r_x+(p+1)(2p-1-r_x)\ge(p-1)+(p+1)p=p^2+2p-1$. Both are impossible.
 
-**Step 2: $d=p+1$, and $v$ is in no triangle.** By Step 1 and Lemma 1(a), $r_i\le p-m_i$ for every $v$ and $i$. If $2\le d\le p$, then $r_i+r_j\ge2p+1$, a contradiction. Let $d=0$. By (2) the graph has an edge $xy$, and $|U(\lbrace v,x,y\rbrace)|\le(\deg x-1)+(\deg y-1)\le2p<3p-1$. Let $d=1$ and $N(v)=\lbrace u\rbrace$. If $u$ has a neighbour $w\ne v$, then $|U(\lbrace v,u,w\rbrace)|\le(\deg u-2)+(\deg w-1)\le2p-1$. If not, then $|U(\lbrace v,u,w\rbrace)|\le\deg w\le p+1<3p-1$ for every other vertex $w$. All this contradicts (2). So $d=p+1$. Now $r_i+r_j\ge2p$ gives $r_i=p$ and $m_i=0$ for all $i$. ∎
+**Step 2: $d=p+1$, and $v$ is in no triangle.** By Step 1 and Lemma 1(a), $r_i\le p-m_i$ for every $v$ and $i$. If $2\le d\le p$, then $r_i+r_j\ge2p+1$, a contradiction. Let $d=0$. By (2) the graph has an edge $xy$, and $|U(\lbrace v,x,y\rbrace)|\le(\deg(x)-1)+(\deg(y)-1)\le2p<3p-1$. Let $d=1$ and $N(v)=\lbrace u\rbrace$. If $u$ has a neighbour $w\ne v$, then $|U(\lbrace v,u,w\rbrace)|\le(\deg(u)-2)+(\deg(w)-1)\le2p-1$. If not, then $|U(\lbrace v,u,w\rbrace)|\le\deg(w)\le p+1<3p-1$ for every other vertex $w$. All this contradicts (2). So $d=p+1$. Now $r_i+r_j\ge2p$ gives $r_i=p$ and $m_i=0$ for all $i$. ∎
 
 *Proof of Corollary 1.* By Theorem A, $R(C_4,K_{3,n})>n+3p+1$ if and only if the regular graph exists, and by (1) always $R(C_4,K_{3,n})\le n+3p+2$. ∎
 
@@ -175,7 +187,7 @@ If $\sum r_i=p^2+2p-d$, then every vertex outside $N[v]$ is in some $R_i$, that 
 * $d=p+1$. Here $r_i+r_j\ge2p-1$ and $\sum r_i\le p^2+p-1$. If some $r_x\le p-2$, all others are at least $p+1$ and the sum is at least $p(p+1)$, impossible. So all $r_i\ge p-1$, and at most one of them equals $p-1$. If none does, the sum is at least $p(p+1)$. So exactly one $r_i$ equals $p-1$, all others equal $p$, and the sum is equal to its bound.
 * $d=p$. All degrees are at most $p+2$, so all $r_i\le p+1$ by Lemma 1(a), and $r_i+r_j\ge2p$ gives $r_i\ge p-1$.
 * $2\le d\le p-1$. Here $r_i+r_j\ge2p+1$, so some neighbour $u$ of $v$ has $r\ge p+1$ and degree $p+2$. By the case $d=p+2$ every neighbour of $u$ has degree at least $1+(p-1)=p$. But $v$ is a neighbour of $u$.
-* $d\le1$. If $x,y$ are adjacent, then $N(x)\cup N(y)$ has $\deg x-1+r_x(y)$ elements other than $x,y$. By the cases above this is at most $2p$ if $\deg x\ge p$, and it is at most $p+1$ if $\deg x=1$. If $d=0$, take $T=\lbrace v,x,y\rbrace$ for an edge $xy$; then $|U(T)|\le2p<3p-2$. Let $N(v)=\lbrace u\rbrace$. If $u$ has a neighbour $w\ne v$, take $T=\lbrace v,u,w\rbrace$; then $|U(T)|\le2p$ again. If not, then $|U(\lbrace v,u,w\rbrace)|\le\deg w\le p+2<3p-2$ for any other $w$.
+* $d\le1$. If $x,y$ are adjacent, then $N(x)\cup N(y)$ has $\deg(x)-1+r_x(y)$ elements other than $x,y$. By the cases above this is at most $2p$ if $\deg(x)\ge p$, and it is at most $p+1$ if $\deg(x)=1$. If $d=0$, take $T=\lbrace v,x,y\rbrace$ for an edge $xy$; then $|U(T)|\le2p<3p-2$. Let $N(v)=\lbrace u\rbrace$. If $u$ has a neighbour $w\ne v$, take $T=\lbrace v,u,w\rbrace$; then $|U(T)|\le2p$ again. If not, then $|U(\lbrace v,u,w\rbrace)|\le\deg(w)\le p+2<3p-2$ for any other $w$.
 
 So the vertices fall into classes $A$, $B$, $C$ of degrees $p$, $p+1$, $p+2$, and
 
@@ -183,13 +195,13 @@ So the vertices fall into classes $A$, $B$, $C$ of degrees $p$, $p+1$, $p+2$, an
 * (D1) if $v\in B\cup C$, every vertex outside $N[v]$ has a common neighbour with $v$;
 * (D2) if $v\in C$, all $r_v(u)=p-1$; if $v\in B$, one neighbour $u$ has $r_v(u)=p-1$ and all others have $r_v(u)=p$.
 
-Recall that $\deg u=1+m+r_v(u)$, where $m=1$ if the edge $vu$ lies in a triangle and $m=0$ if not.
+Recall that $\deg(u)=1+m+r_v(u)$, where $m=1$ if the edge $vu$ lies in a triangle and $m=0$ if not.
 
 **Step 2: neighbourhoods.**
 
-* (a) No triangle contains a vertex of $A$. A vertex $u$ of a triangle has $\deg u=2+r_v(u)\ge p+1$ by (D0), where $v$ is another vertex of the triangle.
+* (a) No triangle contains a vertex of $A$. A vertex $u$ of a triangle has $\deg(u)=2+r_v(u)\ge p+1$ by (D0), where $v$ is another vertex of the triangle.
 * (b) $C$ contains no edge, and every edge from $c\in C$ to $u\in B$ lies in a triangle $cuu'$ with $u'\in B$. By (D2) a neighbour $u$ of $c$ has degree $p$ or $p+1$, and $p+1$ only if $m=1$. The third vertex $u'$ is not in $A$ by (a), and not in $C$.
-* (c) Every triangle contains a vertex of $C$. Otherwise by (a) it is $xyz$ with $x,y,z\in B$. Then $\deg y=\deg z=p+1$ gives $r_x(y)=r_x(z)=p-1$. By (D2) only one neighbour of $x$ has this value, a contradiction.
+* (c) Every triangle contains a vertex of $C$. Otherwise by (a) it is $xyz$ with $x,y,z\in B$. Then $\deg(y)=\deg(z)=p+1$ gives $r_x(y)=r_x(z)=p-1$. By (D2) only one neighbour of $x$ has this value, a contradiction.
 * (d) Every $b\in B$ has exactly one neighbour outside $B$. Let $u_0$ be the neighbour with $r_b(u_0)=p-1$. A neighbour $u\ne u_0$ has degree $p+1$ or $p+2$, and $p+2$ exactly when $bu$ is in a triangle $buw$. In that case $w=u_0$, because otherwise $w$ also has degree $p+2$, contrary to (b). So if $u_0$ is in no triangle with $b$, then $u_0\in A$ and all other neighbours are in $B$. If $bu_0w$ is a triangle, then $u_0\in B$, $w\in C$, and all other neighbours are in $B$, since $u_0$ has at most one neighbour in $N(b)$.
 
 **Step 3: $A$ contains no edge.** Let $a,a'\in A$ be adjacent. First, $a$ has no common neighbour with a vertex $x\in A\setminus\lbrace a,a'\rbrace$: if $c$ is one, then $U(\lbrace a,a',x\rbrace)$ is contained in the union of $N(a)\setminus\lbrace a'\rbrace$, $N(a')\setminus\lbrace a\rbrace$ and $N(x)\setminus\lbrace c\rbrace$ and has at most $3(p-1)<3p-2$ elements. Second, $r_a(a')=p-1$, so by (4) every other neighbour $u$ of $a$ has $r_a(u)\ge p+1$ and is in $C$. So $a$ has a neighbour $c\in C$, and in the same way $a'$ has a neighbour $c'\in C$. By (a) $c\ne c'$, by (b) $c$ and $c'$ are not adjacent, so by (D1) they have a common neighbour $u$. By (b) $u\notin C$, and by (d) $u\notin B$. So $u\in A$. If $u=a$ or $u=a'$, there is a triangle $aa'c'$ or $aa'c$, contrary to (a). Otherwise $c$ is a common neighbour of $a$ and $u$, which we have excluded.
@@ -200,7 +212,7 @@ Recall that $\deg u=1+m+r_v(u)$, where $m=1$ if the edge $vu$ lies in a triangle
 
 Let $y$ be one of the $p-1$ neighbours of $x$ other than $c$ and $z$. By (d) $y\in B$. It is not $z'$, and it is not adjacent to $z'$, since otherwise $xyz'z$ is a 4-cycle. So by (D1) $y$ and $z'$ have a common neighbour $f(y)$. Here $f(y)\ne c'$, since otherwise $x$ and $c'$ have the common neighbours $y,z$. Also $f(y)\ne z$, since otherwise $xyz$ is a triangle in $B$, contrary to (c). And $f(y)\ne w$, since otherwise $x$ and $w$ have the common neighbours $y,c$. If $f(y)=f(y')$ with $y\ne y'$, then $x$ and $f(y)$ have the common neighbours $y,y'$. So $f$ is an injective map from a set of $p-1$ elements to $N(z')\setminus\lbrace c',z,w\rbrace$, which has $p-2$ elements. Contradiction.
 
-**Step 6: there is no edge between $B$ and $C$.** Let $x\in B$ and $c\in C$ be adjacent, and let $xx'c$ be the triangle from (b). Since $\deg x\ge3$, $x$ has a further neighbour $y$, and $y\in B$ by (d). Let $z$ be the neighbour of $y$ outside $B$. Then $z\ne c$, since otherwise $x$ and $c$ have the common neighbours $x',y$. If $z\in A$, then $z$ is adjacent to $c$ by Step 4 and $xyzc$ is a 4-cycle. If $z\in C$, then $z=c$ by Step 5. Both are impossible.
+**Step 6: there is no edge between $B$ and $C$.** Let $x\in B$ and $c\in C$ be adjacent, and let $xx'c$ be the triangle from (b). Since $\deg(x)\ge3$, $x$ has a further neighbour $y$, and $y\in B$ by (d). Let $z$ be the neighbour of $y$ outside $B$. Then $z\ne c$, since otherwise $x$ and $c$ have the common neighbours $x',y$. If $z\in A$, then $z$ is adjacent to $c$ by Step 4 and $xyzc$ is a 4-cycle. If $z\in C$, then $z=c$ by Step 5. Both are impossible.
 
 **Step 7: $C$ is empty.** Let $c\in C$. By (b) and Step 6 its $p+2$ neighbours are in $A$. Let $a$ be one of them and $b\ne c$ another neighbour of $a$. By Step 3 $b\notin A$. If $b\in C$, then by Step 4 $b$ and $c$ have all vertices of $A$ as common neighbours. So $b\in B$. Let $a_1\ne a$ be one of the other $p+1$ neighbours of $c$. By (d) it is not adjacent to $b$, so by (D1) they have a common neighbour $g(a_1)$. It is not $a$ by Step 3, so it is in $B$ by (d). By (d) again $g$ is injective. So $p+1\le|N(b)\setminus\lbrace a\rbrace|=p$. Contradiction.
 
@@ -212,7 +224,7 @@ Let $y$ be one of the $p-1$ neighbours of $x$ other than $c$ and $z$. By (d) $y\
 
 ## 6. $K_{4,n}$: proof of Theorem D
 
-Let $q\ge4$, $n=q^2-3q+4$ and $N=q^2+q+2$.
+Let $q\ge3$, $n=q^2-3q+4$ and $N=q^2+q+2$.
 
 **Lower bound** [HM96]. Let $q$ be a prime power, and let the vertices be all $q^2+q+1$ points of $PG(2,q)$, where different orthogonal points are adjacent. This graph has no $C_4$. Four points are orthogonal to at least $4(q+1)-6=4q-2$ points altogether, since any two of them have at most one common orthogonal point. So four vertices have at most $q^2+q+1-(4q-2)=n-1$ common non-neighbours, and $R(C_4,K_{4,n})\ge q^2+q+2$.
 
@@ -220,7 +232,7 @@ Let $q\ge4$, $n=q^2-3q+4$ and $N=q^2+q+2$.
 
 $$|N[T]|\ge N-n+1=4q-1\quad\text{for every set }T\text{ of four vertices.}\qquad(5)$$
 
-For adjacent vertices $v,u$ let $r_v(u)=|N(u)\setminus N[v]|$, as in Section 5. By Lemma 1(a) $\deg u=1+m+r_v(u)$, where $m=1$ if the edge $vu$ is in a triangle and $m=0$ if not. Let $F(v)$ be the set of the vertices outside $N[v]$ that have no common neighbour with $v$. By Lemma 1(b) every vertex $v$ of degree $d$ satisfies
+For adjacent vertices $v,u$ let $r_v(u)=|N(u)\setminus N[v]|$, as in Section 5. By Lemma 1(a) $\deg(u)=1+m+r_v(u)$, where $m=1$ if the edge $vu$ is in a triangle and $m=0$ if not. Let $F(v)$ be the set of the vertices outside $N[v]$ that have no common neighbour with $v$. By Lemma 1(b) every vertex $v$ of degree $d$ satisfies
 
 $$|F(v)|+\sum_{u\in N(v)}r_v(u)=q^2+q+1-d.\qquad(6)$$
 
@@ -228,17 +240,19 @@ Let $u_1,u_2,\dots$ be different neighbours of $v$. The set $N[\lbrace v,u_1,u_2
 
 $$r_v(u_1)+r_v(u_2)+r_v(u_3)\ge4q-2-d,\qquad r_v(u_1)+r_v(u_2)+r_v(u_3)+r_v(u_4)\ge4q-10.\qquad(7)$$
 
+Steps 1 to 8 are for $q\ge4$; the case $q=3$ follows at the end of this section.
+
 **Step 1: $d\le q+1$.** If any $k$ of $d$ numbers have sum at least $S$, then all $d$ numbers have sum at least $dS/k$. Let $d\ge q+2$. If $d\le3q-1$, the first part of (7) and (6) give $d(4q-2-d)\le3(q^2+q+1-d)$, that is, $d(4q+1-d)\le3(q^2+q+1)$. But $(d-q-2)(3q-1-d)\ge0$, so $d(4q+1-d)\ge(q+2)(3q-1)=3q^2+5q-2$, which is larger. If $d\ge3q$, the second part of (7) and (6) give $d(4q-10)\le4(q^2+q+1-d)$, that is, $d(4q-6)\le4(q^2+q+1)$. But $3q(4q-6)$ is larger.
 
 **Step 2: if $d=q+1$, then $r_v(u)=q-1$ for all $u\in N(v)$, except possibly for one $u$ with $r_v(u)=q$.** By (6) the sum of all $r_v(u)$ is at most $q^2=(q+1)(q-1)+1$. So it is enough to show that $r_v(u)\ge q-1$ for all $u$. Suppose $r_v(a)\le q-2$, and let $b$ be a neighbour other than $a$ with the smallest value. By (7) any three values have sum at least $3q-3$. So $r_v(b)+r_v(c)\ge2q-1$ for each of the other $q-1$ neighbours $c$, and hence $r_v(c)\ge q$. The sum of all values is at least $(3q-3)+(q-2)q=q^2+q-3>q^2$, a contradiction.
 
-It follows that the neighbours of a vertex of degree $q+1$ have degree at least $q$, and that $|F(v)|\le1$ if $\deg v=q+1$.
+It follows that the neighbours of a vertex of degree $q+1$ have degree at least $q$, and that $|F(v)|\le1$ if $\deg(v)=q+1$.
 
 **Step 3: $d\ge q$.** Let $d\le q-1$. By Step 2 the vertex $v$ has no neighbour of degree $q+1$, so $r_v(u)\le q-1$ for all $u\in N(v)$. If $d\ge3$, then (7) gives $3(q-1)\ge4q-2-d$, so $d\ge q+1$, a contradiction. Let $d\le2$. A vertex $x$ and two of its neighbours $y,z$ satisfy
 
-$$|N[\lbrace x,y,z\rbrace]|=1+\deg x+r_x(y)+r_x(z)\le3q+1,\qquad(8)$$
+$$|N[\lbrace x,y,z\rbrace]|=1+\deg(x)+r_x(y)+r_x(z)\le3q+1,\qquad(8)$$
 
-by Step 2 if $\deg x=q+1$, and because $r_x(y),r_x(z)\le q$ if $\deg x\le q$.
+by Step 2 if $\deg(x)=q+1$, and because $r_x(y),r_x(z)\le q$ if $\deg(x)\le q$.
 
 * $d=0$. If some $x$ has two neighbours $y,z$, then $|N[\lbrace v,x,y,z\rbrace]|\le3q+2<4q-1$. If not, all degrees are at most 1, and $|N[T]|\le8$ for every set $T$ of four vertices. Both contradict (5).
 * $d\in\lbrace 1,2\rbrace$. Let $u\in N(v)$. If $u$ has two neighbours $y,z$ other than $v$, then $|N[\lbrace v,u,y,z\rbrace]|\le3q+2$, since at most one element of $N[v]$ is not in $N[u]$. If not, there is a set $T=\lbrace v,u,a,b\rbrace$ of four vertices that contains $N[v]\cup N[u]$, and $|N[T]|\le2+2(q+2)<4q-1$. Both contradict (5).
@@ -247,7 +261,7 @@ So every vertex has degree $q$ or $q+1$. Let $A$ be the set of the vertices of d
 
 **Step 4.** Let $w\in A$. Then (a) $w$ is in no triangle, (b) $w$ has at most two neighbours in $A$, and (c) $|F(w)|=1+|N(w)\cap A|\le3$.
 
-(a) Let $wab$ be a triangle. If $a\in B$, then $r_a(w)\ge q-1$ by Step 2, and $\deg w=2+r_a(w)\ge q+1$, a contradiction. So $a,b\in A$ and $r_w(a)=r_w(b)=q-2$. For a third neighbour $c$ of $w$ we have $r_w(c)\le q$, and $2(q-2)+q<3q-2$ contradicts (7). (b), (c) By (a) $r_w(u)=\deg u-1$ for $u\in N(w)$. This is $q-1$ for $u\in A$ and $q$ for $u\in B$. Three neighbours in $A$ would contradict (7), and (c) follows from (6).
+(a) Let $wab$ be a triangle. If $a\in B$, then $r_a(w)\ge q-1$ by Step 2, and $\deg(w)=2+r_a(w)\ge q+1$, a contradiction. So $a,b\in A$ and $r_w(a)=r_w(b)=q-2$. For a third neighbour $c$ of $w$ we have $r_w(c)\le q$, and $2(q-2)+q<3q-2$ contradicts (7). (b), (c) By (a) $r_w(u)=\deg(u)-1$ for $u\in N(w)$. This is $q-1$ for $u\in A$ and $q$ for $u\in B$. Three neighbours in $A$ would contradict (7), and (c) follows from (6).
 
 **Step 5.** Let $v\in B$ and $w\in A$ be not adjacent, and let $u_0$ be a common neighbour of them. Call a neighbour $u\ne u_0$ of $v$ typical if it is not adjacent to $u_0$ and $r_v(u)=q-1$. Then all typical vertices except at most one are in $F(w)$.
 
@@ -273,9 +287,97 @@ Now fix a triangle $xyc$. We have $|N[\lbrace x,y,c\rbrace]|=(q+2)+2(q-1)=3q$. F
 
 Case $q\ge5$. By Step 2 the set $F=F(x)\cup F(y)$ has at most two elements. Since $3q+2+2(q+1)=5q+4<N$, there is a vertex $z$ outside $N[\lbrace x,y,c\rbrace]\cup F$ that is not adjacent to a vertex of $F$. Then $x'$ and $y'$ exist. At most five neighbours $w$ of $z$ have one of the following properties: $w\in\lbrace x',y'\rbrace$; $w$ is adjacent to $x'$ or to $y'$ (by Lemma 1(a) $x'$ and $y'$ have at most one neighbour each in $N(z)$); the edge $zw$ is in no triangle. Since $z$ has $q+1\ge6$ neighbours, there is a triangle $zww'$ with $w,w'\notin\lbrace x',y'\rbrace$. One of $w,w'$ is not $c'$; let it be $w$. Then the two triangles satisfy the assumption of the claim. By the choice of $z$ neither $z$ nor $w$ is in $F$, so each of $x,y$ has a common neighbour with each of $z,w$. This contradicts the claim.
 
-Case $q=4$. Every vertex $v$ has five neighbours. Those that are in a triangle with $v$ come in pairs. So exactly one neighbour $u$ has $r_v(u)=4$, and (6) gives $|F(v)|=0$. Let $z$ be one of the $22-12$ vertices outside $N[\lbrace x,y,c\rbrace]$. Then $x',y',c'$ exist, and they are different, because the only common neighbour of two of $x,y,c$ is the third one, which is not adjacent to $z$. Let $w$ be one of the four neighbours of $z$ in a triangle $zww'$, and suppose $w\notin\lbrace x',y',c'\rbrace$. Then $w$ is adjacent to none of $x,y,c$. At most one of $x',y',c'$ is $w'$. The vertices $x,y,c$ play the same role up to now, so we may name them such that $w'\notin\lbrace x',y'\rbrace$ (if $w'=x'$, take the triangle $ycx$ instead of $xyc$, so that $x$ becomes the third vertex). Then only $c$ can be equal or adjacent to $w'$, and the two triangles satisfy the assumption of the claim. Since $|F(x)|=|F(y)|=0$, each of $x,y$ has a common neighbour with each of $z,w$. This contradicts the claim. So all four neighbours are in $\lbrace x',y',c'\rbrace$, a contradiction. ∎
+Case $q=4$. Every vertex $v$ has five neighbours. Those that are in a triangle with $v$ come in pairs. So exactly one neighbour $u$ has $r_v(u)=4$, and (6) gives $|F(v)|=0$. Let $z$ be one of the $22-12$ vertices outside $N[\lbrace x,y,c\rbrace]$. Then $x',y',c'$ exist, and they are different, because the only common neighbour of two of $x,y,c$ is the third one, which is not adjacent to $z$. Let $w$ be one of the four neighbours of $z$ in a triangle $zww'$, and suppose $w\notin\lbrace x',y',c'\rbrace$. Then $w$ is adjacent to none of $x,y,c$. At most one of $x',y',c'$ is $w'$. The vertices $x,y,c$ play the same role up to now, so we may name them such that $w'\notin\lbrace x',y'\rbrace$ (if $w'=x'$, take the triangle $ycx$ instead of $xyc$, so that $x$ becomes the third vertex). Then only $c$ can be equal or adjacent to $w'$, and the two triangles satisfy the assumption of the claim. Since $|F(x)|=|F(y)|=0$, each of $x,y$ has a common neighbour with each of $z,w$. This contradicts the claim. So all four neighbours are in $\lbrace x',y',c'\rbrace$, a contradiction. This proves Theorem D for $q\ge4$.
 
-## 7. The formal proof
+**The case $q=3$.** Now $N=14$ and $n=4$, and (5) says $|N[T]|\ge11$ for every set $T$ of four vertices. Step 1 holds for $q=3$ too, so all degrees are at most 4 and all $r_v(u)\le3$. For a vertex $v$ and $u\in N(v)$ let $R_u=N(u)\setminus N[v]$. A vertex $x\ne u$ has at most one neighbour in $R_u$.
+
+(a) Let $\deg(v)=4$. Then $r_v(u)\ge2$ for all $u\in N(v)$. By (7) any three of the four values have sum at least 6, by (6) all four have sum at most 9. Suppose $r_v(a)\le1$. Of the other three neighbours let $b$ be one with the smallest value, and let $c,e$ be the remaining two. If $r_v(a)+r_v(b)\ge4$, then $r_v(a)=1$ and $r_v(b)=3$, so $r_v(c)=r_v(e)=3$ too, and the sum is 10, a contradiction. So $r_v(a)+r_v(b)\le3$. The sum of $r_v(a),r_v(b),r_v(c)$ is at least 6, and so is the sum of $r_v(a),r_v(b),r_v(e)$. Hence $r_v(c)=r_v(e)=3$ and $r_v(a)+r_v(b)=3$. All four values have sum 9, so $F(v)$ is empty by (6), and $r_v(b)\ge2$. Let $w\in R_b$. All neighbours of $w$ are in $N[v]\cup R_a\cup R_b\cup R_c\cup R_e$, at most one is in $R_c$ and at most one in $R_e$. So $|N[\lbrace v,a,b,w\rbrace]|\le5+3+2=10$, contrary to (5). It follows that the neighbours of a vertex of degree 4 have degree at least 3.
+
+(b) All degrees are 3 or 4. Suppose $\deg(v)\le2$. By (a) the neighbours of $v$ have degree at most 3. In each case we find four vertices that contradict (5).
+
+* $N(v)=\lbrace a,b\rbrace$. Then $r_v(a),r_v(b)\le2$. If $R_a\cup R_b$ contains a vertex $w$, then $|N[\lbrace v,a,b,w\rbrace]|\le3+4+3$. If not, then $|N[\lbrace v,a,b,w\rbrace]|\le3+5$ for every $w\notin N[v]$.
+* $N(v)=\lbrace u\rbrace$ and $N(u)=\lbrace v,y,z\rbrace$. Then $|N[\lbrace v,u,y,z\rbrace]|\le4+3+3$.
+* $N(v)=\lbrace u\rbrace$ and $N(u)\subseteq\lbrace v,a\rbrace$ with $a\ne u,v$. If $a$ has a neighbour $b\ne u,v$, then $|N[a]\cup N[b]|\le5+5-2$ and $|N[\lbrace v,u,a,b\rbrace]|\le2+8$. If not, then $|N[\lbrace v,u,a,b\rbrace]|\le3+5$ for every other vertex $b$.
+* $N(v)=\varnothing$. If $\deg(x)=4$ for some $x$, then by (a) and (6) the values $r_x$ are at least 2 with sum at most 9, so $r_x(y)+r_x(z)\le4$ for two neighbours $y,z$ of $x$, and $|N[\lbrace v,x,y,z\rbrace]|\le1+5+4$. If all degrees are at most 3 and some $x$ has two neighbours $y,z$, then $|N[\lbrace v,x,y,z\rbrace]|\le1+4+2+2$. If all degrees are at most 1, four vertices cover at most 8.
+
+As in Step 4(a) a vertex $w$ of degree 3 is in no triangle: if $wab$ is a triangle and $\deg(a)=4$, then $\deg(w)=2+r_a(w)\ge4$; if $\deg(a)=\deg(b)=3$, then $r_w(a)=r_w(b)=1$, and $1+1+3<7$ contradicts (7).
+
+(c) Let $\deg(v)=4$. Then $r_v(u)=2$ for all $u\in N(v)$, and $|F(v)|=1$. Suppose $r_v(u)=3$. By (a) and (6) the other neighbours $b,c,e$ have the value 2, and $F(v)$ is empty. Let $Y=R_b\cup R_c\cup R_e$. This set has 6 elements, and each of them has at most one neighbour in $R_u$. So there are at most 6 edges between $R_u$ and $Y$. Let $a\in R_u$. Since $|N[\lbrace v,c,e\rbrace]|=5+2+2=9$, (5) shows that $N[a]$ has at least two elements outside this set, one of them different from $a$. So $a$ has a neighbour in $R_u\cup R_b$, and in the same way one in $R_u\cup R_c$ and one in $R_u\cup R_e$. If $a$ has no neighbour in $R_u$, then it has three neighbours in $Y$. If $a$ has a neighbour in $R_u$, it has only one, $a$ is in a triangle with $u$, so $\deg(a)=4$, and the two neighbours of $a$ other than these two are in $Y$. The set $R_u$ has three elements, and its inner edges form a matching. So at least one $a\in R_u$ has no neighbour in $R_u$, and there are at least $3+2+2=7$ edges between $R_u$ and $Y$, a contradiction.
+
+(d) Let $\deg(v)=4$. Then every vertex at distance 2 from $v$ has degree 4. Let $w\in R_u$ with $u\in N(v)$, and suppose $N(w)=\lbrace u,y,y'\rbrace$. For every other neighbour $x$ of $v$ we have $|N[\lbrace v,u,x\rbrace]|=9$ by (c), so (5) shows that $N[w]$ has at least two elements outside $N[\lbrace v,u,x\rbrace]$. As $w$ and $u$ are inside, these are $y$ and $y'$. So $y$ and $y'$ are not in $N[v]$, not in $R_u$ and not in $R_x$ for any $x$. Hence $y,y'\in F(v)$, contrary to $|F(v)|=1$.
+
+(e) All degrees are 4. Suppose $\deg(w)=3$. By (d) every vertex at distance 2 from $w$ has degree 3. If all neighbours of $w$ had degree 3, the values $r_w$ would be at most 2, contrary to (7). So $w$ has a neighbour $b$ of degree 4. The other neighbours of $b$ are at distance 2 from $w$, since $w$ is in no triangle. So all neighbours $a$ of $b$ have degree 3, and as $a$ is in no triangle, the neighbours of $a$ other than $b$ are at distance 2 from $b$ and have degree 4 by (d). In particular all neighbours of $w$ have degree 4, so (6) gives $|F(w)|=13-3-9=1$. Let $a\ne w$ be a neighbour of $b$, and let $y$ be one of its two neighbours other than $b$. Then $\deg(y)=4$. So $y\ne w$ and $y$ is not at distance 2 from $w$, and $y$ is not adjacent to $w$, since otherwise $a$ and $w$ have two common neighbours. So $y\in F(w)$ for two vertices $y$, a contradiction.
+
+(f) By (c) and (e) every edge $vu$ has $\deg(u)=4=1+m+2$, so it is in a triangle, and in only one. So the 28 edges of $G$ can be split into triangles. But 28 is not divisible by 3. ∎
+
+## 7. $K_{m,n}$: proof of Theorem E
+
+Let $m\ge2$ and $n=q^2-(m-1)q+\binom{m-1}2+1$.
+
+**Lower bound** [HM96]. Let $q$ be a prime power. The vertices are the $q^2+q+1$ points of $PG(2,q)$, different orthogonal points are adjacent. There is no $C_4$. Any $m$ points are orthogonal to at least $m(q+1)-\binom m2$ points altogether, since two different points have only one common orthogonal point. So $m$ vertices have at most $q^2+q+1-m(q+1)+\binom m2=n-1$ common non-neighbours.
+
+**Upper bound.** Let $N=q^2+q+2$ and let $G$ be a graph on $N$ vertices without $C_4$. Two different vertices have at most one common neighbour, and the neighbours of a vertex induce a matching. $N[v]$ is the closed neighbourhood of $v$, and $N[T]$ is the union of the $N[t]$ with $t\in T$. Put
+
+$$g(k)=k(q+1)-\binom k2,\qquad g(k+1)-g(k)=q+1-k,\qquad g(k+2)-g(k)=2q+1-2k.$$
+
+A set $T$ of vertices is *good* if $|N[T]|\le g(|T|)$. Since $N-g(m)=n$, a good set with $m$ elements gives a $K_{m,n}$ in the complement. **Suppose that there is no good set with $m$ elements.** Put $e(v)=\deg(v)-q-1$.
+
+**Step 1: the sum of all $e(v)$ is at least $-\frac32m^2q$, and $e(v)\ge-m$ for all but at most $m-1$ vertices.** Let $T$ be a good set with the largest number $k$ of elements among the good sets with fewer than $m$ elements (the empty set is good). Let $U=N[T]$ and $s=g(k)-|U|\ge0$. If $x\notin T$, then $T\cup\lbrace x\rbrace$ is not good, so
+
+$$|N[x]\setminus U|\ge g(k+1)+1-|U|=q+2-k+s.\qquad(a)$$
+
+So $\deg(x)+1\ge q+2-k$ and $e(x)\ge-k$ for $x\notin T$. Count the pairs $(x,w)$ with $x\notin T$, $w\notin U$, $w\in N[x]$. If $w\notin U$, then $N[w]$ contains no element of $T$. So
+
+$$\sum_{w\notin U}(\deg(w)+1)=\sum_{x\notin T}|N[x]\setminus U|\ge(N-k)(q+2-k+s).$$
+
+Subtract $(q+2)(N-|U|)=(q+2)(N-g(k)+s)$. As $N-k\ge q+2$, the terms with $s$ have a sum $\ge0$, and
+
+$$\sum_{w\notin U}e(w)\ge(q+2)(g(k)-k)-k(N-k)=k(q-1)-q\binom k2.$$
+
+The set $U\setminus T$ has at most $g(k)-k\le kq$ elements, each with $e\ge-k$. The $k$ elements of $T$ have $e\ge-(q+1)$. Hence
+
+$$\sum_ve(v)\ge k(q-1)-q\tfrac{k(k-1)}2-k^2q-k(q+1)\ge-\tfrac32k^2q\ge-\tfrac32m^2q.$$
+
+**Step 2: pairs without a common neighbour.** Let $P$ be the number of pairs of different vertices without a common neighbour, and let $E=-\sum e(v)\le\frac32m^2q$. Every pair has at most one common neighbour, so $\sum_v\deg(v)(\deg(v)-1)=N(N-1)-2P$. Since $\deg(v)(\deg(v)-1)=q(q+1)+(2q+1)e(v)+e(v)^2$ and $N(N-1)-Nq(q+1)=N$,
+
+$$\sum_ve(v)^2+2P=N+(2q+1)E\le4m^2q^2.\qquad(b)$$
+
+In particular $\sum e(v)\le N/(2q+1)\le q$.
+
+**Step 3: all degrees are less than $2q$.** Every vertex $w\ne v$ is adjacent to at most one neighbour of $v$. So $\sum_{u\in N(v)}(\deg(u)-1)\le N-1$. By Step 1 all but at most $m$ terms are at least $q-m$. So $(\deg(v)-m)(q-m)\le q^2+q+1$. If $\deg(v)\ge2q$, the left side is at least $2q^2-3mq+m^2$, which is larger.
+
+**Step 4: usable edges.** Let $Z$ be the set of the vertices $t$ such that at least $q$ vertices $x\ne t$ have no common neighbour with $t$. Then $q|Z|\le2P$ and $|Z|\le4m^2q$. Call an edge $xy$ *usable* if it is in a triangle, $x,y\notin Z$ and $e(x)+e(y)\le0$. We show that there are at least $q^3/(10m)$ usable edges.
+
+Let $\mathcal E$ be the set of edges. By Step 1 $2|\mathcal E|=N(q+1)-E\ge q^3$. By (b)
+
+$$\sum_{xy\in\mathcal E}(e(x)+e(y))=\sum_v\deg(v)\cdot e(v)=(q+1)\sum_ve(v)+\sum_ve(v)^2\le-(q+1)E+N+(2q+1)E=N+qE\le2m^2q^2.$$
+
+At most $2mq$ edges have an end in $T$, and for them $e(x)+e(y)\ge-2(q+1)$. For the other edges $e(x)+e(y)\ge-2m$. Let $h$ be the number of edges with $e(x)+e(y)\ge1$ and $\ell$ the number of edges with $e(x)+e(y)\le0$ and without an end in $T$. Then $h+\ell+2mq\ge q^3/2$ and $h-2m\ell-2(q+1)2mq\le2m^2q^2$. So
+
+$$(2m+1)\ell\ge\tfrac12q^3-2m^2q^2-4mq(q+1)-2mq\ge\tfrac12q^3-5m^2q^2\ge\tfrac{39}{80}q^3,$$
+
+and $\ell\ge q^3/(6m)$. The ends of an edge in no triangle have no common neighbour, so there are at most $P\le2m^2q^2$ such edges. At most $2q|Z|\le8m^2q^2$ edges have an end in $Z$. So at least $q^3/(6m)-10m^2q^2\ge q^3/(6m)-q^3/(20m)\ge q^3/(10m)$ edges are usable.
+
+**Step 5: extension.** Let $S$ be a good set with $\kappa\le m-2$ elements and $S\cap Z=\varnothing$. Then there is a usable edge $xy$ such that $S\cup\lbrace x,y\rbrace$ is a good set with $\kappa+2$ elements. (It does not meet $Z$ either.)
+
+Let $W=N[S]$, so $|W|\le g(\kappa)\le m(q+1)$. A usable edge $xy$ in the triangle $xyz$ is *blocked* if
+
+* $x\in W$ or $y\in W$: at most $2q\cdot m(q+1)$ edges;
+* $z\in W$: at most $q\cdot m(q+1)$ edges, since $N(z)$ induces a matching with fewer than $q$ edges;
+* $x$ or $y$ has no common neighbour with some $t\in S$: at most $2q\cdot mq$ edges, since $t\notin Z$;
+* $x$ or $y$ is adjacent to a common neighbour of two elements of $S$: at most $2q\cdot2q\binom m2$ edges.
+
+These are at most $3mq(q+1)+2mq^2+2m(m-1)q^2\le4m^2q^2$ edges, fewer than $q^3/(10m)$. So there is a usable edge $xy$ that is not blocked. The vertex $x\notin W$ has a common neighbour with every $t\in S$. These are $\kappa$ different vertices, because $x$ is not adjacent to a common neighbour of two elements of $S$ (the last kind of blocked edges), and they are in $W\cap N[x]$. The same holds for $y$. A vertex in both lists is a common neighbour of $x$ and $y$, so it is $z$, but $z\notin W$. So $|W\cap(N[x]\cup N[y])|\ge2\kappa$. Since $N[x]\cap N[y]=\lbrace x,y,z\rbrace$, we have $|N[x]\cup N[y]|=2(q+2)+e(x)+e(y)-3\le2q+1$. Hence $|N[S\cup\lbrace x,y\rbrace]|\le g(\kappa)+2q+1-2\kappa=g(\kappa+2)$.
+
+**Step 6: the end.** If $m$ is even, start with $S=\varnothing$ and apply Step 5 $m/2$ times. This gives a good set with $m$ elements, a contradiction.
+
+Let $m\ge3$ be odd. It is enough to find a good set with one or three elements that does not meet $Z$; then Step 5 leads to $m$ elements. If there is a vertex $v\notin Z$ with $e(v)\le-1$, then $\lbrace v\rbrace$ is good. Suppose that $e(v)\ge0$ for all $v\notin Z$. Let $H=\lbrace v:e(v)\ge1\rbrace$. By Steps 1 and 2
+
+$$|H|\le\sum_{v\in H}e(v)=\sum_ve(v)-\sum_{e(v)<0}e(v)\le q+m|Z|+m(q+1)\le5m^3q.$$
+
+At most $2q(|H|+|Z|)$ edges have an end in $H\cup Z$. At most $q(|H|+|Z|)$ edges are in a triangle whose third vertex is in $H\cup Z$. At most $2m^2q^2$ edges are in no triangle. These are at most $3q(5m^3q+4m^2q)+2m^2q^2\le20m^3q^2\le q^3/10$ edges, fewer than $|\mathcal E|$. So there is a triangle $xyz$ without a vertex in $H\cup Z$. Its vertices have degree $q+1$, and $|N[\lbrace x,y,z\rbrace]|=3+3(q-1)=3q=g(3)$. So $\lbrace x,y,z\rbrace$ is good. ∎
+
+## 8. The formal proof
 
 All results above are proved in Lean 4.36.0 with Mathlib v4.36.0. The main statements are
 
@@ -305,14 +407,19 @@ theorem graphRamsey_C4_K3 (q : ℕ) (hq : IsPrimePow q) (hodd : Odd q) :
       = q ^ 2 + q - 1
 
 -- Theorem D
-theorem graphRamsey_C4_K4 (q : ℕ) (hq : IsPrimePow q) (h4 : 4 ≤ q) :
+theorem graphRamsey_C4_K4_all (q : ℕ) (hq : IsPrimePow q) (h3 : 3 ≤ q) :
     graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 4) (Fin (q ^ 2 - 3 * q + 4)))
       = q ^ 2 + q + 2
 
 -- Theorem D in the notation of [HM96], with p for their q
-theorem harborth_mengersen_equality (p : ℕ) (hp : 3 ≤ p) (hq : IsPrimePow (p + 1)) :
+theorem harborth_mengersen_equality_all (p : ℕ) (hp : 2 ≤ p) (hq : IsPrimePow (p + 1)) :
     graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 4) (Fin ((p - 1) ^ 2 + (p + 1))))
       = (p - 1) ^ 2 + (p + 1) + 4 * p + 2
+
+-- Theorem E
+theorem graphRamsey_C4_Kmn (m q n : ℕ) (hm : 2 ≤ m) (hpp : IsPrimePow q) (hq : 200 * m ^ 3 ≤ q)
+    (hn : n + (m - 1) * q = q ^ 2 + (m - 1).choose 2 + 1) :
+    graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin m) (Fin n)) = q ^ 2 + q + 2
 
 -- from Corollary 3
 theorem graphRamsey_C4_K3_3081 :
@@ -332,13 +439,14 @@ theorem graphRamsey_C4_K3_3081 :
 | Corollary 3, $p\notin\lbrace 6,56\rbrace$ | `graphRamsey_C4_K3_le_sq` |
 | Corollary 3, $p=6$ and $p=56$ | `graphRamsey_C4_K3_31`; `graphRamsey_C4_K3_3081`, and $\le3249$ if there is no Moore graph of degree 57: `ramsey_le_of_no_moore` for $q=56$ |
 | Corollary 4 | `graphRamsey_C4_K3_13`, `graphRamsey_C4_K3_24`, `graphRamsey_C4_K3_32` |
-| Theorem D | `graphRamsey_C4_K4`, in the notation of [HM96] `harborth_mengersen_equality`; the upper bound for every integer $q\ge4$ is `forces_C4_K4`, the lower bound, for all $K_{m,n}$, is `not_forces_C4_Kmn` |
+| Theorem D | `graphRamsey_C4_K4_all`, in the notation of [HM96] `harborth_mengersen_equality_all`; the upper bound for every integer $q\ge3$ is `forces_C4_K4_all`, the lower bound, for all $K_{m,n}$, is `not_forces_C4_Kmn`; the names without `_all` are the statements for $q\ge4$ |
+| Theorem E | `graphRamsey_C4_Kmn`, with $n$ written out `graphRamsey_C4_Kmn_explicit`; the upper bound for every integer $q\ge200m^3$ is `forces_C4_Kmn` |
 | Remark (i) | `ramsey_3`, `ramsey_9` |
 | Hoffman–Singleton theorem | `MooreExists.degree` |
 
 Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth5` and `MooreExists` is defined in Mathlib; `Forces H₁ H₂ N` is the condition in `graphRamsey`; `H ⊑ G` means that `G` contains a copy of `H`, not necessarily induced, and `MooreExists d` is `RegularGirth5 d (d ^ 2 + 1)`. The infimum of the empty set of natural numbers is 0 in Lean, but the right-hand sides are positive, so the sets are not empty. Some statements use `Arrows N n`, which spells out with quantifiers that every graph on $N$ vertices contains a $C_4$ or has a $K_{3,n}$ in its complement; `arrows_iff_simpleGraph` proves that this is the condition in `graphRamsey`. `arrows_iff_le` gives Corollary 2 without the infimum: `Arrows N ((q - 1) ^ 2)` holds exactly when $N\ge q^2+q-1$. The formal Theorem A and Corollary 1 hold for all $s\le2p-1$: for $s<p$ both sides of each equivalence are false.
 
-**Table 4.** The source files in `lean/`, about 6,000 lines. All names begin with `RamseyC4K3_`.
+**Table 4.** The source files in `lean/`, about 7,900 lines. All names begin with `RamseyC4K3_`.
 
 | Files | Content |
 |---|---|
@@ -346,14 +454,15 @@ Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth
 | `UpperRegular`, `UpperHarborthMengersen`, `Sharp` | Section 3: Theorem A, the second bound in (1), Corollary 1 |
 | `LowerField`, `LowerPlane`, `LowerCount`, `Main` | Section 4: Lemmas 3 and 4, Theorem B, Corollary 2 |
 | `Moore...` | Section 5: Theorem C, the Hoffman–Singleton theorem and graph, Corollary 3 |
-| `K4Base`, `K4Upper`, `K4Main` | Section 6: Steps 1 to 3, Steps 4 to 8, Theorem D |
+| `K4Base`, `K4Upper`, `K4Main`, `K4Three` | Section 6: Steps 1 to 3, Steps 4 to 8, Theorem D for $q\ge4$, the case $q=3$ |
+| `KmnBase`, `KmnUpper`, `KmnMain` | Section 7: Steps 1 to 4, Steps 5 and 6, Theorem E |
 | `Values`, `MooreValues`, `Graph` | Corollary 4; the statements for Mathlib's `SimpleGraph` |
 
 The field with $q$ elements is Mathlib's `GaloisField`, the plane is Mathlib's `ℙ K (Fin 3 → K)` with its instance of a projective plane, and the bound on common orthogonal points is Mathlib's `Configuration.ofField.eq_or_eq_of_orthogonal`. The Hoffman–Singleton theorem has been formalized before by others, for example in the TauCeti library. We include our own proof, by the trace of one idempotent matrix, only to make Corollary 3 unconditional.
 
-*Trust.* The sources contain no `sorry`, `admit`, `native_decide` or `axiom`. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem. Three kernels accept the proofs: the Lean kernel in a clean build; the Lean kernel again with `leanchecker --fresh`, which replays the whole import closure including Mathlib; and nanoda, an independent kernel written in Rust, on the exported proofs (more than 31,600 declarations). What a reader has to check is that the statements above say what they should.
+*Trust.* The sources contain no `sorry`, `admit`, `native_decide` or `axiom`. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem. Three kernels accept the proofs: the Lean kernel in a clean build; the Lean kernel again with `leanchecker --fresh`, which replays the whole import closure including Mathlib; and nanoda, an independent kernel written in Rust, on the exported proofs (more than 32,600 declarations). What a reader has to check is that the statements above say what they should.
 
-## 8. Small values found by computer
+## 9. Small values found by computer
 
 The values in Table 5 are not theorems of this paper and are not in Lean. The lower bounds are explicit graphs in `points/`, checked by brute force. "Two programs" means that two separately written programs exhausted all cases for the upper bound and that every unsatisfiable formula has a DRAT proof checked by `drat-trim`. **These programs and certificates are not part of this version. They will be released with a later one. Until then the upper bounds marked "two programs" are claims that a reader cannot check.**
 
@@ -374,7 +483,7 @@ The values in Table 5 are not theorems of this paper and are not in Lean. The lo
 
 *Method.* Let $v$ be a vertex of minimum degree in a good graph. By Lemma 1 its neighbourhood is described by its degree, the matching on $N(v)$ and the numbers $r_i$. The inequalities (2), written out for pairs or triples at $v$, leave a short list of possible neighbourhoods. Each one is a satisfiability problem for the remaining edges, solved by CaDiCaL [BFF24] with a DRAT proof [WHH14]. The second program uses other lemmas, encodings and symmetry breaking and, for $K_{3,n}$, partly generation of the graph outside $N(v)$ with nauty [MP14]. Both programs reproduce known values.
 
-## 9. How to check
+## 10. How to check
 
 ```
 python3 verify.py             witness graphs and polarity graphs, clean Lean build, statements, axioms
@@ -383,18 +492,18 @@ python3 verify.py kernels     the same, then nanoda and leanchecker --fresh (abo
 
 The script needs Python 3.8+ and [elan](https://github.com/leanprover/elan), Lean's version manager. The first run downloads Lean and the prebuilt Mathlib (about 8 GB on disk). It ends with `ALL CHECKS PASSED`. `python3 verify.py points` runs only the part without Lean, in a few seconds. It checks every graph in `points/` from the definition. It also rebuilds the graphs of Section 4 for $q=3,4,5,7,8,9,11$ and finds the largest number of common non-neighbours of three vertices by brute force; it equals $(q-1)^2-1$ each time. For $q\le8$ it does the same for four vertices of the full polarity graph (the lower bound in Theorem D); the number is $q^2-3q+3$.
 
-## 10. Use of AI
+## 11. Use of AI
 
-The mathematics, the programs, the Lean code and this text were produced on 22 and 23 December 2026 by AI agents built on Anthropic's Claude models. Models of two other families, DeepSeek V4.1 and gpt-oss-120b, read the proofs, the formal statements and this text as hostile referees; every objection was compared with the text or tested by computation. A human set the direction of the work. No human mathematician has refereed the paper. For the theorems and corollaries the reader does not have to trust any of this: the Lean proofs can be checked by machine, and only the statements in Section 7 need to be read.
+The mathematics, the programs, the Lean code and this text were produced on 22 and 23 December 2026 by AI agents built on Anthropic's Claude models. Models of two other families, DeepSeek V4.1 and gpt-oss-120b, read the proofs, the formal statements and this text as hostile referees; every objection was compared with the text or tested by computation. A human set the direction of the work. No human mathematician has refereed the paper. For the theorems and corollaries the reader does not have to trust any of this: the Lean proofs can be checked by machine, and only the statements in Section 8 need to be read.
 
-## 11. Limitations and open questions
+## 12. Limitations and open questions
 
 * The values in Table 5 are not in Lean. Four of the upper bounds rest on case lists derived by hand and by program.
 * The novelty statement is limited to the sources listed in Section 1. Results in this area now appear almost daily.
 * Even $q$. Is $R(C_4,K_{3,49})$ equal to 71 or to 72? By the remark after Theorem B it is 72 if there is an 8-regular graph of girth 5 on 71 vertices.
 * Odd $q$ that are not prime powers. Corollary 1 gives $R(C_4,K_{3,196})\le239$ for $q=15$. We know no matching lower bound.
 * *Between the two bounds.* Theorem C shows that for $s=p$ the value $n+3p+1$ does not occur. For which other $s$ is $R(C_4,K_{3,n})\le n+3p$?
-* $K_{m,n}$ with $m\ge5$. For a prime power $q$ and $n=q^2-(m-1)q+\binom{m-1}2+1$ with $n\ge m$, [HM96, Theorem 4] gives $R(C_4,K_{m,n})\ge q^2+q+2$. Equality holds for $m\le3$ by [HM96] and for $m=4$, $q\ge4$ by Theorem D. We have a proof of equality for every $m$ and all prime powers $q\ge200m^3$. It is being formalized and will be added in the next version. How small can $q$ be?
+* Small $q$ in Theorem E. For $m=4$ the condition $q\ge200m^3$ can be replaced by $q\ge3$ (Theorem D). For $m\ge5$ and $q<200m^3$ we do not know the value. How small can $q$ be?
 
 ## References
 
