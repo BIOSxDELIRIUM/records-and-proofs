@@ -23,13 +23,15 @@ jobs:
       - name: statements and axioms
         run: |
           lake env lean Axioms.lean | tee axioms.txt
-          test "$(grep -c 'depends on axioms' axioms.txt)" = 22
-          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]$' axioms.txt)" = 22
+          test "$(grep -c 'depends on axioms' axioms.txt)" = 28
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]$' axioms.txt)" = 28
       - name: second kernel, half-dimensional subspaces
         run: bash tools/nanoda.sh OrthoplexPackings.Half Orthoplex.packing_half Orthoplex.optimal_half Orthoplex.packing_half_even Orthoplex.packing_half_hadamard Orthoplex.packing_R6 Orthoplex.optimal_R6
       - name: second kernel, R^9
         run: bash tools/nanoda.sh OrthoplexPackings.R9 Orthoplex.packing_R9 Orthoplex.optimal_R9
       - name: second kernel, R^11
         run: bash tools/nanoda.sh OrthoplexPackings.R11 Orthoplex.packing_R11 Orthoplex.optimal_R11
+      - name: second kernel, exact packings
+        run: bash tools/nanoda.sh OrthoplexPackings.Exact Orthoplex.packing_5_2_17 Orthoplex.optimal_5_2 Orthoplex.packing_8_2_44 Orthoplex.optimal_8_2
       - name: second kernel, more packings
-        run: bash tools/nanoda.sh OrthoplexPackings.More Orthoplex.packing_7_2_29 Orthoplex.optimal_7_2 Orthoplex.packing_7_3_31 Orthoplex.optimal_7_3 Orthoplex.packing_8_3_39 Orthoplex.optimal_8_3 Orthoplex.packing_10_3_57 Orthoplex.optimal_10_3 Orthoplex.packing_10_4_59 Orthoplex.optimal_10_4 Orthoplex.packing_11_3_67 Orthoplex.optimal_11_3
+        run: bash tools/nanoda.sh OrthoplexPackings.More Orthoplex.packing_7_2_29 Orthoplex.optimal_7_2 Orthoplex.packing_7_3_31 Orthoplex.optimal_7_3 Orthoplex.packing_8_3_39 Orthoplex.optimal_8_3 Orthoplex.packing_10_3_57 Orthoplex.optimal_10_3 Orthoplex.packing_10_4_59 Orthoplex.optimal_10_4 Orthoplex.packing_11_3_67 Orthoplex.optimal_11_3 Orthoplex.packing_13_5_92 Orthoplex.optimal_13_5

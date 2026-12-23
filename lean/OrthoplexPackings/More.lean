@@ -4,13 +4,15 @@ import OrthoplexPackings.Cert8n3
 import OrthoplexPackings.Cert10n3
 import OrthoplexPackings.Cert10n4
 import OrthoplexPackings.Cert11n3
+import OrthoplexPackings.Cert13n5
 
 /-! # More packings on the orthoplex bound
 
 For each `(m, n, N)` below `packing_…` gives `N` subspaces of dimension `n` in `ℝ ^ m` with all squared chordal distances at
 least `n (m - n) / m`, and by `optimal_…` no `(m - 1) (m + 2) / 2 + 2` or more subspaces can do better. So the largest
 possible minimal squared distance is exactly this number for all sizes from there up to `N`. The approximate packings are
-from the collection of N. J. A. Sloane (1997), except the one in `ℝ ^ 10` with `n = 4`. -/
+from the collection of N. J. A. Sloane (1997), except the one in `ℝ ^ 10` with `n = 4`, which is ours, and the one in
+`ℝ ^ 13`, which is by B. Meadows (2026). All points were moved a little to gain a margin. -/
 
 namespace Orthoplex
 
@@ -122,6 +124,25 @@ theorem packing_11_3_67 : ∃ P : Fin 67 → Matrix (Fin 11) (Fin 11) ℝ, (∀ 
 /-- Among any 67 or more subspaces of dimension 3 in `ℝ ^ 11` two have squared chordal distance at most `24 / 11`. -/
 theorem optimal_11_3 {N : ℕ} (hN : 67 ≤ N) (P : Fin N → Matrix (Fin 11) (Fin 11) ℝ) (hP : ∀ i, IsProj 3 (P i)) :
     ∃ i j, i ≠ j ∧ chordalSq 3 (P i) (P j) ≤ 24 / 11 := by
+  obtain ⟨i, j, hij, h⟩ := upper_bound (by norm_num) P hP (by simp [dimS]; omega)
+  refine ⟨i, j, hij, ?_⟩
+  rw [chordalSq]
+  norm_num at h ⊢
+  linarith
+
+/-- There are 92 subspaces of dimension 5 in `ℝ ^ 13` with all squared chordal distances at least `40 / 13`. -/
+theorem packing_13_5_92 : ∃ P : Fin 92 → Matrix (Fin 13) (Fin 13) ℝ, (∀ i, IsProj 5 (P i)) ∧
+    ∀ i j, i ≠ j → 40 / 13 ≤ chordalSq 5 (P i) (P j) := by
+  obtain ⟨P, hP, h⟩ := Cert13n5.checks.packing Cert13n5.groups
+  refine ⟨P, hP, fun i j hij => ?_⟩
+  have := h i j hij
+  rw [chordalSq]
+  norm_num at this ⊢
+  linarith
+
+/-- Among any 92 or more subspaces of dimension 5 in `ℝ ^ 13` two have squared chordal distance at most `40 / 13`. -/
+theorem optimal_13_5 {N : ℕ} (hN : 92 ≤ N) (P : Fin N → Matrix (Fin 13) (Fin 13) ℝ) (hP : ∀ i, IsProj 5 (P i)) :
+    ∃ i j, i ≠ j ∧ chordalSq 5 (P i) (P j) ≤ 40 / 13 := by
   obtain ⟨i, j, hij, h⟩ := upper_bound (by norm_num) P hP (by simp [dimS]; omega)
   refine ⟨i, j, hij, ?_⟩
   rw [chordalSq]

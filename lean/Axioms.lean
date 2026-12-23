@@ -24,6 +24,12 @@ import OrthoplexPackings
 #check @Orthoplex.optimal_10_4
 #check @Orthoplex.packing_11_3_67
 #check @Orthoplex.optimal_11_3
+#check @Orthoplex.packing_13_5_92
+#check @Orthoplex.optimal_13_5
+#check @Orthoplex.packing_5_2_17
+#check @Orthoplex.optimal_5_2
+#check @Orthoplex.packing_8_2_44
+#check @Orthoplex.optimal_8_2
 #print axioms Orthoplex.packing_half
 #print axioms Orthoplex.optimal_half
 #print axioms Orthoplex.packing_half_even
@@ -46,3 +52,9 @@ import OrthoplexPackings
 #print axioms Orthoplex.optimal_10_4
 #print axioms Orthoplex.packing_11_3_67
 #print axioms Orthoplex.optimal_11_3
+#print axioms Orthoplex.packing_13_5_92
+#print axioms Orthoplex.optimal_13_5
+#print axioms Orthoplex.packing_5_2_17
+#print axioms Orthoplex.optimal_5_2
+#print axioms Orthoplex.packing_8_2_44
+#print axioms Orthoplex.optimal_8_2

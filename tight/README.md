@@ -27,7 +27,7 @@ For N > D + 1 the best conceivable smallest squared chordal distance is n(m-n)/m
     python3 tight/exact.py      the two exact packings, a second
     python3 tight/verify.py     the eleven certificates, a few minutes
 
-Standard library only. No decision uses floating point: `exact.py` computes with numbers a + b sqrt(3), `verify.py` with integers and fractions. What you have to trust is the argument on this page and in [orthoplex](../orthoplex), the two programs and the integer arithmetic of Python. These proofs are not in Lean, except for the two rows with the formula of [half](../half).
+Standard library only. No decision uses floating point: `exact.py` computes with numbers a + b sqrt(3), `verify.py` with integers and fractions. What you have to trust is the argument on this page and in [orthoplex](../orthoplex), the two programs and the integer arithmetic of Python. Most of them are proved in Lean 4 as well, see [lean](../lean): everything except the packings with frames, (m, n) = (6,2), (9,3), (12,3) and (12,4).
 
 ## 44 planes in R^8
 
@@ -66,11 +66,11 @@ The bound for the second derivatives stays valid. When Y_a and Y_b move by H_a a
 | 67 in R^11, n = 3 | 59, 8 | - | - | 471 |
 | 79 in R^12, n = 3 | 75 | 1 of 4 | 5 | 257 |
 | 88 in R^12, n = 4 | 58 | 10 of 3 | - | 1500 |
-| 92 in R^13, n = 5 | 87, 5 | - | 39 | 473 |
+| 92 in R^13, n = 5 | 87, 5 | - | - | 434 |
 
 ## Sources
 
-- The starting points for (m, n, N) = (5,2,17), (6,2,23), (7,2,29), (7,3,31), (8,2,44), (8,3,39), (9,3,51), (10,3,57), (11,3,67) and (12,4,88) are from the [collection of N. J. A. Sloane](https://neilsloane.com/grass/) (1997), with R. H. Hardin and others. Those for (12,3,79) and (13,5,92) are from [Benjamin Meadows](https://github.com/TheBenMeadows/packing-records) (November 2026). They found these packings; we prove that exact ones exist next to them.
+- The starting points for (m, n, N) = (5,2,17), (6,2,23), (7,2,29), (7,3,31), (8,2,44), (8,3,39), (9,3,51), (10,3,57), (11,3,67) and (12,4,88) are from the [collection of N. J. A. Sloane](https://neilsloane.com/grass/) (1997), with R. H. Hardin and others. Those for (12,3,79) and (13,5,92) are from [Benjamin Meadows](https://github.com/TheBenMeadows/packing-records) (November 2026). They found these packings; we prove that exact ones exist next to them. Six points were moved along the set of solutions to gain a margin for the inequalities.
 - For (10,4,59) the point of Sloane's collection has two groups of four with a hidden symmetry that makes the equations dependent. We moved two members and found another packing without such groups. The packing of 60 by Meadows has five such groups, and we did not find one without.
 - Proofs of this kind are not new, see the last section of [orthoplex](../orthoplex).
 - The proofs, programs and texts are by Claude Opus 5.6, an AI system run by the lab. No mathematician has refereed them.
