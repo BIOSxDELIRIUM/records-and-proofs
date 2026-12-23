@@ -73,7 +73,7 @@ $$\varepsilon_i+\varepsilon_j+\varepsilon_k\ge q+1-d(v).\qquad(\mathrm{F3})$$
 
 $$q+1-\sum\varepsilon_i=q-a+f(v)\ge3.\qquad(\mathrm{F4})$$
 
-**Step 4: there are no exceptional vertices.** Let $v$ be exceptional, $vu$ a very good edge, and let $b$ be the common neighbour of $v$ and $u$ if there is one. We have $a=q-3$ and $N=q^2+2q-1$. By Step 3 $r_v(u)\ge q-3$ (by (F3) $\varepsilon\ge-2$), so $q-2\le d(u)\le q$. By (F3) for $u$, $\sum r_u\ge\frac{d(u)}3(4q-2-d(u))$, and (F1) gives $f(u)\le3q$. Let $S=N[v]\cup N[u]\cup F(u)\cup N[b]$. Then $|S|\le2q+3q+q+2<N$. Let $x\notin S$. Since $F(v)=\varnothing$, $x$ has common neighbours $x_v$ with $v$ and $x_u$ with $u$, and $x_v\ne x_u$ since $x$ is not adjacent to $b$. So $N[\lbrace v,u\rbrace]$ and $N[x]$ have the two different elements $x_v,x_u$ in common.
+**Step 4: there are no exceptional vertices.** Let $v$ be exceptional, $vu$ a very good edge, and let $b$ be the common neighbour of $v$ and $u$ if there is one. We have $a=q-3$ and $N=q^2+2q-1$. By Step 3 $r_v(u)\ge q-3$ (by (F3) $\varepsilon\ge-2$), so $q-2\le d(u)\le q$. By (F3) for $u$, $\sum r_u\ge\frac{d(u)}3(4q-2-d(u))$, and (F1) gives $f(u)\le3q$. Let $S=N[v]\cup N[u]\cup F(u)\cup N[b]$. Then $|S|\le2q+3q+q+2\lt N$. Let $x\notin S$. Since $F(v)=\varnothing$, $x$ has common neighbours $x_v$ with $v$ and $x_u$ with $u$, and $x_v\ne x_u$ since $x$ is not adjacent to $b$. So $N[\lbrace v,u\rbrace]$ and $N[x]$ have the two different elements $x_v,x_u$ in common.
 
 * If $x$ is exceptional, let $xy$ be a very good edge. Then $\lbrace v,u,x,y\rbrace$ covers at most $2q+2q-2$ vertices, a contradiction.
 * If not, there are at least three usable edges at $x$ (by (F4), or since $d(x)\ge3$). So there is a usable edge $xy$ such that $y\ne x_v$ and $y$ is not adjacent to $x_v$. Then $y\notin N[v]$, and $y$ has a common neighbour $y_v$ with $v$. We have $y_v\ne x_v$. Also $y_v\ne x_u$, since otherwise $x_u$ is adjacent to $v$ and $u$, so $x_u=b$ and $x$ is adjacent to $b$. So $x_v,x_u,y_v$ are three different elements of $N[\lbrace v,u\rbrace]\cap N[\lbrace x,y\rbrace]$, and $\lbrace v,u,x,y\rbrace$ covers at most $2q+(2q+1)-3=4q-2$ vertices, a contradiction.
@@ -145,9 +145,9 @@ So it fails for $O(\sqrt N)$ vertices, $O(N)$ edges and $O(N)$ triangles.
 
 By (G2), if $X_1,\dots,X_r$ are chosen one after the other, each in general position to the union of the previous ones, then
 
-$$|N[X_1\cup\dots\cup X_r]|\le\sum_i|N[X_i]|-\sum_{i<j}|X_i||X_j|.\qquad(\mathrm{G3})$$
+$$|N[X_1\cup\dots\cup X_r]|\le\sum_i|N[X_i]|-\sum_{i\lt j}|X_i||X_j|.\qquad(\mathrm{G3})$$
 
-(The new set $N[X_i]$ meets the union of the previous sets $N[X_j]$ in at least $\sum_{j<i}|X_i||X_j|$ vertices.)
+(The new set $N[X_i]$ meets the union of the previous sets $N[X_j]$ in at least $\sum_{j\lt i}|X_i||X_j|$ vertices.)
 
 **Step 3: edges inside a set.** Let $L$ be a set of $\lambda N$ vertices. Then the number of edges inside $L$ is $e(L)=\frac12\lambda^2N^{3/2}+o(N^{3/2})$, uniformly in $L$. Indeed let $a(x)=|N(x)\cap L|$. Then $\sum_xa(x)=\sum_{y\in L}d(y)=\lambda N^{3/2}+O(N)$, and $\sum_xa(x)^2$ is the number of triples $(x,y,y')$ with $y,y'\in L\cap N(x)$, at most $|L|^2+\sum_{y\in L}d(y)=\lambda^2N^2+O(N^{3/2})$. So $\sum_x(a(x)-\lambda\sqrt N)^2=O(N^{3/2})$. By Cauchy's inequality $\sum_{x\in L}|a(x)-\lambda\sqrt N|=O(N^{5/4})$, and $2e(L)=\sum_{x\in L}a(x)=\lambda^2N^{3/2}+O(N^{5/4})$.
 
@@ -157,11 +157,11 @@ $$\bar d\le\sqrt N+\tfrac\theta2.\qquad(\mathrm{G4})$$
 
 **Step 5: light edges.** For an edge $xy$ let $w(xy)=|N[x]\cup N[y]|$. This is $d(x)+d(y)-\tau(xy)$, where $\tau(xy)=1$ if $xy$ is in a triangle and $\tau(xy)=0$ if not. Claim: for every $\eta>0$ there is $c>0$ such that for large $N$ at least $cN^{3/2}$ edges satisfy $w(xy)\le2\sqrt N+\eta$.
 
-Suppose that there are fewer than $cN^{3/2}$ such edges, and let $W$ be the smallest integer larger than $2\sqrt N+\eta$. In the following $\kappa_1,\kappa_2,\dots$ are positive numbers that tend to $0$ with $c$ (for fixed $m,\varepsilon,\eta$) as soon as $N$ is large enough for $c$. Let $L$ be the set of the vertices with $d(v)<W/2$. Every edge inside $L$ has $w<W$. So Step 3 gives $|L|\le\kappa_1N$. The other vertices have degree at least $D=\lceil W/2\rceil$. Let $\Phi$ be the set of the vertices of degree $D$, and let $\psi N$ be the number of vertices of degree at least $D+1$. By Step 1
+Suppose that there are fewer than $cN^{3/2}$ such edges, and let $W$ be the smallest integer larger than $2\sqrt N+\eta$. In the following $\kappa_1,\kappa_2,\dots$ are positive numbers that tend to $0$ with $c$ (for fixed $m,\varepsilon,\eta$) as soon as $N$ is large enough for $c$. Let $L$ be the set of the vertices with $d(v)\lt W/2$. Every edge inside $L$ has $w\lt W$. So Step 3 gives $|L|\le\kappa_1N$. The other vertices have degree at least $D=\lceil W/2\rceil$. Let $\Phi$ be the set of the vertices of degree $D$, and let $\psi N$ be the number of vertices of degree at least $D+1$. By Step 1
 
 $$\bar d\ge D+\psi-\kappa_2.$$
 
-If $W$ is odd, then $D=\frac{W+1}2>\sqrt N+\frac12+\frac\eta2$, and this contradicts (G1) if $c$ is small. Let $W$ be even. Then $D=\frac W2>\sqrt N+\frac\eta2$. An edge inside $\Phi$ that is in a triangle has $w=2D-1<W$. So there are fewer than $cN^{3/2}$ of them, and by Step 3
+If $W$ is odd, then $D=\frac{W+1}2>\sqrt N+\frac12+\frac\eta2$, and this contradicts (G1) if $c$ is small. Let $W$ be even. Then $D=\frac W2>\sqrt N+\frac\eta2$. An edge inside $\Phi$ that is in a triangle has $w=2D-1\lt W$. So there are fewer than $cN^{3/2}$ of them, and by Step 3
 
 $$\theta\le1-(1-\psi)^2+\kappa_3\le2\psi-\psi^2+\kappa_3.$$
 
