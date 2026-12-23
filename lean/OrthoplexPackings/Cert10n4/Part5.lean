@@ -1,0 +1,10 @@
+import OrthoplexPackings.Cert10n4.Data
+
+namespace Orthoplex.Cert10n4
+
+theorem equations10 : ∀ j < 55, 55 * 10 + j < 920 → data.Equation (55 * 10 + j) := by decide +kernel
+theorem rows10 : ∀ j < 55, 55 * 10 + j < 920 → data.row (55 * 10 + j) = true := by decide +kernel
+theorem equations11 : ∀ j < 55, 55 * 11 + j < 920 → data.Equation (55 * 11 + j) := by decide +kernel
+theorem rows11 : ∀ j < 55, 55 * 11 + j < 920 → data.row (55 * 11 + j) = true := by decide +kernel
+
+end Orthoplex.Cert10n4

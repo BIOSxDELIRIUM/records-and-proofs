@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turns a numerical packing into a certificate for Lean.
 
-    python3 tools/generate.py points/R9-n4-N50.json OrthoplexPackings/Cert9
+    python3 tools/generate.py ../orthoplex/points/R9-n4-N50.json OrthoplexPackings/Cert9
 
 The input is a packing with 50 decimals and its groups. It is refined by Newton steps and rounded to the denominator D,
 and all inequalities of `Cert.Valid` are checked in exact integer arithmetic. Then the program writes three tables
@@ -23,7 +23,7 @@ import numpy as np
 # The denominator of the centre. It is odd for a technical reason: Lean's kernel remembers numbers by their last 64
 # binary digits, and with the denominator 2^224 many intermediate results would agree there.
 D = 2**224 - 1
-B = 36                                      # the Jacobian is rounded to multiples of 2^-B
+B = 36                                      # the Jacobian is rounded to multiples of 2^-B; a third argument changes B
 P = 400                                     # working precision of the refinement, in bits
 
 
@@ -131,7 +131,9 @@ def need(name, left, right):
 
 
 def main():
-    source, target = sys.argv[1:]
+    global B
+    source, target = sys.argv[1:3]
+    B = int(sys.argv[3]) if len(sys.argv) > 3 else B
     Y, sizes = load(source)
     N, n, m = Y.shape
     group, E = pairs(sizes)
