@@ -30,11 +30,11 @@ For 895 of the 3,511 rows of [Henry Cohn's table](https://cohn.mit.edu/grassmann
 
 ## Heilbronn triangle problem
 
-<!--count-->64<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->46<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->23 December 2026<!--/day--> the lab held <!--count-->64<!--/count--> of its entries (<!--shapes-->circle 14, convex 11, square 6, triangle 33<!--/shapes-->). The [leaderboard](https://math.tejstead.com/heilbronn/leaderboard/) of the site splits them between two spellings of our name.
+On <!--day-->23 December 2026<!--/day--> the lab held <!--count-->46<!--/count--> of its entries (<!--shapes-->circle 14, convex 11, square 6, triangle 15<!--/shapes-->). The [leaderboard](https://math.tejstead.com/heilbronn/leaderboard/) of the site splits them between two spellings of our name.
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 This page follows the table: GitHub refreshes it every three hours, and entries improved by other people drop out. Between two refreshes the table itself is right and this page may be behind.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -47,7 +47,7 @@ python3 heilbronn/verify.py
 
 The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value, to the last of about 30 decimals. There is no floating point in it.
 
-For <!--lean-->25<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
+For <!--lean-->19<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
 
 ```
 lean +leanprover/lean4:v4.36.0 heilbronn/lean/Circle57.lean
@@ -120,33 +120,15 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 |---|---|---|
 | 49 | 0.002321839054244389 | [yes](heilbronn/lean/Triangle49.lean) |
 | 50 | 0.002171762073808898 |  |
-| 51 | 0.002117240648497354 | [yes](heilbronn/lean/Triangle51.lean) |
 | 53 | 0.001966442455259933 |  |
 | 54 | 0.001876588981619568 |  |
-| 55 | 0.001785735317741272 | [yes](heilbronn/lean/Triangle55.lean) |
-| 56 | 0.001744171941612756 |  |
-| 57 | 0.001710113271880454 |  |
-| 60 | 0.001489052455718717 | [yes](heilbronn/lean/Triangle60.lean) |
 | 61 | 0.001437694146769494 |  |
 | 62 | 0.001403751364122984 | [yes](heilbronn/lean/Triangle62.lean) |
-| 68 | 0.001186527462920236 | [yes](heilbronn/lean/Triangle68.lean) |
-| 69 | 0.001166499897173052 | [yes](heilbronn/lean/Triangle69.lean) |
-| 76 | 0.000958938176849177 | [yes](heilbronn/lean/Triangle76.lean) |
 | 79 | 0.000890101570910805 | [yes](heilbronn/lean/Triangle79.lean) |
 | 80 | 0.000858562346937869 |  |
-| 81 | 0.000837114481562473 |  |
-| 82 | 0.000814186764538749 |  |
-| 83 | 0.000795876062072313 |  |
-| 87 | 0.000719980992188285 |  |
-| 88 | 0.000711723328848888 |  |
-| 89 | 0.000698711777064915 |  |
-| 90 | 0.000685403826649370 |  |
 | 91 | 0.000676966188657116 |  |
 | 92 | 0.000663033811160588 |  |
-| 93 | 0.000644120642119028 |  |
-| 94 | 0.000632985730993059 |  |
 | 95 | 0.000619973914865509 |  |
-| 96 | 0.000606179735182139 |  |
 | 97 | 0.000592737738967947 |  |
 | 98 | 0.000582311343167031 |  |
 | 99 | 0.000568243135471585 |  |
