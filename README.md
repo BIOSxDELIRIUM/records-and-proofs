@@ -8,6 +8,7 @@ Found and verified by the lab with Claude Opus 5.6. Nothing here has been refere
 | result | how to check it | what you have to trust |
 |---|---|---|
 | [two solved packing problems](orthoplex) | `python3 orthoplex/verify.py` | the proof on that page, a program of about 320 lines, integer arithmetic of Python; no Lean |
+| [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
 
@@ -15,13 +16,17 @@ Found and verified by the lab with Claude Opus 5.6. Nothing here has been refere
 
 **Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. By the orthoplex bound of Conway, Hardin and Sloane (1996) no arrangement is better, so these cases are closed: unlike a record, the answer cannot be beaten.
 
-Before, packings that agree with the bound to ten decimals were listed only up to 49 subspaces (N. J. A. Sloane's collection, 1997) and 69 subspaces (B. Meadows, November 2026), see [Henry Cohn's table](https://cohn.mit.edu/grassmannian). We found no earlier packing of 50 or 70, but our literature search was short.
+Before, packings that agree with the bound to ten decimals were listed only up to 49 subspaces (N. J. A. Sloane's collection, 1997) and 69 subspaces (B. Meadows, November 2026), see [Henry Cohn's table](https://cohn.mit.edu/grassmannian). We found no earlier packing of 50 or 70, but our literature search was short. Since 23 December 2026 the table lists both rows as closed and cites this repository, also for the exactness of five neighbouring rows ([archived copy](https://web.archive.org/web/20261223002724/https://cohn.mit.edu/grassmannian/)).
 
 ```
 python3 orthoplex/verify.py
 ```
 
 prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). Statements, the full proof, sources and a limit for the number of subspaces in every dimension: [orthoplex](orthoplex).
+
+## 895 packings of subspaces
+
+For 895 of the 3,511 rows of [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian packings (as of 23 December 2026) we have a packing with a larger smallest distance; 190 of them gain more than 0.0001. Most searches started from the public configurations of Benjamin Meadows, a few from nondoli11. These are better values, not final ones: [grassmannian](grassmannian).
 
 ## Heilbronn triangle problem
 

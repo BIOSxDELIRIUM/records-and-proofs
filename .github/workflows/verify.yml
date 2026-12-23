@@ -14,6 +14,11 @@ jobs:
       - uses: actions/checkout@v5
       - run: python3 heilbronn/verify.py
       - run: python3 orthoplex/verify.py
+  grassmannian:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 grassmannian/verify.py
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 120
