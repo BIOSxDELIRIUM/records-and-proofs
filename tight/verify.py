@@ -208,7 +208,7 @@ class Double:
 
     def __init__(self, data, m, n, digits):
         need(type(data) is dict and set(data) == {'A', 'B', 'u', 'w'}, 'doubles: each needs exactly A, B, u, w')
-        need(m % 2 == 0 and n % 2 == 0, 'doubles: m and n must be even')
+        need(m % 2 == 0 and n % 2 == 0 and n <= 4, 'doubles: m must be even and n must be 2 or 4')        # the bounds 57 and 33 below need n <= 4
         self.h, self.e, self.m, self.one = m // 2, n // 2, m, 10**digits
         for name in 'AB':
             need(type(data[name]) is list and len(data[name]) == self.h, 'doubles: wrong number of rows')
