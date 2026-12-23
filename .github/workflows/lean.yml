@@ -1,0 +1,33 @@
+name: lean
+on:
+  push:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: lean
+        shell: bash                           # with pipefail: an error anywhere stops the job
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - run: lake exe cache get
+      - run: lake build
+      - name: statements and axioms
+        run: |
+          lake env lean Axioms.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms' axioms.txt)" = 10
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]$' axioms.txt)" = 10
+      - name: second kernel, half-dimensional subspaces
+        run: bash tools/nanoda.sh OrthoplexPackings.Half Orthoplex.packing_half Orthoplex.optimal_half Orthoplex.packing_half_even Orthoplex.packing_half_hadamard Orthoplex.packing_R6 Orthoplex.optimal_R6
+      - name: second kernel, R^9
+        run: bash tools/nanoda.sh OrthoplexPackings.R9 Orthoplex.packing_R9 Orthoplex.optimal_R9
+      - name: second kernel, R^11
+        run: bash tools/nanoda.sh OrthoplexPackings.R11 Orthoplex.packing_R11 Orthoplex.optimal_R11

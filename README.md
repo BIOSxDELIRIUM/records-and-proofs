@@ -7,12 +7,21 @@ Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. 
 
 | result | how to check it | what you have to trust |
 |---|---|---|
-| [two packings that meet the orthoplex bound](orthoplex) | `python3 orthoplex/verify.py` | the proof on that page, a program of about 320 lines, integer arithmetic of Python; no Lean |
+| [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
+| [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
 
-## Two packings that meet the orthoplex bound
+## Half-dimensional subspaces in every even dimension
+
+**Theorem.** For every even m there are m^2 subspaces of dimension m/2 in R^m whose pairwise squared chordal distances are all at least m/4. By the orthoplex bound no arrangement of more than m(m+1)/2 such subspaces can do better.
+
+The first new case is 36 three-dimensional subspaces of R^6. J. H. Conway, R. H. Hardin and N. J. A. Sloane reached the bound there with 34 in 1996. The formula is explicit, and the proof takes half a page: [half](half). When m is a power of 2 (Shor and Sloane, 1998) or m = 8l with a Hadamard matrix of order 4l (Kocák and Niepel, 2017), the same formula gives the largest possible number, m^2 + m - 2.
+
+The theorem is proved in Lean 4 for all m at once: [lean](lean).
+
+## 50 subspaces of dimension 4 in R^9 and 70 in R^11
 
 **Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. By the orthoplex bound of Conway, Hardin and Sloane (1996) no arrangement of these sizes can do better.
 
@@ -22,7 +31,7 @@ Before, packings that agree with the bound to ten decimals were listed only up t
 python3 orthoplex/verify.py
 ```
 
-prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). Statements, the full proof, sources and a limit for the number of subspaces in every dimension: [orthoplex](orthoplex).
+prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). The same theorem is proved in Lean 4: [lean](lean). Statements, the full proof, sources and a limit for the number of subspaces in every dimension: [orthoplex](orthoplex).
 
 ## 895 packings of subspaces
 
