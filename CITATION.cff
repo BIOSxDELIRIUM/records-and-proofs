@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these results, configurations or certificates, please cite this repository."
-title: "Records and proofs: Ramsey numbers R(C4, K_{3,n}), Grassmannian packings and Heilbronn configurations with checks"
-abstract: "A Lean proof that R(C4, K_{3,(q-1)^2}) = q^2+q-1 for every odd prime power q, with a characterization of the cases in which the bound of Harborth and Mengersen is attained; computer-assisted proofs that 50 four-dimensional subspaces of R^9 and 70 of R^11 meet the orthoplex bound, checked in integer arithmetic; 895 packings that beat values in the table of Grassmannian packings of 23 December 2026; and best known configurations for the Heilbronn triangle problem with exact checks, some with Lean certificates."
+title: "Records and proofs: Ramsey numbers R(C4, K_{3,n}) and R(C4, K_{4,n}), Grassmannian packings and Heilbronn configurations with checks"
+abstract: "Lean proofs that R(C4, K_{4,q^2-3q+4}) = q^2+q+2 for every prime power q >= 4, which answers a question of Harborth and Mengersen (1996), and that R(C4, K_{3,(q-1)^2}) = q^2+q-1 for every odd prime power q; for every even m, an explicit set of m^2 subspaces of dimension m/2 in R^m that meets the orthoplex bound, proved in Lean; computer-assisted proofs, also in Lean, that 50 four-dimensional subspaces of R^9 and 70 of R^11 meet it as well; proofs that 55 starred rows of the table of Grassmannian packings meet it; 895 packings that beat values in the table of Grassmannian packings of 23 December 2026; and best known configurations for the Heilbronn triangle problem with exact checks, some with Lean certificates."
 type: dataset
 authors:
   - name: "BIOS × Delirium Research Lab"

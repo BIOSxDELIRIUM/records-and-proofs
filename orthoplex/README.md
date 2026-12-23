@@ -24,7 +24,7 @@ python3 orthoplex/verify.py
 
 Standard library only. Every decision is made on integers and fractions; there is no floating point in the argument. The files in [points](points) hold the three certificates: a centre with 50 decimals, the groups described below, a matrix S (an approximate inverse, see the last part of the proof) and a radius.
 
-What you have to trust: the argument on this page, the program (about 320 lines) and the integer arithmetic of Python. **Theorems 1, 2 and 3 are not formalised in Lean**; the Lean files of this repository are about the Heilbronn problem only.
+What you have to trust: the argument on this page, the program (about 320 lines) and the integer arithmetic of Python. Theorems 1 and 2 are also proved in Lean 4 with Mathlib, starting from the same points: [lean](../lean). There you have to trust only the kernel of Lean and the statements. Theorem 3 is not in Lean.
 
 ## Why it is true
 

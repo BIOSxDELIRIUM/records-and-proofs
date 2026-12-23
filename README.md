@@ -7,17 +7,25 @@ Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. 
 
 | result | how to check it | what you have to trust |
 |---|---|---|
-| [Ramsey numbers of the 4-cycle versus K_{3,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 6 of that page |
-| [two packings that meet the orthoplex bound](orthoplex) | `python3 orthoplex/verify.py` | the proof on that page, a program of about 320 lines, integer arithmetic of Python; no Lean |
+| [Ramsey numbers of the 4-cycle versus K_{3,n} and K_{4,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 7 of that page |
+| [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
+| [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
+| [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
 
-## Ramsey numbers of the 4-cycle versus K_{3,n}
+## Ramsey numbers of the 4-cycle versus K_{3,n} and K_{4,n}
 
-**Theorem.** R(C4, K_{3,(q-1)^2}) = q^2 + q - 1 for every odd prime power q. Here R(C4, K_{3,n}) is the least N such that every graph on N vertices contains a 4-cycle or has a K_{3,n} in its complement.
+R(C4, K_{m,n}) is the least N such that every graph on N vertices contains a 4-cycle or has a K_{m,n} in its complement.
 
-The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound known since 1996 is q^2 + q. The upper bound is a case of a general theorem: for n = (p-1)^2 + s with p ≤ s ≤ 2p-1 the bound of Harborth and Mengersen, n + 3p + 2, is attained if and only if there is a (p+1)-regular graph of girth at least 5 on n + 3p + 1 vertices (for s = 2p-1 this needs p even). A third theorem ties the case s = p to Moore graphs: R(C4, K_{3,3081}) = 3251 if and only if the missing Moore graph of degree 57 exists.
+**Theorem.** R(C4, K_{4,n}) = q^2 + q + 2 for n = q^2 - 3q + 4 and every prime power q ≥ 4.
+
+This answers a question of M. Harborth and I. Mengersen. They proved the lower bound in 1996 and wrote that it "seems to be difficult to decide" whether equality always holds. It does. The first new values are 22, 32, 58, 74, 92 for n = 8, 14, 32, 44, 58.
+
+**Theorem.** R(C4, K_{3,n}) = q^2 + q - 1 for n = (q-1)^2 and every odd prime power q.
+
+The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound known since 1996 is q^2 + q. The upper bound is a case of a general theorem: for n = (p-1)^2 + s with p ≤ s ≤ 2p-1 the bound of Harborth and Mengersen, n + 3p + 2, is attained if and only if there is a (p+1)-regular graph of girth at least 5 on n + 3p + 1 vertices (for s = 2p-1 this needs p even). A further theorem ties the case s = p to Moore graphs: R(C4, K_{3,3081}) = 3251 if and only if the missing Moore graph of degree 57 exists.
 
 ```
 python3 ramsey-c4-k3n/verify.py
@@ -25,7 +33,15 @@ python3 ramsey-c4-k3n/verify.py
 
 builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on disk after the first run) and prints the statements with their axioms. `python3 ramsey-c4-k3n/verify.py points` checks only the graphs, in a few seconds. Paper with all proofs: [ramsey-c4-k3n](ramsey-c4-k3n).
 
-## Two packings that meet the orthoplex bound
+## Half-dimensional subspaces in every even dimension
+
+**Theorem.** For every even m there are m^2 subspaces of dimension m/2 in R^m whose pairwise squared chordal distances are all at least m/4. By the orthoplex bound no arrangement of more than m(m+1)/2 such subspaces can do better.
+
+The first new case is 36 three-dimensional subspaces of R^6. J. H. Conway, R. H. Hardin and N. J. A. Sloane reached the bound there with 34 in 1996. The formula is explicit, and the proof takes half a page: [half](half). When m is a power of 2 (Shor and Sloane, 1998) or m = 8l with a Hadamard matrix of order 4l (Kocák and Niepel, 2017), the same formula gives the largest possible number, m^2 + m - 2.
+
+The theorem is proved in Lean 4 for all m at once: [lean](lean).
+
+## 50 subspaces of dimension 4 in R^9 and 70 in R^11
 
 **Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. By the orthoplex bound of Conway, Hardin and Sloane (1996) no arrangement of these sizes can do better.
 
@@ -35,7 +51,11 @@ Before, packings that agree with the bound to ten decimals were listed only up t
 python3 orthoplex/verify.py
 ```
 
-prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). Statements, the full proof, sources and a limit for the number of subspaces in every dimension: [orthoplex](orthoplex).
+prints THEOREM VERIFIED after an exact check in integer arithmetic (about a minute). The same theorem is proved in Lean 4: [lean](lean). Statements, the full proof, sources and a limit for the number of subspaces in every dimension: [orthoplex](orthoplex).
+
+## Proofs for the starred rows
+
+In [Henry Cohn's table](https://cohn.mit.edu/grassmannian) a star says that a value agrees with a bound to ten decimals. For 56 starred rows with more than (m-1)(m+2)/2 + 1 subspaces no proof was named that the bound is met exactly. Now there are proofs for 55 of them: [tight](tight). Most of these packings were found by N. J. A. Sloane, R. H. Hardin and J. H. Conway in the 1990s.
 
 ## 895 packings of subspaces
 

@@ -1,0 +1,44 @@
+# Lean proofs
+
+Lean 4.36.0 with Mathlib v4.36.0, the versions of Henry Cohn's [line-packings](https://github.com/henrycohn/line-packings).
+
+| theorem | what it says |
+|---|---|
+| `packing_half` | for every v >= 1 there are (2v)^2 subspaces of dimension v in R^(2v) with all squared chordal distances at least v/2 |
+| `optimal_half` | among 2v^2 + v + 1 or more of them two have squared distance at most v/2 |
+| `packing_half_even` | in dimension 4u there are two more, (4u)^2 + 2 |
+| `packing_half_hadamard` | a Hadamard matrix of order v gives m^2 + m - 2 subspaces, m = 2v |
+| `packing_R6`, `optimal_R6` | 36 subspaces of dimension 3 in R^6 with 3/2; no 22 can do better |
+| `packing_R9`, `optimal_R9` | 50 subspaces of dimension 4 in R^9 with 20/9; no 46 can do better |
+| `packing_R11`, `optimal_R11` | 70 subspaces of dimension 4 in R^11 with 28/11; no 67 can do better |
+
+A subspace is given by its orthogonal projection: `IsProj n P` says that the real matrix P is symmetric, P^2 = P and tr P = n. The squared chordal distance is `chordalSq n P Q` = n - tr(PQ).
+
+## Check them
+
+    cd lean
+    lake exe cache get
+    lake build
+    lake env lean Axioms.lean
+
+The last command prints the statements and the axioms. They must be `propext`, `Classical.choice` and `Quot.sound`, the three axioms of ordinary mathematics in Lean. There is no `sorry` and no `native_decide`: the kernel itself does all computations.
+
+The half-dimensional theorems take a few seconds, R^9 about two minutes and R^11 about eight minutes on four threads. One process needs up to 3.5 GB of memory; with 8 GB set `LEAN_NUM_THREADS=2`.
+
+The workflow [lean](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/lean.yml) does the same on a clean machine of GitHub. Then it checks the theorems a second time with [nanoda](https://github.com/ammkrn/nanoda_lib), a kernel written independently in Rust (`tools/nanoda.sh`).
+
+## What to read
+
+To know what is proved, read `Defs.lean` up to `dimS` and the last page of `Half.lean`, `R9.lean` and `R11.lean`. Nothing else needs to be believed.
+
+- `Half.lean`: the explicit construction of [half](../half), from the definitions to the theorems.
+- `Bound.lean`: the orthoplex bound, and the equations between the extra members of the groups that follow from the others.
+- `Newton.lean`, `Linearize.lean`, `System.lean`, `Assemble.lean`: an approximate solution with an approximate inverse of the Jacobian has an exact solution next to it. This is the argument of [orthoplex](../orthoplex) for R^9 and R^11, with constants chosen for Lean.
+- `Table.lean`, `Packed.lean`, `Check.lean`, `Soundness.lean`: the arithmetic. A row of a matrix is stored as one long integer, so that the kernel multiplies rows with a few operations on large numbers.
+- `Cert9`, `Cert11a`, `Cert11b`: the certificates, written by `tools/generate.py` from the points in [orthoplex/points](../orthoplex/points). R^11 has two packings with different structures; both are checked.
+
+## What is not in Lean
+
+- That the symmetric idempotent matrices of trace n are exactly the orthogonal projections onto n-dimensional subspaces. This is standard.
+- Theorem 3 of [orthoplex](../orthoplex), the limit for the number of subspaces.
+- The history: who knew what before.
