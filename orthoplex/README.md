@@ -1,4 +1,4 @@
-# Two solved packing problems
+# Two packings that meet the orthoplex bound
 
 **How should 50 four-dimensional subspaces of R^9 be placed so that the two closest ones are as far apart as possible? And 70 four-dimensional subspaces of R^11?** Both questions now have an exact answer. The proof is on this page; its numerical part is a certificate that a program checks in about a minute.
 
@@ -83,10 +83,10 @@ The program checks q < 1 and eta + q rho <= rho. So Phi maps the ball into itsel
 
 ## What was known, and what we do not claim
 
-- Henry Cohn's [table](https://cohn.mit.edu/grassmannian) of best known packings stars the rows whose value agrees with the bound to ten decimals. For four-dimensional subspaces of R^9 the last starred row was N = 49 (from the [collection of N. J. A. Sloane](https://neilsloane.com/grass/), 1997), in R^11 it was N = 69 ([Benjamin Meadows](https://github.com/TheBenMeadows/packing-records), November 2026). For the starred rows, N = 46 and 49 in R^9 (47 and 48 are not listed) and N = 67, 68, 69 in R^11, the table names no proof that the bound is met exactly; Theorems 1 and 2 cover these N as well.
+- Henry Cohn's [table](https://cohn.mit.edu/grassmannian) of best known packings stars the rows whose value agrees with the bound to ten decimals. For four-dimensional subspaces of R^9 the last starred row was N = 49 (from the [collection of N. J. A. Sloane](https://neilsloane.com/grass/), 1997), in R^11 it was N = 69 ([Benjamin Meadows](https://github.com/TheBenMeadows/packing-records), November 2026). Until 23 December 2026 the table named no proof that the bound is met exactly for the starred rows N = 46 and 49 in R^9 (47 and 48 are not listed) and N = 67, 68, 69 in R^11. Theorems 1 and 2 cover these N as well, and the table now cites this repository for them.
 - On 21 December 2026 the best values for our two cases were 2.2219023121 for N = 50 ([nondoli11](https://github.com/nondoli11/grassmannian-records)) and 2.5451726522 for N = 70 ([C. Kremer](https://github.com/calistra-labs/calistra-math-proofs)); on 22 December the table showed 2.2219023446 (VerifyHash) and 2.5453007238 (Meadows). All are below the bounds 2.2222222222... and 2.5454545454...
 - Our searches started from public configurations: nondoli11 for R^9 and Meadows for R^11.
 - The method is not new. Newton-Kantorovich proofs that a numerically known packing exists were given by H. Cohn, A. Kumar and G. Minton, *Optimal simplices and codes in projective spaces*, Geom. Topol. 20 (2016), and by S. R. Davis in a [thesis](https://scholar.afit.edu/etd/7791/) on equichordal fusion frames (2024).
-- Theorem 3 is elementary and may be known. At most 2D nonzero vectors of R^D can have pairwise inner products <= 0; that this number is possible only for m = 2n is Corollary 2.7 of B. G. Bodmann and J. I. Haas, [Maximal orthoplectic fusion frames](https://arxiv.org/abs/1607.04546).
+- Theorem 3 is elementary and may be known. That at most 2D nonzero vectors of R^D can have pairwise inner products <= 0 is classical (R. A. Rankin, 1955); that 2D subspaces can meet the bound only for m = 2n is Corollary 2.7 of B. G. Bodmann and J. I. Haas, [Maximal orthoplectic fusion frames](https://arxiv.org/abs/1607.04546).
 - Priority was compared with the table and a few literature searches only. If you know an earlier source, please open an issue.
 - The packings were found, the proofs devised and the texts written by an AI system, Claude Opus 5.6, run by the lab. Nothing here has been refereed: rely on the certificate, not on us.

@@ -1,4 +1,4 @@
-# 895 improved rows for the table of Grassmannian packings
+# 895 packings that beat values in the table of Grassmannian packings
 
 **How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On 23 December 2026 it had 3,511 rows. 1,179 of them are marked as meeting an upper bound, so nobody can improve them; some others are proved optimal in other ways. For 895 of the 2,332 rows without that mark, the packing in this folder has a larger smallest distance.
 
@@ -22,8 +22,8 @@ The largest gains:
 
 ## What this is and what it is not
 
-- These are better packings, not the best possible ones. For none of the 895 rows do we claim that it cannot be improved. (Two more rows, 50 four-dimensional subspaces of R^9 and 70 of R^11, are closed for good. The proof is on [another page](../orthoplex).)
-- Most of the gains are small. We left out 162 rows with a gain below 0.000001: at that scale you only polish the digits of somebody else's packing.
+- These are better packings, not the best possible ones. For none of the 895 rows do we claim that it cannot be improved. (Two more rows, 50 four-dimensional subspaces of R^9 and 70 of R^11, meet the upper bound. The proof is on [another page](../orthoplex).)
+- Most of the gains are small. We left out 162 rows with a gain below 0.000001.
 - Most searches started from the public configurations of Benjamin Meadows ([packing-records](https://github.com/TheBenMeadows/packing-records), CC0), a few from [nondoli11](https://github.com/nondoli11/grassmannian-records). Much of the credit is theirs. From there we ran a primal-dual interior-point solver with basin hopping.
 - The table moves fast. While these files sat on our disk for a day, other people overtook 128 more of our rows. Those are not listed here.
 

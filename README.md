@@ -3,18 +3,18 @@
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
 Results of the BIOS × Delirium Research Lab in discrete geometry, each with a check that anyone can run.
-Found and verified by the lab with Claude Opus 5.6. Nothing here has been refereed yet.
+Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. Programs check them; no mathematician has refereed them yet.
 
 | result | how to check it | what you have to trust |
 |---|---|---|
-| [two solved packing problems](orthoplex) | `python3 orthoplex/verify.py` | the proof on that page, a program of about 320 lines, integer arithmetic of Python; no Lean |
+| [two packings that meet the orthoplex bound](orthoplex) | `python3 orthoplex/verify.py` | the proof on that page, a program of about 320 lines, integer arithmetic of Python; no Lean |
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
 
-## Two solved packing problems
+## Two packings that meet the orthoplex bound
 
-**Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. By the orthoplex bound of Conway, Hardin and Sloane (1996) no arrangement is better, so these cases are closed: unlike a record, the answer cannot be beaten.
+**Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. By the orthoplex bound of Conway, Hardin and Sloane (1996) no arrangement of these sizes can do better.
 
 Before, packings that agree with the bound to ten decimals were listed only up to 49 subspaces (N. J. A. Sloane's collection, 1997) and 69 subspaces (B. Meadows, November 2026), see [Henry Cohn's table](https://cohn.mit.edu/grassmannian). We found no earlier packing of 50 or 70, but our literature search was short. Since 23 December 2026 the table lists both rows as closed and cites this repository, also for the exactness of five neighbouring rows ([archived copy](https://web.archive.org/web/20261223002724/https://cohn.mit.edu/grassmannian/)).
 
@@ -34,9 +34,9 @@ For 895 of the 3,511 rows of [Henry Cohn's table](https://cohn.mit.edu/grassmann
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->23 December 2026<!--/day--> the lab held <!--count-->46<!--/count--> of its entries (<!--shapes-->circle 14, convex 11, square 6, triangle 15<!--/shapes-->). The [leaderboard](https://math.tejstead.com/heilbronn/leaderboard/) of the site splits them between two spellings of our name.
+On <!--day-->23 December 2026<!--/day--> the lab held <!--count-->46<!--/count--> of its entries (<!--shapes-->circle 14, convex 11, square 6, triangle 15<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
-This page follows the table: GitHub refreshes it every three hours, and entries improved by other people drop out. Between two refreshes the table itself is right and this page may be behind.
+A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
 
 ### Check it yourself
@@ -61,7 +61,7 @@ Three things are outside Lean. The points in the Lean files are rounded to 17 de
 
 - Each value in the table below is a proven lower bound (the exact value, cut off after 18 decimals): a configuration with this smallest triangle exists, and here it is.
 - None of these entries is claimed to be optimal. Better configurations probably exist for many of them.
-- The search started from the public coordinates of neighbouring n and of the entry that stood at the time. The later versions of the search program were written by an automated evolution loop.
+- The search started from the public coordinates of neighbouring n and of the entry that stood at the time. Later versions of the search program were generated and selected automatically.
 
 ## Table
 

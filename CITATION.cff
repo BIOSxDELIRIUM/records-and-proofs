@@ -1,10 +1,10 @@
 cff-version: 1.2.0
 message: "If you use these results, configurations or certificates, please cite this repository."
-title: "Records and proofs: two optimal Grassmannian packings and Heilbronn configurations with exact checks"
-abstract: "Computer-assisted proofs that 50 four-dimensional subspaces of R^9 and 70 of R^11 meet the orthoplex bound, checked in integer arithmetic, and best known configurations for the Heilbronn triangle problem with exact checks, some with Lean certificates."
+title: "Records and proofs: Grassmannian packings and Heilbronn configurations with checks"
+abstract: "Computer-assisted proofs that 50 four-dimensional subspaces of R^9 and 70 of R^11 meet the orthoplex bound, checked in integer arithmetic; 895 packings that beat values in the table of Grassmannian packings of 23 December 2026; and best known configurations for the Heilbronn triangle problem with exact checks, some with Lean certificates."
 type: dataset
 authors:
   - name: "BIOS × Delirium Research Lab"
 url: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
 license: MIT
-date-released: "2026-12-22"
+date-released: "2026-12-23"
