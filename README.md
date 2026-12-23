@@ -64,10 +64,10 @@ The script needs nothing but Python. It reads the coordinates as exact fractions
 For <!--lean-->4<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
 
 ```
-lean +leanprover/lean4:v4.36.0 heilbronn/lean/Circle57.lean
+lean +leanprover/lean4:v4.36.0 heilbronn/lean/Square44.lean
 ```
 
-The last line of the output must be `'Circle57.record' depends on axioms: [propext]`. The theorem `record` at the end of each file says, for a list of n points with integer coordinates: there are n of them, they lie in the region (for "convex": no point lies outside the stated hull), every triple of them has |det| at least M, and this beats the entry of the public table of 21 December 2026.
+The last line of the output must be `'Square44.record' depends on axioms: [propext]`. The other files in [heilbronn/lean](heilbronn/lean) are checked in the same way. The theorem `record` at the end of each file says, for a list of n points with integer coordinates: there are n of them, they lie in the region (for "convex": no point lies outside the stated hull), every triple of them has |det| at least M, and this beats the entry of the public table of 21 December 2026.
 
 Three things are outside Lean. The points in the Lean files are rounded to 17 decimals, so the value proved there is smaller than the one in the table below by up to one part in 10^14. The step from M to the value (division by pi for the circle, by the area of the hull for "convex") is done by `heilbronn/update.py`. And the old entry of the public table is typed in as a number.
 
