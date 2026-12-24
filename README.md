@@ -13,6 +13,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
 | [Edge Folkman numbers F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24](folkman) | `python3 folkman/verify.py` | the argument on that page and about 300 lines of Python; no Lean yet |
 | [Closed labelings of cycles: the last case, n = 14](closed-cycles) | `python3 closed-cycles/verify.py` | the argument on that page and about 130 lines of Python; no Lean yet |
+| [Three Steiner triple systems with a common flower: the last 26 cases](flower-intersections) | `python3 flower-intersections/verify.py` | about 20 lines of Python |
 | [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
@@ -73,6 +74,12 @@ A closed labeling of a cycle gives distinct elements of GF(2^d) to its vertices 
 **Theorem.** The cycle C_14 has no closed labeling. So C_n has one if and only if n is not one of 4, 5, 6, 8, 11, 14.
 
 R. E. Jamison and D. Zheng settled all other lengths in 1992 and left n = 14 open. The search needs 47,055 cases and two seconds: [closed-cycles](closed-cycles).
+
+## Three Steiner triple systems with a common flower
+
+For which k are there three Steiner triple systems STS(2r+1) with a common flower, any two of which share exactly the same k further triples? H. Amjadi and N. Soltankhah answered this in 2020 for all r, except for 26 pairs (r,k) with r = 6, 7, 9, 24.
+
+**Theorem.** All 26 occur. So for r ≥ 9 every k is possible that is not excluded for trivial reasons. The systems are given explicitly: [flower-intersections](flower-intersections).
 
 ## Fifteen points in a disk
 

@@ -18,6 +18,7 @@ jobs:
       - run: python3 half/check_hadamard.py
       - run: python3 simplex/verify.py
       - run: python3 notbound/check.py
+      - run: python3 flower-intersections/verify.py
       - run: python3 closed-cycles/verify.py
       - run: python3 closed-cycles/second_check.py 14
       - run: python3 tight63/verify63.py tight63/cert63.json
