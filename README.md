@@ -8,6 +8,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | result | how to check it | what you have to trust |
 |---|---|---|
 | [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 11 of that page |
+| [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
 | [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
@@ -46,6 +47,12 @@ python3 ramsey-c4-k3n/verify.py
 ```
 
 builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on disk after the first run) and prints the statements with their axioms. `python3 ramsey-c4-k3n/verify.py points` checks only the graphs, in a few seconds. Paper with all proofs: [ramsey-c4-k3n](ramsey-c4-k3n).
+
+## Sums of elements of a planar difference set
+
+**Theorem.** Let D be a planar difference set in Z_v, v = k^2 + k + 1, that contains 0 and generates a Desarguesian plane, as all known ones do. Then every residue is a sum of four nonzero elements of D if and only if k ≥ 5, and a sum of three if and only if k ≥ 13.
+
+This answers a question of I. Krasikov and J. Schönheim (1990), who proved it for five elements and could not decide it for four; they guessed k > 8 for three, which fails at k = 9 and k = 11. By a theorem of Huang and Schmidt it holds unconditionally for 5 ≤ k ≤ 40. The proof counts the points of a curve of genus one; the orders up to 11 are computed. Page with the proof: [planar-difference-sums](planar-difference-sums).
 
 ## Half-dimensional subspaces in every even dimension
 
