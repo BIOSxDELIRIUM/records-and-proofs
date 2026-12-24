@@ -8,7 +8,8 @@ The distance is the squared chordal distance of the table: d^2 = n - tr(PQ), whe
 
 | against the table | packings here |
 |---|---|
-| larger smallest distance than the table shows | <!--gr-beats-->184<!--/gr-beats--> |
+| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->184<!--/gr-beats--> |
+| larger by 0.000000001 to 0.000001 | <!--gr-beats-small-->0<!--/gr-beats-small--> |
 | at the value the table now shows | <!--gr-at-->509<!--/gr-at--> |
 | behind a later improvement by others | <!--gr-behind-->291<!--/gr-behind--> |
 
@@ -34,11 +35,11 @@ The largest:
 
 ## Added since by a scheduled search
 
-From 25 December 2026 a scheduled job runs the search programs again every six hours on cloud processors, with no AI model in the loop. It adds a packing only when `verify.py` (40 digits) and a second program written separately (60 digits) both find its smallest distance larger, by more than 0.000001, than the value the table shows at that moment, and the job finds it larger by as much than the file already here and than the newest public packing sets of D. Bentley, J. D. Endres, VerifyHash, B. Meadows and nondoli11.
+From 25 December 2026 a scheduled job runs the search programs again every six hours on cloud processors, with no AI model in the loop. It adds a packing only when `verify.py` (40 digits) and a second program written separately (60 digits) both find its smallest distance larger than the value the table shows at that moment, and the job finds it larger than the files already here and than the newest public packing sets of D. Bentley, J. D. Endres, VerifyHash, B. Meadows and nondoli11, each time by more than 0.000000001. Packings that gain more than 0.000001 are in [points](points); smaller gains are kept apart in [small](small).
 
 <!--gr-scheduled-->
-| day | rows added or improved | list |
-|---|---|---|
+| day | rows gaining more than 0.000001 | rows gaining 0.000000001 to 0.000001 | lists |
+|---|---|---|---|
 <!--/gr-scheduled-->
 
 ## Two constructions with exact values
@@ -51,7 +52,7 @@ Both programs use exact arithmetic. We have not searched the literature well eno
 ## What this is and what it is not
 
 - These are better packings, not the best possible ones. For none of the rows of this folder do we claim that it cannot be improved. (Two more rows, 50 four-dimensional subspaces of R^9 and 70 of R^11, meet the upper bound. The proof is on [another page](../orthoplex).)
-- Most of the gains are small. We left out gains below 0.000001.
+- Most of the gains are small. Gains of 0.000001 or less are kept apart in [small](small); gains of 0.000000001 or less are left out.
 - The searches started from coordinates that other people made public, and much of the credit is theirs: [Henry Cohn's configuration archive](https://hdl.handle.net/1721.1/147005) (Sloane, Hardin, Conway and the contributors named in the table), [D. Bentley](https://doi.org/10.5281/zenodo.25591814), [B. Meadows](https://github.com/TheBenMeadows/packing-records), [J. D. Endres](https://doi.org/10.5281/zenodo.25559176), VerifyHash ([1](https://doi.org/10.5281/zenodo.25504480), [2](https://doi.org/10.5281/zenodo.25504785), [3](https://doi.org/10.5281/zenodo.25505294)), [nondoli11](https://github.com/nondoli11/grassmannian-records), [C. Kremer](https://github.com/calistra-labs/calistra-math-proofs) and our own earlier files. A search carried configurations from one row to its neighbours, so a packing may descend from any of these.
 - The methods: a primal-dual interior-point solver with basin hopping, then random shakes, rotations of clusters of lines and orbits of finite groups (Calderbank, Hardin, Rains, Shor and Sloane, 1999).
 
@@ -69,7 +70,7 @@ The value of the table that each packing was compared with is copied into its fi
 python3 grassmannian/verify.py --live
 ```
 
-Each file in [points](points) holds one packing: the table value, our value and the vectors. The first n vectors span the first subspace, the next n vectors the second, and so on. To get `m-n-N.txt` files in the format of the table:
+Each file in [points](points) and [small](small) holds one packing: the table value, our value and the vectors. The first n vectors span the first subspace, the next n vectors the second, and so on. To get `m-n-N.txt` files in the format of the table:
 
 ```
 python3 grassmannian/verify.py --txt some-folder
