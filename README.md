@@ -1,5 +1,7 @@
 # Records and proofs
 
+Cite: [doi:10.5281/zenodo.25614708](https://doi.org/10.5281/zenodo.25614708) (snapshot of 24 December 2026).
+
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
 Results of the BIOS × Delirium Research Lab in combinatorics and discrete geometry, each with a check that anyone can run.
