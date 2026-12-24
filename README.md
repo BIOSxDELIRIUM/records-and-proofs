@@ -3,12 +3,13 @@
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
 Results of the BIOS × Delirium Research Lab in discrete geometry, each with a check that anyone can run.
-Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. Programs check them; no mathematician has refereed them yet.
+AI systems run by the lab found them and wrote the proofs and these pages: mostly Claude Opus 5.6; the largest families for Hadamard matrices and the 39 and 42 planes were found by GPT-6.3-astra and re-checked by Claude. Programs check everything; no mathematician has refereed it yet.
 
 | result | how to check it | what you have to trust |
 |---|---|---|
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
+| [the most planes on the simplex bound: 39 in R^13, 42 in R^14](simplex) | `python3 simplex/verify.py` | the argument on that page, a short program, integer arithmetic of Python |
 | [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
@@ -18,9 +19,11 @@ Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. 
 
 **Theorem.** For every even m there are m^2 subspaces of dimension m/2 in R^m whose pairwise squared chordal distances are all at least m/4. By the orthoplex bound no arrangement of more than m(m+1)/2 such subspaces can do better.
 
-The first new case is 36 three-dimensional subspaces of R^6. J. H. Conway, R. H. Hardin and N. J. A. Sloane reached the bound there with 34 in 1996. The formula is explicit, and the proof takes half a page: [half](half). When m is a power of 2 (Shor and Sloane, 1998) or m = 8l with a Hadamard matrix of order 4l (Kocák and Niepel, 2017), the same formula gives the largest possible number, m^2 + m - 2.
+The first new case is 36 three-dimensional subspaces of R^6. J. H. Conway, R. H. Hardin and N. J. A. Sloane reached the bound there with 34 in 1996. The formula is explicit, and the proof takes half a page: [half](half). When m is a power of 2 (Shor and Sloane, 1998) or m = 8l with a Hadamard matrix of order 4l (Kocák and Niepel, 2017; D. E. Speyer, [MathOverflow](https://mathoverflow.net/a/450875), 2023), the same formula gives the largest possible number, m^2 + m - 2.
 
 The theorem is proved in Lean 4 for all m at once: [lean](lean).
+
+If a Hadamard matrix of order m exists (4 divides m), there are even m^2 + m - 2 such subspaces, the largest number the bound allows: [half](half). Such matrices are reported for every multiple of 4 below 3452. This part is not in Lean.
 
 ## 50 subspaces of dimension 4 in R^9 and 70 in R^11
 
