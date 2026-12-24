@@ -24,6 +24,15 @@ jobs:
       - run: python3 extra-checks/check_families.py
       - run: python3 extra-checks/symmetry_17_planes.py
       - run: python3 extra-checks/no_46_planes.py
+  folkman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 folkman/verify.py
+      - run: sudo apt-get update && sudo apt-get install -y cadical
+      - run: python3 folkman/second_check.py
+      - run: python3 folkman/verify.py --write 3 5 3
   tight:
     runs-on: ubuntu-latest
     steps:
