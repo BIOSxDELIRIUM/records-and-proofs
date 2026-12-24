@@ -1,0 +1,13 @@
+{
+  "challenge_module": "ChallengeK5",
+  "solution_module": "SolutionK5",
+  "theorem_names": [
+    "Folkman.arrows_K5_C5_C5_C5",
+    "Folkman.edgeFolkman_3_5_12_le"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

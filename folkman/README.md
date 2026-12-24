@@ -70,7 +70,8 @@ We find a proper colouring with at most c - 1 classes, a contradiction, or a cli
 
 ## What is not claimed
 
-- Theorem 1 rests on a computation. We do not have a proof by hand, and it is not yet formalised in a proof assistant. No mathematician has refereed it.
+- Theorem 1 rests on a computation. We do not have a proof by hand. No mathematician has refereed it.
+- F_e(3,5;13) = 18, F_e(4,4;17) = 22, the bound F_e(3,5;12) ≤ 20 and the colouring of K_7 + Q are proved in Lean 4 ([lean](lean)). The lower bounds 20 and 24 (Nenov), the uniqueness of the graphs and K_9 + C_5 + C_5 + C_5 → (4,4) are not in Lean.
 - We looked for earlier proofs on 24 December 2026: the 94 records on Folkman numbers in zbMATH Open, both papers of Kolev, the paper of Nenov, A. Bikov's thesis ([arXiv:1806.09601](https://arxiv.org/abs/1806.09601)), arXiv, Zenodo, Crossref, DataCite, GitHub and Hexagon. We found none. We have not seen the papers of Lin (1972) and Nenov (1983) themselves and quote them from Kolev and Nenov. If you know an earlier proof, please open an issue.
 
 ## Sources

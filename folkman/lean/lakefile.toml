@@ -1,0 +1,32 @@
+name = "folkman"
+defaultTargets = ["Folkman", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# the refutations: a changed file means that the modules that read it are built again
+[[input_dir]]
+name = "refutations"
+path = "Folkman/data"
+text = true
+filter.extension = ["txt"]
+
+[[lean_lib]]
+name = "Folkman"
+needs = ["refutations"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+# the third theorem, about K_5 + C_5 + C_5 + C_5 (modules Folkman.K5.*), is not a default target:
+# the kernel needs about an hour of processor time
+[[lean_lib]]
+name = "ChallengeK5"
+
+[[lean_lib]]
+name = "SolutionK5"

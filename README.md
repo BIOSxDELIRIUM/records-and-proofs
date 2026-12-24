@@ -11,8 +11,8 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 |---|---|---|
 | [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 11 of that page |
 | [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
-| [Edge Folkman numbers F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24](folkman) | `python3 folkman/verify.py` | the argument on that page and about 300 lines of Python; no Lean yet |
-| [Closed labelings of cycles: the last case, n = 14](closed-cycles) | `python3 closed-cycles/verify.py` | the argument on that page and about 130 lines of Python; no Lean yet |
+| [Edge Folkman numbers F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24](folkman) | `python3 folkman/verify.py`; [Lean](folkman/lean) for the first two numbers | the kernel of Lean and the definitions; for the other two the argument on that page and about 300 lines of Python |
+| [Closed labelings of cycles: the last case, n = 14](closed-cycles) | `python3 closed-cycles/verify.py`; [Lean](closed-cycles/lean) | the kernel of Lean and the statement in it, or the argument on that page and about 130 lines of Python |
 | [Three Steiner triple systems with a common flower: the last 26 cases](flower-intersections) | `python3 flower-intersections/verify.py` | about 20 lines of Python |
 | [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |

@@ -8,6 +8,8 @@ R. E. Jamison and D. Zheng showed in 1992 that closed labelings exist for n = 3,
 
     python3 closed-cycles/verify.py          two seconds, standard library only
 
+The theorem is also proved in Lean 4, for every abelian group in which each element is its own inverse: [lean](lean).
+
 ## Proof
 
 Only addition matters, so the labels are vectors over F_2. Indices are taken modulo n.

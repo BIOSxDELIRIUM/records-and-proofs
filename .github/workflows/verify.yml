@@ -76,3 +76,25 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: python3 planar-difference-sums/verify.py
+  lean-folkman:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.36.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - working-directory: folkman/lean
+        shell: bash
+        run: |
+          lake exe cache get
+          lake build
+          lake env lean tools/Axioms.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axioms.txt)" = 5
+      - working-directory: closed-cycles/lean
+        shell: bash
+        run: |
+          lake exe cache get
+          lake build
+          lake env lean tools/Axioms.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]' axioms.txt)" = 1
