@@ -7,7 +7,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 
 | result | how to check it | what you have to trust |
 |---|---|---|
-| [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 10 of that page |
+| [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 11 of that page |
 | [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
@@ -38,6 +38,8 @@ So the lower bound of Harborth and Mengersen for K_{m,n} is the exact value for 
 The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound known since 1996 is q^2 + q. The upper bound is a case of a general theorem: for n = (p-1)^2 + s with p ≤ s ≤ 2p-1 the bound of Harborth and Mengersen, n + 3p + 2, is attained if and only if there is a (p+1)-regular graph of girth at least 5 on n + 3p + 1 vertices (for s = 2p-1 this needs p even). A further theorem ties the case s = p to Moore graphs: R(C4, K_{3,3081}) = 3251 if and only if the missing Moore graph of degree 57 exists.
 
 **Theorem** ([proof](ramsey-c4-kmn)). For every fixed m ≥ 2 and n → ∞, R(C4, K_{m,n}) ≤ n + m√n + m + δ + o(1), where δ = 0 for even m and δ = 1/2 for odd m. For even m this is best possible. The bounds known for all large n have a quadratic function of m in the place of m + δ.
+
+**Theorem** ([proofs](ramsey-c4-kmn)). The same value q^2 + q + 2 holds when K_{m,n} is replaced by F ∨ nK_1, the graph F on m vertices joined to n independent vertices, if the complement of F has a perfect matching (for odd m: a triangle and a perfect matching of the other vertices) and q ≥ 1000m^4. And for every graph F on m vertices, R(C4, F ∨ nK_1) ≤ n + m√n + 2m − 2ν + o(1), where ν is the matching number of the complement of F. For books this gives the constant 2k; the known exact values give 3k/2 infinitely often.
 
 ```
 python3 ramsey-c4-k3n/verify.py

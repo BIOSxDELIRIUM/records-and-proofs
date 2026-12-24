@@ -87,6 +87,15 @@ theorem at_most_3249 (h : ¬ MooreExists 57) :
 #check @ramsey_C4_Kmn_upper
 #check @ramsey_C4_Kmn_lower
 #check @forces_C4_Kmn_large
+#check @forces_H_even
+#check @graphRamsey_H_even
+#check @forces_H_odd
+#check @graphRamsey_H_odd
+#check @forces_I_large
+#check @ramsey_I_upper
+#check @ramsey_I_upper_nu
+#check @ramsey_I_lower
+#check @ramsey_books_upper
 #check @graphRamsey_C4_Kmn
 #check @graphRamsey_C4_Kmn_explicit
 #check @forces_C4_Kmn
@@ -152,6 +161,15 @@ graphRamsey_C4_K4_27
 ramsey_C4_Kmn_upper
 ramsey_C4_Kmn_lower
 forces_C4_Kmn_large
+forces_H_even
+graphRamsey_H_even
+forces_H_odd
+graphRamsey_H_odd
+forces_I_large
+ramsey_I_upper
+ramsey_I_upper_nu
+ramsey_I_lower
+ramsey_books_upper
 graphRamsey_C4_Kmn
 graphRamsey_C4_Kmn_explicit
 forces_C4_Kmn
