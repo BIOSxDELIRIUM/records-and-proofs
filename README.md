@@ -44,11 +44,11 @@ For 895 of the 3,511 rows of [Henry Cohn's table](https://cohn.mit.edu/grassmann
 
 ## Heilbronn triangle problem
 
-<!--count-->68<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->65<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->24 December 2026<!--/day--> the lab held <!--count-->68<!--/count--> of its entries (<!--shapes-->circle 21, convex 25, square 2, triangle 20<!--/shapes-->).
+On <!--day-->24 December 2026<!--/day--> the lab held <!--count-->65<!--/count--> of its entries (<!--shapes-->circle 21, convex 24, square 2, triangle 18<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -134,7 +134,6 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 89 | 0.000944125164863877 |  |
 | 90 | 0.000910157881310427 |  |
 | 93 | 0.000810973854394092 |  |
-| 96 | 0.000754504528182115 |  |
 | 97 | 0.000746482089673132 |  |
 | 98 | 0.000726162916906385 |  |
 
@@ -167,8 +166,6 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 90 | 0.000702374959676279 |  |
 | 92 | 0.000663033811160588 |  |
 | 97 | 0.000595429149326251 |  |
-| 98 | 0.000583635080278119 |  |
-| 99 | 0.000568243135471585 |  |
 <!--/table-->
 
 ## License
