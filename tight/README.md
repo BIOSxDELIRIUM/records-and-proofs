@@ -31,6 +31,8 @@ Standard library only. No decision uses floating point: `exact.py` computes with
 
 ## 44 planes in R^8
 
+The matrices used here are the symmetric elements of the extraspecial 2-group that A. R. Calderbank, R. H. Hardin, E. M. Rains, P. W. Shor and N. J. A. Sloane used to build Grassmannian packings ([1999](https://arxiv.org/abs/math/0208002)).
+
 Let X = [0 1; 1 0], Z = [1 0; 0 -1], Y = [0 -1; 1 0], and write ABC for the Kronecker product of A, B and C. The 35 products with an even number of factors Y, other than III, are symmetric with square I, have trace 0 and are pairwise orthogonal. They are divided into nine blocks.
 
 - Five blocks {a, b, ab} with commuting a and b: a, b = IXZ, ZIZ; IZZ, ZII; IIZ, XZI; IXI, ZIX; IXX, XII. Such a block gives four planes, with projections (I + a)(I + b)/4, (I + a)(I - b)/4, (I - a)(I + b)/4, (I - a)(I - b)/4.
@@ -42,7 +44,7 @@ A division into ten blocks of the first kind and one of the second would give 46
 
 ## 17 planes in R^5
 
-They are orbits of the rotation group of the cube on the space of traceless symmetric 3 x 3 matrices: 3 + 4 + 4 + 6 planes. The entries of the projections are rational numbers or rational multiples of sqrt(3), with denominators up to 25; the file [exact/5-2-17.json](exact/5-2-17.json) lists them. The groups in the sense of [orthoplex](../orthoplex) have 7, 6 and 4 members. All inner angles are nice: tr(PQ) is 4/5, the bound, for 94 pairs and 1/4, 2/5, 58/125, 13/25, 18/25 or 19/25 for the others.
+They are orbits of the rotation group of the tetrahedron (12 elements) on the space of traceless symmetric 3 x 3 matrices: 3 + 4 + 4 + 6 planes. The entries of the projections are rational numbers or rational multiples of sqrt(3), with denominators up to 25; the file [exact/5-2-17.json](exact/5-2-17.json) lists them. The groups in the sense of [orthoplex](../orthoplex) have 7, 6 and 4 members. All inner angles are nice: tr(PQ) is 4/5, the bound, for 94 pairs and 1/4, 2/5, 58/125, 13/25, 18/25 or 19/25 for the others.
 
 ## The certificates
 

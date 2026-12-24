@@ -4,7 +4,7 @@
 
 If m is divisible by 4 there are m^2 + 2 such subspaces. If there is a Hadamard matrix of order m/2 there are m^2 + m - 2, the largest number that the bound allows; that this much follows from such a matrix was proved by David E. Speyer in 2023 ([MathOverflow](https://mathoverflow.net/a/450875)), by another basis. A Hadamard matrix of order m is already enough: [below](#a-hadamard-matrix-of-order-m-gives-the-largest-possible-number).
 
-The first new case is **36 three-dimensional subspaces of R^6**. Conway, Hardin and Sloane met the bound with 34 in 1996 and reported that they had tried hard, without success, to meet it with 40. The construction below gives 36. We do not know whether 37, 38, 39 or 40 are possible.
+The first new case is **36 three-dimensional subspaces of R^6**. Conway, Hardin and Sloane found 34 that meet the bound, numerically, in 1996 and reported that they had tried hard, without success, to meet it with 40. The construction below gives 36. We do not know whether 37, 38, 39 or 40 are possible.
 
 The squared chordal distance of two n-dimensional subspaces with orthogonal projections P and Q is d^2 = n - tr(PQ).
 

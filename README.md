@@ -48,7 +48,7 @@ builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on di
 
 **Theorem.** For every even m there are m^2 subspaces of dimension m/2 in R^m whose pairwise squared chordal distances are all at least m/4. By the orthoplex bound no arrangement of more than m(m+1)/2 such subspaces can do better.
 
-The first new case is 36 three-dimensional subspaces of R^6. J. H. Conway, R. H. Hardin and N. J. A. Sloane reached the bound there with 34 in 1996. The formula is explicit, and the proof takes half a page: [half](half). For some m the largest possible number, m^2 + m - 2, was known before, by other constructions: when m is a power of 2 (Shor and Sloane, 1998) and when m = 8l with a Hadamard matrix of order 4l (Kocák and Niepel, 2017; D. E. Speyer, [MathOverflow](https://mathoverflow.net/a/450875), 2023).
+The first new case is 36 three-dimensional subspaces of R^6. J. H. Conway, R. H. Hardin and N. J. A. Sloane found 34 that meet the bound there, numerically, in 1996. The formula is explicit, and the proof takes half a page: [half](half). For some m the largest possible number, m^2 + m - 2, was known before, by other constructions: when m is a power of 2 (Shor and Sloane, 1998) and when m = 8l with a Hadamard matrix of order 4l (Kocák and Niepel, 2017; D. E. Speyer, [MathOverflow](https://mathoverflow.net/a/450875), 2023).
 
 The theorem is proved in Lean 4 for all m at once: [lean](lean).
 

@@ -39,7 +39,7 @@ To know what is proved, read `Defs.lean` up to `dimS` and the theorems at the en
 - `Newton.lean`, `Linearize.lean`, `System.lean`, `Assemble.lean`: an approximate solution with an approximate inverse of the Jacobian has an exact solution next to it. This is the argument of [orthoplex](../orthoplex) for R^9 and R^11, with constants chosen for Lean.
 - `Table.lean`, `Packed.lean`, `Check.lean`, `Soundness.lean`: the arithmetic. A row of a matrix is stored as one long integer, so that the kernel multiplies rows with a few operations on large numbers.
 - `Exact.lean`: two packings with exact coordinates from [tight](../tight). The kernel multiplies matrices with entries (a + b sqrt(3))/d.
-- `Cert9`, `Cert11a`, `Cert11b` and the other folders `Cert...`: the certificates, written by `tools/generate.py` from the points in [orthoplex/points](../orthoplex/points) and [tight/points](../tight/points). R^11 has two packings with different structures; both are checked. `Cert10n4` was made with `42` as third argument of the program.
+- `Cert9`, `Cert11a`, `Cert11b` and the other folders `Cert...`: the certificates, written by `tools/generate.py` from the points in [orthoplex/points](../orthoplex/points) and [tight/points](../tight/points). R^11 has two packings with different structures; both are checked.
 
 ## What is not in Lean
 
