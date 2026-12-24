@@ -44,11 +44,11 @@ For 895 of the 3,511 rows of [Henry Cohn's table](https://cohn.mit.edu/grassmann
 
 ## Heilbronn triangle problem
 
-<!--count-->89<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->68<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->23 December 2026<!--/day--> the lab held <!--count-->89<!--/count--> of its entries (<!--shapes-->circle 21, convex 29, square 15, triangle 24<!--/shapes-->).
+On <!--day-->24 December 2026<!--/day--> the lab held <!--count-->68<!--/count--> of its entries (<!--shapes-->circle 21, convex 25, square 2, triangle 20<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -61,7 +61,7 @@ python3 heilbronn/verify.py
 
 The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value, to the last of about 30 decimals. There is no floating point in it.
 
-For <!--lean-->4<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
+For <!--lean-->2<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
 
 ```
 lean +leanprover/lean4:v4.36.0 heilbronn/lean/Square44.lean
@@ -125,18 +125,14 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 68 | 0.001500166486802195 |  |
 | 69 | 0.001468208601039610 |  |
 | 70 | 0.001419113754505492 |  |
-| 78 | 0.001163555616850484 |  |
 | 82 | 0.001095340895767914 |  |
 | 83 | 0.001074222044935657 |  |
-| 84 | 0.001049042113381617 |  |
 | 85 | 0.001030107944997227 |  |
 | 86 | 0.001014703445690860 |  |
 | 87 | 0.000996474955699539 |  |
 | 88 | 0.000973024879610860 |  |
 | 89 | 0.000944125164863877 |  |
 | 90 | 0.000910157881310427 |  |
-| 91 | 0.000876770227252575 |  |
-| 92 | 0.000828263149656670 |  |
 | 93 | 0.000810973854394092 |  |
 | 96 | 0.000754504528182115 |  |
 | 97 | 0.000746482089673132 |  |
@@ -148,26 +144,12 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 |---|---|---|
 | 44 | 0.002933534956285567 | [yes](heilbronn/lean/Square44.lean) |
 | 49 | 0.002416622030582844 |  |
-| 77 | 0.000988779988887085 | [yes](heilbronn/lean/Square77.lean) |
-| 81 | 0.000891780601167352 |  |
-| 82 | 0.000875952044293805 |  |
-| 84 | 0.000851102563112784 |  |
-| 85 | 0.000832725351486990 |  |
-| 86 | 0.000821840731700653 |  |
-| 87 | 0.000810530251533712 |  |
-| 88 | 0.000790899969256284 |  |
-| 89 | 0.000778959907597192 |  |
-| 90 | 0.000759652038928488 |  |
-| 91 | 0.000747971326802342 |  |
-| 92 | 0.000729462401004779 |  |
-| 93 | 0.000686120825378013 |  |
 
 ### Triangle
 
 | n | value | Lean certificate |
 |---|---|---|
 | 25 | 0.008158764665069688 |  |
-| 49 | 0.002321839054244389 | [yes](heilbronn/lean/Triangle49.lean) |
 | 50 | 0.002171762073808898 |  |
 | 61 | 0.001505906070739062 |  |
 | 62 | 0.001434022581619872 |  |
@@ -175,21 +157,18 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 67 | 0.001268275245394802 |  |
 | 68 | 0.001236255438911795 |  |
 | 69 | 0.001215961973089186 |  |
-| 72 | 0.001104953872610754 |  |
 | 73 | 0.001070754718668964 |  |
 | 79 | 0.000928215611322501 |  |
 | 80 | 0.000899718159381501 |  |
 | 81 | 0.000870988115296989 |  |
 | 82 | 0.000842363855509910 |  |
 | 85 | 0.000759701599060576 |  |
-| 86 | 0.000742533251085512 |  |
 | 89 | 0.000707079915520720 |  |
 | 90 | 0.000702374959676279 |  |
 | 92 | 0.000663033811160588 |  |
 | 97 | 0.000595429149326251 |  |
 | 98 | 0.000583635080278119 |  |
 | 99 | 0.000568243135471585 |  |
-| 100 | 0.000554167364910680 |  |
 <!--/table-->
 
 ## License
