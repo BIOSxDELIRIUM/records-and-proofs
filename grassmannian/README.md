@@ -1,18 +1,18 @@
-# 984 packings for the table of Grassmannian packings
+# <!--gr-count-->984<!--/gr-count--> packings for the table of Grassmannian packings
 
-**How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On 24 December 2026 it had 3,511 rows, 1,183 of them marked as meeting an upper bound.
+**How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On <!--gr-day-->24 December 2026<!--/gr-day--> it had <!--gr-rows-->3,511<!--/gr-rows--> rows, <!--gr-starred-->1,183<!--/gr-starred--> of them marked as meeting an upper bound.
 
 The distance is the squared chordal distance of the table: d^2 = n - tr(PQ), where P and Q are the orthogonal projections onto the two subspaces.
 
-## Where they stand on 24 December 2026
+## Where they stand on <!--gr-day-->24 December 2026<!--/gr-day-->
 
 | against the table | packings here |
 |---|---|
-| larger smallest distance than the table shows | 184 |
-| at the value the table now shows | 509 |
-| behind a later improvement by others | 291 |
+| larger smallest distance than the table shows | <!--gr-beats-->184<!--/gr-beats--> |
+| at the value the table now shows | <!--gr-at-->509<!--/gr-at--> |
+| behind a later improvement by others | <!--gr-behind-->291<!--/gr-behind--> |
 
-The table credits this repository in 597 of its rows.
+The table credits this repository in <!--gr-credit-->597<!--/gr-credit--> of its rows.
 
 The 184 rows added on 24 December ([list](added-2026-12-24.csv)):
 
@@ -24,13 +24,22 @@ The 184 rows added on 24 December ([list](added-2026-12-24.csv)):
 
 The largest:
 
-| m | n | N | table, 24 December 2026 | this folder |
+| m | n | N | table, 24 December 2026 | added here on 24 December |
 |---|---|---|---|---|
 | 10 | 1 | 100 | 0.7851749112 | 0.793277999106 |
 | 7 | 1 | 100 | 0.6331001737 | 0.640000000000 |
 | 10 | 1 | 99 | 0.7868010590 | 0.793420914917 |
 | 10 | 1 | 98 | 0.7881744326 | 0.794353354542 |
 | 7 | 1 | 99 | 0.6351940284 | 0.640000000000 |
+
+## Added since by a scheduled search
+
+From 25 December 2026 a scheduled job runs the search programs again every six hours on cloud processors, with no AI model in the loop. It adds a packing only when `verify.py` (40 digits) and a second program written separately (60 digits) both find its smallest distance larger, by more than 0.000001, than the value the table shows at that moment, and the job finds it larger by as much than the file already here and than the newest public packing sets of D. Bentley, J. D. Endres, VerifyHash, B. Meadows and nondoli11.
+
+<!--gr-scheduled-->
+| day | rows added or improved | list |
+|---|---|---|
+<!--/gr-scheduled-->
 
 ## Two constructions with exact values
 
@@ -54,7 +63,7 @@ python3 grassmannian/verify.py
 
 It recomputes all the distances from the coordinates with 40-digit arithmetic, compares them with the values of the table and fails if a single packing is missing. The coordinates are exact decimal numbers, so nothing is lost by reading them. It needs only Python and a few minutes of processor time.
 
-The value of the table that each packing was compared with is copied into its file (23 or 24 December 2026). Without `--live` the program trusts that copy; for the rows added on 24 December the values can be checked against [an archived copy of the table](https://web.archive.org/web/20261224174453/https://cohn.mit.edu/grassmannian/). The same program can also fetch the table as it is now and count how many of our packings still beat it, after recomputing all of them:
+The value of the table that each packing was compared with is copied into its file, under a key that names the day (23 December 2026 or later). Without `--live` the program trusts that copy; for the rows added on 24 December the values can be checked against [an archived copy of the table](https://web.archive.org/web/20261224174453/https://cohn.mit.edu/grassmannian/). The same program can also fetch the table as it is now and count how many of our packings still beat it, after recomputing all of them:
 
 ```
 python3 grassmannian/verify.py --live

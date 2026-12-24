@@ -53,8 +53,8 @@ def smallest_squared_distance(m, n, N, vectors):
 
 
 def table_value(p):
-    """the value of the table that the packing was compared with; files carry the date of that copy in the key"""
-    return p.get("table_2026_12_24") or p["table_2026_12_23"]
+    """the value of the table that the packing was compared with; the key in the file names the day of that copy"""
+    return p[max(k for k in p if k.startswith("table_"))]
 
 
 def check(path):
