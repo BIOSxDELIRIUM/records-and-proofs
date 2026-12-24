@@ -11,7 +11,7 @@ simplex bound n(m-n)/m * N/(N-1) of Conway, Hardin and Sloane (1996). So the pac
     python3 tight63/verify63.py tight63/cert63.json
 
 Standard library only, a few seconds, integers and fractions. The last line is THEOREM VERIFIED.
-[12-4-63_exact.txt](12-4-63_exact.txt) holds the coordinates in the layout of the table.
+[12-4-63.txt](12-4-63.txt) (decimal approximations) holds the coordinates in the layout of the table.
 
 ## Construction
 

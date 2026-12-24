@@ -2,7 +2,7 @@
 
 **Theorem.** For every even m there are m^2 subspaces of dimension m/2 in R^m whose pairwise squared chordal distances are all at least m/4. No arrangement of more than m(m+1)/2 subspaces of this dimension can do better.
 
-If m is divisible by 4 there are m^2 + 2 such subspaces. If there is a Hadamard matrix of order m/2 there are m^2 + m - 2, the largest number that the bound allows; that this much follows from such a matrix was proved by David E. Speyer in 2023 ([MathOverflow](https://mathoverflow.net/a/450875)), by another basis. A Hadamard matrix of order m is already enough: [below](#a-hadamard-matrix-of-order-m-gives-the-largest-possible-number).
+If m is divisible by 4 there are m^2 + 2 such subspaces. If there is a Hadamard matrix of order m/2 there are m^2 + m - 2, the largest number that the bound allows: Kocák and Niepel (2017) built packings on the bound for m = 8l from such a matrix, and David E. Speyer (2023, [MathOverflow](https://mathoverflow.net/a/450875)) gave this count, by another basis. As far as we know, the cases m = 4 mod 8 from m = 12 on are new. A Hadamard matrix of order m is already enough: [below](#a-hadamard-matrix-of-order-m-gives-the-largest-possible-number).
 
 The first new case is **36 three-dimensional subspaces of R^6**. Conway, Hardin and Sloane found 34 that meet the bound, numerically, in 1996 and reported that they had tried hard, without success, to meet it with 40. The construction below gives 36. We do not know whether 37, 38, 39 or 40 are possible.
 
