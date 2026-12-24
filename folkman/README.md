@@ -1,8 +1,8 @@
-# Three edge Folkman numbers
+# Four edge Folkman numbers
 
 Write G → (a,b) if every colouring of the edges of G in red and blue contains a red K_a or a blue K_b. The edge Folkman number F_e(a,b;q) is the least number of vertices of a graph G without K_q such that G → (a,b). A sum of graphs is their join: all edges between different parts are present. C_5 is the pentagon.
 
-**Theorem 1.** K_8 + C_5 + C_5 → (3,5), K_12 + C_5 + C_5 → (4,4) and K_5 + C_5 + C_5 + C_5 → (3,5).
+**Theorem 1.** K_8 + C_5 + C_5 → (3,5), K_12 + C_5 + C_5 → (4,4), K_5 + C_5 + C_5 + C_5 → (3,5) and K_9 + C_5 + C_5 + C_5 → (4,4).
 
 **Theorem 2.**
 
@@ -11,13 +11,14 @@ Write G → (a,b) if every colouring of the edges of G in red and blue contains 
 | F_e(3,5;13) | **18** | 18 to 21 (Lin 1972; Kolev 2008) | K_8 + C_5 + C_5 |
 | F_e(4,4;17) | **22** | 22 to 25 (Nenov; Kolev 2011) | K_12 + C_5 + C_5 |
 | F_e(3,5;12) | **20** | at least 20 (Nenov) | K_5 + C_5 + C_5 + C_5 |
+| F_e(4,4;16) | **24** | at least 24 (Nenov) | K_9 + C_5 + C_5 + C_5 |
 
-In each row the graph is the only one of its size, up to isomorphism.
+In the first three rows the graph is the only one of its size, up to isomorphism.
 
 Two questions from the literature are answered here.
 
 - N. Kolev wrote in 2008: "So far nobody was able to check whether K_8 + C_5 + C_5 → (3,5)" ([arXiv:0806.1403](https://arxiv.org/abs/0806.1403)). It does.
-- N. D. Nenov asked in 2010 ([arXiv:1002.4332](https://arxiv.org/abs/1002.4332), Remark 4.3) whether K_7 + Q → (3,5), K_5 + C_5 + C_5 + C_5 → (3,5), K_11 + Q → (4,4) and K_9 + C_5 + C_5 + C_5 → (4,4), where Q is the complement of the circulant graph on 13 vertices with distances 1 and 5. The first is false: `K7_Q.json` has a colouring. The second is true. The other two are open.
+- N. D. Nenov asked in 2010 ([arXiv:1002.4332](https://arxiv.org/abs/1002.4332), Remark 4.3) whether K_7 + Q → (3,5), K_5 + C_5 + C_5 + C_5 → (3,5), K_11 + Q → (4,4) and K_9 + C_5 + C_5 + C_5 → (4,4), where Q is the complement of the circulant graph on 13 vertices with distances 1 and 5. The first is false: `K7_Q.json` has a colouring. The second is true. The fourth is true. The third is open.
 
 ## Where the graphs come from
 
@@ -39,14 +40,15 @@ The rest is finite. Suppose there is a colouring without a red K_a and a blue K_
 - Look at the first non-empty class that belongs to C_i and at its colours towards the next pentagon C_{i+1}. This pentagon can be turned or reflected so that the greatest row of five colours that occurs in this class, over all its vertices and all ten positions, occurs in the standard position. Different i concern different pentagons.
 - Last, inside every class the vertices are sorted so that their rows of colours towards the other pentagons are in lexicographic order. The program uses the first seven colours of a row.
 
-There are 85 choices of the class sizes for K_8 + 2 C_5, 119 for K_12 + 2 C_5 and 52 for K_5 + 3 C_5. In each of them the conditions "no red K_a, no blue K_b" together with the normalisation contradict each other. `verify.py` writes these conditions down from the definition and checks a step-by-step refutation of each case:
+There are 85 choices of the class sizes for K_8 + 2 C_5, 119 for K_12 + 2 C_5, 52 for K_5 + 3 C_5 and 185 for K_9 + 3 C_5. In each of them the conditions "no red K_a, no blue K_b" together with the normalisation contradict each other. `verify.py` writes these conditions down from the definition and checks a step-by-step refutation of each case:
 
-    python3 folkman/verify.py                  ten seconds, standard library only
-    python3 folkman/verify.py --write 3 5 3    ten minutes on four cores, needs CaDiCaL
+    python3 folkman/verify.py                  ten seconds, standard library only: the graphs with two pentagons
+    python3 folkman/verify.py --run 3 5 3      a few minutes, needs CaDiCaL
+    python3 folkman/verify.py --run 4 4 3      about five core-hours, needs CaDiCaL
 
-The refutations were found by the SAT solver CaDiCaL. They are not trusted; every step is recomputed. Those for the first two graphs are in `proofs/`; those for K_5 + 3 C_5 have two million steps and are too large for this repository, so the second command finds them again and then checks them. As controls, the graph with one vertex less has a good colouring, which is checked from the definition; random colourings are normalised as described and must satisfy the normalisation; refutations with one step left out are refused.
+The refutations were found by the SAT solver CaDiCaL. They are not trusted; every step is recomputed. Those for the first two graphs are in `proofs/`. For the graphs with three pentagons they are too large for this repository, so the program finds them again and checks each step at once: 2.9 million steps for K_5 + 3 C_5, 130 million for K_9 + 3 C_5. As controls, the graph with one vertex less has a good colouring, which is checked from the definition; random colourings are normalised as described and must satisfy the normalisation; refutations with one step left out are refused.
 
-Further checks. Two programs written by another AI system (Gemini 4 Neon) from the statements alone, without turning the pentagons, confirm all three parts of Theorem 1 and the colouring of K_7 + Q: `second_check.py` and `third_check.py`. For K_8 + C_5 + C_5 we also checked the theorem in two ways without Lemma 1: by the 179 red graphs that K_8 allows (triangle-free, no blue K_5, up to isomorphism), and by a backtracking search over the ten vertices of the pentagons without a SAT solver.
+Further checks. Two programs written by another AI system (Gemini 4 Neon) from the statements alone, without turning the pentagons, confirm the first three parts of Theorem 1 and the colouring of K_7 + Q: `second_check.py` and `third_check.py`. The fourth part has been checked by `verify.py` only. For K_8 + C_5 + C_5 we also checked the theorem in two ways without Lemma 1: by the 179 red graphs that K_8 allows (triangle-free, no blue K_5, up to isomorphism), and by a backtracking search over the ten vertices of the pentagons without a SAT solver.
 
 ## Lower bounds
 

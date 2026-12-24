@@ -18,6 +18,8 @@ jobs:
       - run: python3 half/check_hadamard.py
       - run: python3 simplex/verify.py
       - run: python3 notbound/check.py
+      - run: python3 closed-cycles/verify.py
+      - run: python3 closed-cycles/second_check.py 14
       - run: python3 tight63/verify63.py tight63/cert63.json
       - run: python3 grassmannian/exact/lines_7_100.py
       - run: python3 grassmannian/exact/lines_16_32.py
@@ -32,7 +34,7 @@ jobs:
       - run: python3 folkman/verify.py
       - run: sudo apt-get update && sudo apt-get install -y cadical
       - run: python3 folkman/second_check.py
-      - run: python3 folkman/verify.py --write 3 5 3
+      - run: python3 folkman/verify.py --run 3 5 3
   tight:
     runs-on: ubuntu-latest
     steps:

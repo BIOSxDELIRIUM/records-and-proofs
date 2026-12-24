@@ -11,7 +11,8 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 |---|---|---|
 | [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 11 of that page |
 | [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
-| [Edge Folkman numbers F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20](folkman) | `python3 folkman/verify.py` | the argument on that page and about 300 lines of Python; no Lean yet |
+| [Edge Folkman numbers F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24](folkman) | `python3 folkman/verify.py` | the argument on that page and about 300 lines of Python; no Lean yet |
+| [Closed labelings of cycles: the last case, n = 14](closed-cycles) | `python3 closed-cycles/verify.py` | the argument on that page and about 130 lines of Python; no Lean yet |
 | [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
@@ -61,9 +62,21 @@ This answers a question of I. Krasikov and J. Schönheim (1990), who proved it f
 
 F_e(a,b;q) is the least number of vertices of a graph without K_q such that every red and blue colouring of its edges contains a red K_a or a blue K_b.
 
-**Theorem.** F_e(3,5;13) = 18, F_e(4,4;17) = 22 and F_e(3,5;12) = 20.
+**Theorem.** F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20 and F_e(4,4;16) = 24.
 
-Known before were the bounds 18 to 21 (S. Lin 1972, N. Kolev 2008), 22 to 25 (N. D. Nenov, N. Kolev 2011) and at least 20 (N. D. Nenov). The graphs are K_8 + C_5 + C_5, K_12 + C_5 + C_5 and K_5 + C_5 + C_5 + C_5. Kolev wrote in 2008 that nobody was able to check the first one, and Nenov asked in 2010 about the third. The proof is a short lemma and a computation whose every step is checked: [folkman](folkman).
+Known before were the bounds 18 to 21 (S. Lin 1972, N. Kolev 2008), 22 to 25 (N. D. Nenov, N. Kolev 2011), at least 20 and at least 24 (N. D. Nenov). The graphs are K_8 + C_5 + C_5, K_12 + C_5 + C_5, K_5 + C_5 + C_5 + C_5 and K_9 + C_5 + C_5 + C_5. Kolev wrote in 2008 that nobody was able to check the first one, and Nenov asked in 2010 about the last two. The proof is a short lemma and a computation whose every step is checked: [folkman](folkman).
+
+## Closed labelings of cycles
+
+A closed labeling of a cycle gives distinct elements of GF(2^d) to its vertices so that the sums along the edges are again exactly these elements.
+
+**Theorem.** The cycle C_14 has no closed labeling. So C_n has one if and only if n is not one of 4, 5, 6, 8, 11, 14.
+
+R. E. Jamison and D. Zheng settled all other lengths in 1992 and left n = 14 open. The search needs 47,055 cases and two seconds: [closed-cycles](closed-cycles).
+
+## Fifteen points in a disk
+
+David Cantrell's arrangement of 15 points in a disk, found in 2006, is optimal in Heilbronn's triangle problem, and it is the only optimal one. The proof uses the method and the program of Rhys Chappell and has its own repository: [heilbronn-disk-15](https://github.com/BIOSxDELIRIUM/heilbronn-disk-15).
 
 ## Half-dimensional subspaces in every even dimension
 

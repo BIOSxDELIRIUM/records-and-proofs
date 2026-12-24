@@ -12,9 +12,10 @@ Controls. K_{R-3k-1} + C_5 + ... + C_5 does have a good colouring; the stored on
 of the edges between K_{R-3k} and the pentagons are normalised as the README says and must satisfy the clauses of the
 normalisation. A refutation with one step left out must be refused.
 
-    python3 folkman/verify.py                      all theorems whose refutations are in proofs/
+    python3 folkman/verify.py                      the theorems whose refutations are in proofs/, and the colourings
     python3 folkman/verify.py 3 5 2                one theorem: a b k
-    python3 folkman/verify.py --write 3 5 2        find the refutations again (needs cadical 1.7 or newer)
+    python3 folkman/verify.py --run 3 5 3          find the refutations with CaDiCaL (1.7 or newer) and check every step, nothing is stored
+    python3 folkman/verify.py --write 3 5 2        write proofs/ again
 """
 import itertools, json, lzma, os, random, subprocess, sys, tempfile, time
 
@@ -105,9 +106,14 @@ def normalise(g, t, rnd):
 
 
 def refuted(F, steps):
-    """LRAT: each new clause must follow by unit propagation from the clauses named in its hints; the last one is empty."""
-    db = {i + 1: c for i, c in enumerate(F)}
+    """LRAT: each new clause must follow by unit propagation from the clauses named in its hints; the last one is empty.
+    Returns the number of steps, or 0 if a step is wrong or the end is missing. A step without a clause forgets clauses."""
+    db, count = {i + 1: c for i, c in enumerate(F)}, 0
     for num, clause, hints in steps:
+        if clause is None:
+            for h in hints:
+                db.pop(h, None)
+            continue
         true = {-x for x in clause}                                     # assume that the new clause is false
         done = False
         for h in hints:
@@ -116,18 +122,31 @@ def refuted(F, steps):
                 done = True
                 break
             if len(left) > 1 or left[0] == 0:
-                return False
+                return 0
             true.add(left[0])
         if not done or num in db:
-            return False
+            return 0
         db[num] = clause
+        count += 1
         if not clause:
-            return True
-    return False
+            return count
+    return 0
 
 
-def solve(F, nv):
-    """CaDiCaL on the clauses F: the LRAT steps that are needed, or the red edges of a solution."""
+def read(file):
+    """The steps of a proof file of CaDiCaL."""
+    with open(file) as f:
+        for l in f:
+            w = l.split()
+            if w[1] == "d":
+                yield int(w[0]), None, [int(x) for x in w[2:-1]]
+            else:
+                z = w.index("0", 1)
+                yield int(w[0]), [int(x) for x in w[1:z]], [int(x) for x in w[z + 1:-1]]
+
+
+def solve(F, nv, keep=True):
+    """CaDiCaL on the clauses F. The red edges of a solution, or the steps that are needed, or (keep=False) the number of checked steps."""
     with tempfile.TemporaryDirectory() as d:
         with open(d + "/f", "w") as f:
             f.write("p cnf %d %d\n" % (nv, len(F)) + "".join(" ".join(map(str, c)) + " 0\n" for c in F))
@@ -135,29 +154,25 @@ def solve(F, nv):
         if r.returncode == 10:
             return "SAT", {int(x) for l in r.stdout.splitlines() if l.startswith("v") for x in l.split()[1:] if int(x) > 0}
         assert r.returncode == 20, r.stdout + r.stderr
-        steps = []
-        with open(d + "/p") as f:
-            for l in f:
-                w = l.split()
-                if w[1] != "d":
-                    z = w.index("0", 1)
-                    steps.append([int(w[0]), [int(x) for x in w[1:z]], [int(x) for x in w[z + 1:-1]]])
-    need, keep = set(), []
+        if not keep:
+            return "UNSAT", refuted(F, read(d + "/p"))
+        steps = [s for s in read(d + "/p") if s[1] is not None]
+    need, out = set(), []
     for s in reversed(steps):
         if not s[1] or s[0] in need:
-            keep.append(s)
+            out.append(s)
             need.update(s[2])
-    return "UNSAT", keep[::-1]
+    return "UNSAT", out[::-1]
 
 
 def path(a, b, k):
     return os.path.join(HERE, "proofs", "K%d_%dC5-%d_%d.json.xz" % (R[a, b] - 3 * k, k, a, b))
 
 
-def write_one(job):
-    a, b, k, t = job
+def case(job):
+    a, b, k, t, keep = job
     g = Join(a, b, R[a, b] - 3 * k, k)
-    s, p = solve(g.good() + g.normal(t), len(g.E))
+    s, p = solve(g.good() + g.normal(t), len(g.E), keep)
     assert s == "UNSAT", t
     return t, p
 
@@ -167,12 +182,17 @@ def write(a, b, k):
     g, m = Join(a, b, R[a, b] - 3 * k, k), R[a, b] - 3 * k
     os.makedirs(os.path.join(HERE, "proofs"), exist_ok=True)
     with multiprocessing.Pool() as pool, lzma.open(path(a, b, k), "wt", preset=9 | lzma.PRESET_EXTREME) as f:
-        for t, p in pool.imap(write_one, [(a, b, k, t) for t in g.sizes()], 1):
+        for t, p in pool.imap(case, [(a, b, k, t, True) for t in g.sizes()], 1):
             f.write(json.dumps([t, p], separators=(",", ":")) + "\n")
-        h = Join(a, b, m - 1, k)
-        s, red = solve(h.good(), len(h.E))
-        assert s == "SAT"
-        f.write(json.dumps([e for e in h.E if h.ix[e] in red]) + "\n")
+        f.write(json.dumps(control(a, b, k)) + "\n")
+
+
+def control(a, b, k):
+    """A colouring of the graph with one vertex less."""
+    h = Join(a, b, R[a, b] - 3 * k - 1, k)
+    s, red = solve(h.good(), len(h.E))
+    assert s == "SAT"
+    return [e for e in h.E if h.ix[e] in red]
 
 
 def is_good(n, adj, red, a, b):
@@ -199,46 +219,63 @@ def colourings():
         print("%s.json: a colouring of the %d edges without a red K_3 and a blue K_5" % (name, sum(adj(u, w) for u, w in itertools.combinations(range(m + size * k), 2))), flush=True)
 
 
-def check(a, b, k):
+def check(a, b, k, run):
     t0, m = time.time(), R[a, b] - 3 * k
     g = Join(a, b, m, k)
     F, want, total, damaged, rnd = g.good(), g.sizes(), 0, 0, random.Random(1)
-    with lzma.open(path(a, b, k), "rt") as f:
-        for t in want:
-            u, p = json.loads(f.readline())
-            N = g.normal(t)
-            G = F + N
-            for _ in range(20):
-                true = normalise(g, t, rnd)
-                if not all(any(x in true for x in c) for c in N):
-                    sys.exit("FAILED: a normalised colouring violates the normalisation")
-            if tuple(u) != t or not refuted(G, p):
-                sys.exit("FAILED: no valid refutation for class sizes %s" % (t,))
-            total += len(p)
-            if 1 < len(p) < 20000:
-                damaged += 1
-                if refuted(G, p[:len(p) // 2] + p[len(p) // 2 + 1:]):
-                    sys.exit("FAILED: a refutation with a missing step was accepted")
-        red = json.loads(f.readline())
-    print("K_%d + %d C5 -> (%d,%d): %d vertices, largest clique %d, %d edges, %d cliques to avoid; %d choices of class sizes, all refuted in %d steps, %d damaged refutations refused, %.0f s"
-          % (m, k, a, b, g.n, m + 2 * k, len(g.E), len(F), len(want), total, damaged, time.time() - t0), flush=True)
+    for t in want:
+        N = g.normal(t)
+        for _ in range(20):
+            true = normalise(g, t, rnd)
+            if not all(any(x in true for x in c) for c in N):
+                sys.exit("FAILED: a normalised colouring violates the normalisation")
+    if run:
+        import multiprocessing
+        with multiprocessing.Pool() as pool:
+            for i, (t, steps) in enumerate(pool.imap_unordered(case, [(a, b, k, t, False) for t in want], 1)):
+                if not steps:
+                    sys.exit("FAILED: no valid refutation for class sizes %s" % (t,))
+                total += steps
+                if i % 10 == 9:
+                    print("  %d of %d choices refuted, %d steps checked, %.0f s" % (i + 1, len(want), total, time.time() - t0), flush=True)
+        red = control(a, b, k)
+    else:
+        total, damaged, red = stored(a, b, k, g, F, want)
+    print("K_%d + %d C5 -> (%d,%d): %d vertices, largest clique %d, %d edges, %d cliques to avoid; %d choices of class sizes, all refuted, %d steps checked%s, %.0f s"
+          % (m, k, a, b, g.n, m + 2 * k, len(g.E), len(F), len(want), total, ", %d damaged refutations refused" % damaged if damaged else "", time.time() - t0), flush=True)
     h = Join(a, b, m - 1, k)
     if not is_good(h.n, h.adj, {tuple(e) for e in red}, a, b):
         sys.exit("FAILED: the control colouring is not good")
     print("  control: K_%d + %d C5 has a good colouring" % (m - 1, k), flush=True)
 
 
+def stored(a, b, k, g, F, want):
+    total = damaged = 0
+    with lzma.open(path(a, b, k), "rt") as f:
+        for t in want:
+            u, p = json.loads(f.readline())
+            G = F + g.normal(t)
+            if tuple(u) != t or not refuted(G, p):
+                sys.exit("FAILED: no valid refutation for class sizes %s" % (t,))
+            total += len(p)
+            if len(p) > 1:
+                damaged += 1
+                if refuted(G, p[:len(p) // 2] + p[len(p) // 2 + 1:]):
+                    sys.exit("FAILED: a refutation with a missing step was accepted")
+        return total, damaged, json.loads(f.readline())
+
+
 if __name__ == "__main__":
     arg = [int(x) for x in sys.argv[1:] if x.isdigit()]
     todo = [tuple(arg)] if arg else CASES
     for c in todo:
-        if "--write" not in sys.argv and not os.path.exists(path(*c)):
-            print("K_%d + %d C5 -> (%d,%d): not checked now, the refutations are too large for this repository; run verify.py --write %d %d %d"
+        if "--write" not in sys.argv and "--run" not in sys.argv and not os.path.exists(path(*c)):
+            print("K_%d + %d C5 -> (%d,%d): not checked now, the refutations are too large for this repository; run verify.py --run %d %d %d"
                   % (R[c[:2]] - 3 * c[2], c[2], c[0], c[1], *c), flush=True)
             continue
         if "--write" in sys.argv:
             write(*c)
-        check(*c)
+        check(*c, "--run" in sys.argv)
     if not arg:
         colourings()
     print("NO CHECK FAILED")
