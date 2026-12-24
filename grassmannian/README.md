@@ -54,7 +54,7 @@ python3 grassmannian/verify.py
 
 It recomputes all the distances from the coordinates with 40-digit arithmetic, compares them with the values of the table and fails if a single packing is missing. The coordinates are exact decimal numbers, so nothing is lost by reading them. It needs only Python and a few minutes of processor time.
 
-The value of the table that each packing was compared with is copied into its file (23 or 24 December 2026). The same program can also fetch the table as it is now and count how many of our packings still beat it, after recomputing all of them:
+The value of the table that each packing was compared with is copied into its file (23 or 24 December 2026). Without `--live` the program trusts that copy; for the rows added on 24 December the values can be checked against [an archived copy of the table](https://web.archive.org/web/20261224174453/https://cohn.mit.edu/grassmannian/). The same program can also fetch the table as it is now and count how many of our packings still beat it, after recomputing all of them:
 
 ```
 python3 grassmannian/verify.py --live
