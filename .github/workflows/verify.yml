@@ -17,6 +17,7 @@ jobs:
       - run: python3 half/check.py
       - run: python3 half/check_hadamard.py
       - run: python3 simplex/verify.py
+      - run: python3 notbound/check.py
   tight:
     runs-on: ubuntu-latest
     steps:
