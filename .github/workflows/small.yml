@@ -1,0 +1,18 @@
+name: small values
+on:
+  push:
+    paths: ["ramsey-c4-small/**", ".github/workflows/small.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bound:
+    strategy:
+      fail-fast: false
+      matrix:
+        bound: ["3 11 22", "3 14 26", "2 22 32", "3 15 27"]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -u ramsey-c4-small/verify.py ${{ matrix.bound }}
