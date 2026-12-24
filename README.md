@@ -77,11 +77,11 @@ For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian pack
 
 ## Heilbronn triangle problem
 
-<!--count-->65<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->56<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->24 December 2026<!--/day--> the lab held <!--count-->65<!--/count--> of its entries (<!--shapes-->circle 21, convex 24, square 2, triangle 18<!--/shapes-->).
+On <!--day-->24 December 2026<!--/day--> the lab held <!--count-->56<!--/count--> of its entries (<!--shapes-->circle 18, convex 21, square 4, triangle 13<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -94,7 +94,7 @@ python3 heilbronn/verify.py
 
 The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value, to the last of about 30 decimals. There is no floating point in it.
 
-For <!--lean-->2<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
+For <!--lean-->1<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
 
 ```
 lean +leanprover/lean4:v4.36.0 heilbronn/lean/Square44.lean
@@ -121,13 +121,14 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 |---|---|---|
 | 33 | 0.005257607480243117 |  |
 | 34 | 0.004935704250283722 |  |
-| 62 | 0.001674652341271441 |  |
+| 57 | 0.001940974152074301 |  |
+| 60 | 0.001859536928026120 |  |
 | 64 | 0.001617199510643223 |  |
-| 65 | 0.001578831206161718 |  |
 | 66 | 0.001550628337112697 |  |
 | 67 | 0.001502806173048286 |  |
 | 68 | 0.001467903026327965 |  |
 | 69 | 0.001440527422162399 |  |
+| 76 | 0.001249156133280527 |  |
 | 78 | 0.001143990471904168 |  |
 | 79 | 0.001128727421043091 |  |
 | 80 | 0.001116144734160831 |  |
@@ -135,11 +136,7 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 84 | 0.001036292900031984 |  |
 | 85 | 0.001015171207306381 |  |
 | 86 | 0.001003519408522984 |  |
-| 88 | 0.000912573960594998 |  |
 | 89 | 0.000890386395396680 |  |
-| 91 | 0.000820989585317142 |  |
-| 92 | 0.000798171047264795 |  |
-| 93 | 0.000781450044441978 |  |
 
 ### Convex
 
@@ -148,25 +145,22 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 43 | 0.003426973723460835 |  |
 | 44 | 0.003329338799375214 |  |
 | 45 | 0.003196852541812617 |  |
-| 46 | 0.003074202822639260 | [yes](heilbronn/lean/Convex46.lean) |
 | 56 | 0.002132541972300114 |  |
-| 63 | 0.001685336414618847 |  |
+| 60 | 0.001915161361603070 |  |
+| 61 | 0.001848379914868175 |  |
 | 64 | 0.001646477562136945 |  |
-| 65 | 0.001611953153127755 |  |
-| 66 | 0.001580099728458742 |  |
 | 67 | 0.001533204523117167 |  |
 | 68 | 0.001500166486802195 |  |
 | 69 | 0.001468208601039610 |  |
-| 70 | 0.001419113754505492 |  |
+| 73 | 0.001327290370374342 |  |
 | 82 | 0.001095340895767914 |  |
 | 83 | 0.001074222044935657 |  |
 | 85 | 0.001030107944997227 |  |
 | 86 | 0.001014703445690860 |  |
 | 87 | 0.000996474955699539 |  |
 | 88 | 0.000973024879610860 |  |
-| 89 | 0.000944125164863877 |  |
-| 90 | 0.000910157881310427 |  |
-| 93 | 0.000810973854394092 |  |
+| 90 | 0.000915582299582653 |  |
+| 94 | 0.000819873162350845 |  |
 | 97 | 0.000746482089673132 |  |
 | 98 | 0.000726162916906385 |  |
 
@@ -176,29 +170,26 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 |---|---|---|
 | 44 | 0.002933534956285567 | [yes](heilbronn/lean/Square44.lean) |
 | 49 | 0.002416622030582844 |  |
+| 61 | 0.001629415709905586 |  |
+| 62 | 0.001599922141472310 |  |
 
 ### Triangle
 
 | n | value | Lean certificate |
 |---|---|---|
 | 25 | 0.008158764665069688 |  |
-| 50 | 0.002171762073808898 |  |
+| 55 | 0.001844053512571292 |  |
 | 61 | 0.001505906070739062 |  |
-| 62 | 0.001434022581619872 |  |
+| 62 | 0.001436762668059289 |  |
 | 65 | 0.001344656372632285 |  |
 | 67 | 0.001268275245394802 |  |
 | 68 | 0.001236255438911795 |  |
 | 69 | 0.001215961973089186 |  |
 | 73 | 0.001070754718668964 |  |
-| 79 | 0.000928215611322501 |  |
-| 80 | 0.000899718159381501 |  |
-| 81 | 0.000870988115296989 |  |
+| 79 | 0.000941171567138518 |  |
 | 82 | 0.000842363855509910 |  |
-| 85 | 0.000759701599060576 |  |
-| 89 | 0.000707079915520720 |  |
-| 90 | 0.000702374959676279 |  |
 | 92 | 0.000663033811160588 |  |
-| 97 | 0.000595429149326251 |  |
+| 98 | 0.000599578320326251 |  |
 <!--/table-->
 
 ## License
