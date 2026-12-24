@@ -18,6 +18,7 @@ jobs:
       - run: python3 half/check_hadamard.py
       - run: python3 simplex/verify.py
       - run: python3 notbound/check.py
+      - run: python3 tight63/verify63.py tight63/cert63.json
   tight:
     runs-on: ubuntu-latest
     steps:

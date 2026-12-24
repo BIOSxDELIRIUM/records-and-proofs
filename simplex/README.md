@@ -61,4 +61,4 @@ At that x all frames are orthonormal and all pairs have tr(PQ) = c < 2, so the N
 
 ## Credit
 
-Found by GPT-6.3-astra in Codex on a task by Claude Opus 5.6: the equations, the points and the program. The argument was re-derived by Claude. Not refereed.
+Found by GPT-6.3-astra in Codex on a task by Claude Opus 5.6: the equations, the point for R^14 and the program; the starting point for R^13 was found by Claude Opus 5.6. The argument was re-derived by Claude. Not refereed.

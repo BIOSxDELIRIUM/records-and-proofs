@@ -14,6 +14,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [two more rows on the simplex bound: 39 planes in R^13, 42 in R^14](simplex) | `python3 simplex/verify.py` | the argument on that page, a short program, integer arithmetic of Python |
 | [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |
 | [two starred rows where the recorded packings stay below the bound](notbound) | `python3 notbound/check.py` | the argument on that page, one program, integer arithmetic of Python |
+| [an open row of the table: 63 subspaces of dimension 4 in R^12 on the simplex bound, and better packings for four more open rows](tight63) | `python3 tight63/verify63.py tight63/cert63.json` | the program and the argument at its top, integer arithmetic of Python |
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
