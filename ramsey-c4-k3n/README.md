@@ -2,7 +2,7 @@
 
 **BIOSxDELIRIUM lab**
 
-Version 4, 23 December 2026. New in this version: Theorems F and G (Sections 8 and 9). On 24 December the program for the upper bounds in Table 5 was added. Theorem E and the case $q=3$ of Theorem D were new in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
+Version 5, 24 December 2026. New in this version: Theorem G is proved in Lean, so now all theorems of the paper are, and the program for the upper bounds in Table 5 is public. Theorems F and G were new in version 4, Theorem E and the case $q=3$ of Theorem D in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
 
 ## Abstract
 
@@ -20,7 +20,7 @@ $$R(C_4,K_{m,n})\le n+m\sqrt n+m+\delta_m+o(1),\qquad\delta_m=0\text{ for even }
 
 and for even $m$ this is best possible. The known bounds have a quadratic function of $m$ in the place of $m+\delta_m$. For $K_{4,n}$ we also improve the bound of 1996 for all $n\ge1025$.
 
-For $q=3$ the first formula is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound in this formula is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. All results except the bound for general $m$ and $n\to\infty$ are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
+For $q=3$ the first formula is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound in this formula is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. All these results are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
 
 ## 1. Introduction
 
@@ -106,7 +106,7 @@ For $m=2$ and $m=3$ the upper bound follows from Theorems 1 and 3(i) of [HM96]. 
 
 *Books.* The book $B_n^{(k)}$ consists of $n$ copies of $K_{k+1}$ that share a $K_k$. It contains $K_{k,n}$, so $R(C_4,K_{k,n})\le R(C_4,B_n^{(k)})$. For $n=q^2-kq+t+\binom k2-k$ it is known that $R(C_4,B_n^{(k)})\le q^2+t$, with equality for many prime powers $q$: Li, Lin and Peng [LLP23] proved this for $k=2$, $q\ge4$ and $0\le t\le q-1$, and Dou, Li, Lin and Peng [DLLP25] for $k\ge3$, $0\le t\le(1-\varepsilon)q$ and $q\ge(320k^4)^{k+1}/\varepsilon^{2k}$. The results here are outside these ranges. Theorems D and E are the case $t=q+2$ of this formula for $K_{k,n}$ in place of the book, for $k=4$ and for all $k\ge2$. In Corollary 2 we have $k=3$ and the Ramsey number $q^2+t$ with $t=q-1$, but our $n$ is larger by 2 than the $n$ of the formula.
 
-*What is checked by machine.* Theorems A to F and Corollaries 1 to 4 are proved in Lean (Section 10). Theorem G is proved in Section 9 on paper; it is not formalized yet. The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
+*What is checked by machine.* Theorems A to G and Corollaries 1 to 4 are proved in Lean (Section 10). The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
 
 *Novelty.* We found no source for Theorems A, C, D (with $q\ge4$), E, F and G (with $m\ge4$), for Corollary 2 with $q\ge5$ odd, or for Corollary 4 in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D to G all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
 
@@ -465,6 +465,13 @@ theorem forces_C4_K4_high (n p s : ℕ) (hp : 33 ≤ p) (h1 : p ≤ s) (hs : s +
     Forces (cycleGraph 4) (completeBipartiteGraph (Fin 4) (Fin n)) (n + 4 * p + 2)
 theorem graphRamsey_C4_K4_27 :
     graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 4) (Fin 27)) = 51
+
+-- Theorem G
+theorem ramsey_C4_Kmn_upper : ∀ m ≥ 2, ∀ ε > 0, ∃ n0 : ℕ, ∀ n ≥ n0,
+    (graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin m) (Fin n)) : ℝ)
+      ≤ n + m * √n + m + (if Even m then 0 else 1 / 2) + ε
+theorem ramsey_C4_Kmn_lower : ∀ m ≥ 2, ∀ ε > 0, ∀ n0 : ℕ, ∃ n ≥ n0,
+    (n : ℝ) + m * √n + m - ε ≤ graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin m) (Fin n))
 ```
 
 **Table 3.** All statements of the paper and their names in Lean.
@@ -482,12 +489,13 @@ theorem graphRamsey_C4_K4_27 :
 | Theorem D | `graphRamsey_C4_K4_all`, in the notation of [HM96] `harborth_mengersen_equality_all`; the upper bound for every integer $q\ge3$ is `forces_C4_K4_all`, the lower bound, for all $K_{m,n}$, is `not_forces_C4_Kmn`; the names without `_all` are the statements for $q\ge4$ |
 | Theorem E | `graphRamsey_C4_Kmn`, with $n$ written out `graphRamsey_C4_Kmn_explicit`; the upper bound for every integer $q\ge200m^3$ is `forces_C4_Kmn` |
 | Theorem F | (a) `forces_C4_K4_low`, (b) `forces_C4_K4_high`; $R(C_4,K_{4,27})=51$: `graphRamsey_C4_K4_27` |
+| Theorem G | `ramsey_C4_Kmn_upper`, `ramsey_C4_Kmn_lower`; the upper bound as a statement about graphs, without the infimum: `forces_C4_Kmn_large` |
 | Remark (i) | `ramsey_3`, `ramsey_9` |
 | Hoffman–Singleton theorem | `MooreExists.degree` |
 
-Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth5` and `MooreExists` is defined in Mathlib; `Forces H₁ H₂ N` is the condition in `graphRamsey`; `H ⊑ G` means that `G` contains a copy of `H`, not necessarily induced, and `MooreExists d` is `RegularGirth5 d (d ^ 2 + 1)`. The infimum of the empty set of natural numbers is 0 in Lean, but the right-hand sides are positive, so the sets are not empty. Some statements use `Arrows N n`, which spells out with quantifiers that every graph on $N$ vertices contains a $C_4$ or has a $K_{3,n}$ in its complement; `arrows_iff_simpleGraph` proves that this is the condition in `graphRamsey`. `arrows_iff_le` gives Corollary 2 without the infimum: `Arrows N ((q - 1) ^ 2)` holds exactly when $N\ge q^2+q-1$. The formal Theorem A and Corollary 1 hold for all $s\le2p-1$: for $s\lt p$ both sides of each equivalence are false.
+Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth5` and `MooreExists` is defined in Mathlib; `Forces H₁ H₂ N` is the condition in `graphRamsey`; `H ⊑ G` means that `G` contains a copy of `H`, not necessarily induced, and `MooreExists d` is `RegularGirth5 d (d ^ 2 + 1)`. The infimum of the empty set of natural numbers is 0 in Lean, but the right-hand sides of the equations are positive, so the sets are not empty; for the upper bound in Theorem G `forces_C4_Kmn_large` says this directly. Some statements use `Arrows N n`, which spells out with quantifiers that every graph on $N$ vertices contains a $C_4$ or has a $K_{3,n}$ in its complement; `arrows_iff_simpleGraph` proves that this is the condition in `graphRamsey`. `arrows_iff_le` gives Corollary 2 without the infimum: `Arrows N ((q - 1) ^ 2)` holds exactly when $N\ge q^2+q-1$. The formal Theorem A and Corollary 1 hold for all $s\le2p-1$: for $s\lt p$ both sides of each equivalence are false.
 
-**Table 4.** The source files in `lean/`, about 9,700 lines. All names begin with `RamseyC4K3_`.
+**Table 4.** The source files in `lean/`, about 11,500 lines. All names begin with `RamseyC4K3_`.
 
 | Files | Content |
 |---|---|
@@ -497,12 +505,13 @@ Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth
 | `Moore...` | Section 5: Theorem C, the Hoffman–Singleton theorem and graph, Corollary 3 |
 | `K4Base`, `K4Upper`, `K4Main`, `K4Three` | Section 6: Steps 1 to 3, Steps 4 to 8, Theorem D for $q\ge4$, the case $q=3$ |
 | `KmnBase`, `KmnUpper`, `KmnMain` | Section 7: Steps 1 to 4, Steps 5 and 6, Theorem E |
+| `ConstBasic`, `ConstAverage`, `ConstDegrees`, `ConstPosition`, `ConstEdges`, `ConstLight`, `ConstTriangles`, `ConstMain` | Section 9: notation; Steps 1 and 4; Step 1; Step 2; Step 3; Step 5; Step 7; Steps 6 and 8, (G0) and Theorem G |
 | `K4FBase`, `K4FLow`, `K4FHigh`, `K4FHighSum`, `K4FHoffmanSingleton`, `K4FMain` | Section 8: preparations, (a), Steps 1 to 5 of (b), Step 6 of (b), the value 51, Theorem F |
 | `Values`, `MooreValues`, `Graph` | Corollary 4; the statements for Mathlib's `SimpleGraph` |
 
 The field with $q$ elements is Mathlib's `GaloisField`, the plane is Mathlib's `ℙ K (Fin 3 → K)` with its instance of a projective plane, and the bound on common orthogonal points is Mathlib's `Configuration.ofField.eq_or_eq_of_orthogonal`. The Hoffman–Singleton theorem has been formalized before by others, for example in the TauCeti library. We include our own proof, by the trace of one idempotent matrix, only to make Corollary 3 unconditional.
 
-*Trust.* The sources contain no `sorry`, `admit`, `native_decide` or `axiom`. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem. Three kernels accept the proofs: the Lean kernel in a clean build; the Lean kernel again with `leanchecker --fresh`, which replays the whole import closure including Mathlib; and nanoda, an independent kernel written in Rust, on the exported proofs (more than 33,000 declarations). What a reader has to check is that the statements above say what they should.
+*Trust.* The sources contain no `sorry`, `admit`, `native_decide` or `axiom`. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem. Three kernels accept the proofs: the Lean kernel in a clean build; the Lean kernel again with `leanchecker --fresh`, which replays the whole import closure including Mathlib; and nanoda, an independent kernel written in Rust, on the exported proofs (more than 33,700 declarations). What a reader has to check is that the statements above say what they should.
 
 ## 11. Small values found by computer
 
@@ -536,11 +545,10 @@ The script needs Python 3.8+ and [elan](https://github.com/leanprover/elan), Lea
 
 ## 13. Use of AI
 
-The mathematics, the programs, the Lean code and this text were produced on 22 and 23 December 2026 by AI agents built on Anthropic's Claude models. Models of two other families, DeepSeek V4.1 and gpt-oss-120b, read the proofs, the formal statements and this text as hostile referees; every objection was compared with the text or tested by computation. A human set the direction of the work. No human mathematician has refereed the paper. For Theorems A to F and the corollaries the reader does not have to trust any of this: the Lean proofs can be checked by machine, and only the statements in Section 10 need to be read. Theorem G has to be checked by reading Section 9.
+The mathematics, the programs, the Lean code and this text were produced on 22 and 23 December 2026 by AI agents built on Anthropic's Claude models. Models of two other families, DeepSeek V4.1 and gpt-oss-120b, read the proofs, the formal statements and this text as hostile referees; every objection was compared with the text or tested by computation. A human set the direction of the work. No human mathematician has refereed the paper. For the theorems and corollaries the reader does not have to trust any of this: the Lean proofs can be checked by machine, and only the statements in Section 10 need to be read.
 
 ## 14. Limitations and open questions
 
-* Theorem G is not in Lean. DeepSeek V4.1 checked its proof step by step and found one place where $\varepsilon$ had to be $\varepsilon/2$; the text is corrected.
 * The values in Table 5 are not in Lean. Four of the upper bounds rest on case lists made by the program in [ramsey-c4-small](../ramsey-c4-small/README.md).
 * The novelty statement is limited to the sources listed in Section 1. Results in this area now appear almost daily.
 * Even $q$. Is $R(C_4,K_{3,49})$ equal to 71 or to 72? By the remark after Theorem B it is 72 if there is an 8-regular graph of girth 5 on 71 vertices.

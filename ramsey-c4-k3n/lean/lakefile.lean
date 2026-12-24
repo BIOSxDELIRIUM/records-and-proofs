@@ -8,6 +8,14 @@ require mathlib from git "https://github.com/leanprover-community/mathlib4" @ "v
 @[default_target]
 lean_lib RamseyC4K3 where
   roots := #[`RamseyC4K3,
+    `RamseyC4K3_ConstAverage,
+    `RamseyC4K3_ConstBasic,
+    `RamseyC4K3_ConstDegrees,
+    `RamseyC4K3_ConstEdges,
+    `RamseyC4K3_ConstLight,
+    `RamseyC4K3_ConstMain,
+    `RamseyC4K3_ConstPosition,
+    `RamseyC4K3_ConstTriangles,
     `RamseyC4K3_Defs,
     `RamseyC4K3_Graph,
     `RamseyC4K3_K4Base,
