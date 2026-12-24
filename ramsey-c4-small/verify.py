@@ -250,6 +250,8 @@ def brute(m, n, N, edges):
 
 
 def bound(m, n, N):
+    if m not in (2, 3):
+        sys.exit("only K_{2,n} and K_{3,n}: the list of cases uses conditions on pairs and triples and proves nothing for m = %d" % m)
     ok = True
     with cf.ProcessPoolExecutor(int(os.environ.get("JOBS", os.cpu_count() or 1))) as pool:
         D, todo = cases(m, n, N)

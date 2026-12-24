@@ -197,6 +197,8 @@ def check_points():
     for path in files:
         g = json.load(open(path))
         N, m, n = g["N"], g["m"], g["n"]
+        if os.path.basename(path) != "K%d_%d-gt-%d.json" % (m, n, N) or g["claim"].split(" (")[0] != "R(C4,K_{%d,%d}) > %d" % (m, n, N):
+            fail("the name, the claim and the numbers of %s do not agree" % path)
         nb = [0] * N
         for a, b in g["edges"]:
             if not (0 <= a < N and 0 <= b < N and a != b and not nb[a] >> b & 1):

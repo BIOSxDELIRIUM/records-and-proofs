@@ -18,7 +18,7 @@ For every fixed $m\ge2$ and $n\to\infty$ we show
 
 $$R(C_4,K_{m,n})\le n+m\sqrt n+m+\delta_m+o(1),\qquad\delta_m=0\text{ for even }m,\quad\delta_m=\tfrac12\text{ for odd }m,$$
 
-and for even $m$ this is best possible. The known bounds have a quadratic function of $m$ in the place of $m+\delta_m$. For $K_{4,n}$ we also improve the bound of 1996 for all $n\ge1025$.
+and for even $m$ this is best possible. The bounds known for all large $n$ have a quadratic function of $m$ in the place of $m+\delta_m$. For $K_{4,n}$ we also improve the bound of 1996 for all $n\ge1025$.
 
 For $q=3$ the first formula is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound in this formula is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. All these results are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
 

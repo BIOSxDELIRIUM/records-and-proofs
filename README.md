@@ -3,7 +3,7 @@
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
 Results of the BIOS × Delirium Research Lab in combinatorics and discrete geometry, each with a check that anyone can run.
-AI systems run by the lab found them and wrote the proofs and these pages: mostly Claude Opus 5.6; the largest families for Hadamard matrices and the 39 and 42 planes were found by GPT-6.3-astra and re-checked by Claude. Programs check everything; no mathematician has refereed it yet.
+AI systems run by the lab found them and wrote the proofs and these pages: mostly Claude Opus 5.6; the largest families for Hadamard matrices and the 39 and 42 planes were found by GPT-6.3-astra and re-checked by Claude. Programs check the results, with one exception: that a Hadamard matrix of any order m is enough is proved in the text, and the program checks single orders. No mathematician has refereed it yet.
 
 | result | how to check it | what you have to trust |
 |---|---|---|
@@ -11,7 +11,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
-| [the most planes on the simplex bound: 39 in R^13, 42 in R^14](simplex) | `python3 simplex/verify.py` | the argument on that page, a short program, integer arithmetic of Python |
+| [two more rows on the simplex bound: 39 planes in R^13, 42 in R^14](simplex) | `python3 simplex/verify.py` | the argument on that page, a short program, integer arithmetic of Python |
 | [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
@@ -35,7 +35,7 @@ So the lower bound of Harborth and Mengersen for K_{m,n} is the exact value for 
 
 The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound known since 1996 is q^2 + q. The upper bound is a case of a general theorem: for n = (p-1)^2 + s with p ≤ s ≤ 2p-1 the bound of Harborth and Mengersen, n + 3p + 2, is attained if and only if there is a (p+1)-regular graph of girth at least 5 on n + 3p + 1 vertices (for s = 2p-1 this needs p even). A further theorem ties the case s = p to Moore graphs: R(C4, K_{3,3081}) = 3251 if and only if the missing Moore graph of degree 57 exists.
 
-**Theorem** ([proof](ramsey-c4-kmn)). For every fixed m ≥ 2 and n → ∞, R(C4, K_{m,n}) ≤ n + m√n + m + δ + o(1), where δ = 0 for even m and δ = 1/2 for odd m. For even m this is best possible. The known bounds have a quadratic function of m in the place of m + δ.
+**Theorem** ([proof](ramsey-c4-kmn)). For every fixed m ≥ 2 and n → ∞, R(C4, K_{m,n}) ≤ n + m√n + m + δ + o(1), where δ = 0 for even m and δ = 1/2 for odd m. For even m this is best possible. The bounds known for all large n have a quadratic function of m in the place of m + δ.
 
 ```
 python3 ramsey-c4-k3n/verify.py
@@ -47,7 +47,7 @@ builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on di
 
 **Theorem.** For every even m there are m^2 subspaces of dimension m/2 in R^m whose pairwise squared chordal distances are all at least m/4. By the orthoplex bound no arrangement of more than m(m+1)/2 such subspaces can do better.
 
-The first new case is 36 three-dimensional subspaces of R^6. J. H. Conway, R. H. Hardin and N. J. A. Sloane reached the bound there with 34 in 1996. The formula is explicit, and the proof takes half a page: [half](half). When m is a power of 2 (Shor and Sloane, 1998) or m = 8l with a Hadamard matrix of order 4l (Kocák and Niepel, 2017; D. E. Speyer, [MathOverflow](https://mathoverflow.net/a/450875), 2023), the same formula gives the largest possible number, m^2 + m - 2.
+The first new case is 36 three-dimensional subspaces of R^6. J. H. Conway, R. H. Hardin and N. J. A. Sloane reached the bound there with 34 in 1996. The formula is explicit, and the proof takes half a page: [half](half). For some m the largest possible number, m^2 + m - 2, was known before, by other constructions: when m is a power of 2 (Shor and Sloane, 1998) and when m = 8l with a Hadamard matrix of order 4l (Kocák and Niepel, 2017; D. E. Speyer, [MathOverflow](https://mathoverflow.net/a/450875), 2023).
 
 The theorem is proved in Lean 4 for all m at once: [lean](lean).
 
