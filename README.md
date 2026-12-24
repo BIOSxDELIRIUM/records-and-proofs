@@ -2,11 +2,13 @@
 
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
-Results of the BIOS × Delirium Research Lab in discrete geometry, each with a check that anyone can run.
+Results of the BIOS × Delirium Research Lab in combinatorics and discrete geometry, each with a check that anyone can run.
 AI systems run by the lab found them and wrote the proofs and these pages: mostly Claude Opus 5.6; the largest families for Hadamard matrices and the 39 and 42 planes were found by GPT-6.3-astra and re-checked by Claude. Programs check everything; no mathematician has refereed it yet.
 
 | result | how to check it | what you have to trust |
 |---|---|---|
+| [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 10 of that page |
+| [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
 | [the most planes on the simplex bound: 39 in R^13, 42 in R^14](simplex) | `python3 simplex/verify.py` | the argument on that page, a short program, integer arithmetic of Python |
@@ -14,6 +16,32 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [895 packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
+
+## Ramsey numbers of the 4-cycle versus K_{m,n}
+
+R(C4, K_{m,n}) is the least N such that every graph on N vertices contains a 4-cycle or has a K_{m,n} in its complement.
+
+**Theorem.** R(C4, K_{4,n}) = q^2 + q + 2 for n = q^2 - 3q + 4 and every prime power q ≥ 3.
+
+This answers a question of M. Harborth and I. Mengersen. They proved the lower bound in 1996 and wrote that it "seems to be difficult to decide" whether equality always holds. It does. The first new values are 22, 32, 58, 74, 92 for n = 8, 14, 32, 44, 58.
+
+**Theorem.** For every m ≥ 2 and every prime power q ≥ 200m^3, R(C4, K_{m,n}) = q^2 + q + 2 for n = q^2 - (m-1)q + (m-1)(m-2)/2 + 1.
+
+So the lower bound of Harborth and Mengersen for K_{m,n} is the exact value for every m when q is large.
+
+**Theorem.** Let p be the square root of n, rounded up. If n ≥ 1025, then R(C4, K_{4,n}) ≤ n + 4p + 2; if n ≥ 17 and n ≤ (p-1)^2 + p - 1, then R(C4, K_{4,n}) ≤ n + 4p. The bound of 1996 is n + 4p + 3. Both new bounds are attained, for example R(C4, K_{4,27}) = 51.
+
+**Theorem.** R(C4, K_{3,n}) = q^2 + q - 1 for n = (q-1)^2 and every odd prime power q.
+
+The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound known since 1996 is q^2 + q. The upper bound is a case of a general theorem: for n = (p-1)^2 + s with p ≤ s ≤ 2p-1 the bound of Harborth and Mengersen, n + 3p + 2, is attained if and only if there is a (p+1)-regular graph of girth at least 5 on n + 3p + 1 vertices (for s = 2p-1 this needs p even). A further theorem ties the case s = p to Moore graphs: R(C4, K_{3,3081}) = 3251 if and only if the missing Moore graph of degree 57 exists.
+
+**Theorem** ([proof](ramsey-c4-kmn)). For every fixed m ≥ 2 and n → ∞, R(C4, K_{m,n}) ≤ n + m√n + m + δ + o(1), where δ = 0 for even m and δ = 1/2 for odd m. For even m this is best possible. The known bounds have a quadratic function of m in the place of m + δ.
+
+```
+python3 ramsey-c4-k3n/verify.py
+```
+
+builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on disk after the first run) and prints the statements with their axioms. `python3 ramsey-c4-k3n/verify.py points` checks only the graphs, in a few seconds. Paper with all proofs: [ramsey-c4-k3n](ramsey-c4-k3n).
 
 ## Half-dimensional subspaces in every even dimension
 
