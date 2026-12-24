@@ -19,7 +19,7 @@ The translates of $D$ that contain $0$ are the sets $D-d$ with $d\in D$, and $h(
 * (i) $4(D-d)^\ast=\mathbb Z_v$ for every $d\in D$ if and only if $k\ge5$.
 * (ii) $3(D-d)^\ast=\mathbb Z_v$ for every $d\in D$ if and only if $k\ge13$.
 
-So the answer to the question is yes for $k\ge5$ and no for $k\le4$, and the guess "$k>8$" fails for $k=9$ and $k=11$.
+So the answer to the question is yes for $k\ge5$ and no for $k\le4$, and their guess $k>8$ fails for $k=9$ and $k=11$.
 
 **Corollary 3.** Every planar difference set with $5\le k\le40$, or with $k\in\lbrace 121,125,128,169,256,1024\rbrace$, satisfies $4(D-d)^\ast=\mathbb Z_v$ for every $d\in D$. For $13\le k\le40$ and for these six values also $3(D-d)^\ast=\mathbb Z_v$.
 
