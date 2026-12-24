@@ -2,7 +2,7 @@
 
 **BIOSxDELIRIUM lab**
 
-Version 5, 24 December 2026. New in this version: Theorem G is proved in Lean, so now all theorems of the paper are, and the program for the upper bounds in Table 5 is public. Theorems F and G were new in version 4, Theorem E and the case $q=3$ of Theorem D in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
+Version 6, 24 December 2026. New in this version: Theorems H and I (Section 10). Theorem G and the program for Table 5 were new in version 5, Theorems F and G (on paper) in version 4, Theorem E and the case $q=3$ of Theorem D in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
 
 ## Abstract
 
@@ -12,13 +12,13 @@ $$R(C_4,K_{3,(q-1)^2})=q^2+q-1\qquad\text{for every odd prime power }q,$$
 
 $$R(C_4,K_{4,q^2-3q+4})=q^2+q+2\qquad\text{for every prime power }q\ge3.$$
 
-The second result answers a question of Harborth and Mengersen (1996). We also show that their lower bound $R(C_4,K_{m,n})\ge q^2+q+2$ for $n=q^2-(m-1)q+\binom{m-1}2+1$ is exact for every $m\ge2$ and every prime power $q\ge200m^3$. For $m\ge5$ and small $q$ the value is open.
+The second result answers a question of Harborth and Mengersen (1996). We also show that their lower bound $R(C_4,K_{m,n})\ge q^2+q+2$ for $n=q^2-(m-1)q+\binom{m-1}2+1$ is exact for every $m\ge2$ and every prime power $q\ge200m^3$. For $m\ge5$ and small $q$ the value is open. The same value $q^2+q+2$ holds for many graphs between $K_{m,n}$ and the complete multipartite graph $K_{2,\dots,2,n}$, for $q\ge1000m^4$: it depends only on $m$.
 
 For every fixed $m\ge2$ and $n\to\infty$ we show
 
 $$R(C_4,K_{m,n})\le n+m\sqrt n+m+\delta_m+o(1),\qquad\delta_m=0\text{ for even }m,\quad\delta_m=\tfrac12\text{ for odd }m,$$
 
-and for even $m$ this is best possible. The bounds known for all large $n$ have a quadratic function of $m$ in the place of $m+\delta_m$. For $K_{4,n}$ we also improve the bound of 1996 for all $n\ge1025$.
+and for even $m$ this is best possible. The bounds known for all large $n$ have a quadratic function of $m$ in the place of $m+\delta_m$. More generally, for every graph $F$ on $m$ vertices we prove $R(C_4,F\vee nK_1)\le n+m\sqrt n+2m-2\nu+o(1)$, where $F\vee nK_1$ is $F$ joined to $n$ independent vertices and $\nu$ is the matching number of the complement of $F$. For books this gives the constant $2k$, and the known exact values give $\frac{3k}2$ infinitely often. For $K_{4,n}$ we also improve the bound of 1996 for all $n\ge1025$.
 
 For $q=3$ the first formula is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound in this formula is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. All these results are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
 
@@ -102,13 +102,25 @@ $$\limsup_{n\to\infty}\bigl(R(C_4,K_{m,n})-n-m\sqrt n\bigr)=m.$$
 
 For $m=2$ and $m=3$ the upper bound follows from Theorems 1 and 3(i) of [HM96]. For $m\ge4$ it is new to our knowledge.
 
+The same proofs give more. For a graph $F$ on $m$ vertices let $F\vee nK_1$ consist of $F$ and $n$ further independent vertices, each adjacent to all vertices of $F$. So $K_{m,n}$ is $F\vee nK_1$ for the empty graph $F$, and the book $B_n^{(k)}$ is $K_k\vee nK_1$.
+
+**Theorem H.** Let $m\ge2$ and $q\ge1000m^4$ be integers and $n=q^2-(m-1)q+\binom{m-1}2+1$. Let $F$ be a graph on $m$ vertices whose complement contains a perfect matching, if $m$ is even, or a triangle and a perfect matching of the other $m-3$ vertices, if $m$ is odd. Every graph on $q^2+q+2$ vertices contains a $C_4$ or has $F\vee nK_1$ in its complement. If $q$ is a prime power, then $R(C_4,F\vee nK_1)=q^2+q+2$.
+
+So the value is the same as for $K_{m,n}$ and does not depend on $F$. For example, if $a_1+\dots+a_r=m$ and either all $a_i$ are even or exactly one is odd and it is at least 3, then $R(C_4,K_{a_1,\dots,a_r,n})=q^2+q+2$: here $F=K_{a_1,\dots,a_r}$, whose complement is a union of cliques of sizes $a_i$.
+
+**Theorem I.** Let $F$ be a graph on $m\ge1$ vertices, and let $\nu$ be the largest number of edges of a matching in the complement of $F$. For every $\varepsilon>0$ and all large $n$
+
+$$R(C_4,F\vee nK_1)\le n+m\sqrt n+2m-2\nu+\varepsilon.$$
+
+If $m\ge2$, then for every $\varepsilon>0$ there are infinitely many $n$ with $R(C_4,F\vee nK_1)\ge n+m\sqrt n+m-\varepsilon$. So if the complement of $F$ has a perfect matching, then $\limsup_{n\to\infty}(R(C_4,F\vee nK_1)-n-m\sqrt n)=m$.
+
 *Remarks.* (i) The known values $R(C_4,K_{3,3})=11$ and $R(C_4,K_{3,9})=20$ attain (1), through the Petersen graph and Robertson's graph [Rob64], the smallest 4-regular graph of girth 5; here $p=2$ and $p=3$. The second example has $s=2p-1$ and $p$ odd. So parity matters in this case. (ii) The least order of a $(p+1)$-regular graph of girth 5 is a much studied problem, see the survey [ExJa]. For $p=4$ it is 30, so $R(C_4,K_{3,n})\le n+13$ for $n=14,15$. For $p=5$ it is 40, so $R(C_4,K_{3,n})\le n+16$ for $n=22,23$. (iii) For an odd prime power $q$, [HM96] gives $R(C_4,K_{3,(q-1)^2+1})=q^2+q+2$. So the Ramsey number grows by 3 when $n$ grows by 1, from $(q-1)^2$ to $(q-1)^2+1$. (iv) For $K_{2,n}$ Dybizbański [Dyb13] improved the bound of [HM96] by 1 under a parity condition, see [Dyb12], and the link with the Moore graph of degree 57, $R(C_4,K_{2,3137})=3251$ if and only if it exists, is in [HM96]. For stars see [Chi26].
 
-*Books.* The book $B_n^{(k)}$ consists of $n$ copies of $K_{k+1}$ that share a $K_k$. It contains $K_{k,n}$, so $R(C_4,K_{k,n})\le R(C_4,B_n^{(k)})$. For $n=q^2-kq+t+\binom k2-k$ it is known that $R(C_4,B_n^{(k)})\le q^2+t$, with equality for many prime powers $q$: Li, Lin and Peng [LLP23] proved this for $k=2$, $q\ge4$ and $0\le t\le q-1$, and Dou, Li, Lin and Peng [DLLP25] for $k\ge3$, $0\le t\le(1-\varepsilon)q$ and $q\ge(320k^4)^{k+1}/\varepsilon^{2k}$. The results here are outside these ranges. Theorems D and E are the case $t=q+2$ of this formula for $K_{k,n}$ in place of the book, for $k=4$ and for all $k\ge2$. In Corollary 2 we have $k=3$ and the Ramsey number $q^2+t$ with $t=q-1$, but our $n$ is larger by 2 than the $n$ of the formula.
+*Books.* The book $B_n^{(k)}$ consists of $n$ copies of $K_{k+1}$ that share a $K_k$. It contains $K_{k,n}$, so $R(C_4,K_{k,n})\le R(C_4,B_n^{(k)})$. For $n=q^2-kq+t+\binom k2-k$ it is known that $R(C_4,B_n^{(k)})\le q^2+t$, with equality for many prime powers $q$: Li, Lin and Peng [LLP23] proved this for $k=2$, $q\ge4$ and $0\le t\le q-1$, and Dou, Li, Lin and Peng [DLLP25] for $k\ge3$, $0\le t\le(1-\varepsilon)q$ and $q\ge(320k^4)^{k+1}/\varepsilon^{2k}$. The results here are outside these ranges. Theorems D and E are the case $t=q+2$ of this formula for $K_{k,n}$ in place of the book, for $k=4$ and for all $k\ge2$. In Corollary 2 we have $k=3$ and the Ramsey number $q^2+t$ with $t=q-1$, but our $n$ is larger by 2 than the $n$ of the formula. For books Theorem I, with $\nu=0$, gives $R(C_4,B_n^{(k)})\le n+k\sqrt n+2k+\varepsilon$ for all large $n$; the general bound of [DLLP25, Remark 1] has $\frac{k^2+9k}4$ in the place of $2k$. With $t=0$ and $q$ a power of 2 the exact values above are $n+k\sqrt n+\frac{3k}2+o(1)$. So for books $\frac{3k}2\le\limsup_{n\to\infty}(R(C_4,B_n^{(k)})-n-k\sqrt n)\le2k$.
 
-*What is checked by machine.* Theorems A to G and Corollaries 1 to 4 are proved in Lean (Section 10). The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
+*What is checked by machine.* Theorems A to I and Corollaries 1 to 4 are proved in Lean (Section 11). The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
 
-*Novelty.* We found no source for Theorems A, C, D (with $q\ge4$), E, F and G (with $m\ge4$), for Corollary 2 with $q\ge5$ odd, or for Corollary 4 in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D to G all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
+*Novelty.* We found no source for Theorems A, C, D (with $q\ge4$), E, F, G (with $m\ge4$), H and I, for Corollary 2 with $q\ge5$ odd, or for Corollary 4 in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D to G all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
 
 ## 2. Good graphs and the neighbourhood of a vertex
 
@@ -403,13 +415,17 @@ At most $2q(|H|+|Z|)$ edges have an end in $H\cup Z$. At most $q(|H|+|Z|)$ edges
 
 ## 8. $K_{4,n}$: proof of Theorem F
 
-The proof is on a page of its own: [proofs of Theorems F and G](../ramsey-c4-kmn/README.md). (GitHub displays only a limited number of formulas on one page.)
+The proof is on a page of its own: [proofs of Theorems F to I](../ramsey-c4-kmn/README.md). (GitHub displays only a limited number of formulas on one page.)
 
 ## 9. The constant term for every $m$: proof of Theorem G
 
-The proof is on the same page: [proofs of Theorems F and G](../ramsey-c4-kmn/README.md#9-the-constant-term-for-every-m-proof-of-theorem-g).
+The proof is on the same page: [proofs of Theorems F to I](../ramsey-c4-kmn/README.md#9-the-constant-term-for-every-m-proof-of-theorem-g).
 
-## 10. The formal proof
+## 10. Joins: proofs of Theorems H and I
+
+The proofs are on the same page: [proofs of Theorems F to I](../ramsey-c4-kmn/README.md#10-joins-proofs-of-theorems-h-and-i).
+
+## 11. The formal proof
 
 All results above are proved in Lean 4.36.0 with Mathlib v4.36.0. The main statements are
 
@@ -472,6 +488,16 @@ theorem ramsey_C4_Kmn_upper : ∀ m ≥ 2, ∀ ε > 0, ∃ n0 : ℕ, ∀ n ≥ n
       ≤ n + m * √n + m + (if Even m then 0 else 1 / 2) + ε
 theorem ramsey_C4_Kmn_lower : ∀ m ≥ 2, ∀ ε > 0, ∀ n0 : ℕ, ∃ n ≥ n0,
     (n : ℝ) + m * √n + m - ε ≤ graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin m) (Fin n))
+
+-- Theorems H and I; joinEmpty F n is F joined to n independent vertices
+theorem graphRamsey_H_even (m q n : ℕ) (hm : 2 ≤ m) (hev : Even m) (hpp : IsPrimePow q)
+    (hq : 1000 * m ^ 4 ≤ q) (hn : n + (m - 1) * q = q ^ 2 + (m - 1).choose 2 + 1)
+    (F : SimpleGraph (Fin m)) (hF : ∃ M : Fᶜ.Subgraph, M.IsPerfectMatching) :
+    graphRamsey (cycleGraph 4) (joinEmpty F n) = q ^ 2 + q + 2
+theorem ramsey_I_upper_nu (m ν : ℕ) (hm : 1 ≤ m) (F : SimpleGraph (Fin m)) (σ : Fin m → Fin m)
+    (hσ : ∀ i, σ (σ i) = i) (hF : ∀ i, ¬ F.Adj i (σ i))
+    (hν : (univ.filter (fun i => σ i ≠ i)).card = 2 * ν) : ∀ ε > 0, ∃ n0 : ℕ, ∀ n ≥ n0,
+    (graphRamsey (cycleGraph 4) (joinEmpty F n) : ℝ) ≤ n + m * √n + 2 * m - 2 * ν + ε
 ```
 
 **Table 3.** All statements of the paper and their names in Lean.
@@ -490,12 +516,14 @@ theorem ramsey_C4_Kmn_lower : ∀ m ≥ 2, ∀ ε > 0, ∀ n0 : ℕ, ∃ n ≥ n
 | Theorem E | `graphRamsey_C4_Kmn`, with $n$ written out `graphRamsey_C4_Kmn_explicit`; the upper bound for every integer $q\ge200m^3$ is `forces_C4_Kmn` |
 | Theorem F | (a) `forces_C4_K4_low`, (b) `forces_C4_K4_high`; $R(C_4,K_{4,27})=51$: `graphRamsey_C4_K4_27` |
 | Theorem G | `ramsey_C4_Kmn_upper`, `ramsey_C4_Kmn_lower`; the upper bound as a statement about graphs, without the infimum: `forces_C4_Kmn_large` |
+| Theorem H | `graphRamsey_H_even`, `graphRamsey_H_odd`; the upper bounds for every integer $q\ge1000m^4$: `forces_H_even`, `forces_H_odd` |
+| Theorem I | `ramsey_I_upper_nu`, and with the number of fixed points of $\sigma$ in the place of $m-2\nu$ `ramsey_I_upper`; as a statement about graphs `forces_I_large`; the lower bound `ramsey_I_lower`; books `ramsey_books_upper` |
 | Remark (i) | `ramsey_3`, `ramsey_9` |
 | Hoffman–Singleton theorem | `MooreExists.degree` |
 
-Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth5` and `MooreExists` is defined in Mathlib; `Forces H₁ H₂ N` is the condition in `graphRamsey`; `H ⊑ G` means that `G` contains a copy of `H`, not necessarily induced, and `MooreExists d` is `RegularGirth5 d (d ^ 2 + 1)`. The infimum of the empty set of natural numbers is 0 in Lean, but the right-hand sides of the equations are positive, so the sets are not empty; for the upper bound in Theorem G `forces_C4_Kmn_large` says this directly. Some statements use `Arrows N n`, which spells out with quantifiers that every graph on $N$ vertices contains a $C_4$ or has a $K_{3,n}$ in its complement; `arrows_iff_simpleGraph` proves that this is the condition in `graphRamsey`. `arrows_iff_le` gives Corollary 2 without the infimum: `Arrows N ((q - 1) ^ 2)` holds exactly when $N\ge q^2+q-1$. The formal Theorem A and Corollary 1 hold for all $s\le2p-1$: for $s\lt p$ both sides of each equivalence are false.
+Everything here except `graphRamsey`, `Forces`, `joinEmpty`, `IsRegularGirth5`, `RegularGirth5` and `MooreExists` is defined in Mathlib; `joinEmpty F n` is $F\vee nK_1$: on the left the edges of $F$, all edges between the parts, none on the right; a matching with $\nu$ edges in the complement of $F$ is given as an involution $\sigma$ with $\neg F.\mathrm{Adj}i(\sigmai)$ that moves $2\nu$ points; `Forces H₁ H₂ N` is the condition in `graphRamsey`; `H ⊑ G` means that `G` contains a copy of `H`, not necessarily induced, and `MooreExists d` is `RegularGirth5 d (d ^ 2 + 1)`. The infimum of the empty set of natural numbers is 0 in Lean, but the right-hand sides of the equations are positive, so the sets are not empty; for the upper bound in Theorem G `forces_C4_Kmn_large` says this directly. Some statements use `Arrows N n`, which spells out with quantifiers that every graph on $N$ vertices contains a $C_4$ or has a $K_{3,n}$ in its complement; `arrows_iff_simpleGraph` proves that this is the condition in `graphRamsey`. `arrows_iff_le` gives Corollary 2 without the infimum: `Arrows N ((q - 1) ^ 2)` holds exactly when $N\ge q^2+q-1$. The formal Theorem A and Corollary 1 hold for all $s\le2p-1$: for $s\lt p$ both sides of each equivalence are false.
 
-**Table 4.** The source files in `lean/`, about 11,500 lines. All names begin with `RamseyC4K3_`.
+**Table 4.** The source files in `lean/`, about 14,000 lines. All names begin with `RamseyC4K3_`.
 
 | Files | Content |
 |---|---|
@@ -506,6 +534,7 @@ Everything here except `graphRamsey`, `Forces`, `IsRegularGirth5`, `RegularGirth
 | `K4Base`, `K4Upper`, `K4Main`, `K4Three` | Section 6: Steps 1 to 3, Steps 4 to 8, Theorem D for $q\ge4$, the case $q=3$ |
 | `KmnBase`, `KmnUpper`, `KmnMain` | Section 7: Steps 1 to 4, Steps 5 and 6, Theorem E |
 | `ConstBasic`, `ConstAverage`, `ConstDegrees`, `ConstPosition`, `ConstEdges`, `ConstLight`, `ConstTriangles`, `ConstMain` | Section 9: notation; Steps 1 and 4; Step 1; Step 2; Step 3; Step 5; Step 7; Steps 6 and 8, (G0) and Theorem G |
+| `JoinBasic`, `JoinLow`, `JoinExtend`, `JoinMain`, `JoinDegrees`, `JoinSub`, `JoinPosition`, `JoinS`, `JoinConst` | Section 10: $F\vee nK_1$ and Steps 1 and 2 of Theorem H; Steps 3 to 5; Theorem H; Theorem I |
 | `K4FBase`, `K4FLow`, `K4FHigh`, `K4FHighSum`, `K4FHoffmanSingleton`, `K4FMain` | Section 8: preparations, (a), Steps 1 to 5 of (b), Step 6 of (b), the value 51, Theorem F |
 | `Values`, `MooreValues`, `Graph` | Corollary 4; the statements for Mathlib's `SimpleGraph` |
 
@@ -513,7 +542,7 @@ The field with $q$ elements is Mathlib's `GaloisField`, the plane is Mathlib's `
 
 *Trust.* The sources contain no `sorry`, `admit`, `native_decide` or `axiom`. `#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound` for every theorem. Three kernels accept the proofs: the Lean kernel in a clean build; the Lean kernel again with `leanchecker --fresh`, which replays the whole import closure including Mathlib; and nanoda, an independent kernel written in Rust, on the exported proofs (more than 33,700 declarations). What a reader has to check is that the statements above say what they should.
 
-## 11. Small values found by computer
+## 12. Small values found by computer
 
 The values in Table 5 are not theorems of this paper and are not in Lean. The lower bounds are explicit graphs in `points/`, checked by brute force. The upper bounds marked "program" are proved by an exhaustive list of cases and a SAT solver. Every case is an unsatisfiable formula with a DRAT proof, and `drat-trim` checks the proof. The program is public: [ramsey-c4-small](../ramsey-c4-small/README.md). On 24 December 2026 it verified all 42 cases on a machine of GitHub ([log](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/runs/51532096806)). A second program of ours with other lemmas, another encoding and other symmetry breaking gave the same upper bounds; it is not included.
 
@@ -534,7 +563,7 @@ The values in Table 5 are not theorems of this paper and are not in Lean. The lo
 
 *Method.* Let $v$ be a vertex of minimum degree in a good graph. By Lemma 1 its neighbourhood is described by its degree, the matching on $N(v)$ and the numbers $r_i$. The inequalities (2), written out for pairs or triples at $v$, leave a short list of possible neighbourhoods. Each one is a satisfiability problem for the remaining edges, solved by CaDiCaL [BFF24] with a DRAT proof [WHH14]. The page [ramsey-c4-small](../ramsey-c4-small/README.md) gives the details. The second program uses, for $K_{3,n}$, partly generation of the graph outside $N(v)$ with nauty [MP14]. Both programs reproduce known values.
 
-## 12. How to check
+## 13. How to check
 
 ```
 python3 verify.py             witness graphs and polarity graphs, clean Lean build, statements, axioms
@@ -543,11 +572,11 @@ python3 verify.py kernels     the same, then nanoda and leanchecker --fresh (abo
 
 The script needs Python 3.8+ and [elan](https://github.com/leanprover/elan), Lean's version manager. The first run downloads Lean and the prebuilt Mathlib (about 8 GB on disk). It ends with `ALL CHECKS PASSED`. `python3 verify.py points` runs only the part without Lean, in a few seconds. It checks every graph in `points/` from the definition. It also rebuilds the graphs of Section 4 for $q=3,4,5,7,8,9,11$ and finds the largest number of common non-neighbours of three vertices by brute force; it equals $(q-1)^2-1$ each time. For $q\le8$ it does the same for four vertices of the full polarity graph (the lower bound in Theorem D); the number is $q^2-3q+3$.
 
-## 13. Use of AI
+## 14. Use of AI
 
-The mathematics, the programs, the Lean code and this text were produced on 22 and 23 December 2026 by AI agents built on Anthropic's Claude models. Models of two other families, DeepSeek V4.1 and gpt-oss-120b, read the proofs, the formal statements and this text as hostile referees; every objection was compared with the text or tested by computation. A human set the direction of the work. No human mathematician has refereed the paper. For the theorems and corollaries the reader does not have to trust any of this: the Lean proofs can be checked by machine, and only the statements in Section 10 need to be read.
+The mathematics, the programs, the Lean code and this text were produced from 22 to 24 December 2026 by AI agents built on Anthropic's Claude models. Models of two other families, DeepSeek V4.1 and gpt-oss-120b, read the proofs, the formal statements and this text as hostile referees; every objection was compared with the text or tested by computation. A human set the direction of the work. No human mathematician has refereed the paper. For the theorems and corollaries the reader does not have to trust any of this: the Lean proofs can be checked by machine, and only the statements in Section 11 need to be read.
 
-## 14. Limitations and open questions
+## 15. Limitations and open questions
 
 * The values in Table 5 are not in Lean. Four of the upper bounds rest on case lists made by the program in [ramsey-c4-small](../ramsey-c4-small/README.md).
 * The novelty statement is limited to the sources listed in Section 1. Results in this area now appear almost daily.
@@ -557,6 +586,8 @@ The mathematics, the programs, the Lean code and this text were produced on 22 a
 * Small $q$ in Theorem E. For $m=4$ the condition $q\ge200m^3$ can be replaced by $q\ge3$ (Theorem D). For $m\ge5$ and $q<200m^3$ we do not know the value. How small can $q$ be?
 * Odd $m$ in Theorem G. Is the constant $m$ or $m+\frac12$, or something between? For $m=3$ Theorem A connects this with regular graphs of girth 5 that have few vertices.
 * Can the condition $n\ge1025$ in Theorem F(b) be dropped?
+* Small $q$ in Theorem H. We did not try to improve $1000m^4$.
+* Books. Is the constant in the $\limsup$ for $R(C_4,B_n^{(k)})$ equal to $\frac{3k}2$, to $2k$, or between?
 
 ## References
 

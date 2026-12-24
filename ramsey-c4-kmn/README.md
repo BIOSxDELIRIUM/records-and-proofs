@@ -1,6 +1,6 @@
-# Proofs of Theorems F and G
+# Proofs of Theorems F, G, H and I
 
-This page contains Sections 8 and 9 of the paper [Ramsey numbers of the four-cycle versus complete bipartite graphs](../ramsey-c4-k3n/README.md). The references are listed there. Both theorems are also proved in Lean; Section 10 of the paper has the formal statements and the names of the files. As in the paper, $p=\lceil\sqrt n\rceil$ and $s=n-(p-1)^2$.
+This page contains Sections 8, 9 and 10 of the paper [Ramsey numbers of the four-cycle versus complete bipartite graphs](../ramsey-c4-k3n/README.md). The references are listed there. Both theorems are also proved in Lean; Section 10 of the paper has the formal statements and the names of the files. As in the paper, $p=\lceil\sqrt n\rceil$ and $s=n-(p-1)^2$.
 
 **Theorem F.** Let $n\ge17$ and let $p$ and $s$ be as above. (a) If $s\le p-1$, then $R(C_4,K_{4,n})\le n+4p$. (b) If $s\ge p$ and $n\ge1025$, then $R(C_4,K_{4,n})\le n+4p+2$.
 
@@ -193,3 +193,51 @@ If (ii) holds, choose $k-1$ edges with $w\le2\sqrt N+\eta$ and one triangle $xyz
 $$|N[T]|\le(k-1)(2\sqrt N+\eta)+3\sqrt N-1+\eta-4\binom{k-1}2-6(k-1)\le m\sqrt N+1-2k^2+\varepsilon.$$
 
 In both cases $1-2k^2=1-\frac{(m-1)^2}2=-\frac{m^2}2+m+\frac12$, a contradiction. ∎
+
+## 10. Joins: proofs of Theorems H and I
+
+For a graph $F$ on $m$ vertices, $F\vee nK_1$ consists of $F$ and $n$ further independent vertices, each adjacent to all vertices of $F$. $N[v]$ is the closed neighbourhood of $v$ and $N[T]$ the union of the $N[t]$, $t\in T$.
+
+**Theorem H.** Let $m\ge2$ and $q\ge1000m^4$ be integers and $n=q^2-(m-1)q+\binom{m-1}2+1$. Let $F$ be a graph on $m$ vertices whose complement contains a perfect matching, if $m$ is even, or a triangle and a perfect matching of the other $m-3$ vertices, if $m$ is odd. Every graph on $q^2+q+2$ vertices contains a $C_4$ or has $F\vee nK_1$ in its complement. If $q$ is a prime power, then $R(C_4,F\vee nK_1)=q^2+q+2$.
+
+**Theorem I.** Let $F$ be a graph on $m\ge1$ vertices, and let $\nu$ be the largest number of edges of a matching in the complement of $F$. For every $\varepsilon>0$ and all large $n$
+
+$$R(C_4,F\vee nK_1)\le n+m\sqrt n+2m-2\nu+\varepsilon.$$
+
+If $m\ge2$, then for every $\varepsilon>0$ there are infinitely many $n$ with $R(C_4,F\vee nK_1)\ge n+m\sqrt n+m-\varepsilon$. So if the complement of $F$ has a perfect matching, then $\limsup_{n\to\infty}(R(C_4,F\vee nK_1)-n-m\sqrt n)=m$.
+
+### Proof of Theorem H
+
+The lower bound is $R(C_4,H)\ge R(C_4,K_{m,n})\ge q^2+q+2$ [HM96, (21)]. For the upper bound let $G$ be a graph without $C_4$ on $N=q^2+q+2$ vertices. Put $g(k)=k(q+1)-\binom k2$, so $N-g(m)=n$. Call a set $T$ of vertices *good* if $|N[T]|\le g(|T|)$, and *flat* if every vertex of $T$ has at most one neighbour in $T$.
+
+It is enough to find a good set $T$ with $m$ elements that induces in $G$ a subgraph of a perfect matching (if $m$ is even), or of the union of a triangle and a matching that covers the other $m-3$ vertices (if $m$ is odd). Then the at least $n$ vertices outside $N[T]$ and $T$ give $M$ in the complement. A flat set $T$ with $m$ elements has this property: it induces some disjoint edges and isolated vertices. For even $m$ we pair up the isolated vertices. For odd $m$ we pair up all isolated vertices but one, and the last one and a pair are the vertices of the triangle. (The edges that we add here need not be edges of $G$.) **Suppose that there is no good flat set with $m$ elements.** Let $e(v)=\deg(v)-q-1$.
+
+**Step 1: very low vertices.** Let $V_0=\lbrace v:e(v)\le-m\rbrace$. Then $|V_0|<4m^2$. If not, $V_0$ contains $m$ independent vertices: a $C_4$-free graph on $M'$ vertices has a vertex of degree at most $\sqrt{M'}+1$, so we can choose $m$ vertices one after the other and delete at most $\sqrt{|V_0|}+2$ vertices each time, and $(m-1)(\sqrt{|V_0|}+2)<|V_0|$. These $m$ vertices cover at most $m(q+2-m)\le g(m)$ vertices, so they form a good flat set, a contradiction.
+
+All degrees are at most $2q$. Every vertex $w\ne v$ is adjacent to at most one neighbour of $v$, so $\sum_{u\in N(v)}(\deg(u)-1)\le N-1$. All but $4m^2$ terms are at least $q+1-m$. So $\deg(v)\le4m^2+\frac{q^2+q+1}{q+1-m}\le4m^2+q+m+1\le2q$.
+
+**Step 2: low vertices.** Let $L=\lbrace v:e(v)\le-1\rbrace$ and $\ell=|L|$. Let $p(v)$ be the number of the vertices $x\ne v$ that have no common neighbour with $v$, and $2P=\sum p(v)$. Put $E=-\sum_ve(v)$. Every pair has at most one common neighbour, so $\sum\deg(v)(\deg(v)-1)=N(N-1)-2P$, that is,
+$$\sum_ve(v)^2+2P=N+(2q+1)E.\qquad(\mathrm{H1})$$
+We have $E\le\sum_{v\in L}|e(v)|\le m\ell+4m^2(q+1)$, and hence $2P\le9m^2q^2+2.1mq\ell$. Let $Z_1=\lbrace v:p(v)\ge10mq\rbrace$. Then $|Z_1|\le\frac{2P}{10mq}\le0.9mq+0.21\ell$.
+
+Choose vertices $x_1,x_2,\dots$ in $L\setminus Z_1$ one after the other such that the new vertex is not in $N[x_i]$, has a common neighbour with $x_i$, and is not adjacent to the common neighbour of $x_i$ and $x_j$, for all earlier $x_i,x_j$. As long as fewer than $m$ vertices are chosen, these conditions exclude at most $m(q+1)+m\cdot10mq+\binom m2\cdot2q\le12m^2q$ vertices. If $m$ vertices can be chosen, they are independent, and the common neighbours of the $\binom m2$ pairs are different. So they cover exactly $\sum(\deg(x_i)+1)-\binom m2\le g(m)$ vertices, a contradiction. Hence $\ell\le|Z_1|+12m^2q$, and $\ell\le16m^2q$. So
+$$\sum_{v\in L}|e(v)|\le19m^3q,\qquad E\le19m^3q,\qquad\sum_ve(v)^2+2P\le39m^3q^2.\qquad(\mathrm{H2})$$
+By (H1) also $\sum e(v)\le\frac N{2q+1}\le q$.
+
+**Step 3: usable edges.** Let $Z=\lbrace v:p(v)\ge q\rbrace$; then $|Z|\le39m^3q$. Call an edge $xy$ *usable* if it is in a triangle, $x,y\notin Z$ and $e(x)+e(y)\le0$. There are at least $0.08q^3/m$ usable edges. Let $\mathcal E$ be the set of edges. $2|\mathcal E|=N(q+1)-E\ge q^3$. By (H1) and (H2)
+$$\sum_{xy\in\mathcal E}(e(x)+e(y))=\sum_v\deg(v)\cdot e(v)=(q+1)\sum_ve(v)+\sum_ve(v)^2\le20m^3q^2$$
+(it is at most $N+qE$ if $E\ge0$, and at most $(q+1)q+N$ if $E<0$). At most $4m^2q$ edges have an end in $V_0$, and for them $e(x)+e(y)\ge-2(q+1)$. For the other edges $e(x)+e(y)\ge-2m$. Let $h$ be the number of edges with $e(x)+e(y)\ge1$ and $l$ the number of edges with $e(x)+e(y)\le0$ and no end in $V_0$. Then $h+l+4m^2q\ge\frac12q^3$ and $h-2ml-8m^2q(q+1)\le20m^3q^2$. So $(2m+1)l\ge\frac12q^3-25m^3q^2\ge0.47q^3$ and $l\ge0.18q^3/m$. At most $P\le20m^3q^2$ edges are in no triangle, and at most $2q|Z|\le78m^3q^2$ have an end in $Z$. As $98m^3q^2\le0.098q^3/m$, the claim follows.
+
+**Step 4: extension.** Let $S$ be a good set with $\kappa\le m-2$ elements and $S\cap Z=\varnothing$. Then there is a usable edge $xy$ with $x,y\notin N[S]$ such that $S\cup\lbrace x,y\rbrace$ is good. This is Step 5 in the proof of Theorem E: with $W=N[S]$, $|W|\le m(q+1)$, a usable edge $xy$ in the triangle $xyz$ is blocked if $x$, $y$ or $z$ is in $W$, or $x$ or $y$ has no common neighbour with some $t\in S$, or $x$ or $y$ is adjacent to a common neighbour of two elements of $S$. At most $3m(q+1)\cdot2q+2q\cdot mq+2q\cdot2q\binom m2\le12m^2q^2<0.08q^3/m$ edges are blocked. For an edge that is not blocked $|W\cap(N[x]\cup N[y])|\ge2\kappa$ and $|N[x]\cup N[y]|\le2q+1$, so $|N[S\cup\lbrace x,y\rbrace]|\le g(\kappa)+2q+1-2\kappa=g(\kappa+2)$. Since $x,y\notin N[S]$, the only new edge inside the set is $xy$.
+
+**Step 5: the end.** If $m$ is even, start with $S=\varnothing$. After $\frac m2$ extensions we have a good flat set with $m$ elements, a contradiction. Let $m$ be odd. If there is a vertex $v\notin Z$ with $e(v)\le-1$, start with $S=\lbrace v\rbrace$; again we get a good flat set with $m$ elements. If not, $L\subseteq Z$. Let $H'=\lbrace v:e(v)\ge1\rbrace$. By (H2) $|H'|\le\sum e(v)+\sum_{v\in L}|e(v)|\le20m^3q$. At most $2q(|H'|+|Z|)$ edges have an end in $H'\cup Z$, at most $q(|H'|+|Z|)$ are in a triangle whose third vertex is there, and at most $20m^3q^2$ are in no triangle. These are at most $200m^3q^2<\frac12q^3$ edges. So there is a triangle $xyz$ with vertices of degree $q+1$ outside $Z$. It covers $3+3(q-1)=3q=g(3)$ vertices, so $\lbrace x,y,z\rbrace$ is good. After $\frac{m-3}2$ extensions we have a good set with $m$ elements that induces a triangle and a matching. ∎
+
+### Proof of Theorem I
+
+(S') Let $\eta>0$ and let $N$ be large. Every $C_4$-free graph on $N$ vertices has a flat set $T$ of $m$ vertices with at most $\nu$ edges inside such that $|N[T]|\le m\sqrt N-\frac{m^2}2+2m-2\nu+\eta$.
+
+(S') implies the upper bound. If $G$ has $N=R(C_4,F\vee nK_1)-1$ vertices, no $C_4$ and no $F\vee nK_1$ in its complement, then $|N[T]|\ge N-n+1$ for every such $T$, because the at most $\nu$ edges inside $T$ can be placed on a matching of the complement of $F$. So $N+1\le n+m\sqrt N-\frac{m^2}2+2m-2\nu+\eta$. As in the proof of Theorem G, $\sqrt N\le\sqrt n+\frac m2+o(1)$, and the bound follows. If the complement of $F$ has a perfect matching, then $2\nu=m$, and the lower bound follows from $K_{m,n}\subseteq F\vee nK_1$ and Theorem G.
+
+*Proof of (S').* Suppose that it fails for $G$. We follow the proof of (G0) and only say what changes. **Degrees.** The set $V_0$ of the vertices of degree at most $\sqrt N-m$ contains no $m$ independent vertices, since they would cover at most $m(\sqrt N-m+1)$ vertices. So $|V_0|<4m^2$ as in Step 1 above. All other vertices have degree at least $\sqrt N-m$, and $\sum_{u\in N(v)}(\deg(u)-1)\le N-1$ gives $\deg(v)\le\sqrt N+O(1)$ for all $v$. The bounded number of vertices in $V_0$ changes no asymptotic statement in Steps 2 to 5 of the proof of (G0); there we only choose vertices, edges and triangles outside $V_0$. **Light edges.** By Step 5 there, for every $\eta'>0$ a positive proportion of the edges satisfies $|N[x]\cup N[y]|\le2\sqrt N+\eta'$. **Vertices.** By (G1) the average degree is at most $\sqrt N+\frac12$, and all degrees outside $V_0$ are at least $\sqrt N-m$. So for every $\eta'>0$ a positive proportion of the vertices has degree at most $\sqrt N+\frac12+\eta'$. **Choice of $T$.** Choose $\nu$ such edges and $m-2\nu$ such vertices one after the other in general position. The set $T$ of all these vertices is flat with $\nu$ edges inside. By (G3)
+$$|N[T]|\le\nu(2\sqrt N+\eta')+(m-2\nu)(\sqrt N+\tfrac32+\eta')-\tbinom m2+\nu\le m\sqrt N-\tfrac{m^2}2+2m-2\nu+m\eta'.$$
+With $\eta'=\eta/m$ this is a contradiction. ∎
