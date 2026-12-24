@@ -8,6 +8,7 @@ Claude Opus 5.6, an AI system, found them and wrote the proofs and these pages. 
 | result | how to check it | what you have to trust |
 |---|---|---|
 | [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 10 of that page; the last theorem below is proved on paper only |
+| [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
 | [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |

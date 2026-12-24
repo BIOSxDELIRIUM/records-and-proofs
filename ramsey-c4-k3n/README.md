@@ -2,7 +2,7 @@
 
 **BIOSxDELIRIUM lab**
 
-Version 4, 23 December 2026. New in this version: Theorems F and G (Sections 8 and 9). Theorem E and the case $q=3$ of Theorem D were new in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
+Version 4, 23 December 2026. New in this version: Theorems F and G (Sections 8 and 9). On 24 December the program for the upper bounds in Table 5 was added. Theorem E and the case $q=3$ of Theorem D were new in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
 
 ## Abstract
 
@@ -506,16 +506,16 @@ The field with $q$ elements is Mathlib's `GaloisField`, the plane is Mathlib's `
 
 ## 11. Small values found by computer
 
-The values in Table 5 are not theorems of this paper and are not in Lean. The lower bounds are explicit graphs in `points/`, checked by brute force. "Two programs" means that two separately written programs exhausted all cases for the upper bound and that every unsatisfiable formula has a DRAT proof checked by `drat-trim`. **These programs and certificates are not part of this version. They will be released with a later one. Until then the upper bounds marked "two programs" are claims that a reader cannot check.**
+The values in Table 5 are not theorems of this paper and are not in Lean. The lower bounds are explicit graphs in `points/`, checked by brute force. The upper bounds marked "program" are proved by an exhaustive list of cases and a SAT solver. Every case is an unsatisfiable formula with a DRAT proof, and `drat-trim` checks the proof. The program is public: [ramsey-c4-small](../ramsey-c4-small/README.md). On 24 December 2026 it verified all 42 cases on a machine of GitHub ([log](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/runs/51532096806)). A second program of ours with other lemmas, another encoding and other symmetry breaking gave the same upper bounds; it is not included.
 
 **Table 5.** Computed values (new to our knowledge).
 
 | Number | Value | Bound of [HM96] | Lower bound | Upper bound |
 |---|---|---|---|---|
-| $R(C_4,K_{3,11})$ | 22 | 23 | $R(C_4,K_{3,10})=22$ [Lor06] | two programs |
-| $R(C_4,K_{3,14})$ | 26 | 28 | graph on 25 vertices | two programs |
-| $R(C_4,K_{3,15})$ | 27 | 29 | graph on 26 vertices | two programs |
-| $R(C_4,K_{2,22})$ | 32 | 33 | $R(C_4,K_{2,21})=32$ [HM96] | two programs |
+| $R(C_4,K_{3,11})$ | 22 | 23 | $R(C_4,K_{3,10})=22$ [Lor06] | [program](../ramsey-c4-small/README.md) |
+| $R(C_4,K_{3,14})$ | 26 | 28 | graph on 25 vertices | [program](../ramsey-c4-small/README.md) |
+| $R(C_4,K_{3,15})$ | 27 | 29 | graph on 26 vertices | [program](../ramsey-c4-small/README.md) |
+| $R(C_4,K_{2,22})$ | 32 | 33 | $R(C_4,K_{2,21})=32$ [HM96] | [program](../ramsey-c4-small/README.md) |
 | $R(C_4,K_{2,24})$ | 35 | 35 | graph on 34 vertices | [HM96, Th. 1] |
 | $R(C_4,K_{2,25})$ | 36 | 36 | graph on 35 vertices | [HM96, Th. 1] |
 
@@ -523,7 +523,7 @@ The values in Table 5 are not theorems of this paper and are not in Lean. The lo
 
 **Not ours.** $R(C_4,K_{1,39})=46$ was found by Waddle [Wad26] and then by Jain [Jai26]. $R(C_4,K_{2,19})=29$ was found by Basmacı [Bas26] and by Stevanović and Stanković [SS26]. We obtained both numbers independently on 22 December 2026, before we knew of these sources, and claim no priority.
 
-*Method.* Let $v$ be a vertex of minimum degree in a good graph. By Lemma 1 its neighbourhood is described by its degree, the matching on $N(v)$ and the numbers $r_i$. The inequalities (2), written out for pairs or triples at $v$, leave a short list of possible neighbourhoods. Each one is a satisfiability problem for the remaining edges, solved by CaDiCaL [BFF24] with a DRAT proof [WHH14]. The second program uses other lemmas, encodings and symmetry breaking and, for $K_{3,n}$, partly generation of the graph outside $N(v)$ with nauty [MP14]. Both programs reproduce known values.
+*Method.* Let $v$ be a vertex of minimum degree in a good graph. By Lemma 1 its neighbourhood is described by its degree, the matching on $N(v)$ and the numbers $r_i$. The inequalities (2), written out for pairs or triples at $v$, leave a short list of possible neighbourhoods. Each one is a satisfiability problem for the remaining edges, solved by CaDiCaL [BFF24] with a DRAT proof [WHH14]. The page [ramsey-c4-small](../ramsey-c4-small/README.md) gives the details. The second program uses, for $K_{3,n}$, partly generation of the graph outside $N(v)$ with nauty [MP14]. Both programs reproduce known values.
 
 ## 12. How to check
 
@@ -541,7 +541,7 @@ The mathematics, the programs, the Lean code and this text were produced on 22 a
 ## 14. Limitations and open questions
 
 * Theorem G is not in Lean. DeepSeek V4.1 checked its proof step by step and found one place where $\varepsilon$ had to be $\varepsilon/2$; the text is corrected.
-* The values in Table 5 are not in Lean. Four of the upper bounds rest on case lists derived by hand and by program.
+* The values in Table 5 are not in Lean. Four of the upper bounds rest on case lists made by the program in [ramsey-c4-small](../ramsey-c4-small/README.md).
 * The novelty statement is limited to the sources listed in Section 1. Results in this area now appear almost daily.
 * Even $q$. Is $R(C_4,K_{3,49})$ equal to 71 or to 72? By the remark after Theorem B it is 72 if there is an 8-regular graph of girth 5 on 71 vertices.
 * Odd $q$ that are not prime powers. Corollary 1 gives $R(C_4,K_{3,196})\le239$ for $q=15$. We know no matching lower bound.

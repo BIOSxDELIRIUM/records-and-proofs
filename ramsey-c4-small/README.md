@@ -1,6 +1,6 @@
 # Small Ramsey numbers of the four-cycle versus $K_{2,n}$ and $K_{3,n}$: upper bounds with checked proofs
 
-BIOSxDELIRIUM lab, 23 December 2026. This page belongs to the paper [Ramsey numbers of the four-cycle versus complete bipartite graphs](../ramsey-c4-k3n/README.md), Table 5.
+BIOSxDELIRIUM lab, 24 December 2026. This page belongs to the paper [Ramsey numbers of the four-cycle versus complete bipartite graphs](../ramsey-c4-k3n/README.md), Table 5.
 
 $R(C_4,K_{m,n})$ is the least $N$ such that every graph on $N$ vertices contains a $C_4$ or has a $K_{m,n}$ in its complement. The program `verify.py` proves
 
@@ -11,7 +11,7 @@ $R(C_4,K_{m,n})$ is the least $N$ such that every graph on $N$ vertices contains
 | $R(C_4,K_{3,15})\le27$ | 19 | $R(C_4,K_{3,15})=27$ |
 | $R(C_4,K_{2,22})\le32$ | 3 | $R(C_4,K_{2,22})=32$ |
 
-The bounds of Harborth and Mengersen (1996) are 23, 28, 29 and 33. The lower bounds follow from graphs that the program finds and checks by brute force.
+The bounds of Harborth and Mengersen (1996) are 23, 28, 29 and 33. The lower bounds follow from graphs that the program finds and checks by brute force. On 24 December 2026 the program ran on machines of GitHub, one for each bound: all 42 formulas are unsatisfiable, `drat-trim` verified all 42 proofs, and all four graphs were found ([log](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/runs/51532096806)). It took between one and forty minutes for a bound.
 
 ## The cases
 
