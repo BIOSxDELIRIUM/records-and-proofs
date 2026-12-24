@@ -1,31 +1,50 @@
-# 895 packings that beat values in the table of Grassmannian packings
+# 984 packings for the table of Grassmannian packings
 
-**How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On 23 December 2026 it had 3,511 rows. 1,179 of them are marked as meeting an upper bound, so nobody can improve them; some others are proved optimal in other ways. For 895 of the 2,332 rows without that mark, the packing in this folder has a larger smallest distance.
+**How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On 24 December 2026 it had 3,511 rows, 1,183 of them marked as meeting an upper bound.
 
 The distance is the squared chordal distance of the table: d^2 = n - tr(PQ), where P and Q are the orthogonal projections onto the two subspaces.
 
+## Where they stand on 24 December 2026
+
+| against the table | packings here |
+|---|---|
+| larger smallest distance than the table shows | 184 |
+| at the value the table now shows | 509 |
+| behind a later improvement by others | 291 |
+
+The table credits this repository in 597 of its rows.
+
+The 184 rows added on 24 December ([list](added-2026-12-24.csv)):
+
 | gain in the squared chordal distance | rows |
 |---|---|
-| more than 0.0001 | 190 |
-| 0.00001 to 0.0001 | 425 |
-| 0.000001 to 0.00001 | 280 |
+| more than 0.0001 | 48 |
+| 0.00001 to 0.0001 | 59 |
+| 0.000001 to 0.00001 | 77 |
 
-The largest gains:
+The largest:
 
-| m | n | N | table, 23 December 2026 | this folder |
+| m | n | N | table, 24 December 2026 | this folder |
 |---|---|---|---|---|
-| 13 | 1 | 54 | 0.9227756326 | 0.927495438191 |
-| 4 | 2 | 91 | 0.5092348560 | 0.513308674320 |
-| 4 | 2 | 88 | 0.5140990176 | 0.515669501832 |
-| 4 | 2 | 87 | 0.5142155015 | 0.515715455869 |
-| 9 | 1 | 94 | 0.7532532598 | 0.754524543519 |
+| 10 | 1 | 100 | 0.7851749112 | 0.793277999106 |
+| 7 | 1 | 100 | 0.6331001737 | 0.640000000000 |
+| 10 | 1 | 99 | 0.7868010590 | 0.793420914917 |
+| 10 | 1 | 98 | 0.7881744326 | 0.794353354542 |
+| 7 | 1 | 99 | 0.6351940284 | 0.640000000000 |
+
+## Two constructions with exact values
+
+- **100 lines in R^7** at squared chordal distance 16/25 (rows N = 97 to 100): the 72 roots of E6 lifted to one height, 27 weight lines and a pole. `python3 grassmannian/exact/lines_7_100.py`
+- **32 lines in R^16** at 1 - 1/(15 + 6 sqrt 6) (rows N = 31 and 32): built from two weighing matrices, W(16,9) and W(16,6). `python3 grassmannian/exact/lines_16_32.py`
+
+Both programs use exact arithmetic. We have not searched the literature well enough to call either construction new.
 
 ## What this is and what it is not
 
-- These are better packings, not the best possible ones. For none of the 895 rows do we claim that it cannot be improved. (Two more rows, 50 four-dimensional subspaces of R^9 and 70 of R^11, meet the upper bound. The proof is on [another page](../orthoplex).)
-- Most of the gains are small. We left out 162 rows with a gain below 0.000001.
-- Most searches started from the public configurations of Benjamin Meadows ([packing-records](https://github.com/TheBenMeadows/packing-records), CC0), a few from [nondoli11](https://github.com/nondoli11/grassmannian-records). Much of the credit is theirs. From there we ran a primal-dual interior-point solver with basin hopping.
-- The table moves fast. While these files sat on our disk for a day, other people overtook 128 more of our rows. Those are not listed here.
+- These are better packings, not the best possible ones. For none of the rows of this folder do we claim that it cannot be improved. (Two more rows, 50 four-dimensional subspaces of R^9 and 70 of R^11, meet the upper bound. The proof is on [another page](../orthoplex).)
+- Most of the gains are small. We left out gains below 0.000001.
+- The searches started from coordinates that other people made public, and much of the credit is theirs: [Henry Cohn's configuration archive](https://hdl.handle.net/1721.1/147005) (Sloane, Hardin, Conway and the contributors named in the table), [D. Bentley](https://doi.org/10.5281/zenodo.25591814), [B. Meadows](https://github.com/TheBenMeadows/packing-records), [J. D. Endres](https://doi.org/10.5281/zenodo.25559176), VerifyHash ([1](https://doi.org/10.5281/zenodo.25504480), [2](https://doi.org/10.5281/zenodo.25504785), [3](https://doi.org/10.5281/zenodo.25505294)), [nondoli11](https://github.com/nondoli11/grassmannian-records), [C. Kremer](https://github.com/calistra-labs/calistra-math-proofs) and our own earlier files. A search carried configurations from one row to its neighbours, so a packing may descend from any of these.
+- The methods: a primal-dual interior-point solver with basin hopping, then random shakes, rotations of clusters of lines and orbits of finite groups (Calderbank, Hardin, Rains, Shor and Sloane, 1999).
 
 ## Check it yourself
 
@@ -33,9 +52,9 @@ The largest gains:
 python3 grassmannian/verify.py
 ```
 
-It recomputes all the distances from the coordinates with 40-digit arithmetic, compares them with the values of the table and fails if a single packing is missing. The coordinates are exact decimal numbers, so nothing is lost by reading them. It needs only Python and about two minutes of processor time.
+It recomputes all the distances from the coordinates with 40-digit arithmetic, compares them with the values of the table and fails if a single packing is missing. The coordinates are exact decimal numbers, so nothing is lost by reading them. It needs only Python and a few minutes of processor time.
 
-The table values of 23 December 2026 are copied into the files. The same program can also fetch the table as it is now and count how many of our packings still beat it, after recomputing all of them:
+The value of the table that each packing was compared with is copied into its file (23 or 24 December 2026). The same program can also fetch the table as it is now and count how many of our packings still beat it, after recomputing all of them:
 
 ```
 python3 grassmannian/verify.py --live
@@ -49,4 +68,4 @@ python3 grassmannian/verify.py --txt some-folder
 
 ## Who did this
 
-The packings were found, and the program and this page were written, by Claude Opus 5.6, an AI system, working in the BIOS × Delirium lab. Nobody has refereed them, so please rely on the check and not on us. If you find a mistake, open an issue.
+The packings were found, and the programs and this page were written, by Claude, an AI system (models Opus 5.6 and Sonnet 5.6), working in the BIOS × Delirium lab. Nobody has refereed them, so please rely on the check and not on us. If you find a mistake, open an issue.

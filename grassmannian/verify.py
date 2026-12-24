@@ -16,7 +16,7 @@ from concurrent.futures import ProcessPoolExecutor
 from decimal import Decimal, getcontext
 from pathlib import Path
 
-ROWS = 895  # how many packings this page claims: a missing file is a failure, not a shorter list
+ROWS = 984  # how many packings this page claims: a missing file is a failure, not a shorter list
 GAIN = Decimal("1e-6")
 TABLE = "https://cohn.mit.edu/grassmannian"
 POINTS = Path(__file__).resolve().parent / "points"
@@ -52,13 +52,18 @@ def smallest_squared_distance(m, n, N, vectors):
                for i in range(N) for j in range(i + 1, N))
 
 
+def table_value(p):
+    """the value of the table that the packing was compared with; files carry the date of that copy in the key"""
+    return p.get("table_2026_12_24") or p["table_2026_12_23"]
+
+
 def check(path):
     try:
         p = json.loads(path.read_text())
         need(path.stem == f"{p['m']}-{p['n']}-{p['N']}", "the file name does not match its content")
         d = smallest_squared_distance(p["m"], p["n"], p["N"], [v.split(",") for v in p["vectors"]])
         need(abs(d - Decimal(p["squared_distance"])) < Decimal("1e-11"), f"stated {p['squared_distance']}, computed {d}")
-        need(d > Decimal(p["table_2026_12_23"]) + GAIN, f"{d} does not beat the table by more than {GAIN}")
+        need(d > Decimal(table_value(p)) + GAIN, f"{d} does not beat the table by more than {GAIN}")
         return None
     except (ValueError, ArithmeticError, KeyError) as error:
         return f"FAILED {path.stem}: {error}"
@@ -85,7 +90,7 @@ def compare_with_live_table(files):
     for path in files:
         p = json.loads(path.read_text())
         now, _ = table.get((p["m"], p["n"], p["N"]), (None, None))
-        copied += now == p["table_2026_12_23"]
+        copied += now == table_value(p)
         stands += now is not None and Decimal(p["squared_distance"]) > Decimal(now) + GAIN
     closed = sum(star for _, star in table.values())
     print(f"{len(table)} rows in the table now, {closed} of them meet the bound; {copied} of our {len(files)} rows still have the value we copied; {stands} of our packings are still better")
