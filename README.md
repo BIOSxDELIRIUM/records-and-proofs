@@ -11,6 +11,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 |---|---|---|
 | [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 11 of that page |
 | [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
+| [Equidistant points in the sum of two Euclidean spaces](equilateral-l1-sums) | the proof on that page; `python3 equilateral-l1-sums/verify.py` | the proof and a program of about 400 lines of Python, integer arithmetic with outward rounding; no Lean yet |
 | [Edge Folkman numbers F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24](folkman) | `python3 folkman/verify.py`; [Lean](folkman/lean) for the first two numbers | the kernel of Lean and the definitions; for the other two the argument on that page and about 300 lines of Python |
 | [Closed labelings of cycles: the last case, n = 14](closed-cycles) | `python3 closed-cycles/verify.py`; [Lean](closed-cycles/lean) | the kernel of Lean and the statement in it, or the argument on that page and about 130 lines of Python |
 | [Three Steiner triple systems with a common flower: the last 26 cases](flower-intersections) | `python3 flower-intersections/verify.py` | about 20 lines of Python |
@@ -58,6 +59,12 @@ builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on di
 **Theorem.** Let D be a planar difference set in Z_v, v = k^2 + k + 1, that contains 0 and generates a Desarguesian plane, as all known ones do. Then every residue is a sum of four nonzero elements of D if and only if k ≥ 5, and a sum of three if and only if k ≥ 13.
 
 This answers a question of I. Krasikov and J. Schönheim (1990), who proved it for five elements and could not decide it for four; they guessed k > 8 for three, which fails at k = 9 and k = 11. By a theorem of Huang and Schmidt it holds unconditionally for 5 ≤ k ≤ 40. The proof counts the points of a curve of genus one; the orders up to 11 are computed. Page with the proof: [planar-difference-sums](planar-difference-sums).
+
+## Equidistant points in the sum of two Euclidean spaces
+
+**Theorem.** For all a, b ≥ 1 the space R^a × R^b with the norm |x| + |y| contains a + b + 1 points whose distances are all equal.
+
+In 1971 C. M. Petty conjectured that every normed space of dimension n contains n + 1 equidistant points. The conjecture is open. Roman Karasev asked about the spaces above, hoping for a counterexample, and Aaron Lin proved the statement in 2020 for a ≤ 27 and some other cases; the smallest open ones were (28,40) and (29,39). The theorem says that there is no counterexample among these spaces. The proof builds the points from regular simplices and one new kind of block, whose existence is shown by a short computation in interval arithmetic: [equilateral-l1-sums](equilateral-l1-sums).
 
 ## Edge Folkman numbers
 
