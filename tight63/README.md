@@ -38,7 +38,7 @@ ten printed digits. The files hold the coordinates in the layout of the table. T
 
 ## What was known
 
-- A packing with this value was known numerically, see the table.
+- The table listed a packing by D. Bentley ([data set](https://doi.org/10.5281/zenodo.25521509)) at 2.7096773995, about 2·10⁻⁸ below the bound. The solution here was found by our own search over group orbits, from random starting points.
 - Existence proofs of this kind are an established method (Cohn, Kumar and Minton, 2016, and others).
 - A search of Zenodo on 24 December 2026 showed no earlier proof for this row. This is not a proof that there is none; if you
   know one, please open an issue.

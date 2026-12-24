@@ -24,6 +24,10 @@ the sum of the squares of all principal angles between U_i and U'_i.
 
 **Not proved:** that the bound cannot be reached somewhere else. Both rows are open.
 
+## What was known
+
+R. Vos, *Resolutions in the Conway-Hardin-Sloane Grassmannian packing table* (v2, 2026, [doi:10.5281/zenodo.21640498](https://doi.org/10.5281/zenodo.21640498)), had already reported strong numerical evidence of a local obstruction at both rows, and for (11,2,33) signs that the best value stays below the bound. This folder turns the local part into a proof, within the radius stated above.
+
 ## Check
 
     python3 check.py        standard library only, about a second
