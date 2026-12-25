@@ -2,7 +2,7 @@
 
 Let v ≥ 3 be odd. A 2-factorization of the complete graph K_v splits its edges into (v-1)/2 spanning subgraphs, each a union of disjoint cycles through all points. The total number of cycles lies between (v-1)/2, when each factor is one cycle, and M_v = (v-1)/2 · ⌊v/3⌋.
 
-M. J. Grannell and A. Rosa proved in 1999 that for odd v ≥ 11 every number between these bounds occurs, except possibly M_v - 1 for v = 23, 25, 29, 31, 33, 35, 37, 39. They conjectured that there is no exception ([Zbl 1286743](https://zbmath.org/1286743)).
+M. J. Grannell and A. Rosa proved in 1999 that for odd v ≥ 11 every number between these bounds occurs, except possibly M_v - 1 for v = 23, 25, 29, 31, 33, 35, 37, 39. They conjectured that there is no exception ([authors' copy](https://grannell.net/Papers/CYCLES.pdf), [Zbl 1286743](https://zbmath.org/1286743)).
 
 **Theorem.** There is none. For each of these eight v there is a 2-factorization of K_v with exactly M_v - 1 cycles. So with the theorem of Grannell and Rosa, for every odd v ≥ 11 every number of cycles from (v-1)/2 to M_v occurs.
 
@@ -30,9 +30,9 @@ It takes seconds for v = 25 and 33 and minutes on a few cores for v = 37 and 39.
 
 ## What is not claimed
 
-No mathematician has read this page. We have not seen the paper of Grannell and Rosa, only its review in zbMATH, and take their theorem and the list of open cases from there. The eight 2-factorizations do not depend on it; the last sentence of the theorem does.
+No mathematician has read this page. The eight 2-factorizations stand on their own; the last sentence of the theorem also needs the theorem of Grannell and Rosa, whose proof we did not check. The eight open cases are in the table after their Theorem 5.1, with the same numbers as above.
 
-We looked for an earlier solution on 25 December 2026 (zbMATH, OpenAlex, arXiv, Zenodo, Crossref, DataCite, the names and descriptions of GitHub repositories, web search) and found none. The search inside files on GitHub did not answer. Three works we could not read: B. Stevens, The anti-Oberwolfach solution: pancyclic 2-factorizations of complete graphs (2003); D. Fronček and B. Stevens, Pancomponented 2-factorizations of complete graphs (2005); and S. Küçükçifçi, Cycles in 2-factorizations of K_n (2002), of which we found only the title. If you know an earlier solution, please open an issue.
+We looked for an earlier solution on 25 December 2026 (zbMATH, OpenAlex, arXiv, Zenodo, Crossref, DataCite, the names and descriptions of GitHub repositories, web search) and found none. The search inside files on GitHub did not answer. Of three works with similar titles we could not read the full text: B. Stevens, The anti-Oberwolfach solution: pancyclic 2-factorizations of complete graphs (2003); D. Fronček and B. Stevens, Pancomponented 2-factorizations of complete graphs (2005); S. Küçükçifçi, Cycles in 2-factorizations of K_n (2002). As far as abstracts and related papers show, they treat the lengths of the cycles, the number of cycles in the single factors, and the number of 8-cycles. If you know an earlier solution, please open an issue.
 
 ## Source and credit
 
