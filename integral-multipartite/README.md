@@ -127,7 +127,7 @@ The numbers in the step grow fast. A search gave much smaller graphs, also with 
 
 No mathematician has read this page. The graphs are large, and we do not know the smallest ones.
 
-We looked for an earlier answer on 25 December 2026 (zbMATH, OpenAlex, arXiv, Zenodo, Crossref, DataCite, the names and descriptions of GitHub repositories, the titles of the papers that cite the sources below, web search) and found none. The search inside files on GitHub did not answer. We could not read everything. Of R. B. Bapat and M. Karimi, Integral complete multipartite graphs, Linear Algebra Appl. 549 (2018), 1–11, we know only the abstract; it speaks of necessary conditions, not of a construction for all s. Of the papers from 2004, 2008, 2010, 2011, 2013 and 2014 and of the one on D^Q below we know at most the summaries, not the full text. If you know an earlier answer, please open an issue.
+We looked for an earlier answer on 25 December 2026 (zbMATH, OpenAlex, arXiv, Zenodo, Crossref, DataCite, the names and descriptions of GitHub repositories, the titles of the papers that cite the sources below, web search) and found none. A search for exact phrases inside files on GitHub found nothing on these questions either. We could not read everything. Of R. B. Bapat and M. Karimi, Integral complete multipartite graphs, Linear Algebra Appl. 549 (2018), 1–11, we know only the abstract; it speaks of necessary conditions, not of a construction for all s. Of the papers from 2004, 2008, 2010, 2011, 2013 and 2014 and of the one on D^Q below we know at most the summaries, not the full text. If you know an earlier answer, please open an issue.
 
 ## Source and credit
 
