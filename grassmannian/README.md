@@ -1,4 +1,4 @@
-# <!--gr-count-->1169<!--/gr-count--> packings for the table of Grassmannian packings
+# <!--gr-count-->1189<!--/gr-count--> packings for the table of Grassmannian packings
 
 **How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On <!--gr-day-->25 December 2026<!--/gr-day--> it had <!--gr-rows-->3,511<!--/gr-rows--> rows, <!--gr-starred-->1,186<!--/gr-starred--> of them marked as meeting an upper bound.
 
@@ -8,10 +8,10 @@ The distance is the squared chordal distance of the table: d^2 = n - tr(PQ), whe
 
 | against the table | packings here |
 |---|---|
-| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->50<!--/gr-beats--> |
-| larger by 0.000000001 to 0.000001 | <!--gr-beats-small-->317<!--/gr-beats-small--> |
-| at the value the table now shows | <!--gr-at-->592<!--/gr-at--> |
-| behind a later improvement by others | <!--gr-behind-->210<!--/gr-behind--> |
+| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->104<!--/gr-beats--> |
+| larger by 0.000000001 to 0.000001 | <!--gr-beats-small-->363<!--/gr-beats-small--> |
+| at the value the table now shows | <!--gr-at-->535<!--/gr-at--> |
+| behind a later improvement by others | <!--gr-behind-->187<!--/gr-behind--> |
 
 The table credits this repository in <!--gr-credit-->765<!--/gr-credit--> of its rows.
 
@@ -40,7 +40,7 @@ From 25 December 2026 a scheduled job runs the search programs again every six h
 <!--gr-scheduled-->
 | day | rows gaining more than 0.000001 | rows gaining 0.000000001 to 0.000001 | lists |
 |---|---|---|---|
-| 25 December 2026 | 50 | 317 | [larger](added-2026-12-25.csv), [small](added-small-2026-12-25.csv) |
+| 25 December 2026 | 103 | 379 | [larger](added-2026-12-25.csv), [small](added-small-2026-12-25.csv) |
 <!--/gr-scheduled-->
 
 ## Two constructions with exact values
