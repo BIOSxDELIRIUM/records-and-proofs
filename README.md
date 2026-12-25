@@ -170,11 +170,11 @@ For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian pack
 
 ## Heilbronn triangle problem
 
-<!--count-->73<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->68<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->25 December 2026<!--/day--> the lab held <!--count-->73<!--/count--> of its entries (<!--shapes-->circle 23, convex 28, square 6, triangle 16<!--/shapes-->).
+On <!--day-->25 December 2026<!--/day--> the lab held <!--count-->68<!--/count--> of its entries (<!--shapes-->circle 20, convex 28, square 6, triangle 14<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -221,11 +221,8 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 67 | 0.001502806173048286 |  |
 | 68 | 0.001467903026327965 |  |
 | 69 | 0.001440527422162399 |  |
-| 72 | 0.001309634384412251 |  |
 | 74 | 0.001287100911487355 |  |
 | 76 | 0.001249156133280527 |  |
-| 78 | 0.001143990471904168 |  |
-| 79 | 0.001128727421043091 |  |
 | 80 | 0.001116144734160831 |  |
 | 81 | 0.001094671447970413 |  |
 | 84 | 0.001036292900031984 |  |
@@ -291,11 +288,9 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 65 | 0.001344656372632285 |  |
 | 67 | 0.001268275245394802 |  |
 | 68 | 0.001236255438911795 |  |
-| 69 | 0.001215961973089186 |  |
 | 73 | 0.001070754718668964 |  |
 | 77 | 0.000980937167398366 |  |
 | 79 | 0.000941171567138518 |  |
-| 89 | 0.000717453721441611 |  |
 | 92 | 0.000689648874306641 |  |
 | 93 | 0.000677082672821178 |  |
 | 94 | 0.000664401817440360 |  |
