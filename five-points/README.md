@@ -53,8 +53,12 @@ make both patterns flat. Needs the computer algebra system Singular, about twelv
     python3 five-points/plane6/plane6.py flat 6            all pairs
     python3 five-points/plane6/plane6.py flat 6 200        200 random ones, seconds
 
-How far to trust it: the list of pairs comes from one C++ program (`plane6/enumerate.cpp`). For five points it gives the same 52 pairs as the Python program, and
-a separate search that starts from random patterns on six points found 815 pairs and all of them were on the list. The algebra for six points has been done with Singular only.
+How far to trust it: we asked two other AI models to write their own programs from the definitions, without our code or our numbers; they are in `plane6/independent/`.
+
+- *The list.* Gemini 4 Neon's `enumerate_gemini.cpp` also finds 64,296 pairs, with the same split by the number of lengths, and 52 pairs on five points. It takes five seconds on six cores.
+- *The algebra.* DeepSeek V4.1's `flat_deepseek.py` puts the points into coordinates where ours uses determinants. On 800 random pairs of the 26,893 it confirms 698 and does not finish the
+  other 102 within two minutes each. It contradicts none. Both programs hand the algebra to Singular, so a mistake inside Singular would not show.
+
 A pattern whose lengths would have to coincide is really a poorer pattern, and that one is on the list itself.
 
 *Eight.* The plane does have such a pair, two sets of eight points of a 4 × 4 square grid ([cedrati/Homometry](https://github.com/cedrati/Homometry), note 21).
