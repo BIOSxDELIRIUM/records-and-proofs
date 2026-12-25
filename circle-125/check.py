@@ -1,6 +1,9 @@
 """Checks by the standard library, about a minute:
 the example with 64 elements, the bound for the 5x5 plane, the 3125 sets modulo 25, and that the formulas of case.py are right on two known sets."""
 import itertools, os, subprocess, sys, tempfile
+
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
 HERE = os.path.dirname(os.path.abspath(__file__))
 def progressions(n): return sorted({tuple(sorted((a + j*d) % n for j in range(5))) for a in range(n) for d in range(1, n)})
 def hitting(sets, size):

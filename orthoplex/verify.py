@@ -21,7 +21,8 @@ from fractions import Fraction
 from math import isqrt
 from operator import itemgetter, mul
 
-THEOREMS = [(9, 4, 50), (11, 4, 70), (11, 4, 70)]      # what the folder points must prove, as (m, n, N)
+# what the folder points must prove, as (m, n, N, sizes of the groups); so two copies of one certificate are not two packings
+THEOREMS = [(9, 4, 50, (29, 5, 4, 4, 4, 4)), (11, 4, 70, (45, 8, 6, 6, 5)), (11, 4, 70, (47, 7, 6, 5, 5))]
 JDIGITS = 12                                # the Jacobian is rounded down to multiples of 10^-12
 DATA = {'centre_digits', 'centre', 'components', 'inverse_digits', 'inverse', 'radius'}
 PARAMETERS = {'m', 'n', 'N'}                # may be missing in an older certificate, see read_centre
@@ -301,7 +302,7 @@ def verify(path, say=print):
     say('Proved: there are %d subspaces of dimension %d in R^%d with tr(P_i P_j) <= %s for all i != j.' % (count, n, m, target))
     say('So the orthoplex bound %s for the least squared chordal distance is met for N = %s.' % (
         n - target, ', '.join(str(k) for k in range(dimension + 2, count + 1))))
-    return m, n, count
+    return m, n, count, tuple(sorted((len(c['basis']) + 1 for c in cert['components']), reverse=True))
 
 
 def main():

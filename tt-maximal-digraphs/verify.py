@@ -26,6 +26,9 @@ refutation with one step left out is refused.
 """
 import itertools, json, os, subprocess, sys, tempfile, time
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

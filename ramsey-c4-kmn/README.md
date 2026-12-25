@@ -1,12 +1,12 @@
 # Proofs of Theorems F, G, H and I
 
-This page contains Sections 8, 9 and 10 of the paper [Ramsey numbers of the four-cycle versus complete bipartite graphs](../ramsey-c4-k3n/README.md). The references are listed there. Both theorems are also proved in Lean; Section 10 of the paper has the formal statements and the names of the files. As in the paper, $p=\lceil\sqrt n\rceil$ and $s=n-(p-1)^2$.
+This page contains Sections 8, 9 and 10 of the paper [Ramsey numbers of the four-cycle versus complete bipartite graphs](../ramsey-c4-k3n/README.md). The references are listed there. All four theorems are also proved in Lean; Section 11 of the paper has the formal statements and the names of the files. As in the paper, $p=\lceil\sqrt n\rceil$ and $s=n-(p-1)^2$.
 
 **Theorem F.** Let $n\ge17$ and let $p$ and $s$ be as above. (a) If $s\le p-1$, then $R(C_4,K_{4,n})\le n+4p$. (b) If $s\ge p$ and $n\ge1025$, then $R(C_4,K_{4,n})\le n+4p+2$.
 
 Part (b) is sharp for $s=p+1$ when $p+1$ is a prime power, by Theorem D. Part (a) is sharp for $n=27$: any four vertices of the Hoffman–Singleton graph have at most 26 common non-neighbours, so $R(C_4,K_{4,27})\ge51=27+4\cdot6$ and therefore $R(C_4,K_{4,27})=51$.
 
-For fixed $m$ and $n\to\infty$ the upper bound of [HM96, Theorem 4] is $n+m\sqrt n+\frac{m^2+3}2+o(1)$. For books [DLLP25, Theorem 1.6] gives $n+m\lfloor\sqrt n\rfloor+\frac{m^2+9m}4$, which also holds for $K_{m,n}$. The right constant is linear in $m$:
+For fixed $m$ and $n\to\infty$ the upper bound of [HM96, Theorem 4] is $n+m\sqrt n+\frac{m^2+3}2+o(1)$. For books [DLLP25, Remark 1] gives $n+m\lfloor\sqrt n\rfloor+\frac{m^2+9m}4$, which also holds for $K_{m,n}$. The right constant is linear in $m$:
 
 **Theorem G.** Let $m\ge2$ and $\varepsilon>0$, and let $\delta_m=0$ for even $m$ and $\delta_m=\frac12$ for odd $m$. If $n$ is large enough (depending on $m$ and $\varepsilon$), then
 

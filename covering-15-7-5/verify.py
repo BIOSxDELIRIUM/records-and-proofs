@@ -2,6 +2,9 @@
 from itertools import combinations
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 blocks = [tuple(map(int, line.split())) for line in (Path(__file__).resolve().parent / "blocks.txt").read_text().splitlines()]
 assert len(blocks) == len(set(blocks)) == 186
 assert all(len(b) == 7 and b == tuple(sorted(set(b))) and 1 <= b[0] and b[-1] <= 15 for b in blocks)

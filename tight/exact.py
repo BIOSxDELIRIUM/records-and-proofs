@@ -10,6 +10,12 @@ HERE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'exact')
 ZERO, ONE = (F(0), F(0)), (F(1), F(0))
 
 
+def need(ok, why):
+    """Not an assert: python -O would remove it."""
+    if not ok:
+        raise SystemExit('FAILED: ' + why)
+
+
 def add(x, y):
     return x[0] + y[0], x[1] + y[1]
 
@@ -42,15 +48,18 @@ def trace_of_product(A, B):
     return s
 
 
-def check(P, m, n):
-    """Every matrix is the projection onto a subspace of dimension n of R^m, and all pairs have tr(P Q) <= n^2/m."""
+def check(P, m, n, count):
+    """There are `count` matrices, every one is the projection onto a subspace of dimension n of R^m, and all pairs have tr(P Q) <= n^2/m < n,
+    so the subspaces are different."""
+    need(len(P) == count, f'{len(P)} matrices, not {count}')
     for A in P:
-        assert A == [list(c) for c in zip(*A)] and matmul(A, A) == A
-        assert trace_of_product(A, A) == (n, 0)
+        need(len(A) == m and all(len(r) == m for r in A), 'a matrix has the wrong size')
+        need(A == [list(c) for c in zip(*A)] and matmul(A, A) == A, 'a matrix is not a projection')
+        need(trace_of_product(A, A) == (n, 0), 'a projection has the wrong rank')
     values = {}
     for A, B in combinations(P, 2):
         a, b = trace_of_product(A, B)
-        assert b == 0 and a <= F(n * n, m)
+        need(b == 0 and a <= F(n * n, m), 'two subspaces are too close')
         values[a] = values.get(a, 0) + 1
     print(f'{len(P)} subspaces of dimension {n} in R^{m}: exact projections, tr(P Q) takes the values '
           + ', '.join(f'{a} ({k} pairs)' for a, k in sorted(values.items())) + f'; the bound is {F(n * n, m)}')
@@ -99,6 +108,6 @@ def planes_r8():
 
 
 if __name__ == '__main__':
-    check(planes_r5(), 5, 2)
-    check(planes_r8(), 8, 2)
+    check(planes_r5(), 5, 2, 17)
+    check(planes_r8(), 8, 2, 44)
     print('EXACT CHECK PASSED')

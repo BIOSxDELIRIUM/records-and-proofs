@@ -3,6 +3,9 @@
 Prints one line "|Z| Z" for each of the 3682 orbits. The list is complete: for every size z the orbits together
 have binomial(25, z) elements, which is asserted."""
 from math import comb
+
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
 maps = [[(u*y + c) % 25 for y in range(25)] for u in range(25) if u % 5 for c in range(25)]; assert len(maps) == 500
 R = [0]; print('0 -')
 for z in range(1, 9):

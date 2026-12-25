@@ -54,9 +54,9 @@ At that x all frames are orthonormal and all pairs have tr(PQ) = c < 2, so the N
 ## What was known
 
 - Packings with these values were known numerically (N. J. A. Sloane's [tables](https://neilsloane.com/grass/), 1997).
-- R. Vos, [Resolutions in the Conway-Hardin-Sloane Grassmannian packing table](https://doi.org/10.5281/zenodo.21640498) (2026), proved the neighbouring rows, up to 38 planes in R^13 and up to 41 in R^14. The table cites no proof for 39 and 42.
+- R. Vos, [Resolutions in the Conway-Hardin-Sloane Grassmannian packing table](https://doi.org/10.5281/zenodo.21640498) (2026), proved the neighbouring rows, up to 38 planes in R^13 and up to 41 in R^14. Among the diagnostics of his data set (July 2026) an iteration started at the recorded packings converges for 39 and 42 too, without a certificate. The table cites no proof for 39 and 42.
 - Proofs of existence by Newton-Kantorovich type arguments are an established method: H. Cohn, A. Kumar and G. Minton, [Optimal simplices and codes in projective spaces](https://arxiv.org/abs/1308.3188) (2016; for real Grassmannians they treat R^n with n <= 8), S. R. Davis, [thesis](https://scholar.afit.edu/etd/7791/) (2024), and Vos.
-- Of the starred rows for which the table cites no proof, (m, n, N) = (8,4,31) and (11,2,33) remain. We have no certificate for them.
+- Of the starred rows for which the table cites no proof, (m, n, N) = (8,4,31) and (11,2,33) remain. R. Vos reported strong numerical evidence that the packings recorded there do not reach the bound; [notbound](../notbound) proves this near these packings.
 - We looked at the table, arXiv, OpenAlex, Zenodo and GitHub on 24 December 2026 and found no earlier proof for (13,2,39) or (14,2,42). This is not a proof that there is none; if you know one, please open an issue.
 
 ## Credit

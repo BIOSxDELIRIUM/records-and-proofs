@@ -10,6 +10,9 @@ import sys, os, json, time
 from math import isqrt, sqrt
 from fractions import Fraction as Fr
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = 160; ONE = 1 << S
 

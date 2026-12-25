@@ -35,11 +35,11 @@ The workflow [lean](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/
 To know what is proved, read `Defs.lean` up to `dimS` and the theorems at the end of `Half.lean`, `Exact.lean`, `R9.lean`, `R11.lean` and `More.lean`. Nothing else needs to be believed.
 
 - `Half.lean`: the explicit construction of [half](../half), from the definitions to the theorems.
-- `Bound.lean`: the orthoplex bound, and the equations between the extra members of the groups that follow from the others.
+- `Bound.lean`: the orthoplex bound, and the equations between the extra members of the groups that follow from the others. The bound itself was proved in Lean before us by B. Meadows (`chs_orthoplex` in [packing-records](https://github.com/TheBenMeadows/packing-records/blob/6c3b76a141962aced06755d932a1c5f96a14d69c/lean/Packing/Grassmannian.lean), 13 November 2026); we learned of it later. New here, as far as we know, is that it is attained.
 - `Newton.lean`, `Linearize.lean`, `System.lean`, `Assemble.lean`: an approximate solution with an approximate inverse of the Jacobian has an exact solution next to it. This is the argument of [orthoplex](../orthoplex) for R^9 and R^11, with constants chosen for Lean.
 - `Table.lean`, `Packed.lean`, `Check.lean`, `Soundness.lean`: the arithmetic. A row of a matrix is stored as one long integer, so that the kernel multiplies rows with a few operations on large numbers.
 - `Exact.lean`: two packings with exact coordinates from [tight](../tight). The kernel multiplies matrices with entries (a + b sqrt(3))/d.
-- `Cert9`, `Cert11a`, `Cert11b` and the other folders `Cert...`: the certificates, written by `tools/generate.py` from the points in [orthoplex/points](../orthoplex/points) and [tight/points](../tight/points). R^11 has two packings with different structures; both are checked.
+- `Cert9`, `Cert11a`, `Cert11b` and the other folders `Cert...`: the certificates, written by `tools/generate.py` from the points in [orthoplex/points](../orthoplex/points) and [tight/points](../tight/points). R^11 has two packings with different structures. `packing_R11` uses `Cert11a`. `lake build` checks `Cert11b` too, but no theorem states the second packing.
 
 ## What is not in Lean
 

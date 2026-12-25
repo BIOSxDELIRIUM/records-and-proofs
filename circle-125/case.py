@@ -9,6 +9,9 @@ if five classes P in progression modulo 25 avoid Z, then A has at most 16 elemen
 modulo 5. Without loss of generality two numbers y0 and y1 are not in A: the least two residues outside Z that are
 different modulo 5 (see the README)."""
 import sys
+
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
 Z = set() if sys.argv[1] == '-' else {int(x) for x in sys.argv[1].split(',')}; out = sys.argv[2]; goal = int(sys.argv[3]) if len(sys.argv) > 3 else 65
 n = 125; cl = []; nv = n
 def new():

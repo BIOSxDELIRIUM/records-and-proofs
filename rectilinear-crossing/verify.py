@@ -2,6 +2,9 @@
 from math import comb
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 here = Path(__file__).resolve().parent
 for n, claimed in ((46, 59456), (74, 426372), (86, 789868)):
     pts = [tuple(map(int, line.split())) for line in (here / f"points-{n}.txt").read_text().splitlines()]

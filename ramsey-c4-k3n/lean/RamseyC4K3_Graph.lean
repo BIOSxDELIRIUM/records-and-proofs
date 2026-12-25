@@ -172,7 +172,7 @@ theorem graphRamsey_C4_K3_even (q : ℕ) (hq : IsPrimePow q) (h4 : 4 ≤ q) :
   rw [← ramseyC4K3_eq_graphRamsey]
   exact ramsey_C4_K3_even q hq h4
 
-/-- **Corollary 2, Mathlib form.**  `R(C₄, K_{3,q²-q+1}) ≤ (q+1)²` for every `q ≥ 3` other than 6
+/-- **Corollary 3, Mathlib form.**  `R(C₄, K_{3,q²-q+1}) ≤ (q+1)²` for every `q ≥ 3` other than 6
 and 56. -/
 theorem graphRamsey_C4_K3_le_sq (q : ℕ) (hq : 3 ≤ q) (h6 : q ≠ 6) (h56 : q ≠ 56) :
     graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 3) (Fin (q ^ 2 - q + 1))) ≤

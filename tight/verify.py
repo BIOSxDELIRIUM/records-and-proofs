@@ -24,6 +24,8 @@ from operator import itemgetter, mul
 
 JDIGITS = 12                                # the Jacobian is rounded down to multiples of 10^-12
 DATA = {'centre_digits', 'centre', 'components', 'inverse_digits', 'inverse', 'radius'}
+# what the folder points must prove, as (m, n, N): the rows marked "certificate" in the README
+THEOREMS = [(6, 2, 23), (7, 2, 29), (7, 3, 31), (8, 3, 39), (9, 3, 51), (10, 3, 57), (10, 4, 59), (10, 4, 60), (11, 3, 67), (12, 3, 79), (12, 4, 88), (13, 5, 92)]
 PARAMETERS = {'m', 'n', 'N'}                # may be missing in an older certificate, see read_centre
 OPTIONAL = PARAMETERS | {'zero_pairs', 'doubles'}       # see read_zero_pairs and class Double
 
@@ -404,10 +406,11 @@ def verify(path, say=print):
     size = len(equations) + len(products) + len(own)
     need(len(inside) + len(framed) + len(implied) + sum(j < count for i, j in equations) == len(pairs), 'the pairs are not partitioned')
     say('m = %d, n = %d, N = %d, %d of them listed: %d pairs = %d equations + %d implied zeros + %d inside components + %d in frames; ranks %s = %d' % (
-        m, n, total, count, len(pairs), len(equations), len(implied), len(inside), len(framed),
+        m, n, total, count, len(pairs), sum(j < count for i, j in equations), len(implied), len(inside), len(framed),
         '+'.join([str(len(c['basis'])) for c in cert['components']] + [str(len(g.members) - 1) for g in doubles]), (m - 1) * (m + 2) // 2))
     if doubles:
-        say('%d doubled groups: %d equations for the groups themselves' % (len(doubles), len(own)))
+        say('%d doubled groups: %d equations for pairs with one of their members, %d for the groups themselves' % (
+            len(doubles), sum(j >= count for i, j in equations), len(own)))
     if frames:
         say('%d frames: %d more equations say that the listed members of a frame are orthogonal to each other' % (len(frames), len(products)))
 
@@ -449,6 +452,9 @@ def verify(path, say=print):
         tau = max(g.error() for g in doubles) + reach
         need(tau < Fraction(1, 10**6) and sigma > 1 - Fraction(1, 10**6), 'a doubled group is not nearly orthonormal')
         bound('tau', '<=', tau, 'on the ball |A|, |B|, |u| <= 1 + tau for every doubled group')
+        weight = max(Fraction(max(g.w), g.one) for g in doubles) + reach      # a weight moves by at most alpha rho
+        need(weight <= 1 + tau, 'a weight of a doubled group may exceed 1 + tau on the ball')
+        bound('w', '<=', weight, 'on the ball every weight of a doubled group is <= 1 + tau as well')
         hessian = max(hessian, Fraction(57))
     bound('Hessian', '<=', hessian, 'second derivatives: norm of the Hessian of every equation on the ball')
     lipschitz = hessian * sqrt_up(size)
@@ -489,6 +495,9 @@ def main():
         except Exception as e:              # anything unexpected is a failure as well
             print('rejected: %s: %s' % (type(e).__name__, e), flush=True)
             good = False
+    if not sys.argv[1:] and sorted(proved) != sorted(THEOREMS):
+        print('the folder points does not prove every row marked "certificate" in the README')
+        good = False
     print('THEOREM VERIFIED' if good else 'FAILED')
     return 0 if good else 1
 

@@ -3,6 +3,9 @@ import csv, math
 from fractions import Fraction
 from pathlib import Path
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 here, bad = Path(__file__).resolve().parent, 0
 rows = list(csv.DictReader(open(here / "list.csv")))
 for row in rows:

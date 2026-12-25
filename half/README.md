@@ -42,6 +42,8 @@ These are 2 v^2 matrices. As above, their eigenspaces are 4 v^2 = m^2 subspaces 
 
 **The bound.** The traceless symmetric m x m matrices form a space of dimension D = (m-1)(m+2)/2, and among more than D + 1 nonzero vectors two have a nonnegative inner product. Apply this to the matrices P - I/2. (Conway, Hardin and Sloane, 1996, after Rankin, 1955.)
 
+**The largest number.** At most 2D = m^2 + m - 2 subspaces of dimension m/2 can have all pairwise d^2 >= m/4. *Proof.* The N matrices x_i = (2 P_i - I)/sqrt(m) are unit vectors in the space of dimension D, and <x_i, x_j> = 1 - 4 d^2/m lies between -1 and 0 for i != j. Let G be their Gram matrix. Its rank is at most D and its trace is N, so N^2/D <= tr G^2. An off-diagonal entry g satisfies g^2 <= -g, so tr G^2 <= N - (sum of the off-diagonal entries) = 2N - |sum x_i|^2 <= 2N. Hence N <= 2D. If N = 2D, then sum x_i = 0 and all off-diagonal entries are 0 or -1; every row of G adds up to 0, so it has exactly one entry -1. So the x_i are D pairwise orthogonal pairs x, -x. QED
+
 **What 40 would mean in R^6.** The space of traceless symmetric 6 x 6 matrices has dimension 20, so 40 subspaces on the bound are 20 pairwise orthogonal symmetric involutions of trace 0. It is enough to find 19: if S_1, ..., S_19 are such matrices and T is orthogonal to them and to I, with |T|^2 = 6, then T^2 = I as well. (For an orthonormal basis B_a of the symmetric m x m matrices the sum of all B_a^2 is (m+1)/2 I. Here this says (I + S_1^2 + ... + S_19^2 + T^2)/6 = 7/2 I.) Our 18 matrices cannot be extended: what is orthogonal to them acts on each of the three planes as a scalar, and no such matrix has square I and trace 0.
 
 ## A Hadamard matrix of order m gives the largest possible number

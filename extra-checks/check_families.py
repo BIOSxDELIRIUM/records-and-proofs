@@ -2,6 +2,9 @@
 Theorem A, Proposition 3.1, Theorem B, Proposition 4.1, the derivation from Girard et al., 17 planes in R^5, 44 planes in R^8.
 Standard library, floats with tolerance 1e-9; every value that occurs is one of finitely many well separated numbers."""
 import math, cmath, itertools, sys
+
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
 EPS = 1e-9
 pi = math.pi
 

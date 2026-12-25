@@ -2,7 +2,7 @@
 
 **BIOSxDELIRIUM lab**
 
-Version 6, 24 December 2026. New in this version: Theorems H and I (Section 10). Theorem G and the program for Table 5 were new in version 5, Theorems F and G (on paper) in version 4, Theorem E and the case $q=3$ of Theorem D in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
+Version 7, 25 December 2026. New in this version: corrections about what was known before. The values $R(C_4,K_{3,24})$, $R(C_4,K_{3,31})$, $R(C_4,K_{2,24})$ and $R(C_4,K_{2,25})$ and the constant for books with $k=2$ follow from earlier work; the theorems and the proofs are unchanged. Theorems H and I (Section 10) were new in version 6, Theorem G and the program for Table 5 in version 5, Theorems F and G (on paper) in version 4, Theorem E and the case $q=3$ of Theorem D in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
 
 ## Abstract
 
@@ -12,13 +12,13 @@ $$R(C_4,K_{3,(q-1)^2})=q^2+q-1\qquad\text{for every odd prime power }q,$$
 
 $$R(C_4,K_{4,q^2-3q+4})=q^2+q+2\qquad\text{for every prime power }q\ge3.$$
 
-The second result answers a question of Harborth and Mengersen (1996). We also show that their lower bound $R(C_4,K_{m,n})\ge q^2+q+2$ for $n=q^2-(m-1)q+\binom{m-1}2+1$ is exact for every $m\ge2$ and every prime power $q\ge200m^3$. For $m\ge5$ and small $q$ the value is open. The same value $q^2+q+2$ holds for many graphs between $K_{m,n}$ and the complete multipartite graph $K_{2,\dots,2,n}$, for $q\ge1000m^4$: it depends only on $m$.
+The second result answers a question of Harborth and Mengersen (1996). We also show that their lower bound $R(C_4,K_{m,n})\ge q^2+q+2$ for $n=q^2-(m-1)q+\binom{m-1}2+1$ is exact for every $m\ge2$ and every prime power $q\ge200m^3$; for $m\le3$ they proved this themselves, for every prime power $q$. For $m\ge5$ and small $q$ the value is open. The same value $q^2+q+2$ holds for many graphs between $K_{m,n}$ and the complete multipartite graph $K_{2,\dots,2,n}$, for $q\ge1000m^4$: it depends only on $m$.
 
 For every fixed $m\ge2$ and $n\to\infty$ we show
 
 $$R(C_4,K_{m,n})\le n+m\sqrt n+m+\delta_m+o(1),\qquad\delta_m=0\text{ for even }m,\quad\delta_m=\tfrac12\text{ for odd }m,$$
 
-and for even $m$ this is best possible. The bounds known for all large $n$ have a quadratic function of $m$ in the place of $m+\delta_m$. More generally, for every graph $F$ on $m$ vertices we prove $R(C_4,F\vee nK_1)\le n+m\sqrt n+2m-2\nu+o(1)$, where $F\vee nK_1$ is $F$ joined to $n$ independent vertices and $\nu$ is the matching number of the complement of $F$. For books this gives the constant $2k$, and the known exact values give $\frac{3k}2$ infinitely often. For $K_{4,n}$ we also improve the bound of 1996 for all $n\ge1025$.
+and for even $m$ this is best possible. The bounds known for all large $n$ have a quadratic function of $m$ in the place of $m+\delta_m$. More generally, for every graph $F$ on $m$ vertices we prove $R(C_4,F\vee nK_1)\le n+m\sqrt n+2m-2\nu+o(1)$, where $F\vee nK_1$ is $F$ joined to $n$ independent vertices and $\nu$ is the matching number of the complement of $F$. For books this gives the constant $2k$ (for $k=2$ this follows already from a bound of Faudree, Rousseau and Sheehan, 1978), and the known exact values give $\frac{3k}2$ infinitely often. For $K_{4,n}$ we also improve the bound of 1996 for all $n\ge1025$.
 
 For $q=3$ the first formula is the known value $R(C_4,K_{3,4})=11$. For $q\ge 5$ the values $29, 55, 89, 131, 181,\dots$ are new to our knowledge. The upper bound in this formula is a case of a general result. Let $n=(p-1)^2+s$ with $p\le s\le2p-1$. Harborth and Mengersen (1996) proved $R(C_4,K_{3,n})\le n+3p+2$. We show that this bound is attained if and only if there is a $(p+1)$-regular graph of girth at least 5 on $n+3p+1$ vertices (for $s=2p-1$ we need $p$ even). So it is never attained when $p$ is even and $s$ is odd. The lower bound comes from the Erdős–Rényi polarity graph of $PG(2,q)$ minus three points, a suitable self-polar triangle. For $s=p\ge3$ we prove more: $R(C_4,K_{3,n})\le n+3p$, unless there is a Moore graph of degree $p+1$. By the Hoffman–Singleton theorem this holds for all $p\ge3$ except $p=6$ and possibly $p=56$. All these results are formalized in Lean 4 with Mathlib, and three kernels accept the proofs. A few small values found by computer are listed separately.
 
@@ -60,6 +60,8 @@ A Moore graph of degree $D$ is a $D$-regular graph of girth at least 5 on $D^2+1
 
 **Corollary 4.** $R(C_4,K_{3,13})=25$, $R(C_4,K_{3,24})=41$ and $R(C_4,K_{3,32})=51$.
 
+Two of these numbers need nothing new: $R(C_4,K_{3,31})=51$ and $R(C_4,K_{3,24})=41$ follow from (1) and two known graphs. Any three vertices of the Hoffman–Singleton graph have at most 30 common non-neighbours, and any three vertices of the 6-regular graph of girth 5 on 40 vertices [OW79] have at most 23. In the same way (1) gives $R(C_4,K_{3,3081})=3251$ if a Moore graph of degree 57 exists; the other direction is Theorem C. For $K_{3,13}$ and $K_{3,32}$ the bound (1) is 27 and 52.
+
 Theorem 3(ii) of [HM96] is about $K_{4,n}$. With $p$ and $s$ as above it states
 
 $$R(C_4,K_{4,n})\le n+4p+3\quad\text{for }n\ge4,\qquad R(C_4,K_{4,n})\ge n+4p+2\quad\text{if }p+1\text{ is a prime power and }s=p+1.$$
@@ -90,7 +92,7 @@ For $K_{4,n}$ and general $n$ the upper bound of [HM96, Theorem 3(ii)] is $n+4p+
 
 Part (b) is sharp for $s=p+1$ when $p+1$ is a prime power, by Theorem D. Part (a) is sharp for $n=27$: any four vertices of the Hoffman–Singleton graph have at most 26 common non-neighbours, so $R(C_4,K_{4,27})\ge51=27+4\cdot6$ and therefore $R(C_4,K_{4,27})=51$.
 
-For fixed $m$ and $n\to\infty$ the upper bound of [HM96, Theorem 4] is $n+m\sqrt n+\frac{m^2+3}2+o(1)$. For books [DLLP25, Theorem 1.6] gives $n+m\lfloor\sqrt n\rfloor+\frac{m^2+9m}4$, which also holds for $K_{m,n}$. The right constant is linear in $m$:
+For fixed $m$ and $n\to\infty$ the upper bound of [HM96, Theorem 4] is $n+m\sqrt n+\frac{m^2+3}2+o(1)$. For books [DLLP25, Remark 1] gives $n+m\lfloor\sqrt n\rfloor+\frac{m^2+9m}4$, which also holds for $K_{m,n}$. The right constant is linear in $m$:
 
 **Theorem G.** Let $m\ge2$ and $\varepsilon>0$, and let $\delta_m=0$ for even $m$ and $\delta_m=\frac12$ for odd $m$. If $n$ is large enough (depending on $m$ and $\varepsilon$), then
 
@@ -106,7 +108,7 @@ The same proofs give more. For a graph $F$ on $m$ vertices let $F\vee nK_1$ cons
 
 **Theorem H.** Let $m\ge2$ and $q\ge1000m^4$ be integers and $n=q^2-(m-1)q+\binom{m-1}2+1$. Let $F$ be a graph on $m$ vertices whose complement contains a perfect matching, if $m$ is even, or a triangle and a perfect matching of the other $m-3$ vertices, if $m$ is odd. Every graph on $q^2+q+2$ vertices contains a $C_4$ or has $F\vee nK_1$ in its complement. If $q$ is a prime power, then $R(C_4,F\vee nK_1)=q^2+q+2$.
 
-So the value is the same as for $K_{m,n}$ and does not depend on $F$. For example, if $a_1+\dots+a_r=m$ and either all $a_i$ are even or exactly one is odd and it is at least 3, then $R(C_4,K_{a_1,\dots,a_r,n})=q^2+q+2$: here $F=K_{a_1,\dots,a_r}$, whose complement is a union of cliques of sizes $a_i$.
+So the value is the same as for $K_{m,n}$ and does not depend on $F$. For example, if $a_1+\dots+a_r=m$ and either all $a_i$ are even or exactly one is odd and it is at least 3, then $R(C_4,K_{a_1,\dots,a_r,n})=q^2+q+2$: here $F=K_{a_1,\dots,a_r}$, whose complement is a union of cliques of sizes $a_i$. For $m=2$ and $m=3$ the only such $F$ has no edges, and this is the result of [HM96]. The book case $F=K_2$ is not covered: there Chen and Zhong [CZ26] announced the same value, $R(C_4,B_{q^2-q+1}^{(2)})=q^2+q+2$ for every prime power $q\ge4$, on 23 December 2026. We have not checked their proof.
 
 **Theorem I.** Let $F$ be a graph on $m\ge1$ vertices, and let $\nu$ be the largest number of edges of a matching in the complement of $F$. For every $\varepsilon>0$ and all large $n$
 
@@ -116,11 +118,11 @@ If $m\ge2$, then for every $\varepsilon>0$ there are infinitely many $n$ with $R
 
 *Remarks.* (i) The known values $R(C_4,K_{3,3})=11$ and $R(C_4,K_{3,9})=20$ attain (1), through the Petersen graph and Robertson's graph [Rob64], the smallest 4-regular graph of girth 5; here $p=2$ and $p=3$. The second example has $s=2p-1$ and $p$ odd. So parity matters in this case. (ii) The least order of a $(p+1)$-regular graph of girth 5 is a much studied problem, see the survey [ExJa]. For $p=4$ it is 30, so $R(C_4,K_{3,n})\le n+13$ for $n=14,15$. For $p=5$ it is 40, so $R(C_4,K_{3,n})\le n+16$ for $n=22,23$. (iii) For an odd prime power $q$, [HM96] gives $R(C_4,K_{3,(q-1)^2+1})=q^2+q+2$. So the Ramsey number grows by 3 when $n$ grows by 1, from $(q-1)^2$ to $(q-1)^2+1$. (iv) For $K_{2,n}$ Dybizbański [Dyb13] improved the bound of [HM96] by 1 under a parity condition, see [Dyb12], and the link with the Moore graph of degree 57, $R(C_4,K_{2,3137})=3251$ if and only if it exists, is in [HM96]. For stars see [Chi26].
 
-*Books.* The book $B_n^{(k)}$ consists of $n$ copies of $K_{k+1}$ that share a $K_k$. It contains $K_{k,n}$, so $R(C_4,K_{k,n})\le R(C_4,B_n^{(k)})$. For $n=q^2-kq+t+\binom k2-k$ it is known that $R(C_4,B_n^{(k)})\le q^2+t$, with equality for many prime powers $q$: Li, Lin and Peng [LLP23] proved this for $k=2$, $q\ge4$ and $0\le t\le q-1$, and Dou, Li, Lin and Peng [DLLP25] for $k\ge3$, $0\le t\le(1-\varepsilon)q$ and $q\ge(320k^4)^{k+1}/\varepsilon^{2k}$. The results here are outside these ranges. Theorems D and E are the case $t=q+2$ of this formula for $K_{k,n}$ in place of the book, for $k=4$ and for all $k\ge2$. In Corollary 2 we have $k=3$ and the Ramsey number $q^2+t$ with $t=q-1$, but our $n$ is larger by 2 than the $n$ of the formula. For books Theorem I, with $\nu=0$, gives $R(C_4,B_n^{(k)})\le n+k\sqrt n+2k+\varepsilon$ for all large $n$; the general bound of [DLLP25, Remark 1] has $\frac{k^2+9k}4$ in the place of $2k$. With $t=0$ and $q$ a power of 2 the exact values above are $n+k\sqrt n+\frac{3k}2+o(1)$. So for books $\frac{3k}2\le\limsup_{n\to\infty}(R(C_4,B_n^{(k)})-n-k\sqrt n)\le2k$.
+*Books.* The book $B_n^{(k)}$ consists of $n$ copies of $K_{k+1}$ that share a $K_k$. It contains $K_{k,n}$, so $R(C_4,K_{k,n})\le R(C_4,B_n^{(k)})$. For $n=q^2-kq+t+\binom k2-k$ it is known that $R(C_4,B_n^{(k)})\le q^2+t$, with equality for many prime powers $q$: Li, Lin and Peng [LLP23] proved this for $k=2$, $q\ge4$ and $0\le t\le q-1$, and Dou, Li, Lin and Peng [DLLP25] for $k\ge3$, $0\le t\le(1-\varepsilon)q$ and $q\ge(320k^4)^{k+1}/\varepsilon^{2k}$. The results here are outside these ranges. Theorems D and E are the case $t=q+2$ of this formula for $K_{k,n}$ in place of the book, for $k=4$ and for all $k\ge2$. In Corollary 2 we have $k=3$ and the Ramsey number $q^2+t$ with $t=q-1$, but our $n$ is larger by 2 than the $n$ of the formula. For books Theorem I, with $\nu=0$, gives $R(C_4,B_n^{(k)})\le n+k\sqrt n+2k+\varepsilon$ for all large $n$. For $k=2$ this is not new. Faudree, Rousseau and Sheehan [FRS78] proved $R(C_4,B_n^{(2)})\le g(g(n))$ with $g(x)=x+\lfloor\sqrt{x-1}\rfloor+2$, and this gives the same constant 4. For $k\ge3$ and large $n$, [DLLP25, Theorem 1.6] applies $g$ exactly $k$ times. The least constant $c$ for which this gives $n+k\sqrt n+c+o(1)$ for all $n$ is $2k+\lfloor\frac{(k-1)^2}4\rfloor$, that is 7, 10 and 14 for $k=3,4,5$; ours is $2k$. (Boza and Radziszowski [BR25, Theorem 6] have such a recursion for all joins $K_1+G$.) With $t=0$ and $q$ a power of 2 the exact values above are $n+k\sqrt n+\frac{3k}2+o(1)$. So for books $\frac{3k}2\le\limsup_{n\to\infty}(R(C_4,B_n^{(k)})-n-k\sqrt n)\le2k$.
 
 *What is checked by machine.* Theorems A to I and Corollaries 1 to 4 are proved in Lean (Section 11). The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
 
-*Novelty.* We found no source for Theorems A, C, D (with $q\ge4$), E, F, G (with $m\ge4$), H and I, for Corollary 2 with $q\ge5$ odd, or for Corollary 4 in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D to G all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
+*Novelty.* We found no source for Theorems A, C, D (with $q\ge4$), E (with $m\ge5$), F, G (with $m\ge4$) and H (with $m\ge4$), for the upper bound in Theorem I with $m\ge3$ and $F\ne3K_1$, for Corollary 2 with $q\ge5$ odd, or for $R(C_4,K_{3,13})=25$ and $R(C_4,K_{3,32})=51$. The cases left out are known or are other theorems here: E and H with $m\le3$ are in [HM96], and E with $m=4$ is Theorem D; the upper bound in I follows for $m=1$ from [Par75], for $m=2$ from [HM96] and [FRS78], and for $F=3K_1$ the bound (1) even gives $\frac72$ in the place of 4. We searched in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D to G all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
 
 ## 2. Good graphs and the neighbourhood of a vertex
 
@@ -494,10 +496,19 @@ theorem graphRamsey_H_even (m q n : ℕ) (hm : 2 ≤ m) (hev : Even m) (hpp : Is
     (hq : 1000 * m ^ 4 ≤ q) (hn : n + (m - 1) * q = q ^ 2 + (m - 1).choose 2 + 1)
     (F : SimpleGraph (Fin m)) (hF : ∃ M : Fᶜ.Subgraph, M.IsPerfectMatching) :
     graphRamsey (cycleGraph 4) (joinEmpty F n) = q ^ 2 + q + 2
+theorem graphRamsey_H_odd (m q n : ℕ) (hm : 2 ≤ m) (hodd : Odd m) (hpp : IsPrimePow q)
+    (hq : 1000 * m ^ 4 ≤ q) (hn : n + (m - 1) * q = q ^ 2 + (m - 1).choose 2 + 1)
+    (F : SimpleGraph (Fin m))
+    (hF : ∃ a b c : Fin m, a ≠ b ∧ a ≠ c ∧ b ≠ c ∧ ¬ F.Adj a b ∧ ¬ F.Adj a c ∧ ¬ F.Adj b c ∧
+      ∃ M : Fᶜ.Subgraph, M.IsMatching ∧ M.verts = ({a, b, c} : Set (Fin m))ᶜ) :
+    graphRamsey (cycleGraph 4) (joinEmpty F n) = q ^ 2 + q + 2
 theorem ramsey_I_upper_nu (m ν : ℕ) (hm : 1 ≤ m) (F : SimpleGraph (Fin m)) (σ : Fin m → Fin m)
     (hσ : ∀ i, σ (σ i) = i) (hF : ∀ i, ¬ F.Adj i (σ i))
     (hν : (univ.filter (fun i => σ i ≠ i)).card = 2 * ν) : ∀ ε > 0, ∃ n0 : ℕ, ∀ n ≥ n0,
     (graphRamsey (cycleGraph 4) (joinEmpty F n) : ℝ) ≤ n + m * √n + 2 * m - 2 * ν + ε
+theorem ramsey_I_lower (m : ℕ) (hm : 2 ≤ m) (F : SimpleGraph (Fin m)) (σ : Fin m → Fin m)
+    (hσ : ∀ i, σ (σ i) = i) (hF : ∀ i, ¬ F.Adj i (σ i)) : ∀ ε > 0, ∀ n0 : ℕ, ∃ n ≥ n0,
+    (n : ℝ) + m * √n + m - ε ≤ graphRamsey (cycleGraph 4) (joinEmpty F n)
 ```
 
 **Table 3.** All statements of the paper and their names in Lean.
@@ -521,7 +532,7 @@ theorem ramsey_I_upper_nu (m ν : ℕ) (hm : 1 ≤ m) (F : SimpleGraph (Fin m)) 
 | Remark (i) | `ramsey_3`, `ramsey_9` |
 | Hoffman–Singleton theorem | `MooreExists.degree` |
 
-Everything here except `graphRamsey`, `Forces`, `joinEmpty`, `IsRegularGirth5`, `RegularGirth5` and `MooreExists` is defined in Mathlib; `joinEmpty F n` is $F\vee nK_1$: on the left the edges of $F$, all edges between the parts, none on the right; a matching with $\nu$ edges in the complement of $F$ is given as an involution $\sigma$ with $\neg F.\mathrm{Adj}i(\sigmai)$ that moves $2\nu$ points; `Forces H₁ H₂ N` is the condition in `graphRamsey`; `H ⊑ G` means that `G` contains a copy of `H`, not necessarily induced, and `MooreExists d` is `RegularGirth5 d (d ^ 2 + 1)`. The infimum of the empty set of natural numbers is 0 in Lean, but the right-hand sides of the equations are positive, so the sets are not empty; for the upper bound in Theorem G `forces_C4_Kmn_large` says this directly. Some statements use `Arrows N n`, which spells out with quantifiers that every graph on $N$ vertices contains a $C_4$ or has a $K_{3,n}$ in its complement; `arrows_iff_simpleGraph` proves that this is the condition in `graphRamsey`. `arrows_iff_le` gives Corollary 2 without the infimum: `Arrows N ((q - 1) ^ 2)` holds exactly when $N\ge q^2+q-1$. The formal Theorem A and Corollary 1 hold for all $s\le2p-1$: for $s\lt p$ both sides of each equivalence are false.
+Everything here except `graphRamsey`, `Forces`, `joinEmpty`, `IsRegularGirth5`, `RegularGirth5` and `MooreExists` is defined in Mathlib; `joinEmpty F n` is $F\vee nK_1$: on the left the edges of $F$, all edges between the parts, none on the right; a matching with $\nu$ edges in the complement of $F$ is given as an involution $\sigma$ that moves $2\nu$ points and never sends a vertex to one of its neighbours in $F$; `Forces H₁ H₂ N` is the condition in `graphRamsey`; `H ⊑ G` means that `G` contains a copy of `H`, not necessarily induced, and `MooreExists d` is `RegularGirth5 d (d ^ 2 + 1)`. The infimum of the empty set of natural numbers is 0 in Lean, but the right-hand sides of the equations are positive, so the sets are not empty; for the upper bounds in Theorems G and I `forces_C4_Kmn_large` and `forces_I_large` say this directly. The involution in `ramsey_I_lower` asks for nothing: $\sigma=\mathrm{id}$ always works. Some statements use `Arrows N n`, which spells out with quantifiers that every graph on $N$ vertices contains a $C_4$ or has a $K_{3,n}$ in its complement; `arrows_iff_simpleGraph` proves that this is the condition in `graphRamsey`. `arrows_iff_le` gives Corollary 2 without the infimum: for every odd prime power $q$, `Arrows N ((q - 1) ^ 2)` holds exactly when $N\ge q^2+q-1$. The formal Theorem A and Corollary 1 hold for all $s\le2p-1$: for $s\lt p$ both sides of each equivalence are false.
 
 **Table 4.** The source files in `lean/`, about 14,000 lines. All names begin with `RamseyC4K3_`.
 
@@ -544,9 +555,9 @@ The field with $q$ elements is Mathlib's `GaloisField`, the plane is Mathlib's `
 
 ## 12. Small values found by computer
 
-The values in Table 5 are not theorems of this paper and are not in Lean. The lower bounds are explicit graphs in `points/`, checked by brute force. The upper bounds marked "program" are proved by an exhaustive list of cases and a SAT solver. Every case is an unsatisfiable formula with a DRAT proof, and `drat-trim` checks the proof. The program is public: [ramsey-c4-small](../ramsey-c4-small/README.md). On 24 December 2026 it verified all 42 cases on a machine of GitHub ([log](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/runs/51532096806)). A second program of ours with other lemmas, another encoding and other symmetry breaking gave the same upper bounds; it is not included.
+The values in Table 5 are not theorems of this paper and are not in Lean. The lower bounds are explicit graphs in `points/`, checked by brute force, or in two rows a known value for a smaller $n$. The upper bounds marked "program" are proved by an exhaustive list of cases and a SAT solver. Every case is an unsatisfiable formula with a DRAT proof, and `drat-trim` checks the proof. The program is public: [ramsey-c4-small](../ramsey-c4-small/README.md). On 24 December 2026 it verified all 42 cases on a machine of GitHub ([log](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/runs/51532096806)). A second program of ours with other lemmas, another encoding and other symmetry breaking gave the same upper bounds; it is not included.
 
-**Table 5.** Computed values. The first one was published before us by A. Canli, on 19 November 2026 [Can26]; the others are new to our knowledge.
+**Table 5.** Computed values. The first one was published before us by A. Canli, on 19 November 2026 [Can26]. The last two follow from published results. Since $R(C_4,K_{1,28})=35$ and $R(C_4,K_{1,29})=36$ [Boz24, Theorem 10], there are $C_4$-free graphs on 34 and on 35 vertices with all degrees at least 6. In a $C_4$-free graph on $N$ vertices with all degrees at least $d$ two vertices have at most $N-2d+1$ common non-neighbours, here 23 and 24. This gives the lower bounds, and [HM96, Theorem 1] gives the upper bounds. For the other three values we know of no earlier source; the lower bound for $K_{3,15}$ also follows from $R(C_4,K_{1,21})=27$ (Parsons, see [Rad26, Table IVa]), because three vertices have at most $N-3d+3$ common non-neighbours.
 
 | Number | Value | Bound of [HM96] | Lower bound | Upper bound |
 |---|---|---|---|---|
@@ -559,7 +570,7 @@ The values in Table 5 are not theorems of this paper and are not in Lean. The lo
 
 **Candidate.** $33\le R(C_4,K_{2,23})\le34$, with a graph on 32 vertices for the lower bound. One program finds no graph on 33 vertices, but its hardest case has no certificate and there is no second program. We do not claim the value 33.
 
-**Not ours.** $R(C_4,K_{1,39})=46$ was found by Waddle [Wad26] and then by Jain [Jai26]. $R(C_4,K_{2,19})=29$ was found by Basmacı [Bas26] and by Stevanović and Stanković [SS26]. We obtained both numbers independently on 22 December 2026, before we knew of these sources, and claim no priority.
+**Not ours.** $R(C_4,K_{1,39})=46$ was reported by Nagpal [Nag26], then by Waddle [Wad26] and by Jain [Jai26]. $R(C_4,K_{2,19})=29$ was found by Basmacı [Bas26] and by Stevanović and Stanković [SS26]. We obtained both numbers independently on 22 December 2026, before we knew of these sources, and claim no priority.
 
 *Method.* Let $v$ be a vertex of minimum degree in a good graph. By Lemma 1 its neighbourhood is described by its degree, the matching on $N(v)$ and the numbers $r_i$. The inequalities (2), written out for pairs or triples at $v$, leave a short list of possible neighbourhoods. Each one is a satisfiability problem for the remaining edges, solved by CaDiCaL [BFF24] with a DRAT proof [WHH14]. The page [ramsey-c4-small](../ramsey-c4-small/README.md) gives the details. The second program uses, for $K_{3,n}$, partly generation of the graph outside $N(v)$ with nauty [MP14]. Both programs reproduce known values.
 
@@ -587,24 +598,30 @@ The mathematics, the programs, the Lean code and this text were produced from 22
 * Odd $m$ in Theorem G. Is the constant $m$ or $m+\frac12$, or something between? For $m=3$ Theorem A connects this with regular graphs of girth 5 that have few vertices.
 * Can the condition $n\ge1025$ in Theorem F(b) be dropped?
 * Small $q$ in Theorem H. We did not try to improve $1000m^4$.
-* Books. Is the constant in the $\limsup$ for $R(C_4,B_n^{(k)})$ equal to $\frac{3k}2$, to $2k$, or between?
+* Books. Is the constant in the $\limsup$ for $R(C_4,B_n^{(k)})$ equal to $\frac{3k}2$, to $2k$, or between? For $k=2$ both bounds, 3 and 4, are older than this paper.
 
 ## References
 
 * [Bas26] K. Basmacı. Exact evaluation of the Ramsey number $R(K_{2,2},K_{2,19})=29$ with formal verification in Lean 4. Zenodo, 9 December 2026, doi:10.5281/zenodo.25023491.
 * [BFF24] A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks, F. Pollitt. CaDiCaL 2.0. CAV 2024.
+* [Boz24] L. Boza. Exact values and bounds for Ramsey numbers of $C_4$ versus a star graph. arXiv:2409.12770 (2024, version 2 of 12 June 2026).
+* [BR25] L. Boza, S. Radziszowski. Some upper bounds on Ramsey numbers involving $C_4$. Discuss. Math. Graph Theory 45 (2025) 845, arXiv:2311.13582.
 * [Can26] A. Canli. The row z(8,n;4,4), twenty further Zarankiewicz numbers, and seven small Ramsey numbers. GitHub, 19 November 2026, [quantavane-zarankiewicz-ramsey-cells](https://github.com/arhancanli/quantavane-zarankiewicz-ramsey-cells/tree/ef555f055630e9c8016beea05ee9d1d59d8be10d).
 * [Chi26] P. Chittori. The degree-57 Moore graph and Ramsey numbers of the four-cycle versus large stars. Zenodo, 19 December 2026, doi:10.5281/zenodo.25430097.
+* [CZ26] Y. Chen, Y. Zhong. Exact Ramsey numbers for a quadrilateral versus a book with $q^2-q+1$ pages. GitHub, 23 December 2026, [ramsey-quadrilateral-books](https://github.com/ChenDuan01/ramsey-quadrilateral-books).
 * [DLLP25] C. Dou, T. Li, Q. Lin, X. Peng. The Ramsey number of the 4-cycle versus a book graph. arXiv:2506.10477 (2025).
 * [Dyb12] J. Dybizbański. Ramsey numbers with the cycle $C_4$ (in Polish). Summary of the doctoral thesis, University of Warsaw, mimuw.edu.pl.
 * [Dyb13] J. Dybizbański. On some Ramsey numbers of $C_4$ versus $K_{2,n}$. J. Combin. Math. Combin. Comput. 87 (2013) 137–145.
 * [ExJa] G. Exoo, R. Jajcay. Dynamic cage survey. Electron. J. Combin., Dynamic Survey DS16.
+* [FRS78] R. J. Faudree, C. C. Rousseau, J. Sheehan. More from the good book. Proc. 9th Southeastern Conf. on Combinatorics, Graph Theory, and Computing, Congr. Numer. 21 (1978) 289–299. We know its bound from [LLP23] and [DLLP25].
 * [HM96] M. Harborth, I. Mengersen. Some Ramsey numbers for complete bipartite graphs. Australas. J. Combin. 13 (1996) 119–128.
 * [HS60] A. J. Hoffman, R. R. Singleton. On Moore graphs with diameters 2 and 3. IBM J. Res. Develop. 4 (1960) 497–504.
 * [Jai26] B. Jain. The Ramsey numbers $R(C_4,K_{1,39})=46$ and $R(C_4,K_{1,42})=49$. Zenodo, 7 December 2026, doi:10.5281/zenodo.24956156.
 * [LLP23] T. Li, Q. Lin, X. Peng. Ramsey numbers of quadrilateral versus books. J. Graph Theory 103 (2023) 309–322, arXiv:2108.11201.
 * [Lor06] R. Lortz. A note on the Ramsey number of $K_{2,2}$ versus $K_{3,n}$. Discrete Math. 306 (2006) 2976–2982.
 * [MP14] B. D. McKay, A. Piperno. Practical graph isomorphism, II. J. Symbolic Comput. 60 (2014) 94–112.
+* [Nag26] I. Nagpal. A certified computation of $R(C_4,K_{1,39})$. GitHub, 24 July 2026, [ramsey-c4-star39](https://github.com/suitedaces/ramsey-c4-star39).
+* [OW79] M. O'Keefe, P. K. Wong. A smallest graph of girth 5 and valency 6. J. Combin. Theory Ser. B 26 (1979) 145–149.
 * [Par75] T. D. Parsons. Ramsey graphs and block designs, I. Trans. Amer. Math. Soc. 209 (1975) 33–44.
 * [Rad26] S. P. Radziszowski. Small Ramsey numbers. Electron. J. Combin., Dynamic Survey DS1, revision 18 (24 April 2026).
 * [Rob64] N. Robertson. The smallest graph of girth 5 and valency 4. Bull. Amer. Math. Soc. 70 (1964) 824–825.

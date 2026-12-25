@@ -10,6 +10,9 @@ run downloads Lean 4.36.0 and the prebuilt Mathlib v4.36.0 (about 8 GB on disk).
 """
 import glob, itertools, json, os, re, shutil, subprocess, sys
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEAN = os.path.join(HERE, "lean")
 TOOLCHAIN = "+leanprover/lean4:v4.36.0"

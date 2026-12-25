@@ -18,6 +18,9 @@ normalisation. A refutation with one step left out must be refused.
 """
 import itertools, json, lzma, os, random, subprocess, sys, tempfile, time
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = {(3, 5): 14, (4, 4): 18}                                   # Greenwood and Gleason 1955
 CASES = [(3, 5, 2), (4, 4, 2), (3, 5, 3), (4, 4, 3)]

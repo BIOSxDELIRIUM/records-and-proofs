@@ -39,7 +39,7 @@ Put V_i = P_i - (n/m) I. These are vectors in the D-dimensional space of tracele
 
 *Theorems 1 and 2.* In our packings the groups have 29, 5, 4, 4, 4, 4 members (R^9), and 47, 7, 6, 5, 5 or 45, 8, 6, 6, 5 members (R^11). Call one member of each group *extra* and the others *basis members*; there are exactly D basis members.
 
-**Lemma 2.** Suppose that <V_i, V_j> = 0 for every pair from different groups with at least one basis member, and < 0 for every pair inside a group. Then <V_i, V_j> = 0 also for two extra members.
+**Lemma 2.** Suppose that <V_i, V_j> = 0 for every pair from different groups with at least one basis member, and that inside a group all products are <= 0 and the strictly negative pairs connect it. Then <V_i, V_j> = 0 also for two extra members.
 *Proof.* By Lemma 1 the basis members of a group are independent; let W_a be their span. The W_a are pairwise orthogonal and their dimensions add up to D, so they fill the whole space. The extra member of group a is orthogonal to every other W_b, so it lies in W_a, and W_a is orthogonal to W_b.
 
 So it is enough to solve 770, 1268 and 1347 equations exactly while the products inside the groups stay negative. That is what the certificate shows.
@@ -88,6 +88,6 @@ The program checks q < 1 and eta + q rho <= rho. So Phi maps the ball into itsel
 - Our searches started from public configurations: nondoli11 for R^9 and Meadows for R^11.
 - The method is not new. Newton-Kantorovich proofs that a numerically known packing exists were given by H. Cohn, A. Kumar and G. Minton, *Optimal simplices and codes in projective spaces*, Geom. Topol. 20 (2016), by S. R. Davis in a [thesis](https://scholar.afit.edu/etd/7791/) on equichordal fusion frames (2024), and for other cells of this very table, on the simplex bound, by R. Vos ([data set](https://doi.org/10.5281/zenodo.21640498), July 2026) and C. Kremer ([calistra-math-proofs](https://github.com/calistra-labs/calistra-math-proofs), 2026).
 - Theorem 3 is elementary and may be known. That at most 2D nonzero vectors of R^D can have pairwise inner products <= 0 is classical (R. A. Rankin, 1955); that 2D subspaces can meet the bound only for m = 2n is Corollary 2.7 of B. G. Bodmann and J. I. Haas, [Maximal orthoplectic fusion frames](https://arxiv.org/abs/1607.04546).
-- Linear programming bounds for codes in Grassmannian spaces were developed by C. Bachoc ([2006](https://arxiv.org/abs/math/0610812)); the inequality of Theorem 3 may follow from them.
+- Linear programming bounds for codes in Grassmannian spaces were developed by C. Bachoc ([2006](https://arxiv.org/abs/math/0610812)); when n divides m, Theorem 3 is her bound of degree two (Section 3.2 there with s = n^2/m), D m/(m-n) rounded down. When n does not divide m, Theorem 3 is smaller: 58 against 79 in R^9 and 86 against 102 in R^11. We have not found this case stated.
 - Priority was compared with the table and a few literature searches only. If you know an earlier source, please open an issue.
 - The packings were found, the proofs devised and the texts written by an AI system, Claude Opus 5.6, run by the lab. Nothing here has been refereed: rely on the certificate, not on us.

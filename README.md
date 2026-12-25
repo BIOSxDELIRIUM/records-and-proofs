@@ -41,7 +41,7 @@ This answers a question of M. Harborth and I. Mengersen. They proved the lower b
 
 **Theorem.** For every m ≥ 2 and every prime power q ≥ 200m^3, R(C4, K_{m,n}) = q^2 + q + 2 for n = q^2 - (m-1)q + (m-1)(m-2)/2 + 1.
 
-So the lower bound of Harborth and Mengersen for K_{m,n} is the exact value for every m when q is large.
+So the lower bound of Harborth and Mengersen for K_{m,n} is the exact value for every m when q is large. For m = 2 and m = 3 they proved this themselves, for every prime power q.
 
 **Theorem.** Let p be the square root of n, rounded up. If n ≥ 1025, then R(C4, K_{4,n}) ≤ n + 4p + 2; if n ≥ 17 and n ≤ (p-1)^2 + p - 1, then R(C4, K_{4,n}) ≤ n + 4p. The bound of 1996 is n + 4p + 3. Both new bounds are attained, for example R(C4, K_{4,27}) = 51.
 
@@ -51,7 +51,7 @@ The first new values are 29, 55, 89, 131, 181 for q = 5, 7, 9, 11, 13; the bound
 
 **Theorem** ([proof](ramsey-c4-kmn)). For every fixed m ≥ 2 and n → ∞, R(C4, K_{m,n}) ≤ n + m√n + m + δ + o(1), where δ = 0 for even m and δ = 1/2 for odd m. For even m this is best possible. The bounds known for all large n have a quadratic function of m in the place of m + δ.
 
-**Theorem** ([proofs](ramsey-c4-kmn)). The same value q^2 + q + 2 holds when K_{m,n} is replaced by F ∨ nK_1, the graph F on m vertices joined to n independent vertices, if the complement of F has a perfect matching (for odd m: a triangle and a perfect matching of the other vertices) and q ≥ 1000m^4. And for every graph F on m vertices, R(C4, F ∨ nK_1) ≤ n + m√n + 2m − 2ν + o(1), where ν is the matching number of the complement of F. For books this gives the constant 2k; the known exact values give 3k/2 infinitely often.
+**Theorem** ([proofs](ramsey-c4-kmn)). The same value q^2 + q + 2 holds when K_{m,n} is replaced by F ∨ nK_1, the graph F on m vertices joined to n independent vertices, if the complement of F has a perfect matching (for odd m: a triangle and a perfect matching of the other vertices) and q ≥ 1000m^4. And for every graph F on m vertices, R(C4, F ∨ nK_1) ≤ n + m√n + 2m − 2ν + o(1), where ν is the matching number of the complement of F. For books, F = K_k, this gives the constant 2k; for k = 2 that follows already from a bound of Faudree, Rousseau and Sheehan (1978). The known exact values give 3k/2 infinitely often.
 
 ```
 python3 ramsey-c4-k3n/verify.py
@@ -127,7 +127,7 @@ If a Hadamard matrix of order m exists (4 divides m), there are even m^2 + m - 2
 
 **Theorem.** 50 four-dimensional subspaces of R^9 can have all pairwise squared chordal distances at least 20/9, and 70 four-dimensional subspaces of R^11 can have them at least 28/11. By the orthoplex bound of Conway, Hardin and Sloane (1996) no arrangement of these sizes can do better.
 
-Before, packings that agree with the bound to ten decimals were listed only up to 49 subspaces (N. J. A. Sloane's collection, 1997) and 69 subspaces (B. Meadows, November 2026), see [Henry Cohn's table](https://cohn.mit.edu/grassmannian). We found no earlier packing of 50 or 70, but our literature search was short. Since 23 December 2026 the table lists both rows as closed and cites this repository, also for the exactness of five neighbouring rows ([archived copy](https://web.archive.org/web/20261223002724/https://cohn.mit.edu/grassmannian/)).
+Before, packings that agree with the bound to ten decimals were listed only up to 49 subspaces (N. J. A. Sloane's collection, 1997) and 69 subspaces (B. Meadows, November 2026), see [Henry Cohn's table](https://cohn.mit.edu/grassmannian). We found no earlier packing of 50 or 70 that meets the bound, but our literature search was short. Since 23 December 2026 the table lists both rows as closed and cites this repository, also for the exactness of five neighbouring rows ([archived copy](https://web.archive.org/web/20261223002724/https://cohn.mit.edu/grassmannian/)).
 
 ```
 python3 orthoplex/verify.py

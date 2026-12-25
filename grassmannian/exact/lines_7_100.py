@@ -14,6 +14,9 @@ Run: python3 lines_7_100.py [folder]     writes 7-1-97.txt ... 7-1-100.txt (32 d
 import itertools, sys
 from decimal import Decimal, getcontext
 from fractions import Fraction as F
+
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
 h = F(1, 2)
 E8 = []
 for i, j in itertools.combinations(range(8), 2):

@@ -22,6 +22,9 @@ Usage: python3 verify.py [QMAX]   (default 64; a few seconds to a minute)
 """
 import sys, math, itertools
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 # ---------------------------------------------------------------- polynomials over F_p
 def pmulmod(a, b, P, p):
     """a, b: coefficient lists (low->high) of degree < m; P monic degree m."""

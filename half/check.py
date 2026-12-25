@@ -9,6 +9,12 @@ from decimal import Decimal, getcontext
 from itertools import combinations
 
 
+def need(ok, why):
+    """Not an assert: python -O would remove it."""
+    if not ok:
+        raise SystemExit('FAILED: ' + why)
+
+
 # A block is ('R', a) for the rotation or ('F', a) for the reflection [cos, sin; sin, -cos] with angle pi * a / (2 v), a modulo 4 v.
 # A matrix is a dictionary (p, q) -> block that says how the plane q is mapped to the plane p.
 def family(v):
@@ -74,11 +80,11 @@ def trace_is_zero(X, v):
 def check(v):
     S, one = family(v), {(p, p): ('R', 0) for p in range(v)}
     for X in S:
-        assert transpose(X, v) == X and multiply(X, X, v) == one and trace_is_zero(X, v)
+        need(transpose(X, v) == X and multiply(X, X, v) == one and trace_is_zero(X, v), 'a matrix is not a symmetric involution of trace 0')
     for X, Y in combinations(S, 2):
-        assert trace_is_zero(multiply(X, Y, v), v)
+        need(trace_is_zero(multiply(X, Y, v), v), 'two matrices are not orthogonal')
     m = 2 * v
-    assert len(S) == 2 * v * v
+    need(len(S) == 2 * v * v, 'wrong number of matrices')
     print(f'R^{m}: {len(S)} pairwise orthogonal symmetric involutions of trace 0, so {2 * len(S)} subspaces of dimension {v} '
           f'with d^2 >= {m}/4' + (', as good as possible' if 2 * len(S) > m * (m + 1) // 2 else ''))
 
@@ -105,13 +111,14 @@ def check_r6():
         x = [(X[i][k], Y[k][j]) for k in range(6)]
         return sum(p[0] * q[0] + 3 * p[1] * q[1] for p, q in x), sum(p[0] * q[1] + p[1] * q[0] for p, q in x)
 
+    need(len(S) == 18, 'R^6: wrong number of matrices')
     for X in S:
-        assert all(X[i][j] == X[j][i] for i in range(6) for j in range(6))
-        assert all(entry(X, X, i, j) == ((4, 0) if i == j else (0, 0)) for i in range(6) for j in range(6))
-        assert [sum(X[i][i][c] for i in range(6)) for c in (0, 1)] == [0, 0]
+        need(all(X[i][j] == X[j][i] for i in range(6) for j in range(6)), 'R^6: a matrix is not symmetric')
+        need(all(entry(X, X, i, j) == ((4, 0) if i == j else (0, 0)) for i in range(6) for j in range(6)), 'R^6: a square is not I')
+        need([sum(X[i][i][c] for i in range(6)) for c in (0, 1)] == [0, 0], 'R^6: a trace is not 0')
     for X, Y in combinations(S, 2):
-        assert [sum(entry(X, Y, i, i)[c] for i in range(6)) for c in (0, 1)] == [0, 0]
-    print('R^6, matrices written out: 18 symmetric matrices with S^2 = I, tr S = 0 and tr(S S\') = 0, so 36 subspaces with d^2 >= 3/2')
+        need([sum(entry(X, Y, i, i)[c] for i in range(6)) for c in (0, 1)] == [0, 0], 'R^6: two matrices are not orthogonal')
+    print(f'R^6, matrices written out: {len(S)} symmetric matrices with S^2 = I, tr S = 0 and tr(S S\') = 0, so {2 * len(S)} subspaces with d^2 >= 3/2')
 
 
 def write(v):
@@ -153,7 +160,7 @@ def write(v):
                     if r > Decimal('1e-20'):
                         r = r.sqrt()
                         basis.append([y / r for y in x])
-                assert len(basis) == v
+                need(len(basis) == v, 'an eigenspace has the wrong dimension')
                 for b in basis:
                     f.write(','.join(f'{y:.40f}' for y in b) + '\n')
     print('coordinates written to', name)
@@ -162,7 +169,7 @@ def write(v):
 if __name__ == '__main__':
     if len(sys.argv) > 1:
         m = int(sys.argv[1])
-        assert m > 0 and m % 2 == 0, 'm must be even'
+        need(m > 0 and m % 2 == 0, 'm must be even')
         check(m // 2)
         write(m // 2)
     else:

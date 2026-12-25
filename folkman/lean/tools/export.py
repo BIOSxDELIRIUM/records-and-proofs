@@ -4,6 +4,9 @@
 Every step is reduced to the hints that are used, every clause to what the hints give. Nothing here is trusted: Lean computes all
 clauses again and the kernel checks every step."""
 import sys, json, lzma, itertools, os
+
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import verify as V
 

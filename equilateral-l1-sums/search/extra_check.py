@@ -1,6 +1,9 @@
 """Extra checks, not part of the proof: interval class against exact fractions; recipe of blocks for many (a,b); spectrum of the whole Gram matrix (numpy)."""
 import sys, os, random
 from fractions import Fraction as F
+
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); import verify as V
 rn = random.Random(5); lo = lambda x: F(x.lo, V.ONE); hi = lambda x: F(x.hi, V.ONE)
 for _ in range(20000):

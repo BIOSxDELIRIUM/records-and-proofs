@@ -18,6 +18,9 @@ distance is 1 - mu^2 = 1 - 1/(15 + 6 sqrt 6).
 Run: python3 lines_16_32.py [out.txt]   (only integers are used for the proof; NumPy is not needed)
 """
 import sys
+
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
 A = """.-+..-..-++.+-+.
 -..+-...--.+++.+
 +..+...--.--+.--

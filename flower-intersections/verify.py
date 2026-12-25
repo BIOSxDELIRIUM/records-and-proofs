@@ -6,6 +6,9 @@ point x = 2r every list must become a Steiner triple system STS(2r+1), and any t
 """
 import itertools, json, os
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 OPEN = [(6, 6), (7, 9), (7, 14), (7, 15)] + [(9, k) for k in (4, 6, 7, 9, 11, 34, 35)] + [(24, k) for k in range(1, 16)]
 
 

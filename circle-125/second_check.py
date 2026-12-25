@@ -15,6 +15,9 @@ from typing import Any
 
 from ortools.sat.python import cp_model
 
+if not __debug__:
+    raise SystemExit('run this without -O: its checks are assert statements')
+
 FULL_MASK_25 = (1 << 25) - 1
 
 # Worker-local read-only state initialized once per process.
