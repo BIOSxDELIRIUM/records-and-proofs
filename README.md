@@ -13,7 +13,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 11 of that page |
 | [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
 | [TT_n-maximal digraphs: Zioło's conjecture of 2000 fails for every n ≥ 4](tt-maximal-digraphs) | the proof on that page; `python3 tt-maximal-digraphs/verify.py` | the proof, whose finite part can be checked by hand; for the exact values a program of about 390 lines that checks every step of the SAT refutations; no Lean |
-| [One sheet that folds into two different boxes: every pair up to 92 squares](one-net-two-boxes) | `python3 one-net-two-boxes/check_again.py`; or [print it](one-net-two-boxes/print-A4.pdf) and fold | about 60 lines of Python, or your own hands; for the pairs up to 86 the table of Qian, Wang, Subercaseaux and Heule |
+| [One sheet that folds into two different boxes: all pairs up to 108 squares but four](one-net-two-boxes) | `python3 one-net-two-boxes/check_again.py`; or [print it](one-net-two-boxes/print-A4.pdf) and fold | about 60 lines of Python, or your own hands; for the pairs up to 86 the table of Qian, Wang, Subercaseaux and Heule |
 | [Two different bodies of five points with the same triangles; five and six points of a plane are always determined](five-points) | `python3 five-points/check_again.py`; for the plane `python3 five-points/plane.py` (needs sympy) and `python3 five-points/plane6/plane6.py flat 6` (needs Singular) | about 60 lines of Python; for the plane the Gröbner bases of sympy and of Singular; no Lean |
 | [A Kochen–Specker set of 90 directions with five-fold symmetry](ks-90) | `python3 ks-90/check.py ks-90/rays.txt`, `python3 ks-90/check_again.py ks-90/rays.txt` | either of two programs of about 100 lines, exact arithmetic; no Lean |
 | [Equidistant points in the sum of two Euclidean spaces](equilateral-l1-sums) | the proof on that page; `python3 equilateral-l1-sums/verify.py` | the proof and a program of about 400 lines of Python, integer arithmetic with outward rounding; no Lean yet |
@@ -88,7 +88,7 @@ The smallest counterexample is a tournament on 6 vertices with 15 arcs, and no T
 
 ## One sheet, two boxes
 
-One sheet of 88 squares folds into a box 1 × 2 × 14 and into a box 2 × 2 × 10. Qian, Wang, Subercaseaux and Heule (2025) found common sheets for all pairs of boxes of equal area up to 86 and named this pair as the first one missing. With two more sheets for area 90, every two boxes with whole sides and equal area up to 92 have a common sheet. [Print it](one-net-two-boxes/print-A4.pdf): [one-net-two-boxes](one-net-two-boxes).
+One sheet of 88 squares folds into a box 1 × 2 × 14 and into a box 2 × 2 × 10. Qian, Wang, Subercaseaux and Heule (2025) found common sheets for all pairs of boxes of equal area up to 86 and named this pair as the first one missing. With two more sheets for area 90, every two boxes with whole sides and equal area up to 92 have a common sheet; up to 108 squares only four pairs, all of area 94, are left without one. [Print it](one-net-two-boxes/print-A4.pdf): [one-net-two-boxes](one-net-two-boxes).
 
 ## Five points with the same triangles
 
