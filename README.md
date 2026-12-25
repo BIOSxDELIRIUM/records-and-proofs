@@ -1,6 +1,6 @@
 # Records and proofs
 
-Cite: [doi:10.5281/zenodo.25614708](https://doi.org/10.5281/zenodo.25614708) (snapshot of 24 December 2026).
+Cite: E. Fadeev and BIOS × Delirium Research Lab, Records and proofs, [doi:10.5281/zenodo.25614707](https://doi.org/10.5281/zenodo.25614707) (this DOI always leads to the newest version).
 
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
