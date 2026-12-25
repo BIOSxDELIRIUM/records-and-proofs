@@ -22,7 +22,7 @@ Controls: the digraphs of Table 1, relabeled to their smallest form, satisfy the
 refutation with one step left out is refused.
 
     python3 tt-maximal-digraphs/verify.py           under a minute
-    python3 tt-maximal-digraphs/verify.py --run     also (7, 4, 18), (8, 4, 21) and (7, 5, 25), needs CaDiCaL, up to an hour
+    python3 tt-maximal-digraphs/verify.py --run     also (7, 4, 18), (8, 4, 21) and (7, 5, 25), needs CaDiCaL, a few minutes
 """
 import itertools, json, os, subprocess, sys, tempfile, time
 

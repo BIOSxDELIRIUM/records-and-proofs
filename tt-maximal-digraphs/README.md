@@ -4,7 +4,7 @@ BIOSxDELIRIUM lab, 25 December 2026.
 
 ## The question
 
-A digraph here has no loops and at most one arc from $u$ to $v$; the two arcs $u\to v$ and $v\to u$ may both be present. $TT_n$ is the transitive tournament on $n$ vertices. A digraph *contains* $TT_n$ if some $n$ of its vertices can be ordered $v_1,\dots,v_n$ so that $v_i\to v_j$ is an arc whenever $i<j$; other arcs among them do not matter. A digraph is *$TT_n$-maximal* if it does not contain $TT_n$, but adding any new arc creates a $TT_n$. Let $\mathrm{sat}(m,n)$ be the least number of arcs of a $TT_n$-maximal digraph on $m$ vertices.
+A digraph here has no loops and at most one arc from $u$ to $v$; the two arcs $u\to v$ and $v\to u$ may both be present. $TT_n$ is the transitive tournament on $n$ vertices. A digraph *contains* $TT_n$ if some $n$ of its vertices can be ordered $v_1,\dots,v_n$ so that $v_i\to v_j$ is an arc whenever $i\lt j$; other arcs among them do not matter. A digraph is *$TT_n$-maximal* if it does not contain $TT_n$, but adding any new arc creates a $TT_n$. Let $\mathrm{sat}(m,n)$ be the least number of arcs of a $TT_n$-maximal digraph on $m$ vertices.
 
 Brown and Harary [BH70] found the largest number of arcs of a $TT_n$-maximal digraph. I. A. Zioło [Z00] studied the least number. As the review of [Z00] in zbMATH (Zbl 0941.05032) reports, she proved
 
@@ -78,7 +78,7 @@ A digraph is *semicomplete* if every two vertices are joined by at least one arc
 
 ## Proof of Theorem 1
 
-*Case $n\ge5$.* Let $D_5$ be the semicomplete digraph on $\lbrace0,\dots,6\rbrace$ whose one-way arcs are the 16 arcs
+*Case* $n\ge5$. Let $D_5$ be the semicomplete digraph on $\lbrace0,\dots,6\rbrace$ whose one-way arcs are the 16 arcs
 
     0→3  0→5  1→0  1→2  2→0  2→4  2→6  3→2  3→4  4→5  4→6  5→1  5→6  6→0  6→1  6→3
 
@@ -98,7 +98,7 @@ $$n^2+2n-9+2(k-1)(n-2)=(2m-n)(n-2)-1$$
 
 arcs, for every $k\ge1$, that is, for every $m\ge n+2$.
 
-*Case $n=4$.* Family A of the next section gives $4m-9=(2m-4)\cdot2-1$ arcs for every $m\ge6$. ∎
+*Case* $n=4$. Family A of the next section gives $4m-9=(2m-4)\cdot2-1$ arcs for every $m\ge6$. ∎
 
 $D_5$ is the digraph $F_1$ of family C below, and $D_6$ was also found independently by a SAT search among semicomplete digraphs.
 
@@ -132,7 +132,7 @@ As calibration, the same clauses reproduce both theorems of Zioło for $m\le6$ (
 ## How to check
 
     python3 tt-maximal-digraphs/verify.py           a few seconds, standard library only
-    python3 tt-maximal-digraphs/verify.py --run     also sat(7,4) > 18, sat(8,4) > 21 and sat(7,5) > 25; needs CaDiCaL, up to an hour
+    python3 tt-maximal-digraphs/verify.py --run     also sat(7,4) > 18, sat(8,4) > 21 and sat(7,5) > 25; needs CaDiCaL, a few minutes
 
 The program checks from the definition the tournament above, the families A, B, C with $k=1,2,3$, the conditions (F), (S) and the condition of Lemma E for $D_5$, the digraphs $D_n$ with $k=1,2,3$ copies for $n=5,\dots,10$ (with a second, independent test for $TT_n$ by Lemma B, and with both tests for small cases), and the stored refutations.
 
