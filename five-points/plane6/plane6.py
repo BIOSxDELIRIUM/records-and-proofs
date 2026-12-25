@@ -38,9 +38,9 @@ SINGULAR = '''LIB "elim.lib"; option(redSB); option(redTail);
 proc bad(poly f) { if (deg(f)!=1) { return(0); } if (size(f)==1) { return(1); } if (size(f)==2) { if (leadcoef(f[1])+leadcoef(f[2])==0) { return(1); } } return(0); }
 proc strike(ideal i) { int j,m; ideal r; poly p; list F; for (j=1;j<=ncols(i);j++) { if (i[j]!=0) { F=factorize(i[j]); p=1; for (m=1;m<=ncols(F[1]);m++) { if (deg(F[1][m])>0) { if (bad(F[1][m])==0) { p=p*F[1][m]; } } } if (p==1) { return(ideal(1)); } r=r+ideal(p); } } return(interred(r)); }
 proc saturate(ideal i) { int a,b; for (a=1;a<=nvars(basering);a++) { i=std(sat(i,ideal(var(a)))[1]); if (reduce(1,i)==0) { return(i); } for (b=1;b<a;b++) { i=std(sat(i,ideal(var(a)-var(b)))[1]); if (reduce(1,i)==0) { return(i); } } } return(i); }
-proc work(ideal i, string name) { ideal o; int n,d; i=strike(i);
+proc work(ideal i, string name) { ideal o,all; int n,d; i=strike(i); all=i;
  for (d=3;d<=14;d++) { for (n=1;n<=6;n++) { if (i[1]==1) { print(name+" no"); return(); } degBound=d; o=std(i); degBound=0; o=strike(o); if (o[1]==1) { print(name+" no"); return(); } if (size(o)==size(i)) { if (size(reduce(o,std(i),1))==0) { i=o; break; } } i=o; } }
- i=saturate(std(i)); if (reduce(1,i)==0) { print(name+" no"); } else { print(name+" POSSIBLE "+string(dim(i))+" "+string(i)); } }
+ i=saturate(std(i+all)); if (reduce(1,i)==0) { print(name+" no"); } else { print(name+" POSSIBLE "+string(dim(i))+" "+string(i)); } }
 '''
 def determinants(w, n):
     """Gram determinants of every four points, then all other 3 x 3 minors of the Gram matrix at point 0, as text for Singular"""
