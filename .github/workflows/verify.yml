@@ -34,6 +34,13 @@ jobs:
       - run: python3 extra-checks/check_families.py
       - run: python3 extra-checks/symmetry_17_planes.py
       - run: python3 extra-checks/no_46_planes.py
+      - run: python3 one-net-two-boxes/check_again.py
+      - run: python3 one-net-two-boxes/check.py one-net-two-boxes/net-88.txt 1x2x14 2x2x10
+      - run: python3 five-points/check.py && python3 five-points/check_again.py
+      - run: pip install sympy && python3 five-points/plane.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq singular && python3 five-points/plane6/plane6.py flat 4 3000
+      - run: c++ -O2 -std=c++17 -pthread five-points/plane6/independent/enumerate_gemini.cpp -o /tmp/enumerate_gemini && /tmp/enumerate_gemini | tee /dev/stderr | grep -q '^TOTAL 64296 '
+      - run: python3 ks-90/check.py ks-90/rays.txt && python3 ks-90/check_again.py ks-90/rays.txt
   folkman:
     runs-on: ubuntu-latest
     timeout-minutes: 120
