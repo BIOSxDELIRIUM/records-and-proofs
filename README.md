@@ -92,7 +92,7 @@ One sheet of 88 squares folds into a box 1 × 2 × 14 and into a box 2 × 2 × 1
 
 ## Five points with the same triangles
 
-There are two sets of five points in space with the same ten distances and the same ten triangles that are not congruent. Four points can never do this in any metric space. In a plane neither five nor six points can, eight can, and seven is open. So a model that adds up energies of pairs and triples of identical atoms cannot tell these two bodies apart, and they are the smallest such pair: [five-points](five-points).
+There are two sets of five points in space with the same ten distances and the same ten triangles that are not congruent. So a model that adds up energies of pairs and triples of identical atoms cannot tell these two bodies apart. They are the smallest such pair: four points can never do this in any metric space. In a plane neither five nor six points can, eight can, and seven is open: [five-points](five-points).
 
 ## A Kochen–Specker set with five-fold symmetry
 
