@@ -23,6 +23,8 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [two starred rows where the recorded packings stay below the bound](notbound) | `python3 notbound/check.py` | the argument on that page, one program, integer arithmetic of Python |
 | [an open row of the table: 63 subspaces of dimension 4 in R^12 on the simplex bound, and better packings for four more open rows](tight63) | `python3 tight63/verify63.py tight63/cert63.json` | the program and the argument at its top, integer arithmetic of Python |
 | [<!--gr-count-->1189<!--/gr-count--> packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
+| [186 blocks of size 7 that cover every 5-subset of 15 points](covering-15-7-5) | `python3 covering-15-7-5/verify.py` | about 10 lines of Python |
+| [Drawings of K_46, K_74 and K_86 with fewer crossings](rectilinear-crossing) | `python3 rectilinear-crossing/verify.py` | about 25 lines of Python, integer arithmetic |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
 
