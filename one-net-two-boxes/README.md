@@ -40,9 +40,24 @@ checks every sheet of the folder.
 | 102 | 1 × 1 × 25 and 3 × 3 × 7 | `nets/102_1x1x25_3x3x7.txt` |
 | 102 | 1 × 3 × 12 and 3 × 3 × 7 | `nets/102_1x3x12_3x3x7.txt` |
 | 106 | 1 × 1 × 26 and 1 × 5 × 8 | `nets/106_1x1x26_1x5x8.txt` |
+| 112 | 1 × 2 × 18 and 2 × 2 × 13 | `nets/112_1x2x18_2x2x13.txt` |
+| 112 | 1 × 2 × 18 and 2 × 3 × 10 | `nets/112_1x2x18_2x3x10.txt` |
+| 112 | 1 × 2 × 18 and 2 × 4 × 8 | `nets/112_1x2x18_2x4x8.txt` |
+| 112 | 2 × 2 × 13 and 2 × 3 × 10 | `nets/112_2x2x13_2x3x10.txt` |
+| 112 | 2 × 2 × 13 and 4 × 4 × 5 | `nets/112_2x2x13_4x4x5.txt` |
+| 112 | 2 × 4 × 8 and 4 × 4 × 5 | `nets/112_2x4x8_4x4x5.txt` |
+| 114 | 1 × 1 × 28 and 3 × 3 × 8 | `nets/114_1x1x28_3x3x8.txt` |
+| 118 | 1 × 1 × 29 and 1 × 2 × 19 | `nets/118_1x1x29_1x2x19.txt` |
+| 118 | 1 × 1 × 29 and 1 × 3 × 14 | `nets/118_1x1x29_1x3x14.txt` |
+| 118 | 1 × 1 × 29 and 2 × 5 × 7 | `nets/118_1x1x29_2x5x7.txt` |
+| 118 | 1 × 2 × 19 and 1 × 3 × 14 | `nets/118_1x2x19_1x3x14.txt` |
+| 118 | 1 × 2 × 19 and 2 × 5 × 7 | `nets/118_1x2x19_2x5x7.txt` |
+| 118 | 1 × 3 × 14 and 1 × 4 × 11 | `nets/118_1x3x14_1x4x11.txt` |
 
 The name of a file is the area and the two boxes, so the check is the same command. Sheets for a box 1 × 1 × N were also counted by E. Demaine, R. Uehara and
-others ([arXiv 2608.19910](https://arxiv.org/abs/2608.19910)), and some of these pairs may be in their data. Many pairs from 110 squares up are open too.
+others ([arXiv 2608.19910](https://arxiv.org/abs/2608.19910)), and some of these pairs may be in their data.
+
+From 110 to 120 squares there are 33 pairs. Their table has sheets for 10 and `nets/` for 13 more. 10 are left: at area 110 1 × 1 × 27 with 1 × 3 × 13, 1 × 1 × 27 with 1 × 6 × 7, 1 × 1 × 27 with 3 × 5 × 5, 1 × 6 × 7 with 3 × 5 × 5; at area 112 2 × 3 × 10 with 2 × 4 × 8; at area 118 1 × 1 × 29 with 1 × 4 × 11, 1 × 1 × 29 with 1 × 5 × 9, 1 × 2 × 19 with 1 × 4 × 11, 1 × 2 × 19 with 1 × 5 × 9, 1 × 5 × 9 with 2 × 5 × 7. For these the search was short, so they may be easy.
 
 ## How they were found
 
