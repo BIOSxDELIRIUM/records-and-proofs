@@ -11,6 +11,7 @@ Petty conjectured in 1971 that every normed space of dimension n contains n + 1 
 - C. M. Petty studied the case a = 1; the inequality is easy there.
 - Roman Karasev asked about general a and b, hoping for a counterexample to the conjecture (personal communication, reported by K. Swanepoel, [arXiv:1702.00066](https://arxiv.org/abs/1702.00066), Section 3).
 - Aaron Lin ([arXiv:1811.04783](https://arxiv.org/abs/1811.04783), Beitr. Algebra Geom. 61 (2020), 151–155) proved it for a ≤ b if a ≤ 27, or b ≥ a² + a, or b ≡ 0, 1, a (mod a + 1), and whenever a certain inequality holds. He used regular simplices of two sizes. The smallest cases he left open are (28,40) and (29,39). By our count his inequality leaves 4582 pairs with a ≤ 100 open.
+- Adrián Vázquez Velasco (manuscript of 17 December 2026, [kiwi-math-slopdrop](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/540d5820e06f6b2a1f684637407c94cf365247b9/results/discrete-geometry-and-tilings/s1090-karasev-petty-block-norms/PROOF.md)) proved it for all sufficiently large a + b, with random Fourier series and a fixed-point argument, and exactly for some infinite families. We learned of this work on 25 December 2026, after our proof was public. The proof below is independent of it and covers every pair (a,b).
 
 The proof below does not use Lin's result, but Lemmas 1 and 2 extend his construction. The new ingredient is a third kind of building block besides the two simplices.
 

@@ -13,10 +13,10 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
 | [TT_n-maximal digraphs: Zioło's conjecture of 2000 fails for every n ≥ 4](tt-maximal-digraphs) | the proof on that page; `python3 tt-maximal-digraphs/verify.py` | the proof, whose finite part can be checked by hand; for the exact values a program of about 390 lines that checks every step of the SAT refutations; no Lean |
 | [Equidistant points in the sum of two Euclidean spaces](equilateral-l1-sums) | the proof on that page; `python3 equilateral-l1-sums/verify.py` | the proof and a program of about 400 lines of Python, integer arithmetic with outward rounding; no Lean yet |
-| [Edge Folkman numbers F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24](folkman) | `python3 folkman/verify.py`; [Lean](folkman/lean) for the first two numbers | the kernel of Lean and the definitions; for the other two the argument on that page and about 300 lines of Python |
+| [Edge Folkman numbers F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24, and a Lean proof of F_e(3,5;13) = 18](folkman) | `python3 folkman/verify.py`; [Lean](folkman/lean) for F_e(4,4;17) and F_e(3,5;13) | the kernel of Lean and the definitions; for the other two the argument on that page and about 300 lines of Python |
 | [Closed labelings of cycles: the last case, n = 14](closed-cycles) | `python3 closed-cycles/verify.py`; [Lean](closed-cycles/lean) | the kernel of Lean and the statement in it, or the argument on that page and about 130 lines of Python |
 | [Three Steiner triple systems with a common flower: the last 26 cases](flower-intersections) | `python3 flower-intersections/verify.py` | about 20 lines of Python |
-| [R(C4, K_{3,11}) = 22, R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
+| [R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32, and a second proof of R(C4, K_{3,11}) = 22](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
 | [m^2 subspaces of dimension m/2 in R^m, for every even m](half) | a proof of half a page; `python3 half/check.py`; [Lean](lean) | the proof, or the kernel of Lean and the statement in it |
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
 | [two more rows on the simplex bound: 39 planes in R^13, 42 in R^14](simplex) | `python3 simplex/verify.py` | the argument on that page, a short program, integer arithmetic of Python |
@@ -24,7 +24,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [two starred rows where the recorded packings stay below the bound](notbound) | `python3 notbound/check.py` | the argument on that page, one program, integer arithmetic of Python |
 | [an open row of the table: 63 subspaces of dimension 4 in R^12 on the simplex bound, and better packings for four more open rows](tight63) | `python3 tight63/verify63.py tight63/cert63.json` | the program and the argument at its top, integer arithmetic of Python |
 | [<!--gr-count-->1189<!--/gr-count--> packings of subspaces](grassmannian) | `python3 grassmannian/verify.py` | a program of about 110 lines, 40-digit decimal arithmetic of Python, and the table values copied into the files |
-| [186 blocks of size 7 that cover every 5-subset of 15 points](covering-15-7-5) | `python3 covering-15-7-5/verify.py` | about 10 lines of Python |
+| [186 blocks of size 7 that cover every 5-subset of 15 points, as few as the Covering Repository lists](covering-15-7-5) | `python3 covering-15-7-5/verify.py` | about 10 lines of Python |
 | [Drawings of K_46, K_74 and K_86 with fewer crossings](rectilinear-crossing) | `python3 rectilinear-crossing/verify.py` | about 25 lines of Python, integer arithmetic |
 | [Heilbronn configurations](#heilbronn-triangle-problem), all | `python3 heilbronn/verify.py` | a program of about 100 lines, integer arithmetic of Python |
 | Heilbronn configurations with a certificate | Lean, see below | the kernel of Lean and the statement at the end of the file |
@@ -59,7 +59,7 @@ builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on di
 
 ## Sums of elements of a planar difference set
 
-**Theorem.** Let D be a planar difference set in Z_v, v = k^2 + k + 1, that contains 0 and generates a Desarguesian plane, as all known ones do. Then every residue is a sum of four nonzero elements of D if and only if k ≥ 5, and a sum of three if and only if k ≥ 13.
+**Theorem.** Let D be a planar difference set in Z_v, v = k^2 + k + 1, that generates a Desarguesian plane, as all known ones do. The statement "in every translate of D that contains 0, every residue is a sum of four nonzero elements" is true exactly when k ≥ 5; with three elements in place of four it is true exactly when k ≥ 13. For smaller k a single translate may still do it: for k = 9, one of the ten does it with three.
 
 This answers a question of I. Krasikov and J. Schönheim (1990), who proved it for five elements and could not decide it for four; they guessed k > 8 for three, which fails at k = 9 and k = 11. By a theorem of Huang and Schmidt it holds unconditionally for 5 ≤ k ≤ 40. The proof counts the points of a curve of genus one; the orders up to 11 are computed. Page with the proof: [planar-difference-sums](planar-difference-sums).
 
@@ -75,7 +75,7 @@ The smallest counterexample is a tournament on 6 vertices with 15 arcs, and no T
 
 **Theorem.** For all a, b ≥ 1 the space R^a × R^b with the norm |x| + |y| contains a + b + 1 points whose distances are all equal.
 
-In 1971 C. M. Petty conjectured that every normed space of dimension n contains n + 1 equidistant points. The conjecture is open. Roman Karasev asked about the spaces above, hoping for a counterexample, and Aaron Lin proved the statement in 2020 for a ≤ 27 and some other cases; the smallest open ones were (28,40) and (29,39). The theorem says that there is no counterexample among these spaces. The proof builds the points from regular simplices and one new kind of block, whose existence is shown by a short computation in interval arithmetic: [equilateral-l1-sums](equilateral-l1-sums).
+In 1971 C. M. Petty conjectured that every normed space of dimension n contains n + 1 equidistant points. The conjecture is open. Roman Karasev asked about the spaces above, hoping for a counterexample, and Aaron Lin proved the statement in 2020 for a ≤ 27 and some other cases; the smallest open ones were (28,40) and (29,39). A few days before us Adrián Vázquez Velasco published a proof for all sufficiently large a + b, by another method ([manuscript](https://github.com/aadrianvv/kiwi-math-slopdrop/blob/540d5820e06f6b2a1f684637407c94cf365247b9/results/discrete-geometry-and-tilings/s1090-karasev-petty-block-norms/PROOF.md)). The theorem says that there is no counterexample among these spaces. The proof builds the points from regular simplices and one new kind of block, whose existence is shown by a short computation in interval arithmetic: [equilateral-l1-sums](equilateral-l1-sums).
 
 ## Edge Folkman numbers
 
@@ -83,7 +83,7 @@ F_e(a,b;q) is the least number of vertices of a graph without K_q such that ever
 
 **Theorem.** F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20 and F_e(4,4;16) = 24.
 
-Known before were the bounds 18 to 21 (S. Lin 1972, N. Kolev 2008), 22 to 25 (N. D. Nenov, N. Kolev 2011), at least 20 and at least 24 (N. D. Nenov). The graphs are K_8 + C_5 + C_5, K_12 + C_5 + C_5, K_5 + C_5 + C_5 + C_5 and K_9 + C_5 + C_5 + C_5. Kolev wrote in 2008 that nobody was able to check the first one, and Nenov asked in 2010 about the last two. The proof is a short lemma and a computation whose every step is checked: [folkman](folkman).
+The first value is not new: C. A. Wood found F_e(3,5;13) = 18 with a SAT solver in 2013 ([report](https://github.com/chris-wood/RamseyTheory/blob/c18ccb8a2ff95e4ac604ba36295d53b5ed6e23c1/doc/sat_evaluation/SATreport.tex)); what we add there is a proof checked by Lean. Known before for the others were the bounds 22 to 25 (N. D. Nenov, N. Kolev 2011), at least 20 and at least 24 (N. D. Nenov). The graphs are K_8 + C_5 + C_5, K_12 + C_5 + C_5, K_5 + C_5 + C_5 + C_5 and K_9 + C_5 + C_5 + C_5. Kolev wrote in 2008 that nobody had been able to check the first one, and Nenov asked in 2010 about the last two. The proof is a short lemma and a computation whose every step is checked: [folkman](folkman).
 
 ## Closed labelings of cycles
 

@@ -35,7 +35,7 @@ The largest:
 
 ## Added since by a scheduled search
 
-From 25 December 2026 a scheduled job runs the search programs again every six hours on cloud processors, with no AI model in the loop. It adds a packing only when `verify.py` (40 digits) and a second program written separately (60 digits) both find its smallest distance larger than the value the table shows at that moment, and the job finds it larger than the files already here and than the newest public packing sets of D. Bentley, J. D. Endres, VerifyHash, B. Meadows and nondoli11, each time by more than 0.000000001. Packings that gain more than 0.000001 are in [points](points); smaller gains are kept apart in [small](small).
+From 25 December 2026 a scheduled job runs the search programs again every hour on cloud processors, with no AI model in the loop. It adds a packing only when `verify.py` (40 digits) and a second program written separately (60 digits) both find its smallest distance larger than the value the table shows at that moment, and the job finds it larger than the files already here and than the newest public packing sets of D. Bentley, J. D. Endres, VerifyHash, B. Meadows and nondoli11, each time by more than 0.000000001. Packings that gain more than 0.000001 are in [points](points); smaller gains are kept apart in [small](small).
 
 <!--gr-scheduled-->
 | day | rows gaining more than 0.000001 | rows gaining 0.000000001 to 0.000001 | lists |

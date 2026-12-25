@@ -546,7 +546,7 @@ The field with $q$ elements is Mathlib's `GaloisField`, the plane is Mathlib's `
 
 The values in Table 5 are not theorems of this paper and are not in Lean. The lower bounds are explicit graphs in `points/`, checked by brute force. The upper bounds marked "program" are proved by an exhaustive list of cases and a SAT solver. Every case is an unsatisfiable formula with a DRAT proof, and `drat-trim` checks the proof. The program is public: [ramsey-c4-small](../ramsey-c4-small/README.md). On 24 December 2026 it verified all 42 cases on a machine of GitHub ([log](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/runs/51532096806)). A second program of ours with other lemmas, another encoding and other symmetry breaking gave the same upper bounds; it is not included.
 
-**Table 5.** Computed values (new to our knowledge).
+**Table 5.** Computed values. The first one was published before us by A. Canli, on 19 November 2026 [Can26]; the others are new to our knowledge.
 
 | Number | Value | Bound of [HM96] | Lower bound | Upper bound |
 |---|---|---|---|---|
@@ -593,6 +593,7 @@ The mathematics, the programs, the Lean code and this text were produced from 22
 
 * [Bas26] K. Basmacı. Exact evaluation of the Ramsey number $R(K_{2,2},K_{2,19})=29$ with formal verification in Lean 4. Zenodo, 9 December 2026, doi:10.5281/zenodo.25023491.
 * [BFF24] A. Biere, T. Faller, K. Fazekas, M. Fleury, N. Froleyks, F. Pollitt. CaDiCaL 2.0. CAV 2024.
+* [Can26] A. Canli. The row z(8,n;4,4), twenty further Zarankiewicz numbers, and seven small Ramsey numbers. GitHub, 19 November 2026, [quantavane-zarankiewicz-ramsey-cells](https://github.com/arhancanli/quantavane-zarankiewicz-ramsey-cells/tree/ef555f055630e9c8016beea05ee9d1d59d8be10d).
 * [Chi26] P. Chittori. The degree-57 Moore graph and Ramsey numbers of the four-cycle versus large stars. Zenodo, 19 December 2026, doi:10.5281/zenodo.25430097.
 * [DLLP25] C. Dou, T. Li, Q. Lin, X. Peng. The Ramsey number of the 4-cycle versus a book graph. arXiv:2506.10477 (2025).
 * [Dyb12] J. Dybizbański. Ramsey numbers with the cycle $C_4$ (in Polish). Summary of the doctoral thesis, University of Warsaw, mimuw.edu.pl.

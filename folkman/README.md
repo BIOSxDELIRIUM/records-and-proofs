@@ -8,7 +8,7 @@ Write G → (a,b) if every colouring of the edges of G in red and blue contains 
 
 | number | value | known before | the graph |
 |---|---|---|---|
-| F_e(3,5;13) | **18** | 18 to 21 (Lin 1972; Kolev 2008) | K_8 + C_5 + C_5 |
+| F_e(3,5;13) | **18** | 18 (C. A. Wood 2013, SAT solver); before him 18 to 21 (Lin 1972; Kolev 2008) | K_8 + C_5 + C_5 |
 | F_e(4,4;17) | **22** | 22 to 25 (Nenov; Kolev 2011) | K_12 + C_5 + C_5 |
 | F_e(3,5;12) | **20** | at least 20 (Nenov) | K_5 + C_5 + C_5 + C_5 |
 | F_e(4,4;16) | **24** | at least 24 (Nenov) | K_9 + C_5 + C_5 + C_5 |
@@ -17,7 +17,7 @@ In the first three rows the graph is the only one of its size, up to isomorphism
 
 Two questions from the literature are answered here.
 
-- N. Kolev wrote in 2008: "So far nobody was able to check whether K_8 + C_5 + C_5 → (3,5)" ([arXiv:0806.1403](https://arxiv.org/abs/0806.1403)). It does.
+- N. Kolev wrote in 2008: "So far nobody was able to check whether K_8 + C_5 + C_5 → (3,5)" ([arXiv:0806.1403](https://arxiv.org/abs/0806.1403)). It does. C. A. Wood was the first we know of to check it, in April 2013, with the SAT solver Minisat ([report](https://github.com/chris-wood/RamseyTheory/blob/c18ccb8a2ff95e4ac604ba36295d53b5ed6e23c1/doc/sat_evaluation/SATreport.tex), section "F_e(3,5;13) = 18"). Our proof is independent of his and is checked by Lean.
 - N. D. Nenov asked in 2010 ([arXiv:1002.4332](https://arxiv.org/abs/1002.4332), Remark 4.3) whether K_7 + Q → (3,5), K_5 + C_5 + C_5 + C_5 → (3,5), K_11 + Q → (4,4) and K_9 + C_5 + C_5 + C_5 → (4,4), where Q is the complement of the circulant graph on 13 vertices with distances 1 and 5. The first is false: `K7_Q.json` has a colouring. The second is true. The fourth is true. The third is open.
 
 ## Where the graphs come from
@@ -72,7 +72,7 @@ We find a proper colouring with at most c - 1 classes, a contradiction, or a cli
 
 - Theorem 1 rests on a computation. We do not have a proof by hand. No mathematician has refereed it.
 - F_e(3,5;13) = 18, F_e(4,4;17) = 22, the bound F_e(3,5;12) ≤ 20 and the colouring of K_7 + Q are proved in Lean 4 ([lean](lean)). The lower bounds 20 and 24 (Nenov), the uniqueness of the graphs and K_9 + C_5 + C_5 + C_5 → (4,4) are not in Lean.
-- We looked for earlier proofs on 24 December 2026: the 94 records on Folkman numbers in zbMATH Open, both papers of Kolev, the paper of Nenov, A. Bikov's thesis ([arXiv:1806.09601](https://arxiv.org/abs/1806.09601)), arXiv, Zenodo, Crossref, DataCite, GitHub and Hexagon. We found none. We have not seen the papers of Lin (1972) and Nenov (1983) themselves and quote them from Kolev and Nenov. If you know an earlier proof, please open an issue.
+- We looked for earlier proofs on 24 December 2026: the 94 records on Folkman numbers in zbMATH Open, both papers of Kolev, the paper of Nenov, A. Bikov's thesis ([arXiv:1806.09601](https://arxiv.org/abs/1806.09601)), arXiv, Zenodo, Crossref, DataCite, GitHub and Hexagon. We found none, and missed one: the report of C. A. Wood (2013) quoted above, which we learned of on 25 December 2026. Until then this page called 18 a new value. For the other three numbers we still know of no earlier proof. We have not seen the papers of Lin (1972) and Nenov (1983) themselves and quote them from Kolev and Nenov. If you know an earlier proof, please open an issue.
 
 ## Sources
 
@@ -81,5 +81,6 @@ We find a proper colouring with at most c - 1 classes, a contradiction, or a cli
 - N. Kolev, New upper bound for the edge Folkman number F_e(3,5;13), Serdica Math. J. 34 (2008), 783–790.
 - N. D. Nenov, Chromatic number of graphs and edge Folkman numbers, 2010, arXiv:1002.4332.
 - N. Kolev, Bounds on some edge Folkman numbers, 2011, [arXiv:1001.1905](https://arxiv.org/abs/1001.1905).
+- C. A. Wood, report on SAT solvers for arrowing problems (advisor S. Radziszowski), 2013, [in the repository RamseyTheory](https://github.com/chris-wood/RamseyTheory/blob/c18ccb8a2ff95e4ac604ba36295d53b5ed6e23c1/doc/sat_evaluation/SATreport.tex).
 
 The question about K_8 + C_5 + C_5 came from the review of Kolev's paper in zbMATH Open; Gemini 4 Neon picked it out of a list of forgotten questions. Claude Opus 5.6 found and wrote the proofs and the programs for the BIOS × Delirium Research Lab, 24 December 2026.
