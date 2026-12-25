@@ -88,9 +88,9 @@ For which k are there three Steiner triple systems STS(2r+1) with a common flowe
 
 **Theorem.** All 26 occur. So for r ≥ 9 every k is possible that is not excluded for trivial reasons. The systems are given explicitly: [flower-intersections](flower-intersections).
 
-## Fifteen points in a disk
+## Fifteen and sixteen points in a disk
 
-David Cantrell's arrangement of 15 points in a disk, found in 2006, is optimal in Heilbronn's triangle problem, and it is the only optimal one. The proof uses the method and the program of Rhys Chappell and has its own repository: [heilbronn-disk-15](https://github.com/BIOSxDELIRIUM/heilbronn-disk-15).
+David Cantrell's arrangements of 15 and of 16 points in a disk, found in 2006 and 2007, are optimal in Heilbronn's triangle problem, and each is the only optimal one. The proofs use the method and the program of Rhys Chappell and have their own repositories: [heilbronn-disk-15](https://github.com/BIOSxDELIRIUM/heilbronn-disk-15), [heilbronn-disk-16](https://github.com/BIOSxDELIRIUM/heilbronn-disk-16).
 
 ## Half-dimensional subspaces in every even dimension
 
