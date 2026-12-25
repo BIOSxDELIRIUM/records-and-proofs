@@ -25,8 +25,8 @@ the sum of the squares of all principal angles between U_i and U'_i.
 | | | | | 1e-3 | 2.21e-11 |
 | (11,3,46) | [ours](packing-11-3-46.txt), 25 December 2026 | 368/165 | 1.54e-9 | 3e-4 | 1.53e-9 |
 | | | | | 3e-3 | 7.68e-10 |
-| (7,2,18) | [ours](packing-7-2-18.txt), 25 December 2026 | 180/119 | 1.69e-9 | 2e-4 | 1.68e-9 |
-| | | | | 2e-3 | 9.20e-10 |
+| (7,2,18) | [ours](packing-7-2-18.txt), 25 December 2026 | 180/119 | 1.10e-10 | 1e-4 | 1.09e-10 |
+| | | | | 1e-3 | 3.04e-11 |
 | (8,3,29) | [ours](packing-8-3-29.txt), 25 December 2026 | 435/224 | 5.59e-7 | 1e-3 | 5.55e-7 |
 | | | | | 1e-2 | 1.75e-7 |
 
