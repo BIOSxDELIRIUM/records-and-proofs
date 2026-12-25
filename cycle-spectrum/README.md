@@ -32,7 +32,7 @@ It takes seconds for v = 25 and 33 and minutes on a few cores for v = 37 and 39.
 
 No mathematician has read this page. We have not seen the paper of Grannell and Rosa, only its review in zbMATH, and take their theorem and the list of open cases from there. The eight 2-factorizations do not depend on it; the last sentence of the theorem does.
 
-We looked for an earlier solution on 25 December 2026 (zbMATH, OpenAlex, arXiv, Zenodo, Crossref, DataCite, GitHub, web search) and found none. Three works we could not read: B. Stevens, The anti-Oberwolfach solution: pancyclic 2-factorizations of complete graphs (2003); D. Fronček and B. Stevens, Pancomponented 2-factorizations of complete graphs (2005); and S. Küçükçifçi, Cycles in 2-factorizations of K_n (2002), of which we found only the title. If you know an earlier solution, please open an issue.
+We looked for an earlier solution on 25 December 2026 (zbMATH, OpenAlex, arXiv, Zenodo, Crossref, DataCite, the names and descriptions of GitHub repositories, web search) and found none. The search inside files on GitHub did not answer. Three works we could not read: B. Stevens, The anti-Oberwolfach solution: pancyclic 2-factorizations of complete graphs (2003); D. Fronček and B. Stevens, Pancomponented 2-factorizations of complete graphs (2005); and S. Küçükçifçi, Cycles in 2-factorizations of K_n (2002), of which we found only the title. If you know an earlier solution, please open an issue.
 
 ## Source and credit
 
