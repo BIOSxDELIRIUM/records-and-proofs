@@ -14,6 +14,7 @@ Lean 4.36.0 with Mathlib v4.36.0, the versions of Henry Cohn's [line-packings](h
 | `packing_5_2_17`, `optimal_5_2` | 17 planes in R^5 with 6/5; no 16 can do better |
 | `packing_8_2_44`, `optimal_8_2` | 44 planes in R^8 with 3/2; no 37 can do better |
 | `packing_7_2_29`, `packing_7_3_31`, `packing_8_3_39`, `packing_10_3_57`, `packing_10_4_59`, `packing_11_3_67`, `packing_13_5_92` | N subspaces of dimension n in R^m, in the order m, n, N, on the orthoplex bound; with `optimal_7_2` and so on |
+| `packing_golay`, `optimal_golay` | 243 subspaces of dimension 11 in R^22 with all pairwise squared chordal distances equal to 243/44, attaining the simplex bound; no 243 or more can do better |
 
 A subspace is given by its orthogonal projection: `IsProj n P` says that the real matrix P is symmetric, P^2 = P and tr P = n. The squared chordal distance is `chordalSq n P Q` = n - tr(PQ).
 
@@ -32,10 +33,11 @@ The workflow [lean](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/
 
 ## What to read
 
-To know what is proved, read `Defs.lean` up to `dimS` and the theorems at the end of `Half.lean`, `Exact.lean`, `R9.lean`, `R11.lean` and `More.lean`. Nothing else needs to be believed.
+To know what is proved, read `Defs.lean` up to `dimS` and the theorems at the end of `Half.lean`, `Exact.lean`, `R9.lean`, `R11.lean`, `More.lean` and `Golay.lean`. Nothing else needs to be believed.
 
 - `Half.lean`: the explicit construction of [half](../half), from the definitions to the theorems.
-- `Bound.lean`: the orthoplex bound, and the equations between the extra members of the groups that follow from the others. The bound itself was proved in Lean before us by B. Meadows (`chs_orthoplex` in [packing-records](https://github.com/TheBenMeadows/packing-records/blob/6c3b76a141962aced06755d932a1c5f96a14d69c/lean/Packing/Grassmannian.lean), 13 November 2026); we learned of it later. New here, as far as we know, is that it is attained.
+- `Bound.lean`: the orthoplex bound, the simplex bound (`simplex_bound`), and the equations between the extra members of the groups that follow from the others. Both bounds were proved in Lean before us by B. Meadows (`chs_simplex` and `chs_orthoplex` in [packing-records](https://github.com/TheBenMeadows/packing-records/blob/6c3b76a141962aced06755d932a1c5f96a14d69c/lean/Packing/Grassmannian.lean), 13 November 2026); we learned of it later. New here, as far as we know, is that they are attained.
+- `Golay.lean`: the 243 subspaces of dimension 11 in R^22 from the ternary Golay code ([golay243](../golay243)) and their optimality on the simplex bound. Uses `Newton.exists_zero` for the flat even function `g` on Z/11 and checks the perfection of the code in the kernel.
 - `Newton.lean`, `Linearize.lean`, `System.lean`, `Assemble.lean`: an approximate solution with an approximate inverse of the Jacobian has an exact solution next to it. This is the argument of [orthoplex](../orthoplex) for R^9 and R^11, with constants chosen for Lean.
 - `Table.lean`, `Packed.lean`, `Check.lean`, `Soundness.lean`: the arithmetic. A row of a matrix is stored as one long integer, so that the kernel multiplies rows with a few operations on large numbers.
 - `Exact.lean`: two packings with exact coordinates from [tight](../tight). The kernel multiplies matrices with entries (a + b sqrt(3))/d.

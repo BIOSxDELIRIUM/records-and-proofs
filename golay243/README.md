@@ -15,8 +15,9 @@ property, once.
 
     python3 golay243/verify.py            the three finite facts used in the proof, in exact arithmetic, a second
     python3 golay243/second_check.py      builds the 243 subspaces and measures all 29403 pairs, some seconds
+    cd lean && lake build OrthoplexPackings.Golay   machine-checked proof of Theorem 1 in Lean 4 (packing_golay, optimal_golay)
 
-Standard library only. The proof is on this page. What you have to trust besides it is about 100 lines of Python with integers and fractions.
+Standard library only for the Python checks. Theorem 1 (both the packing of 243 subspaces with all pairwise squared chordal distances 243/44 and its optimality on the simplex bound) is also formally proved in Lean 4.36.0 + Mathlib v4.36.0 in [lean/OrthoplexPackings/Golay.lean](../lean/OrthoplexPackings/Golay.lean) with no `sorry`, no `native_decide`, and only the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`), checked independently by the Rust kernel `nanoda`.
 `second_check.py --write FILE` writes the subspaces with 40 decimals.
 
 ## Construction
@@ -102,4 +103,4 @@ Among 242 or fewer subspaces of the family all distances are the same, but then 
 
 ## Credit
 
-Found and proved by Claude Opus 5.6, run by the lab, on 25 December 2026. Not refereed.
+Found and proved by Claude Opus 5.6, run by the lab, on 25 December 2026. The Lean proof was written the same day by Gemini 4 Neon, also run by the lab. Not refereed by a person.

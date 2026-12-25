@@ -156,6 +156,63 @@ theorem upper_bound {m n : ℕ} (hm : 0 < m) {ι : Type*} [Fintype ι] (P : ι �
   obtain ⟨i, j, hij, h⟩ := exists_inner_nonneg traceInner_posDef (fun i => (hP i).vec hm) (by omega)
   exact ⟨i, j, hij, by simpa [IsProj.traceInner_vec] using h⟩
 
+/-- The simplex bound of Conway, Hardin and Sloane: among `N ≥ 2` subspaces of dimension `n` in `ℝ ^ m` two have
+`tr (P Q) ≥ n ^ 2 / m - n (m - n) / (m (N - 1))`, equivalently squared chordal distance at most
+`n (m - n) / m * N / (N - 1)`. -/
+theorem simplex_bound {m n : ℕ} (hm : 0 < m) {ι : Type*} [Fintype ι] (P : ι → Matrix (Fin m) (Fin m) ℝ)
+    (hP : ∀ i, IsProj n (P i)) (hcard : 2 ≤ Fintype.card ι) :
+    ∃ i j, i ≠ j ∧
+      (n : ℝ) ^ 2 / m - (n : ℝ) * ((m : ℝ) - n) / ((m : ℝ) * ((Fintype.card ι : ℝ) - 1)) ≤
+        (P i * P j).trace := by
+  classical
+  let v : ι → symmTraceZero m := fun i => (hP i).vec hm
+  let s : symmTraceZero m := ∑ i, v i
+  have hs : 0 ≤ traceInner m s s := by
+    by_cases h0 : s = 0
+    · simp [h0]
+    · simpa [LinearMap.BilinMap.toQuadraticMap_apply] using (traceInner_posDef s h0).le
+  have hm' : (m : ℝ) ≠ 0 := by positivity
+  have hN1 : (Fintype.card ι : ℝ) - 1 ≠ 0 := by
+    have : (2 : ℝ) ≤ Fintype.card ι := by exact_mod_cast hcard
+    linarith
+  have hdiag : ∀ i, traceInner m (v i) (v i) = (n : ℝ) * ((m : ℝ) - n) / m := fun i => by
+    rw [IsProj.traceInner_vec, (hP i).idem, (hP i).rank]
+    field_simp
+  by_contra! hlt
+  have hoff : ∀ i j, i ≠ j →
+      traceInner m (v i) (v j) < -((n : ℝ) * ((m : ℝ) - n) / ((m : ℝ) * ((Fintype.card ι : ℝ) - 1))) := by
+    intro i j hij
+    rw [IsProj.traceInner_vec]
+    linarith [hlt i j hij]
+  have hne : (Finset.univ : Finset ι).Nonempty := Finset.card_pos.mp (by rw [Finset.card_univ]; omega)
+  have hrow : ∀ i : ι, ∑ j : ι, traceInner m (v i) (v j) < 0 := by
+    intro i
+    rw [← Finset.add_sum_erase _ _ (Finset.mem_univ i), hdiag i]
+    have herase_card : (Finset.univ.erase i).card = Fintype.card ι - 1 := by
+      rw [Finset.card_erase_of_mem (Finset.mem_univ i), Finset.card_univ]
+    have herase_ne : (Finset.univ.erase i).Nonempty := Finset.card_pos.mp (by omega)
+    have hsum_lt : ∑ j ∈ Finset.univ.erase i, traceInner m (v i) (v j) <
+        ∑ _j ∈ Finset.univ.erase i,
+          -((n : ℝ) * ((m : ℝ) - n) / ((m : ℝ) * ((Fintype.card ι : ℝ) - 1))) :=
+      Finset.sum_lt_sum_of_nonempty herase_ne fun j hj =>
+        hoff i j (Finset.ne_of_mem_erase hj).symm
+    rw [Finset.sum_const, nsmul_eq_mul, herase_card, Nat.cast_sub (by omega), Nat.cast_one] at hsum_lt
+    have hcancel :
+        ((Fintype.card ι : ℝ) - 1) *
+          -((n : ℝ) * ((m : ℝ) - n) / ((m : ℝ) * ((Fintype.card ι : ℝ) - 1))) =
+        -((n : ℝ) * ((m : ℝ) - n) / m) := by
+      field_simp
+    linarith
+  have htot : traceInner m s s = ∑ i : ι, ∑ j : ι, traceInner m (v i) (v j) := by
+    simp only [s, map_sum, LinearMap.sum_apply]
+    rw [Finset.sum_comm]
+  have hneg : traceInner m s s < 0 := by
+    rw [htot]
+    calc ∑ i : ι, ∑ j : ι, traceInner m (v i) (v j)
+        < ∑ _i : ι, (0 : ℝ) := Finset.sum_lt_sum_of_nonempty hne fun i _ => hrow i
+      _ = 0 := by simp
+  linarith
+
 /-- If the groups given by `comp` have negative inner products inside, zero inner products between a non-extra member
 of one group and any member of another, and enough members, then the extra members of different groups are orthogonal
 as well. -/
