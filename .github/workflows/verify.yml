@@ -38,6 +38,15 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y cadical
       - run: python3 folkman/second_check.py
       - run: python3 folkman/verify.py --run 3 5 3
+  circle-125:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 circle-125/check.py
+      - run: sudo apt-get update && sudo apt-get install -y cadical
+      - run: git clone -q https://github.com/tanyongkiam/cake_lpr /tmp/cake && git -C /tmp/cake checkout -q 2f20b1486c7c22d9e78417c6e956004b3f0bf1f2 && make -C /tmp/cake cake_lpr
+      - run: CAKE_LPR=/tmp/cake/cake_lpr bash circle-125/run.sh 4
   tight:
     runs-on: ubuntu-latest
     steps:

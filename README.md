@@ -14,6 +14,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [TT_n-maximal digraphs: Zioło's conjecture of 2000 fails for every n ≥ 4](tt-maximal-digraphs) | the proof on that page; `python3 tt-maximal-digraphs/verify.py` | the proof, whose finite part can be checked by hand; for the exact values a program of about 390 lines that checks every step of the SAT refutations; no Lean |
 | [Equidistant points in the sum of two Euclidean spaces](equilateral-l1-sums) | the proof on that page; `python3 equilateral-l1-sums/verify.py` | the proof and a program of about 400 lines of Python, integer arithmetic with outward rounding; no Lean yet |
 | [Edge Folkman numbers F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24, and a Lean proof of F_e(3,5;13) = 18](folkman) | `python3 folkman/verify.py`; [Lean](folkman/lean) for F_e(4,4;17) and F_e(3,5;13) | the kernel of Lean and the definitions; for the other two the argument on that page and about 300 lines of Python |
+| [Five equally spaced numbers on a circle of 125: at most 64 numbers without them](circle-125) | `python3 circle-125/check.py`; `bash circle-125/run.sh 4` | the argument on that page, about 60 lines of Python that write the formulas, and the checker cake_lpr, itself proved correct |
 | [Closed labelings of cycles: the last case, n = 14](closed-cycles) | `python3 closed-cycles/verify.py`; [Lean](closed-cycles/lean) | the kernel of Lean and the statement in it, or the argument on that page and about 130 lines of Python |
 | [Three Steiner triple systems with a common flower: the last 26 cases](flower-intersections) | `python3 flower-intersections/verify.py` | about 20 lines of Python |
 | [R(C4, K_{3,14}) = 26, R(C4, K_{3,15}) = 27, R(C4, K_{2,22}) = 32, and a second proof of R(C4, K_{3,11}) = 22](ramsey-c4-small) | `python3 ramsey-c4-small/verify.py` | about 150 lines of Python that list the cases and write the formulas, and the proof checker drat-trim; no Lean |
@@ -83,7 +84,13 @@ F_e(a,b;q) is the least number of vertices of a graph without K_q such that ever
 
 **Theorem.** F_e(3,5;13) = 18, F_e(4,4;17) = 22, F_e(3,5;12) = 20 and F_e(4,4;16) = 24.
 
-The first value is not new: C. A. Wood found F_e(3,5;13) = 18 with a SAT solver in 2013 ([report](https://github.com/chris-wood/RamseyTheory/blob/c18ccb8a2ff95e4ac604ba36295d53b5ed6e23c1/doc/sat_evaluation/SATreport.tex)); what we add there is a proof checked by Lean. Known before for the others were the bounds 22 to 25 (N. D. Nenov, N. Kolev 2011), at least 20 and at least 24 (N. D. Nenov). The graphs are K_8 + C_5 + C_5, K_12 + C_5 + C_5, K_5 + C_5 + C_5 + C_5 and K_9 + C_5 + C_5 + C_5. Kolev wrote in 2008 that nobody had been able to check the first one, and Nenov asked in 2010 about the last two. The proof is a short lemma and a computation whose every step is checked: [folkman](folkman).
+The first value is not new: C. A. Wood found F_e(3,5;13) = 18 with a SAT solver in 2013 ([report](https://github.com/chris-wood/RamseyTheory/blob/c18ccb8a2ff95e4ac604ba36295d53b5ed6e23c1/doc/sat_evaluation/SATreport.tex)); what we add there is a proof checked by Lean. Known before for the others were the bounds 22 to 25 (S. Lin 1972, N. Kolev 2011), at least 20 and at least 24 (N. D. Nenov). The graphs are K_8 + C_5 + C_5, K_12 + C_5 + C_5, K_5 + C_5 + C_5 + C_5 and K_9 + C_5 + C_5 + C_5. Kolev wrote in 2008 that nobody had been able to check the first one, and Nenov asked in 2010 about the last two. The proof is a short lemma and a computation whose every step is checked: [folkman](folkman).
+
+## Five equally spaced numbers on a circle of 125
+
+**Theorem.** If a set of residues modulo 125 contains no five terms a, a+d, a+2d, a+3d, a+4d with d ≠ 0, then it has at most 64 elements.
+
+Lorenz and Stephanie Halbeisen asked in 2005 whether the largest subset of Z_{p³} without p terms in progression has (p-1)³ elements for every prime p > 3. They could not decide the first case, p = 5, and wrote that they could not agree on what answer to expect. It is 64 = 4³. For p ≥ 7 the question is open. The proof reduces the case p = 5 to 3682 formulas; each is refuted by a SAT solver, and each refutation is checked by a formally verified program: [circle-125](circle-125).
 
 ## Closed labelings of cycles
 
