@@ -2,6 +2,7 @@
 """The last eight cases of the cycle spectrum of 2-factorizations of K_v (Grannell and Rosa, 1999). Standard library, from the definition only."""
 import copy, json
 from pathlib import Path
+if not __debug__: raise SystemExit("run without -O: the checks are assertions")
 
 def cycles(v, factors):       # number of cycles of a 2-factorization of K_v given as lists of cycles, or None if it is not one
     seen = set()

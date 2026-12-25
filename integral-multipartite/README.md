@@ -2,11 +2,13 @@
 
 A graph is integral if all eigenvalues of its adjacency matrix are integers, and distance integral if all eigenvalues of its distance matrix are integers. Let K(a_1·p_1, ..., a_s·p_s) be the complete multipartite graph with a_i parts of size p_i, where p_1 < ... < p_s.
 
-Can such graphs be integral for arbitrarily large s? The question goes back to L. Wang, X. Li and C. Hoede (2004). L. Wang and Q. Wang found examples for s = 5, 6 in 2010 and M. Pokorný for s = 7 in 2014; both papers say that the general question remains open ([abstract](https://pure.nwpu.edu.cn/en/publications/integral-complete-multipartite-graphs-ksuba1-dot-operator-p1-a2-d/), [Zbl 6353481](https://zbmath.org/6353481)). R. Yang and L. Wang wrote the same about distance integral graphs, after examples for s ≤ 6 ([arXiv:1511.04983](https://arxiv.org/abs/1511.04983)).
+Are there integral graphs of this kind for arbitrarily large s? This is Question 5.3.1 in the [thesis](https://ris.utwente.nl/ws/files/6087648/thesis_Wang.pdf) of L. Wang (2005), in the chapter on integral complete r-partite graphs, the subject of a joint paper with X. Li and C. Hoede (2004). It had examples for s ≤ 3. Later ones were found for s = 4 (L. Wang, X. Liu 2008), s = 5, 6 (L. Wang, Q. Wang 2010) and s = 7 (M. Pokorný 2014), and the last two papers say that the general question remains open ([abstract](https://pure.nwpu.edu.cn/en/publications/integral-complete-multipartite-graphs-ksuba1-dot-operator-p1-a2-d/), [summary](https://zbmath.org/6353481)). R. Yang and L. Wang wrote the same about distance integral graphs, after examples for s ≤ 6 ([arXiv:1511.04983](https://arxiv.org/abs/1511.04983)). P. Híc and M. Pokorný, who also had s = 5, 6, asked in 2016 whether there is any distance integral graph of this kind with s ≥ 7 ([Question 5.1](https://dml.cz/bitstream/handle/10338.dmlcz/145736/CzechMathJ_66-2016-2_13.pdf)).
 
 **Theorem 1.** For every s there are infinitely many integral graphs K(a_1·p_1, ..., a_s·p_s) with s different part sizes.
 
 **Theorem 2.** For every s there are infinitely many such graphs that are distance integral. Every distance integral graph of this kind extends to one with s + 1 part sizes, and the old part sizes stay.
+
+**What is known and what is new.** Step 1 of both proofs, and the formula for the multiplicities a_i that belong to given part sizes and eigenvalues, are known: Theorems 5.1.4 to 5.1.6 of the thesis, and Theorems 2.4 to 2.6 of R. Yang and L. Wang (2015) for the distance matrix. We repeat the short proofs so that the page can be read alone. New are the choice of sizes in Theorem 1, which makes all a_i integers, and the step from s to s + 1 in Theorem 2.
 
 The graphs can be chosen so that the greatest common divisor of the part sizes is 1: in the proof of Theorem 1 always p_1 = 1, and for Theorem 2 one can start with p_1 = 1.
 
@@ -48,6 +50,8 @@ Then p_i divides p_i + L, and N divides p_i + L because p_i ≡ 1. So p_i N divi
 is a positive integer.
 
 **4. The roots.** We claim A(x) = (x - L) ∏_j (x + t_j). Both sides are monic of degree s, so their difference has degree at most s - 1, and it is enough to compare them at the s points -p_i. There the left side is -a_i p_i ∏_{j≠i} (p_j - p_i) and the right side is -(p_i + L) ∏_j (t_j - p_i). They agree by the choice of a_i. So every eigenvalue is an integer: it is 0, one of the -p_i, one of the -t_j, or L. ∎
+
+By Theorem 5.2.10 of the thesis the part sizes q(m + 2(i-1)) with the eigenvalues -q(m + 2j - 3) in the middle between them never work for s ≥ 3. Our choice P_i = 2i, T_i = 2i + 1 is not of this form, because all p_i are 1 modulo K.
 
 For s = 3, P = 0, 2, 4 and T = 1, 3 this gives K(1473·1, 58·17, 45·33) with the eigenvalues 3927, -9, -25 besides 0, -1, -17, -33. A search among smaller sizes gave a graph with s = 8: part sizes 1, 20, 37, 45, 79, 86, 110, 133 and about 1.3 · 10^26 vertices; its multiplicities are in `verify.py`.
 
@@ -106,11 +110,13 @@ The numbers in the step grow fast. A search gave much smaller graphs, also with 
 
 No mathematician has read this page. The graphs are large, and we do not know the smallest ones.
 
-We looked for an earlier answer on 25 December 2026 (zbMATH, OpenAlex, arXiv, Zenodo, Crossref, DataCite, the names and descriptions of GitHub repositories, the titles of the papers that cite the sources below, web search) and found none. The search inside files on GitHub did not answer. We could not read everything. Of R. B. Bapat and M. Karimi, Integral complete multipartite graphs, Linear Algebra Appl. 549 (2018), 1–11, we know only the abstract; it speaks of necessary conditions, not of a construction for all s. Of the sources from 2004, 2010 and 2014 below we know at most the summaries, not the full text. If you know an earlier answer, please open an issue.
+We looked for an earlier answer on 25 December 2026 (zbMATH, OpenAlex, arXiv, Zenodo, Crossref, DataCite, the names and descriptions of GitHub repositories, the titles of the papers that cite the sources below, web search) and found none. The search inside files on GitHub did not answer. We could not read everything. Of R. B. Bapat and M. Karimi, Integral complete multipartite graphs, Linear Algebra Appl. 549 (2018), 1–11, we know only the abstract; it speaks of necessary conditions, not of a construction for all s. Of the papers from 2004, 2008, 2010 and 2014 below we know at most the summaries, not the full text. If you know an earlier answer, please open an issue.
 
 ## Source and credit
 
 - L. Wang, X. Li, C. Hoede, Integral complete r-partite graphs, Discrete Math. 283 (2004), 231–241.
+- L. Wang, [Integral trees and integral graphs](https://ris.utwente.nl/ws/files/6087648/thesis_Wang.pdf), thesis, University of Twente, 2005, Chapter 5.
+- L. Wang, X. Liu, Integral complete multipartite graphs, Discrete Math. 308 (2008), 3860–3870.
 - L. Wang, Q. Wang, Integral complete multipartite graphs with s = 5, 6, Discrete Math. 310 (2010), 812–818.
 - M. Pokorný, A note on integral complete multipartite graphs with s = 7, Adv. Appl. Discrete Math. 13 (2014), 1–8.
 - R. Yang, L. Wang, Distance integral complete r-partite graphs, Filomat 29 (2015), 739–749.

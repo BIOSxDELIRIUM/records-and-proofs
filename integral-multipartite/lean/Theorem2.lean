@@ -2092,7 +2092,7 @@ theorem adj_to_dist_infinite_step (pa : List (Int × Int)) (u0 : Int) (us_tail :
 
 -- ============================================================
 -- Section 8: Kernel-verified compact witnesses for s = 5, 6, 7
---            (found by search.rs; also covered by Phi check!)
+--            (found by a search; also covered by the check of Phi)
 -- ============================================================
 
 def checkWitnessBool (pa : List (Int × Int)) (rs : List Int) : Bool :=

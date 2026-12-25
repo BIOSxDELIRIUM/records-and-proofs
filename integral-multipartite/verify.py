@@ -3,6 +3,7 @@
 Checks the constructions of README.md on many choices, the examples, and the formulas for the spectra on full matrices."""
 import itertools, math, random
 from fractions import Fraction
+if not __debug__: raise SystemExit("run without -O: the checks are assertions")
 
 def F(u, ps, as_):            # the s eigenvalues of D + 2I that depend on the multiplicities are the roots of F
     return math.prod(u - p for p in ps) - sum(a * p * math.prod(u - q for q in ps if q != p) for p, a in zip(ps, as_))
