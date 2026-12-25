@@ -2,7 +2,7 @@
 
     python3 flat_deepseek.py PAIRS.txt 120 5      PAIRS.txt: lines of pairs.txt.gz; seconds for one pair; processes
 
-Its answers for 800 random pairs are in flat_deepseek.txt.gz: NO means that the two patterns cannot both be flat, TIME that two minutes were not enough."""
+Its answers for 1,500 random pairs are in flat_deepseek.txt.gz: NO means that the two patterns cannot both be flat, TIME that two minutes were not enough."""
 import sys
 import subprocess
 from multiprocessing import Pool
