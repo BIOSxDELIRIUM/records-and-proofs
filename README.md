@@ -23,6 +23,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [50 subspaces of dimension 4 in R^9 and 70 in R^11](orthoplex) | `python3 orthoplex/verify.py`; [Lean](lean) | the kernel of Lean and the statement in it, or the program and the proof on that page |
 | [two more rows on the simplex bound: 39 planes in R^13, 42 in R^14](simplex) | `python3 simplex/verify.py` | the argument on that page, a short program, integer arithmetic of Python |
 | [proofs for the starred rows of the table](tight) | `python3 tight/exact.py`, `python3 tight/verify.py` | the arguments on that page, two programs, integer arithmetic of Python |
+| [The ternary Golay code places 243 subspaces of dimension 11 in R^22 at equal distances, the largest possible](golay243) | the proof on that page; `python3 golay243/verify.py` | a proof of one page and about 100 lines of Python, integers and fractions |
 | [35 subspaces of dimension 3 in R^9 on the simplex bound](tight35) | `python3 tight35/verify35.py tight35/cert35.json`; a second program there | either of two programs with the argument at its top, integer arithmetic of Python |
 | [eight near misses: recorded packings that stay below the simplex bound, four of them starred in the table](notbound) | `python3 notbound/check.py` | the argument on that page, one program, integer arithmetic of Python |
 | [an open row of the table: 63 subspaces of dimension 4 in R^12 on the simplex bound, and better packings for four more open rows](tight63) | `python3 tight63/verify63.py tight63/cert63.json` | the program and the argument at its top, integer arithmetic of Python |
@@ -59,6 +60,14 @@ python3 ramsey-c4-k3n/verify.py
 ```
 
 builds the complete Lean 4 proof (Lean 4.36.0, Mathlib v4.36.0, about 8 GB on disk after the first run) and prints the statements with their axioms. `python3 ramsey-c4-k3n/verify.py points` checks only the graphs, in a few seconds. Paper with all proofs: [ramsey-c4-k3n](ramsey-c4-k3n).
+
+## The ternary Golay code and 243 subspaces of R^22
+
+In 1947 Juhani Virtakallio published a system for the Finnish football pools: 729 bets on 11 matches such that every possible result differs from exactly one of them in at most two matches. This is the ternary Golay code, and it is perfect: the 243 patterns of at most two errors fill the space without gaps and overlaps.
+
+**Theorem.** The 243 words of its dual code turn one 11-dimensional subspace of R^22 into 243 subspaces, and all 29403 pairs of them have the same squared chordal distance 243/44. By the simplex bound of Conway, Hardin and Sloane no 243 subspaces of this dimension can be farther apart.
+
+That all distances are equal says the same as that the code is perfect. The proof takes one page: [golay243](golay243). The smaller cases of the argument are three lines in the plane and 19 three-dimensional subspaces of R^6 (D. Bentley, December 2026).
 
 ## Sums of elements of a planar difference set
 

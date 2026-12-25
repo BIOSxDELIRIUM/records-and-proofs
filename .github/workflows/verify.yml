@@ -26,6 +26,9 @@ jobs:
       - run: python3 tight63/verify63.py tight63/cert63.json
       - run: python3 tight35/verify35.py tight35/cert35.json
       - run: python3 tight35/second_check.py tight35/cert35.json
+      - run: python3 golay243/verify.py
+      - run: python3 golay243/second_check.py
+      - run: python3 golay243/splitting.py
       - run: python3 grassmannian/exact/lines_7_100.py
       - run: python3 grassmannian/exact/lines_16_32.py
       - run: python3 extra-checks/check_families.py
