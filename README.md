@@ -14,7 +14,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 | [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
 | [TT_n-maximal digraphs: Zioło's conjecture of 2000 fails for every n ≥ 4](tt-maximal-digraphs) | the proof on that page; `python3 tt-maximal-digraphs/verify.py` | the proof, whose finite part can be checked by hand; for the exact values a program of about 390 lines that checks every step of the SAT refutations; no Lean |
 | [One sheet that folds into two different boxes: every pair up to 92 squares](one-net-two-boxes) | `python3 one-net-two-boxes/check_again.py`; or [print it](one-net-two-boxes/print-A4.pdf) and fold | about 60 lines of Python, or your own hands; for the pairs up to 86 the table of Qian, Wang, Subercaseaux and Heule |
-| [Two different bodies of five points with the same triangles](five-points) | `python3 five-points/check_again.py`; for the plane `python3 five-points/plane.py` (needs sympy) | about 60 lines of Python; for the plane the Gröbner bases of sympy; no Lean |
+| [Two different bodies of five points with the same triangles; five and six points of a plane are always determined](five-points) | `python3 five-points/check_again.py`; for the plane `python3 five-points/plane.py` (needs sympy) and `python3 five-points/plane6/plane6.py flat 6` (needs Singular) | about 60 lines of Python; for the plane the Gröbner bases of sympy and of Singular; no Lean |
 | [A Kochen–Specker set of 90 directions with five-fold symmetry](ks-90) | `python3 ks-90/check.py ks-90/rays.txt`, `python3 ks-90/check_again.py ks-90/rays.txt` | either of two programs of about 100 lines, exact arithmetic; no Lean |
 | [Equidistant points in the sum of two Euclidean spaces](equilateral-l1-sums) | the proof on that page; `python3 equilateral-l1-sums/verify.py` | the proof and a program of about 400 lines of Python, integer arithmetic with outward rounding; no Lean yet |
 | [Edge Folkman numbers F_e(4,4;17) = 22, F_e(3,5;12) = 20, F_e(4,4;16) = 24, and a Lean proof of F_e(3,5;13) = 18](folkman) | `python3 folkman/verify.py`; [Lean](folkman/lean) for F_e(4,4;17) and F_e(3,5;13) | the kernel of Lean and the definitions; for the other two the argument on that page and about 300 lines of Python |
@@ -92,7 +92,7 @@ One sheet of 88 squares folds into a box 1 × 2 × 14 and into a box 2 × 2 × 1
 
 ## Five points with the same triangles
 
-There are two sets of five points in space with the same ten distances and the same ten triangles that are not congruent. Four points can never do this in any metric space, and neither can five points of a plane. So a model that adds up energies of pairs and triples of identical atoms cannot tell these two bodies apart, and they are the smallest such pair: [five-points](five-points).
+There are two sets of five points in space with the same ten distances and the same ten triangles that are not congruent. Four points can never do this in any metric space. In a plane neither five nor six points can, eight can, and seven is open. So a model that adds up energies of pairs and triples of identical atoms cannot tell these two bodies apart, and they are the smallest such pair: [five-points](five-points).
 
 ## A Kochen–Specker set with five-fold symmetry
 

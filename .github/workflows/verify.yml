@@ -38,6 +38,7 @@ jobs:
       - run: python3 one-net-two-boxes/check.py one-net-two-boxes/net-88.txt 1x2x14 2x2x10
       - run: python3 five-points/check.py && python3 five-points/check_again.py
       - run: pip install sympy && python3 five-points/plane.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq singular && python3 five-points/plane6/plane6.py flat 4 3000
       - run: python3 ks-90/check.py ks-90/rays.txt && python3 ks-90/check_again.py ks-90/rays.txt
   folkman:
     runs-on: ubuntu-latest

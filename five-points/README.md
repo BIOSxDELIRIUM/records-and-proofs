@@ -2,6 +2,7 @@
 
 **Result.** There are two sets of five points in three-dimensional space with the same ten distances and the same ten triangles that are
 not congruent, not even after a reflection. Four points can never do this, in space or in any metric space, so five is the smallest number.
+In the plane neither five nor six points can do it; eight can, and seven is open.
 
 Squared distances, for the pairs 01, 02, 12, 03, 13, 23, 04, 14, 24, 34:
 
@@ -39,11 +40,26 @@ satisfy one equation for each body; the numbers above solve two of the six at on
 
 ## In the plane
 
-Five points of the plane are always determined by their triangles. This part is a computation: there are 52 pairs of different patterns of equal
-distances on five points with the same triangles, and for each pair a Gröbner basis shows that both cannot be flat (`plane.py`, needs
-sympy, about a minute; the computer algebra system Singular agrees). For eight points the plane does have such a pair, two sets of eight points of a 4 × 4 square grid
-([cedrati/Homometry](https://github.com/cedrati/Homometry), note 21). We do not know what happens for six and seven; we found no
-such pair among the small subsets of square, rectangular and triangular grids and of regular polygons.
+**Five and six points of the plane are always determined by their triangles.** Both parts are computations.
+
+*Five.* There are 52 pairs of different patterns of equal distances on five points with the same triangles, and for each pair a Gröbner basis shows
+that both cannot be flat (`plane.py`, needs sympy, about a minute; the computer algebra system Singular agrees).
+
+*Six.* There are 64,296 pairs of different patterns on six points with the same triangles, if one asks only for two obvious things: no four points with
+all six distances equal, and at most two points at given distances from two others. Any five of the six points must be flat as well, and of the 1,299 patterns
+on five points 283 cannot be; that leaves 26,893 pairs. For each of them exact algebra over the rationals shows that no lengths, all different and none zero,
+make both patterns flat. Needs the computer algebra system Singular, about twelve minutes on six cores:
+
+    python3 five-points/plane6/plane6.py flat 6            all pairs
+    python3 five-points/plane6/plane6.py flat 6 200        200 random ones, seconds
+
+How far to trust it: the list of pairs comes from one C++ program (`plane6/enumerate.cpp`). For five points it gives the same 52 pairs as the Python program, and
+a separate search that starts from random patterns on six points found 815 pairs and all of them were on the list. The algebra for six points has been done with Singular only.
+A pattern whose lengths would have to coincide is really a poorer pattern, and that one is on the list itself.
+
+*Eight.* The plane does have such a pair, two sets of eight points of a 4 × 4 square grid ([cedrati/Homometry](https://github.com/cedrati/Homometry), note 21).
+
+*Seven* is open. We found no pair among the small subsets of square, rectangular and triangular grids and of regular polygons.
 
 ## What was known
 
