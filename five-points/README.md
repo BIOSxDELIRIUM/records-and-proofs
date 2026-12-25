@@ -1,7 +1,7 @@
 # Five points are enough: two different bodies with the same triangles
 
 **Result.** There are two sets of five points in three-dimensional space with the same ten distances and the same ten triangles that are
-not congruent, not even after a reflection. Four points can never do this, in space or in any metric space, so five is the smallest number.
+not congruent, not even after a reflection. Four points can never do this, in space or in any metric space (`python3 five-points/four.py` goes through all patterns of six lengths), so five is the smallest number.
 In the plane neither five nor six points can do it; eight can, and seven is open.
 
 Squared distances, for the pairs 01, 02, 12, 03, 13, 23, 04, 14, 24, 34:
@@ -33,9 +33,10 @@ triangle that contains both i and j has one of these three corners. The three ed
 two of them share a point, and if the third had the length of either, that length would miss the same point as i or j. So for every
 third length k there is exactly one triangle with sides i, j, k, and this holds whatever the arrangement is.
 
-The pairs of five points can be split into five such couples in exactly six ways; these are Sylvester's six totals, behind the exceptional symmetry of
-the group S6. So any five different lengths that are nearly equal give six different bodies with the same triangles in four-dimensional space: the regular
-simplex exists there, so do all bodies close to it, and no renaming of points turns one of the six patterns into another. In three dimensions the lengths must
+The pairs of five points can be split into five such couples in exactly six ways (Sylvester's six totals). With the five lengths laid on the
+couples there are 6 × 5! = 720 patterns, and renaming the points identifies them in groups of 120. So any five different lengths that are
+nearly equal give six different bodies with the same triangles in four-dimensional space: the regular simplex exists there, and so do all
+bodies close to it. In three dimensions the lengths must
 satisfy one equation for each body; the numbers above solve two of the six at once.
 
 ## In the plane

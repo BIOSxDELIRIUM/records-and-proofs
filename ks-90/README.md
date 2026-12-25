@@ -4,13 +4,13 @@
 
 A Kochen–Specker set is a finite set of directions to which nobody can give the answers 0 and 1 so that every three mutually
 orthogonal directions of the set get exactly one 1 and no two orthogonal directions both get 1. Quantum mechanics says that a
-spin-1 particle always answers by these rules when it is asked, so it cannot be carrying the answers with it beforehand
+spin-1 particle always answers by these rules when it is asked, so it cannot carry beforehand answers that do not depend on which other
+directions are asked together with it
 (Kochen and Specker, 1967).
 
 In a paper deposited on 15 December 2026 ([Zenodo 25251900](https://zenodo.org/records/25251900)) V. Singh asks for the smallest size
 N(p) of such a set with a unitary symmetry of prime order p. The Conway–Kochen set gives N(2) ≤ 31 and the Peres set gives N(3) ≤ 33.
-Singh proves that no set of at most 30 directions has a symmetry of order 5. This set gives **N(5) ≤ 90**. The obvious bound is 151: five copies
-of the 31 directions of Conway and Kochen turned about one of them.
+Singh proves that no set of at most 30 directions has a symmetry of order 5. This set gives **N(5) ≤ 90**.
 
 ![The 90 directions seen along the axis](ks-90.svg)
 
@@ -50,8 +50,8 @@ answers appears. We count directions as Singh does, without completing pairs to 
 
 - S. Kochen and E. P. Specker, 1967: 117 directions. J. Conway and S. Kochen: 31, still the smallest known. A. Peres, 1991: 33, with a
   symmetry of order 3.
-- M. Kernaghan ([arXiv 2603.16988](https://arxiv.org/abs/2603.16988)) found a set of 51 directions with coordinates 0, ±1, ±φ. No turn maps
-  that set onto itself.
+- M. Kernaghan ([arXiv 2603.16988](https://arxiv.org/abs/2603.16988)) found a set of 51 directions among those with
+  coordinates 0, ±1, ±φ completed by cross products.
 - V. Singh, the paper named above, whose question this is.
 
 ## Credit

@@ -4,10 +4,11 @@
 time every square of the box is covered exactly once.
 
 L. Qian, E. Wang, B. Subercaseaux and M. J. H. Heule ([arXiv 2506.01079](https://arxiv.org/abs/2506.01079), CADE 2025) found common sheets for all pairs of
-boxes of equal area up to 86 and wrote: "The first missing entry is the pair 1×2×14, 2×2×10 at area 88." This is a sheet for that pair. Their table also has no
+boxes of equal area up to 86 (their Table 3 lists 45 of those 46 pairs; the pair of area 52, 1 × 2 × 8 and 2 × 3 × 4, is not in it and is in `nets/`) and wrote: "The first missing entry is the pair 1×2×14, 2×2×10 at area 88." This is a sheet for that pair. Their table also has no
 sheet for 1 × 1 × 22 with 2 × 5 × 5 and with 3 × 3 × 6, area 90; two more are in `nets/`. There is only one box of area 92. So, together with their table,
 
-**every two boxes with whole sides and equal area up to 92 have a common sheet.** Before, this was known up to 86.
+**every two boxes with whole sides and equal area up to 92 have a common sheet.** We do not claim that nobody made
+these sheets before: we have not read R. Uehara, *Common Nets of Boxes* (2020), and older tables.
 
 From 94 to 108 squares there are 26 pairs. Their table has sheets for 12 of them and `nets/` has 10 more. **Only four pairs are left, all at area 94:** 1 × 1 × 23 with 1 × 3 × 11 and with 1 × 5 × 7, and 1 × 2 × 15 with the same two.
 
