@@ -16,8 +16,8 @@ from concurrent.futures import ProcessPoolExecutor
 from decimal import Decimal, getcontext
 from pathlib import Path
 
-ROWS = 1017  # how many packings this page claims: a missing file is a failure, not a shorter list
-SMALL_ROWS = 370  # the same for small/, where the smaller gains are kept apart
+ROWS = 1038  # how many packings this page claims: a missing file is a failure, not a shorter list
+SMALL_ROWS = 375  # the same for small/, where the smaller gains are kept apart
 GAIN = Decimal("1e-6")
 SMALL_GAIN = Decimal("1e-9")  # still more than the ten digits the table prints
 TABLE = "https://cohn.mit.edu/grassmannian"
