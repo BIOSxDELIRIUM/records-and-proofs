@@ -229,6 +229,7 @@ m,n,N,table_2026_12_25,new,gain_over_table,best_public,best_public_source,gain_o
 6,3,68,1.3162547433,1.316254793089,4.979e-08,1.316254743304,bentley,4.978e-08,[5],basin hopping (jit0.25)
 12,1,74,0.8922061059,0.892206153471,4.757e-08,0.892206105931,endres,4.754e-08,[27],basin hopping (jit0.006)
 8,3,32,1.9349700935,1.934970140823,4.732e-08,1.934970093549,bentley,4.727e-08,[5],"earlier search of this lab, polished"
+7,2,18,1.5126049947,1.512605041906,4.721e-08,1.512604964714,dspace,4.721e-08,unclear whether bound is tight; [29],symmetric search: orbits of Z3
 11,4,65,2.5802881058,2.580288151792,4.599e-08,2.580288105803,bentley,4.599e-08,[5],"earlier search of this lab, polished"
 10,2,92,1.4960691788,1.496069222128,4.333e-08,1.496069178896,bentley,4.323e-08,[5],"earlier search of this lab, polished"
 9,2,28,1.6118405395,1.611840582136,4.264e-08,1.611840539561,meadows,4.257e-08,[47],"earlier search of this lab, polished"
