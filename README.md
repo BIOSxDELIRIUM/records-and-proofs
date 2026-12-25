@@ -108,7 +108,7 @@ For which k are there three Steiner triple systems STS(2r+1) with a common flowe
 
 ## Fifteen and sixteen points in a disk
 
-David Cantrell's arrangements of 15 and of 16 points in a disk, found in 2006 and 2007, are optimal in Heilbronn's triangle problem, and each is the only optimal one. The proofs use the method and the program of Rhys Chappell and have their own repositories: [heilbronn-disk-15](https://github.com/BIOSxDELIRIUM/heilbronn-disk-15), [heilbronn-disk-16](https://github.com/BIOSxDELIRIUM/heilbronn-disk-16).
+David Cantrell's arrangements of 15 and of 16 points in a disk, found in 2006 and 2007, are optimal in Heilbronn's triangle problem, and each is the only optimal one. The proofs use the method and the program of Rhys Chappell and have their own repositories: [heilbronn-disk-15](https://github.com/BIOSxDELIRIUM/heilbronn-disk-15), [heilbronn-disk-16](https://github.com/BIOSxDELIRIUM/heilbronn-disk-16). Copies of both are archived with this repository: [heilbronn/disk-proofs](heilbronn/disk-proofs).
 
 ## Half-dimensional subspaces in every even dimension
 
