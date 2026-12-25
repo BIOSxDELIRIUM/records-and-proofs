@@ -70,11 +70,12 @@ A pattern whose lengths would have to coincide is really a poorer pattern, and t
   2026) has six points of a cubic lattice.
 - For networks the number five is old: the graphs C4 + K1 and K1,3 with one edge subdivided have the same three-vertex pieces (B. Manvel, 1974, and later
   work on reconstruction). With two nearly equal distances this already gives a pair in four dimensions.
-- L. Pebody, A. J. Radcliffe and A. D. Scott (2003): every finite set in the plane is determined by its pieces of at most 18 points.
+- L. Pebody, A. J. Radcliffe and A. D. Scott (2003): every finite set in the plane is determined by its pieces of at most 18 points. H. Park ([Zenodo 25310873](https://zenodo.org/records/25310873),
+  17 December 2026) brings this down to 10 and shows that nothing smaller will do for all collections of points, repetitions allowed. Pieces of three points, for very few points, are the other end of the same question.
 - K. Wirth, *Determining the metric and the symmetry group of finite point sets in space with an application to cyclohexane* (J. Math. Chem., 2017,
   [doi 10.1007/s10910-017-0789-x](https://doi.org/10.1007/s10910-017-0789-x)) is close in subject; we have not been able to read it.
-- We searched arXiv, zbMATH, Zenodo, Crossref, DataCite and GitHub on 25 December 2026 and found no pair of five points in space; OpenAlex did not
-  answer. If you know one, please open an issue.
+- We searched arXiv, zbMATH, Zenodo, Crossref, DataCite and GitHub on 25 December 2026 and found no pair of five points in space and no proof for six points in the plane; OpenAlex did not
+  answer, and GitHub's search inside files answered in part. If you know one, please open an issue.
 
 ## Credit
 
