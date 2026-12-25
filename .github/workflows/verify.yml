@@ -19,6 +19,8 @@ jobs:
       - run: python3 simplex/verify.py
       - run: python3 notbound/check.py
       - run: python3 flower-intersections/verify.py
+      - run: python3 cycle-spectrum/verify.py
+      - run: python3 integral-multipartite/verify.py
       - run: python3 equilateral-l1-sums/verify.py
       - run: pip install mpmath && python3 equilateral-l1-sums/second_check.py
       - run: python3 closed-cycles/verify.py
@@ -85,6 +87,8 @@ jobs:
             grep -q "record' depends on axioms: \[propext\]$" out.txt || { echo "certificate failed: $f"; exit 1; }
             if grep -qE "error|sorry" out.txt; then echo "certificate incomplete: $f"; exit 1; fi
           done
+      - shell: bash
+        run: bash integral-multipartite/lean/check.sh
   ramsey-c4-k3n:
     runs-on: ubuntu-latest
     timeout-minutes: 120
