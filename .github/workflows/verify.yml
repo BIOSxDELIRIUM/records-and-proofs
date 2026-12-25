@@ -21,6 +21,9 @@ jobs:
       - run: python3 flower-intersections/verify.py
       - run: python3 cycle-spectrum/verify.py
       - run: python3 integral-multipartite/verify.py
+      - run: python3 one-factorizations-12/verify.py --run
+      - run: python3 whist/verify.py all
+      - run: c++ -O2 -std=c++17 -o /tmp/small hendry/small_cases.cpp && /tmp/small 9 9 | tee /dev/stderr | grep -q '^s= 5  max edges found =  27 '
       - run: python3 equilateral-l1-sums/verify.py
       - run: pip install mpmath && python3 equilateral-l1-sums/second_check.py
       - run: python3 closed-cycles/verify.py
@@ -89,6 +92,8 @@ jobs:
           done
       - shell: bash
         run: bash integral-multipartite/lean/check.sh
+      - shell: bash
+        run: bash hendry/check.sh
   ramsey-c4-k3n:
     runs-on: ubuntu-latest
     timeout-minutes: 120
