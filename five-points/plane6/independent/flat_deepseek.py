@@ -1,4 +1,4 @@
-"""Written by DeepSeek V4.1 on 25 December 2026 from the definitions alone. Claude changed one line, the call of Singular's `sat`.
+"""Written by DeepSeek V4.1 Flash on 25 December 2026 from the definitions alone. Claude changed one line, the call of Singular's `sat`.
 
     python3 flat_deepseek.py PAIRS.txt 120 5      PAIRS.txt: lines of pairs.txt.gz; seconds for one pair; processes
 

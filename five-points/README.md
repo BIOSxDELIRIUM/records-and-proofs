@@ -56,7 +56,7 @@ make both patterns flat. Needs the computer algebra system Singular, about twelv
 How far to trust it: we asked two other AI models to write their own programs from the definitions, without our code or our numbers; they are in `plane6/independent/`.
 
 - *The list.* Gemini 4 Neon's `enumerate_gemini.cpp` also finds 64,296 pairs, with the same split by the number of lengths, and 52 pairs on five points. It takes five seconds on six cores.
-- *The algebra.* DeepSeek V4.1's `flat_deepseek.py` puts the points into coordinates where ours uses determinants. On 1,500 random pairs of the 26,893 it confirms 1,315 and does not finish the
+- *The algebra.* DeepSeek V4.1 Flash's `flat_deepseek.py` puts the points into coordinates where ours uses determinants. On 1,500 random pairs of the 26,893 it confirms 1,315 and does not finish the
   other 185 within two minutes each. It contradicts none. Both programs hand the algebra to Singular, so a mistake inside Singular would not show.
 
 A pattern whose lengths would have to coincide is really a poorer pattern, and that one is on the list itself.
