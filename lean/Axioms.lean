@@ -30,6 +30,8 @@ import OrthoplexPackings
 #check @Orthoplex.optimal_5_2
 #check @Orthoplex.packing_8_2_44
 #check @Orthoplex.optimal_8_2
+#check @Orthoplex.packing_golay
+#check @Orthoplex.optimal_golay
 #print axioms Orthoplex.packing_half
 #print axioms Orthoplex.optimal_half
 #print axioms Orthoplex.packing_half_even
@@ -58,3 +60,5 @@ import OrthoplexPackings
 #print axioms Orthoplex.optimal_5_2
 #print axioms Orthoplex.packing_8_2_44
 #print axioms Orthoplex.optimal_8_2
+#print axioms Orthoplex.packing_golay
+#print axioms Orthoplex.optimal_golay
