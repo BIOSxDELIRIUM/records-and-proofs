@@ -9,6 +9,7 @@ AI systems run by the lab found them and wrote the proofs and these pages: mostl
 
 | result | how to check it | what you have to trust |
 |---|---|---|
+| [Heilbronn's triangle problem: the known arrangements of 14 points in a square and of 15 and 16 points in a disk are optimal](heilbronn/archived-proofs) | `bash replay.sh` in each of the three packages, from about 17 to 110 core-hours | the checking programs listed in the README of each package, the compiler and the machine; no Lean |
 | [Ramsey numbers of the 4-cycle versus K_{m,n}](ramsey-c4-k3n) | `python3 ramsey-c4-k3n/verify.py` | the kernel of Lean, the definitions of Mathlib and the statements in Section 11 of that page |
 | [Sums of three and four elements of a planar difference set](planar-difference-sums) | the proof on that page; `python3 planar-difference-sums/verify.py` for the small orders | the proof, which cites the theorem of Hasse (Aubry–Perret), and a program of about 480 lines; no Lean |
 | [TT_n-maximal digraphs: Zioło's conjecture of 2000 fails for every n ≥ 4](tt-maximal-digraphs) | the proof on that page; `python3 tt-maximal-digraphs/verify.py` | the proof, whose finite part can be checked by hand; for the exact values a program of about 390 lines that checks every step of the SAT refutations; no Lean |
@@ -106,9 +107,11 @@ For which k are there three Steiner triple systems STS(2r+1) with a common flowe
 
 **Theorem.** All 26 occur. So for r ≥ 9 every k is possible that is not excluded for trivial reasons. The systems are given explicitly: [flower-intersections](flower-intersections).
 
-## Fifteen and sixteen points in a disk
+## Fourteen points in a square, fifteen and sixteen in a disk
 
-David Cantrell's arrangements of 15 and of 16 points in a disk, found in 2006 and 2007, are optimal in Heilbronn's triangle problem, and each is the only optimal one. The proofs use the method and the program of Rhys Chappell and have their own repositories: [heilbronn-disk-15](https://github.com/BIOSxDELIRIUM/heilbronn-disk-15), [heilbronn-disk-16](https://github.com/BIOSxDELIRIUM/heilbronn-disk-16). Copies of both are archived with this repository: [heilbronn/disk-proofs](heilbronn/disk-proofs).
+Mark Beyleveld's arrangement of 14 points in a square, found in 2006, is optimal in Heilbronn's triangle problem, and it is the only optimal one. The smallest triangle has area 0.0243039796..., the smallest positive root of 320A³ + 768A² − 60A + 1, a form found by Rhys Chappell. The proof follows his method: [heilbronn-square-14](https://github.com/BIOSxDELIRIUM/heilbronn-square-14).
+
+David Cantrell's arrangements of 15 and of 16 points in a disk, found in 2006 and 2007, are optimal in Heilbronn's triangle problem, and each is the only optimal one. The proofs use the method and the program of Rhys Chappell and have their own repositories: [heilbronn-disk-15](https://github.com/BIOSxDELIRIUM/heilbronn-disk-15), [heilbronn-disk-16](https://github.com/BIOSxDELIRIUM/heilbronn-disk-16). Copies of all three are archived with this repository: [heilbronn/archived-proofs](heilbronn/archived-proofs).
 
 ## Half-dimensional subspaces in every even dimension
 
