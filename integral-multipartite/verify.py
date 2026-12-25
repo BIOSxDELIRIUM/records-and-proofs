@@ -81,6 +81,7 @@ assert integral(*eight); print("s = 8: part sizes", eight[0], "integral,", sum(p
 
 random.seed(1); tried = 0
 for _ in range(300):
+    # a = 1 is a single part, not yet a graph with distances; the step needs only its polynomial and gives at least two parts
     p, a = random.randint(1, 9), random.randint(1, 9); g = ([p], [a], [p * (1 + a)]); assert good(*g)
     for _ in range(4): g = step(*g, max(g[2]) + random.randint(1, 5)); assert good(*g); tried += 1
 print(f"step s -> s+1: {tried} random steps, up to s = 5, all distance integral")

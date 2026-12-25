@@ -87,6 +87,8 @@ jobs:
             grep -q "record' depends on axioms: \[propext\]$" out.txt || { echo "certificate failed: $f"; exit 1; }
             if grep -qE "error|sorry" out.txt; then echo "certificate incomplete: $f"; exit 1; fi
           done
+      - shell: bash
+        run: bash integral-multipartite/lean/check.sh
   ramsey-c4-k3n:
     runs-on: ubuntu-latest
     timeout-minutes: 120
