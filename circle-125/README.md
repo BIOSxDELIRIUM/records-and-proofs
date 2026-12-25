@@ -2,9 +2,7 @@
 
 Put the numbers 0, 1, ..., 124 on a circle. How many of them can be chosen so that no five of the chosen numbers are a, a+d, a+2d, a+3d, a+4d modulo 125, with d ≠ 0? Numbers without the digit 4 in base 5 give 64. L. and S. Halbeisen studied this in 2005 and wrote that they "were not able to prove α(5³,5) = 4³" and that they "could not agree what they expect to be the answer" to the general question below. For 125 the answer is 64.
 
-**Theorem.** Let A be a subset of Z_125 without five terms a, a+d, a+2d, a+3d, a+4d, d ≠ 0. Then A has at most 64 elements.
-
-There are at least 5^21 sets with 64 elements, and all of them that we know arise in the same way: leave out one class modulo 5; in each of the four other classes modulo 5 leave out one class modulo 25; in each of the remaining 16 classes modulo 25 leave out one number. Whether there are others is almost decided, see below.
+**Theorem.** Let A be a subset of Z_125 without five terms a, a+d, a+2d, a+3d, a+4d, d ≠ 0. Then A has at most 64 elements. Exactly 5^21 = 476,837,158,203,125 sets have 64 elements, and all of them arise in the same way: leave out one class modulo 5; in each of the four other classes modulo 5 leave out one class modulo 25; in each of the remaining 16 classes modulo 25 leave out one number.
 
 Let α(n,r) be the largest size of a subset of Z_n without a progression of r terms with d ≠ 0. The Halbeisens proved α(p²,p) = (p-1)² for every prime p and α(27,3) = 8, and asked whether α(p³,p) = (p-1)³ for all primes p > 3. The theorem says α(125,5) = 64, the first case. **For p ≥ 7 the question is open.**
 
@@ -22,15 +20,16 @@ Let α(n,r) be the largest size of a subset of Z_n without a progression of r te
 
 ## The sets with 64 elements
 
-Let |A| = 64 and |Z| ≥ 9. By (1), |Z| = 9 and f = 4 outside Z. The 16 classes outside Z contain no progression of Z_25, because the sum of f over it would be 20, against (2). There are 3125 sets of 16 elements of Z_25 without a progression, and each of them misses one class modulo 5 and one element of each other class modulo 5 (`check.py`). So A is as described above. Conversely, all these sets are free of progressions: if d is prime to 5, a progression meets every class modulo 5; if d is divisible by 5 but not by 25, it stays in a class modulo 5 and meets all five classes modulo 25 in it; if d is divisible by 25, it is a whole class modulo 25. In each case it contains a number that was left out. The set A determines the classes and the numbers that were left out, so there are 3125 · 5^16 = 5^21 such sets.
+**With |Z| ≥ 9.** Let |A| = 64 and |Z| ≥ 9. By (1), |Z| = 9 and f = 4 outside Z. The 16 classes outside Z contain no progression of Z_25, because the sum of f over it would be 20, against (2). There are 3125 sets of 16 elements of Z_25 without a progression, and each of them misses one class modulo 5 and one element of each other class modulo 5 (`check.py`). So A is as described above. Conversely, all these sets are free of progressions: if d is prime to 5, a progression meets every class modulo 5; if d is divisible by 5 but not by 25, it stays in a class modulo 5 and meets all five classes modulo 25 in it; if d is divisible by 25, it is a whole class modulo 25. In each case it contains a number that was left out. The set A determines the classes and the numbers that were left out, so there are 3125 · 5^16 = 5^21 such sets.
 
-Are there sets with 64 elements and |Z| ≤ 8? The computation of (4) with |A| ≥ 64 in place of 65 refutes 3677 of the 3682 cases. For Z = {0}, {0,1}, {0,1,2}, {0,1,3} and {0,1,4} it was not finished on 25 December 2026.
+**With |Z| ≤ 8** there are none. The computation of (4) with |A| ≥ 64 in place of 65 refutes 3681 of the 3682 cases. The case Z = {0} was too hard as a whole and is split by `split.py`: A has at most 16 elements in the class 0 modulo 5, by (1), and at most 13 in each of the four other classes, by (3), together 68. If |A| ≥ 64, at most four of these are missing in five classes, so one class is full: it has 16 elements if it is the class 0, or 13. In the second case multiplication by a unit takes it to the class 1. There are 625 and 1500 such full sets, 8 and 60 up to the maps x → ux + 25b that keep the class. With the full class fixed, all 68 formulas are refuted. The results are in `cases64.txt`, checked by cake_lpr like the others. ∎
 
 ## How to check
 
     python3 check.py                      ten seconds, standard library only
     python3 case.py 0,1,7 f.cnf           the formula for Z = {0, 1, 7}
-    bash run.sh 4                         all cases with 4 processes, needs cadical and cake_lpr; about 40 minutes of processor time
+    bash run.sh 4                         the 3682 cases with 4 processes, needs cadical and cake_lpr; about 40 minutes of processor time
+    bash run.sh 8 64                      the same for the sets with 64 elements; about 9 hours of processor time
 
 `check.py` checks the example with 64 elements, the bound 9 for the plane of order 5, that the numbers over each of the 255 progressions of Z_25 form such a plane, the bound 13 in (3), and the 3125 sets above. As a control it takes a set with 60 elements that meets all classes modulo 5 (`full60.txt`) and confirms that the formula for its Z accepts it with the bound |A| ≥ 60 and refuses it with |A| ≥ 61.
 
@@ -38,7 +37,7 @@ A second program, `second_check.py`, was written by another AI system (Gemini 4 
 
 ## What is not claimed
 
-- Step (4) rests on a computation. We do not have a proof by hand. No mathematician has refereed the result.
+- Step (4) and the list of the sets with 64 elements rest on computations. We do not have a proof by hand. No mathematician has refereed the result.
 - Nothing is proved for p ≥ 7. For p = 7 a local search found sets that meet all classes modulo 7 with 206 elements, against 216 = 6³ for the sets with an empty class.
 - We looked for an earlier answer on 25 December 2026: zbMATH Open, arXiv, Zenodo, Crossref, DataCite, GitHub (also inside files), Hexagon and Palomar. We found none. Z. Yang's thesis (Auburn 2018) and B. Liber ([arXiv:2509.07926](https://arxiv.org/abs/2509.07926)) study the same sets, with lower bounds for higher powers. If you know an earlier proof, please open an issue.
 

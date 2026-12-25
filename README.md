@@ -90,7 +90,7 @@ The first value is not new: C. A. Wood found F_e(3,5;13) = 18 with a SAT solver 
 
 ## Five equally spaced numbers on a circle of 125
 
-**Theorem.** If a set of residues modulo 125 contains no five terms a, a+d, a+2d, a+3d, a+4d with d ≠ 0, then it has at most 64 elements.
+**Theorem.** If a set of residues modulo 125 contains no five terms a, a+d, a+2d, a+3d, a+4d with d ≠ 0, then it has at most 64 elements. Exactly 5^21 sets reach 64, all built in the same way.
 
 Lorenz and Stephanie Halbeisen asked in 2005 whether the largest subset of Z_{p³} without p terms in progression has (p-1)³ elements for every prime p > 3. They could not decide the first case, p = 5, and wrote that they could not agree on what answer to expect. It is 64 = 4³. For p ≥ 7 the question is open. The proof reduces the case p = 5 to 3682 formulas; each is refuted by a SAT solver, and each refutation is checked by a formally verified program: [circle-125](circle-125).
 
