@@ -13,7 +13,8 @@ public section
 
 namespace Folkman
 
-/-- `K_8 + C_5 + C_5 → (3, 5)`. N. Kolev wrote in 2008 that nobody had been able to check this. -/
+/-- `K_8 + C_5 + C_5 → (3, 5)`. N. Kolev wrote in 2008 that nobody had been able to check this;
+C. A. Wood did it in 2013 with a SAT solver. -/
 theorem arrows_K8_C5_C5 : Arrows (pentagonJoin 8 2) 3 5 :=
   arrows_K8
 

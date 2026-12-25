@@ -10,7 +10,8 @@ public import Mathlib.Order.Lattice.Nat
 `G → (a, b)` means: every colouring of the edges of `G` in red and blue contains a red `K_a` or a
 blue `K_b`. The edge Folkman number `F_e(a, b; q)` is the least number of vertices of a graph
 without `K_q` such that `G → (a, b)`. The upper bounds are attained by `K_8 + C_5 + C_5` and
-`K_12 + C_5 + C_5`, where `+` is the join of graphs. Known before: 18 to 21 and 22 to 25.
+`K_12 + C_5 + C_5`, where `+` is the join of graphs. C. A. Wood found the first
+value in 2013 with a SAT solver; for the second the bounds 22 to 25 were known.
 -/
 
 @[expose] public section
@@ -66,7 +67,8 @@ abbrev pentagonJoin (m k : ℕ) : SimpleGraph (Fin m ⊕ Fin k × Fin 5) := join
 /-- The complement of the circulant graph with 13 vertices and the distances 1 and 5. -/
 abbrev graphQ : SimpleGraph (Fin 13) := (SimpleGraph.circulantGraph {1, 5})ᶜ
 
-/-- `K_8 + C_5 + C_5 → (3, 5)`. N. Kolev wrote in 2008 that nobody had been able to check this. -/
+/-- `K_8 + C_5 + C_5 → (3, 5)`. N. Kolev wrote in 2008 that nobody had been able to check this;
+C. A. Wood did it in 2013 with a SAT solver. -/
 theorem arrows_K8_C5_C5 : Arrows (pentagonJoin 8 2) 3 5 := by
   sorry
 
