@@ -9,9 +9,9 @@ Write G → (a,b) if every colouring of the edges of G in red and blue contains 
 | number | value | known before | the graph |
 |---|---|---|---|
 | F_e(3,5;13) | **18** | 18 (C. A. Wood 2013, SAT solver); before him 18 to 21 (Lin 1972; Kolev 2008) | K_8 + C_5 + C_5 |
-| F_e(4,4;17) | **22** | 22 to 25 (Nenov; Kolev 2011) | K_12 + C_5 + C_5 |
-| F_e(3,5;12) | **20** | at least 20 (Nenov) | K_5 + C_5 + C_5 + C_5 |
-| F_e(4,4;16) | **24** | at least 24 (Nenov) | K_9 + C_5 + C_5 + C_5 |
+| F_e(4,4;17) | **22** | 22 to 25 (Lin 1972; Kolev 2011, Theorem 2) | K_12 + C_5 + C_5 |
+| F_e(3,5;12) | **20** | at least 20 (Nenov 1981) | K_5 + C_5 + C_5 + C_5 |
+| F_e(4,4;16) | **24** | at least 24 (Nenov 1981) | K_9 + C_5 + C_5 + C_5 |
 
 In the first three rows the graph is the only one of its size, up to isomorphism.
 
@@ -52,6 +52,8 @@ Further checks. Two programs written by another AI system (Gemini 4 Neon) from t
 
 ## Lower bounds
 
+The lower bounds are not ours. For R = R(a,b), S. Lin proved F_e(a,b;R-1) ≥ R + 4 in 1972, and N. D. Nenov proved F_e(a,b;R-2) ≥ R + 6 in 1981; both are contained in Theorem 8.1 of Nenov's paper of 2009 ([arXiv:0903.3812](https://arxiv.org/abs/0903.3812)), and its Remark 8.2 tells who proved which case. Lin conjectured that his inequality is always strict. Nenov disproved this in 1980 with three colours: F_e(3,3,3;16) = 21. The values 18 and 22 are examples with two colours. We repeat the argument.
+
 If G → (a,b), then χ(G) ≥ R (Lin 1972). Otherwise colour the vertices of G properly with R - 1 colours, take an edge colouring of K_{R-1} without a red K_a and a blue K_b, and give every edge of G the colour of the edge between the colours of its ends. A clique of G goes to a clique of the same size, so there is no red K_a and no blue K_b.
 
 **Theorem (Nenov 1983).** If χ(G) ≥ cl(G) + 2, then |V(G)| ≥ χ(G) + 4, with equality only for K_{χ-6} + C_5 + C_5. If χ(G) ≥ cl(G) + 3, then |V(G)| ≥ χ(G) + 6.
@@ -79,8 +81,9 @@ We find a proper colouring with at most c - 1 classes, a contradiction, or a cli
 - S. Lin, On Ramsey numbers and K_r-coloring of graphs, J. Combin. Theory Ser. B 12 (1972), 82–92.
 - N. D. Nenov, On the Zykov numbers and some of its applications to Ramsey theory (in Russian), Serdica 9 (1983), 161–167.
 - N. Kolev, New upper bound for the edge Folkman number F_e(3,5;13), Serdica Math. J. 34 (2008), 783–790.
+- N. D. Nenov, On the vertex Folkman numbers F_v(2,...,2;q), Serdica Math. J. 35 (2009), 251–272, [arXiv:0903.3812](https://arxiv.org/abs/0903.3812). Theorem 8.1: the lower bounds 18, 20, 22 and 24.
 - N. D. Nenov, Chromatic number of graphs and edge Folkman numbers, 2010, arXiv:1002.4332.
-- N. Kolev, Bounds on some edge Folkman numbers, 2011, [arXiv:1001.1905](https://arxiv.org/abs/1001.1905).
+- N. Kolev, Bounds on some edge Folkman numbers, 2011, [arXiv:1001.1905](https://arxiv.org/abs/1001.1905). Theorem 2: F_e(4,4;17) ≤ 25, with the graph K_12 + Q.
 - C. A. Wood, report on SAT solvers for arrowing problems (advisor S. Radziszowski), 2013, [in the repository RamseyTheory](https://github.com/chris-wood/RamseyTheory/blob/c18ccb8a2ff95e4ac604ba36295d53b5ed6e23c1/doc/sat_evaluation/SATreport.tex).
 
 The question about K_8 + C_5 + C_5 came from the review of Kolev's paper in zbMATH Open; Gemini 4 Neon picked it out of a list of forgotten questions. Claude Opus 5.6 found and wrote the proofs and the programs for the BIOS × Delirium Research Lab, 24 December 2026.
