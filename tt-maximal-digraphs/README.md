@@ -4,7 +4,7 @@ BIOSxDELIRIUM lab, 25 December 2026.
 
 ## The question
 
-A digraph here has no loops and at most one arc from $u$ to $v$; the two arcs $u\to v$ and $v\to u$ may both be present. $TT_n$ is the transitive tournament on $n$ vertices. A digraph *contains* $TT_n$ if some $n$ of its vertices can be ordered $v_1,\dots,v_n$ so that $v_i\to v_j$ is an arc whenever $i\lt j$; other arcs among them do not matter. A digraph is *$TT_n$-maximal* if it does not contain $TT_n$, but adding any new arc creates a $TT_n$. Let $\mathrm{sat}(m,n)$ be the least number of arcs of a $TT_n$-maximal digraph on $m$ vertices.
+A digraph here has no loops and at most one arc from $u$ to $v$; the two arcs $u\to v$ and $v\to u$ may both be present. $TT_n$ is the transitive tournament on $n$ vertices. A digraph *contains* $TT_n$ if some $n$ of its vertices can be ordered $v_1,\dots,v_n$ so that $v_i\to v_j$ is an arc whenever $i\lt j$; other arcs among them do not matter. A digraph is called $TT_n$-maximal if it does not contain $TT_n$, but adding any new arc creates a $TT_n$. Let $\mathrm{sat}(m,n)$ be the least number of arcs of a $TT_n$-maximal digraph on $m$ vertices.
 
 Brown and Harary [BH70] found the largest number of arcs of a $TT_n$-maximal digraph. I. A. Zioło [Z00] studied the least number. As the review of [Z00] in zbMATH (Zbl 0941.05032) reports, she proved
 
