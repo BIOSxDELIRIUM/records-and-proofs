@@ -34,6 +34,11 @@ jobs:
       - run: python3 extra-checks/check_families.py
       - run: python3 extra-checks/symmetry_17_planes.py
       - run: python3 extra-checks/no_46_planes.py
+      - run: python3 one-net-two-boxes/check_again.py
+      - run: python3 one-net-two-boxes/check.py one-net-two-boxes/net-88.txt 1x2x14 2x2x10
+      - run: python3 five-points/check.py && python3 five-points/check_again.py
+      - run: pip install sympy && python3 five-points/plane.py
+      - run: python3 ks-90/check.py ks-90/rays.txt && python3 ks-90/check_again.py ks-90/rays.txt
   folkman:
     runs-on: ubuntu-latest
     timeout-minutes: 120
