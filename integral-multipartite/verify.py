@@ -74,6 +74,41 @@ for _ in range(400):
     x = sorted(random.sample(range(60), 2 * random.randint(2, 8) - 1)); ps, as_, rs = theorem1(x[0::2], x[1::2])
     assert integral(ps, as_, rs) and not integral(ps, [as_[0] + 1] + as_[1:], rs) and not integral(ps, as_, [rs[0] + 1] + rs[1:])
 print("Theorem 1: 400 random choices of P and T, all integral")
+
+# the corollary: twice the multiplicities, and the other matrices
+def families(kind, ps, as_):  # eigenvalue on the vectors with sum 0 in one part; on those constant on the parts of one size; the sign of J on the rest
+    n = sum(p * a for p, a in zip(ps, as_))
+    return {"A": ([0] * len(ps), [-p for p in ps], 1), "D": ([-2] * len(ps), [p - 2 for p in ps], 1), "Q": ([n - p for p in ps], [n - 2 * p for p in ps], 1),
+            "S": ([-1] * len(ps), [2 * p - 1 for p in ps], -1), "L": ([n - p for p in ps], [n] * len(ps), -1), "DQ": ([n + p - 4 for p in ps], [n + 2 * p - 4 for p in ps], 1)}[kind]
+
+def rest(x, kind, ps, as_):   # characteristic polynomial on the vectors that depend only on the size of the part
+    _, d, sign = families(kind, ps, as_)
+    return math.prod(x - e for e in d) - sign * sum(a * p * math.prod(x - e for j, e in enumerate(d) if j != i) for i, (p, a) in enumerate(zip(ps, as_)))
+
+def matrix(kind, D):
+    n = len(D); adj = [[int(d == 1) for d in row] for row in D]; plus = lambda M, s: [[s * M[i][j] + (sum(M[i]) if i == j else 0) for j in range(n)] for i in range(n)]
+    return {"A": adj, "D": D, "Q": plus(adj, 1), "L": plus(adj, -1), "DQ": plus(D, 1), "S": [[int(i != j) - 2 * adj[i][j] for j in range(n)] for i in range(n)]}[kind]
+
+def doubled(ps, as_, rs, kind):   # rs: the roots of A (kind "QS") or of F (kind "DQ") for the graph itself
+    b = [2 * a for a in as_]; n = sum(p * a for p, a in zip(ps, b))
+    want = [("Q", [n + 2 * r for r in rs]), ("S", [-2 * r - 1 for r in rs])] if kind == "QS" else [("DQ", [n - 4 + 2 * r for r in rs])]
+    return len(set(rs)) == len(ps) == len(set(ps)) and min(b) > 0 and all(rest(x, k, ps, b) == 0 for k, xs in want for x in xs)
+
+for ps, as_ in (([1, 3], [4, 1]), ([1, 2], [2, 2]), ([2, 3], [1, 2]), ([1, 2, 4], [1, 2, 1]), ([2, 5], [2, 1])):
+    D = distances(ps, as_); n = len(D)
+    for kind in ("A", "D", "Q", "S", "L", "DQ"):
+        one, two, _ = families(kind, ps, as_); M = matrix(kind, D)
+        for x in range(-3, n - 2):
+            assert charpoly_at(M, x) == math.prod((x - e) ** (a * (p - 1)) * (x - d) ** (a - 1) for p, a, e, d in zip(ps, as_, one, two)) * rest(x, kind, ps, as_)
+random.seed(7)
+for k in range(150):
+    x = sorted(random.sample(range(60), 2 * random.randint(1, 8) - 1)); ps, as_, rs = theorem1(x[0::2], x[1::2]); assert doubled(ps, as_, rs, "QS") and not doubled(ps, [as_[0] + 1] + as_[1:], rs, "QS")
+    p, a = random.randint(1, 9), random.randint(1, 9); g = ([p], [a], [p * (1 + a)])
+    for _ in range(random.randint(1, 4)): g = step(*g, max(g[2]) + random.randint(1, 5))
+    assert doubled(*g, "DQ") and not doubled(g[0], [g[1][0] + 1] + g[1][1:], g[2], "DQ")
+assert doubled([1, 17, 33], [1473, 58, 45], [3927, -9, -25], "QS") and doubled([1, 3, 10], [284, 91, 8], [2, 9, 640], "DQ")
+print("corollary: 300 graphs with doubled multiplicities, integral for Q and S or for D^Q")
+
 eight = ([1, 20, 37, 45, 79, 86, 110, 133],
          [37751318660110106094868928, 1262763161579099110802067, 127386622217328857704100, 139604047007919192871543,
           32589930754047502581080, 208018925160622538773785, 26335684173063285147735, 272700648790157754807823],

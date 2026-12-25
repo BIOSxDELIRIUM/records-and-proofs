@@ -24,4 +24,13 @@ for v, factors in data.items():
     assert cycles(v, bad) is None and cycles(v, factors[1:]) is None and cycles(v, factors[1:] + [factors[1]]) is None    # spoiled copies are refused
     short = min(factors, key=len)
     print(f"K_{v}: {len(factors)} 2-factors with {M - 1} = M_{v} - 1 cycles; one factor has the cycle lengths {sorted(map(len, short))}")
+
+# K_33 with 47 cycles of length 8: shifts of a starter over the residues modulo 32 and the point 32 (infinity), two of them replaced
+data = json.load(open(Path(__file__).with_name("eight-cycles-33.json"))); start = data["starter"]
+shifts = [[[x if x == 32 else (x + t) % 32 for x in c] for c in start] for t in range(16)]
+eight = lambda factors: sum(len(c) == 8 for f in factors for c in f)
+assert cycles(33, shifts) and len(shifts) == 16 and eight(shifts) == 48
+final = [data["instead_of_shift_0"]] + shifts[1:8] + [data["instead_of_shift_8"]] + shifts[9:]
+assert cycles(33, final) and len(final) == 16 and eight(final) == 47 and cycles(33, final[:8] + shifts[8:]) is None
+print("K_33: a 2-factorization with 48 cycles of length 8 and one with 47")
 print("ALL CHECKS PASSED")
