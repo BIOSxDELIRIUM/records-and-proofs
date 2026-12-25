@@ -1,9 +1,9 @@
-# Rows (8,4,31) and (11,2,33): the table's packings do not reach the simplex bound
+# Eight near misses: recorded packings that do not reach the simplex bound
 
-Neither row is proved. This folder proves that within the radius below of each recorded packing there is **no** exact
-packing on the bound: the recorded packings are near misses there. This is not a claim that the table is wrong: a star in
-[Henry Cohn's table](https://cohn.mit.edu/grassmannian) says only that the printed distance agrees with a bound to ten
-decimals, and both rows stay open.
+For each of these packings the smallest distance agrees with the simplex bound to between six and twelve decimals. This folder proves that
+within the radius below of each of them there is **no** exact packing on the bound. This is not a claim that
+[Henry Cohn's table](https://cohn.mit.edu/grassmannian) is wrong: a star there says only that the printed distance agrees with a bound to
+ten decimals. All eight rows stay open.
 
 ## Statement
 
@@ -11,22 +11,34 @@ Put c = n(nN - m) / (m(N - 1)). Reaching the bound means tr(P_i P_j) <= c for al
 chordal distance is then n - c. "Distance" below is geodesic distance between configurations: the square root of
 the sum of the squares of all principal angles between U_i and U'_i.
 
-| row | c | bound n - c | table's packing has max tr - c = | radius of the ball | every configuration in the ball has min d^2 <= bound minus |
+| row | packing | bound n - c | packing has max tr - c = | radius of the ball | every configuration in the ball has min d^2 <= bound minus |
 |---|---|---|---|---|---|
-| (8,4,31) | 29/15 | 31/15 | 2.31e-13 | 5e-5 | 2.19e-13 |
+| (8,4,31) | table, starred | 31/15 | 2.31e-13 | 5e-5 | 2.19e-13 |
 | | | | | 1e-4 | 1.71e-13 |
-| (11,2,33) | 5/16 | 27/16 | 4.64e-11 | 2e-4 | 4.59e-11 |
+| (11,2,33) | table, starred | 27/16 | 4.64e-11 | 2e-4 | 4.59e-11 |
 | | | | | 1e-3 | 1.87e-11 |
+| (14,2,43) | [ours](../tight63/better), in the table, starred | 86/49 | 8.66e-13 | 3e-5 | 8.64e-13 |
+| | | | | 3e-4 | 4.15e-13 |
+| (15,2,46) | [ours](../tight63/better), in the table, starred | 1196/675 | 1.24e-12 | 4e-5 | 1.24e-12 |
+| | | | | 4e-4 | 2.30e-13 |
+| (12,2,35) | [ours](../tight63/better), in the table | 175/102 | 4.77e-11 | 1e-4 | 4.76e-11 |
+| | | | | 1e-3 | 2.21e-11 |
+| (11,3,46) | [ours](packing-11-3-46.txt), 25 December 2026 | 368/165 | 1.54e-9 | 3e-4 | 1.53e-9 |
+| | | | | 3e-3 | 7.68e-10 |
+| (7,2,18) | [ours](packing-7-2-18.txt), 25 December 2026 | 180/119 | 1.69e-9 | 2e-4 | 1.68e-9 |
+| | | | | 2e-3 | 9.20e-10 |
+| (8,3,29) | [ours](packing-8-3-29.txt), 25 December 2026 | 435/224 | 5.59e-7 | 1e-3 | 5.55e-7 |
+| | | | | 1e-2 | 1.75e-7 |
 
-(Precisely, the balls are centred at the point in the certificate; the table's coordinates are within 6e-9 and
-8.1e-6 of it.) So near the table's packing the best value is below the bound, and it is what the table prints:
+(Precisely, the balls are centred at the point in the certificate; the recorded coordinates are within 6e-9 of it for (8,4,31), within
+8.1e-6 for (11,2,33) and within 2e-15 for the others.) For example, near the table's packings the best value is
 31/15 - 2.3e-13 = 2.0666666666..., 27/16 - 4.6e-11 = 1.6874999999...
 
-**Not proved:** that the bound cannot be reached somewhere else. Both rows are open.
+**Not proved:** that the bound cannot be reached somewhere else.
 
 ## What was known
 
-R. Vos, *Resolutions in the Conway-Hardin-Sloane Grassmannian packing table* (v2, 2026, [doi:10.5281/zenodo.21640498](https://doi.org/10.5281/zenodo.21640498)), had already reported strong numerical evidence of a local obstruction at both rows, and for (11,2,33) signs that the best value stays below the bound. This folder turns the local part into a proof, within the radius stated above.
+R. Vos, *Resolutions in the Conway-Hardin-Sloane Grassmannian packing table* (v2, 2026, [doi:10.5281/zenodo.21640498](https://doi.org/10.5281/zenodo.21640498)), had already reported strong numerical evidence of a local obstruction at the first two rows, and for (11,2,33) signs that the best value stays below the bound. This folder turns the local part into a proof, within the radius stated above.
 
 ## Check
 
@@ -59,7 +71,7 @@ By Taylor, Phi(1) >= Phi(0) - g b - kappa b^2 / 2 where
   Hence kappa = 2 sqrt(2) (|S(0)| + (2N)^(1/2) R)/E + 2 max_i spread(A_i(0)) + 2 rho (1 + 2R).
 
 The program checks Phi(0) - g R - kappa R^2/2 > 0. The weights are the Lagrange multipliers of the problem
-"minimise max f_ij", so g is about 1e-14, and they are within about 1e-6 of 1/E, so kappa is about 1e-5.
+"minimise max f_ij", so g is about 1e-14. For the first two rows they are within about 1e-6 of 1/E, and kappa is about 1e-5.
 
 ## Why ten digits of agreement do not mean attainment
 
@@ -79,8 +91,10 @@ packing |S| = 1.5e-5.
   solving them is not to be expected. For (11,2,33) they are 21 more (560 against 539).
 * Cyclic symmetries and a list of small groups, chosen by representation theory, gave no exact solution.
 
+The other six packings were found by search over symmetry groups. In all eight cases the multipliers are positive and unique up to a factor.
+
 ## Files
 
-check.py, cert-*.json (centre, weights, radii), table-*.txt (the table's coordinates, one vector per line:
+check.py, cert-*.json (centre, weights, radii), packing-*.txt (our coordinates), table-*.txt (the table's coordinates, one vector per line:
 Cohn's archive hdl.handle.net/1721.1/147005; the (8,4,31) file is the same as C. Kremer's in calistra-math-proofs),
 make_cert.py (wrote the certificates from the numerical points; nothing in the proof depends on it).

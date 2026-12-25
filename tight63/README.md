@@ -31,7 +31,8 @@ rational arithmetic gives an exact solution next to it. The argument and the mod
 | (15,2,46) | 1.7718518264 | 1.7718518518 | 1.7718518519 | 1.2e-12 |
 
 These are **not** exact solutions and they do not show that the bound is attained, although the last two agree with it to about
-ten printed digits. The files hold the coordinates in the layout of the table. To recompute the distances at 50 digits:
+ten printed digits. Since 25 December 2026 [notbound](../notbound) proves that there is no exact solution near them. For (7,2,18) there is now a
+better packing, [1.5126050403](../notbound/packing-7-2-18.txt), 1.7e-9 below the bound, and it is a near miss too. The files hold the coordinates in the layout of the table. To recompute the distances at 50 digits:
 
     cd tight63/better
     python3 check_distances.py 7-2-18.txt:7:2:18 12-2-35.txt:12:2:35 14-2-43.txt:14:2:43 15-2-46.txt:15:2:46

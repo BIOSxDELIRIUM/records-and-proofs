@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Exact checker: around the configurations that Cohn's table lists for (m, n, N) = (8,4,31) and (11,2,33),
-NO choice of N subspaces reaches the simplex bound.  Python standard library only, no floating point in any decision.
+"""Exact checker: around eight recorded configurations NO choice of N subspaces reaches the simplex bound: the two that
+Cohn's table lists for (m, n, N) = (8,4,31) and (11,2,33), and six packings of this repository.  Python standard library
+only, no floating point in any decision.
 
 Theorem checked for every certificate (names as in README.md).  Let c = n(nN - m) / (m(N - 1)).  For every choice
 of N n-dimensional subspaces of R^m within geodesic distance R of the certificate's centre,
 
         max over i < j of  tr(P_i P_j)  >=  c + lower        with lower > 0,
 
-so their smallest squared chordal distance is at most (simplex bound) - lower.  The table's coordinates lie inside
-that ball.  Usage: python3 check.py            (both certificates, with tamper tests)"""
+so their smallest squared chordal distance is at most (simplex bound) - lower.  The recorded coordinates lie inside
+that ball.  Usage: python3 check.py            (all certificates, with tamper tests)"""
 import json
 import os
 import sys
@@ -18,7 +19,10 @@ from math import gcd, isqrt
 HERE = os.path.dirname(os.path.abspath(__file__))
 K = 200                                   # projections are rounded to multiples of 2^-K
 ONE = 1 << K
-CASES = [(8, 4, 31), (11, 2, 33)]
+CASES = {(8, 4, 31): 'table-8-4-31.txt', (11, 2, 33): 'table-11-2-33.txt',           # the files with the recorded coordinates
+         (7, 2, 18): 'packing-7-2-18.txt', (8, 3, 29): 'packing-8-3-29.txt', (11, 3, 46): 'packing-11-3-46.txt',
+         (12, 2, 35): '../tight63/better/12-2-35.txt', (14, 2, 43): '../tight63/better/14-2-43.txt',
+         (15, 2, 46): '../tight63/better/15-2-46.txt'}
 
 
 class Reject(Exception):
@@ -144,25 +148,25 @@ def check(cert, table_path, say=print):
         a0_up = max(a0_up, a0)
     sqrt2 = sqrt_up(2)
 
-    # the table's own coordinates: inside the ball, and how close they come to the bound
+    # the recorded coordinates: inside the ball, and how close they come to the bound
     T = [projection(y) for y in read_table(table_path, m, n, N)]
     dist2 = Fraction(0)
     for p, t in zip(P, T):
         diff = sqrt_up(Fraction(fro2([[x - y for x, y in zip(rp, rt)] for rp, rt in zip(p, t)]), ONE * ONE)) + 2 * m * e
         s = diff * diff / 2                                # >= sum of sin^2 of the principal angles
-        need(s < Fraction(1, 2), 'a table subspace is far from the centre')
+        need(s < Fraction(1, 2), 'a recorded subspace is far from the centre')
         dist2 += s / (1 - s)                               # >= sum of theta^2
     dist = sqrt_up(dist2)
     ft = [Fraction(dot(T[i], T[j]), ONE * ONE) - c for i, j in pairs]
-    say('  table coordinates: max tr(P_i P_j) - c = %.6e  (their smallest d^2 is the bound minus this)' % float(max(ft)))
-    say('  table coordinates are within distance %.3e of the centre' % float(dist))
+    say('  recorded coordinates: max tr(P_i P_j) - c = %.6e  (their smallest d^2 is the bound minus this)' % float(max(ft)))
+    say('  recorded coordinates are within distance %.3e of the centre' % float(dist))
     say('  centre: max tr(P_i P_j) - c <= %.6e' % float(f_max_up))
 
     results = []
     need(len(cert['radii']) > 0, 'the certificate names no radius, so nothing is proved')
     for num, exp in cert['radii']:
         R = Fraction(num, 10 ** exp)
-        need(dist < R, 'the table coordinates are not inside the ball')
+        need(dist < R, 'the recorded coordinates are not inside the ball')
         kappa = 2 * sqrt2 * (S0 + sqrt_up(2 * N) * R) / E + 2 * sqrt2 * a0_up + 2 * rho * (1 + 2 * R)
         lower = phi_low - grad * R - kappa * R * R / 2
         need(lower > 0, 'no conclusion at radius %d e-%d' % (num, exp))
@@ -175,9 +179,12 @@ def check(cert, table_path, say=print):
 def tamper_tests(cert, table_path):
     """the checker must reject: a ball too large, weights that do not sum to 1, a moved centre."""
     quiet = lambda *a: None
+    # the centre moves by 2^-12; a ball of radius 1/100 is wider than that and a centre moved so little still proves the statement,
+    # so there it moves by 2^-6, out of the ball
+    shift = 6 if max(Fraction(num, 10 ** exp) for num, exp in cert['radii']) >= Fraction(1, 100) else 12
     bad = [('huge radius', dict(cert, radii=[[1, 1]])),
            ('weights', dict(cert, weights=[cert['weights'][0] + 1] + cert['weights'][1:])),
-           ('moved centre', dict(cert, centre=[[[v + (1 << (cert['bits'] - 12)) if (i, r, k) == (0, 0, 0) else v
+           ('moved centre', dict(cert, centre=[[[v + (1 << (cert['bits'] - shift)) if (i, r, k) == (0, 0, 0) else v
                                                   for k, v in enumerate(row)] for r, row in enumerate(y)]
                                                 for i, y in enumerate(cert['centre'])]))]
     for name, b in bad:
@@ -190,10 +197,12 @@ def tamper_tests(cert, table_path):
 
 def main():
     ok = True
-    for case in ('8-4-31', '11-2-33'):
+    for (m, n, N), name in CASES.items():
+        case = '%d-%d-%d' % (m, n, N)
         try:
             cert = json.load(open(os.path.join(HERE, 'cert-%s.json' % case), encoding='ascii'))
-            table = os.path.join(HERE, 'table-%s.txt' % case)
+            need((cert['m'], cert['n'], cert['N']) == (m, n, N), 'the certificate is for another row')
+            table = os.path.join(HERE, name)
             check(cert, table)
             tamper_tests(cert, table)
             print('  tamper tests rejected as they should')
