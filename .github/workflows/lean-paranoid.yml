@@ -1,0 +1,31 @@
+name: lean, independent kernels
+# `lake check --paranoid` builds and exports the project in lean/ inside a sandbox and replays the
+# export through Lean's own kernel and through the five external checkers that Lean 4.36.0 bundles:
+# leanchecker-paranoid, lean4lean, nanoda, con-leche and con-ron. Any axiom other than propext,
+# Classical.choice and Quot.sound is an error. lean.yml stays as it is; this is a check on top of it.
+on:
+  push:
+    paths: ["lean/**", ".github/workflows/lean-paranoid.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lean-paranoid-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paranoid:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350                    # GitHub stops a hosted job at 6 hours; the time of this check is not known yet
+    steps:
+      - uses: actions/checkout@v5
+      # The sandbox is bubblewrap, which needs unprivileged user namespaces; GitHub-hosted runners
+      # restrict them. The README of lean-action gives this line; it changes only this throwaway machine.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c   # v1.8.0
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: true                       # lake check then starts from a built .lake
+          use-mathlib-cache: true
+          use-github-cache: false           # a clean machine every time, as in lean.yml
+          lake-check: paranoid
