@@ -124,11 +124,11 @@ For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian pack
 
 ## Heilbronn triangle problem
 
-<!--count-->56<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->66<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->24 December 2026<!--/day--> the lab held <!--count-->56<!--/count--> of its entries (<!--shapes-->circle 18, convex 21, square 4, triangle 13<!--/shapes-->).
+On <!--day-->25 December 2026<!--/day--> the lab held <!--count-->66<!--/count--> of its entries (<!--shapes-->circle 20, convex 27, square 4, triangle 15<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -170,7 +170,7 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 34 | 0.004935704250283722 |  |
 | 57 | 0.001940974152074301 |  |
 | 60 | 0.001859536928026120 |  |
-| 64 | 0.001617199510643223 |  |
+| 64 | 0.001624006022644090 |  |
 | 66 | 0.001550628337112697 |  |
 | 67 | 0.001502806173048286 |  |
 | 68 | 0.001467903026327965 |  |
@@ -184,6 +184,8 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 85 | 0.001015171207306381 |  |
 | 86 | 0.001003519408522984 |  |
 | 89 | 0.000890386395396680 |  |
+| 92 | 0.000831869175685768 |  |
+| 95 | 0.000784365390289691 |  |
 
 ### Convex
 
@@ -195,10 +197,11 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 56 | 0.002132541972300114 |  |
 | 60 | 0.001915161361603070 |  |
 | 61 | 0.001848379914868175 |  |
-| 64 | 0.001646477562136945 |  |
+| 64 | 0.001696801737145924 |  |
 | 67 | 0.001533204523117167 |  |
 | 68 | 0.001500166486802195 |  |
 | 69 | 0.001468208601039610 |  |
+| 72 | 0.001340829232534693 |  |
 | 73 | 0.001327290370374342 |  |
 | 82 | 0.001095340895767914 |  |
 | 83 | 0.001074222044935657 |  |
@@ -206,8 +209,13 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 86 | 0.001014703445690860 |  |
 | 87 | 0.000996474955699539 |  |
 | 88 | 0.000973024879610860 |  |
-| 90 | 0.000915582299582653 |  |
+| 89 | 0.000946034402239406 |  |
+| 90 | 0.000921558181927910 |  |
+| 91 | 0.000893170531910783 |  |
+| 92 | 0.000867979637979187 |  |
+| 93 | 0.000833722605632005 |  |
 | 94 | 0.000819873162350845 |  |
+| 95 | 0.000790983724918883 |  |
 | 97 | 0.000746482089673132 |  |
 | 98 | 0.000726162916906385 |  |
 
@@ -225,17 +233,19 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | n | value | Lean certificate |
 |---|---|---|
 | 25 | 0.008158764665069688 |  |
+| 50 | 0.002230916113851504 |  |
 | 55 | 0.001844053512571292 |  |
 | 61 | 0.001505906070739062 |  |
-| 62 | 0.001436762668059289 |  |
 | 65 | 0.001344656372632285 |  |
 | 67 | 0.001268275245394802 |  |
 | 68 | 0.001236255438911795 |  |
 | 69 | 0.001215961973089186 |  |
 | 73 | 0.001070754718668964 |  |
 | 79 | 0.000941171567138518 |  |
-| 82 | 0.000842363855509910 |  |
-| 92 | 0.000663033811160588 |  |
+| 92 | 0.000689526730833575 |  |
+| 93 | 0.000669947387203035 |  |
+| 94 | 0.000645798720171949 |  |
+| 95 | 0.000633997500431201 |  |
 | 98 | 0.000599578320326251 |  |
 <!--/table-->
 
