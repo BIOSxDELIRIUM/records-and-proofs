@@ -181,11 +181,11 @@ For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian pack
 
 ## Heilbronn triangle problem
 
-<!--count-->68<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->47<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->25 December 2026<!--/day--> the lab held <!--count-->68<!--/count--> of its entries (<!--shapes-->circle 20, convex 28, square 6, triangle 14<!--/shapes-->).
+On <!--day-->26 December 2026<!--/day--> the lab held <!--count-->47<!--/count--> of its entries (<!--shapes-->circle 14, convex 20, square 4, triangle 9<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -229,20 +229,14 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 60 | 0.001859536928026120 |  |
 | 64 | 0.001624006022644090 |  |
 | 66 | 0.001550628337112697 |  |
-| 67 | 0.001502806173048286 |  |
-| 68 | 0.001467903026327965 |  |
-| 69 | 0.001440527422162399 |  |
 | 74 | 0.001287100911487355 |  |
 | 76 | 0.001249156133280527 |  |
 | 80 | 0.001116144734160831 |  |
-| 81 | 0.001094671447970413 |  |
 | 84 | 0.001036292900031984 |  |
 | 85 | 0.001015171207306381 |  |
 | 86 | 0.001003519408522984 |  |
 | 89 | 0.000890386395396680 |  |
 | 92 | 0.000831869175685768 |  |
-| 95 | 0.000784365390289691 |  |
-| 96 | 0.000763205567981716 |  |
 
 ### Convex
 
@@ -253,12 +247,9 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 45 | 0.003196852541812617 |  |
 | 56 | 0.002132541972300114 |  |
 | 60 | 0.001915161361603070 |  |
-| 61 | 0.001848379914868175 |  |
 | 64 | 0.001696801737145924 |  |
 | 67 | 0.001533204523117167 |  |
-| 68 | 0.001500166486802195 |  |
 | 69 | 0.001468208601039610 |  |
-| 72 | 0.001340829232534693 |  |
 | 73 | 0.001327290370374342 |  |
 | 82 | 0.001095340895767914 |  |
 | 83 | 0.001074222044935657 |  |
@@ -266,16 +257,11 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 86 | 0.001014703445690860 |  |
 | 87 | 0.000996474955699539 |  |
 | 88 | 0.000973024879610860 |  |
-| 89 | 0.000946034402239406 |  |
-| 90 | 0.000921558181927910 |  |
 | 91 | 0.000896195978754054 |  |
 | 92 | 0.000872536763457497 |  |
 | 93 | 0.000847802823967029 |  |
 | 94 | 0.000823071673370086 |  |
-| 95 | 0.000800438892919901 |  |
-| 96 | 0.000775235766289758 |  |
 | 97 | 0.000759953914014872 |  |
-| 98 | 0.000741925259775339 |  |
 
 ### Square
 
@@ -285,8 +271,6 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 49 | 0.002416622030582844 |  |
 | 61 | 0.001629415709905586 |  |
 | 62 | 0.001599922141472310 |  |
-| 93 | 0.000733966200284900 |  |
-| 97 | 0.000675586014581492 |  |
 
 ### Triangle
 
@@ -295,17 +279,12 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 | 25 | 0.008158764665069688 |  |
 | 50 | 0.002230916113851504 |  |
 | 55 | 0.001846118855337859 |  |
-| 61 | 0.001505906070739062 |  |
 | 65 | 0.001344656372632285 |  |
-| 67 | 0.001268275245394802 |  |
 | 68 | 0.001236255438911795 |  |
 | 73 | 0.001070754718668964 |  |
 | 77 | 0.000980937167398366 |  |
-| 79 | 0.000941171567138518 |  |
 | 92 | 0.000689648874306641 |  |
-| 93 | 0.000677082672821178 |  |
 | 94 | 0.000664401817440360 |  |
-| 95 | 0.000654323764677386 |  |
 <!--/table-->
 
 ## License
