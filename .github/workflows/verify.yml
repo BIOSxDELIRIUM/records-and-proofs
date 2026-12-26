@@ -24,6 +24,7 @@ jobs:
       - run: python3 one-factorizations-12/verify.py --run
       - run: python3 whist/verify.py all
       - run: python3 ultraconnected/check.py
+      - run: python3 total-colouring/verify.py
       - run: python3 nut-graphs-13/verify.py
       - run: python3 clique-partitions/check.py
       - run: c++ -O2 -std=c++17 -o /tmp/small hendry/small_cases.cpp && /tmp/small 9 9 | tee /dev/stderr | grep -q '^s= 5  max edges found =  27 '
