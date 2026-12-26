@@ -25,6 +25,8 @@ jobs:
       - run: python3 whist/verify.py all
       - run: python3 ultraconnected/check.py
       - run: python3 total-colouring/verify.py
+      - run: python3 genus-c4/verify.py
+      - run: python3 dominating-cycles/family.py && c++ -std=c++17 -O3 dominating-cycles/no_hexagon.cpp -o /tmp/no_hexagon && /tmp/no_hexagon
       - run: python3 nut-graphs-13/verify.py
       - run: python3 clique-partitions/check.py
       - run: c++ -O2 -std=c++17 -o /tmp/small hendry/small_cases.cpp && /tmp/small 9 9 | tee /dev/stderr | grep -q '^s= 5  max edges found =  27 '
