@@ -177,7 +177,7 @@ In [Henry Cohn's table](https://cohn.mit.edu/grassmannian) a star says that a va
 
 ## <!--gr-count-->1290<!--/gr-count--> packings of subspaces
 
-For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian packings: on <!--gr-day-->27 December 2026<!--/gr-day-->, <!--gr-beats-->36<!--/gr-beats--> packings here had a larger smallest distance than the table and <!--gr-at-->689<!--/gr-at--> were at the value the table then showed. The searches started from coordinates that others made public. These are better values, not final ones: [grassmannian](grassmannian).
+For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian packings: on <!--gr-day-->27 December 2026<!--/gr-day-->, <!--gr-beats-->39<!--/gr-beats--> packings here had a larger smallest distance than the table and <!--gr-at-->689<!--/gr-at--> were at the value the table then showed. The searches started from coordinates that others made public. These are better values, not final ones: [grassmannian](grassmannian).
 
 ## Heilbronn triangle problem
 
