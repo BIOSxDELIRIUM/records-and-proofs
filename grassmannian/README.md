@@ -1,17 +1,17 @@
 # <!--gr-count-->1289<!--/gr-count--> packings for the table of Grassmannian packings
 
-**How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On <!--gr-day-->26 December 2026<!--/gr-day--> it had <!--gr-rows-->3,511<!--/gr-rows--> rows, <!--gr-starred-->1,187<!--/gr-starred--> of them marked as meeting an upper bound.
+**How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On <!--gr-day-->27 December 2026<!--/gr-day--> it had <!--gr-rows-->3,511<!--/gr-rows--> rows, <!--gr-starred-->1,187<!--/gr-starred--> of them marked as meeting an upper bound.
 
 The distance is the squared chordal distance of the table: d^2 = n - tr(PQ), where P and Q are the orthogonal projections onto the two subspaces.
 
-## Where they stand on <!--gr-day-->26 December 2026<!--/gr-day-->
+## Where they stand on <!--gr-day-->27 December 2026<!--/gr-day-->
 
 | against the table | packings here |
 |---|---|
-| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->8<!--/gr-beats--> |
+| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->11<!--/gr-beats--> |
 | larger by 0.000000001 to 0.000001 | <!--gr-beats-small-->4<!--/gr-beats-small--> |
-| at the value the table now shows | <!--gr-at-->708<!--/gr-at--> |
-| behind a later improvement by others | <!--gr-behind-->569<!--/gr-behind--> |
+| at the value the table now shows | <!--gr-at-->707<!--/gr-at--> |
+| behind a later improvement by others | <!--gr-behind-->567<!--/gr-behind--> |
 
 The table credits this repository in <!--gr-credit-->788<!--/gr-credit--> of its rows.
 
@@ -42,6 +42,7 @@ From 25 December 2026 a scheduled job runs the search programs again every hour 
 |---|---|---|---|
 | 25 December 2026 | 180 | 429 | [larger](added-2026-12-25.csv), [small](added-small-2026-12-25.csv) |
 | 26 December 2026 | 149 | 116 | [larger](added-2026-12-26.csv), [small](added-small-2026-12-26.csv) |
+| 27 December 2026 | 3 | 0 | [larger](added-2026-12-27.csv) |
 <!--/gr-scheduled-->
 
 ## Two constructions with exact values

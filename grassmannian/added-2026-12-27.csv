@@ -1,0 +1,4 @@
+m,n,N,table_2026_12_27,new,gain_over_table,best_public,best_public_source,gain_over_public,table_credit,found_by
+8,4,96,1.8301313245,1.832918261316,2.787e-03,1.830131324525,meadows,2.787e-03,[47],basin hopping (jit0.04)
+8,4,95,1.8317714644,1.833384700215,1.613e-03,1.831771464401,meadows,1.613e-03,[47],basin hopping (jit0.04)
+10,2,37,1.6363626802,1.637094312525,7.316e-04,1.636362680255,ours,7.316e-04,[29],basin hopping (jit0.1)
