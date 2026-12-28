@@ -181,11 +181,11 @@ For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian pack
 
 ## Heilbronn triangle problem
 
-<!--count-->39<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->37<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->28 December 2026<!--/day--> the lab held <!--count-->39<!--/count--> of its entries (<!--shapes-->circle 13, convex 15, square 4, triangle 7<!--/shapes-->).
+On <!--day-->28 December 2026<!--/day--> the lab held <!--count-->37<!--/count--> of its entries (<!--shapes-->circle 13, convex 14, square 3, triangle 7<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -198,7 +198,7 @@ python3 heilbronn/verify.py
 
 The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value, to the last of about 30 decimals. There is no floating point in it.
 
-For <!--lean-->1<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
+For <!--lean-->0<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
 
 ```
 lean +leanprover/lean4:v4.36.0 heilbronn/lean/Square44.lean
@@ -241,7 +241,6 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 
 | n | value | Lean certificate |
 |---|---|---|
-| 43 | 0.003426973723460835 |  |
 | 45 | 0.003196852541812617 |  |
 | 56 | 0.002132541972300114 |  |
 | 60 | 0.001915161361603070 |  |
@@ -261,7 +260,6 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 
 | n | value | Lean certificate |
 |---|---|---|
-| 44 | 0.002933534956285567 | [yes](heilbronn/lean/Square44.lean) |
 | 49 | 0.002416622030582844 |  |
 | 61 | 0.001629415709905587 |  |
 | 62 | 0.001599922249350978 |  |
