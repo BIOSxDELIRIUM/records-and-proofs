@@ -1,6 +1,6 @@
 # Three edge Folkman numbers in Lean 4
 
-Lean v4.36.0, Mathlib v4.36.0. No `sorry`, no new axioms, no `native_decide`.
+Lean v4.36.0, Mathlib v4.36.0. Zero `sorry`, zero custom axioms, and zero `native_decide` in `Solution.lean`, `SolutionK5.lean`, and all proof modules (`Folkman/`). `Challenge.lean` and `ChallengeK5.lean` are Lean `comparator` problem-statement stubs and intentionally contain `sorry`; neither is imported by `Solution*.lean` or `tools/Axioms*.lean`.
 
 | theorem | file | statement |
 |---|---|---|
@@ -12,9 +12,10 @@ Lean v4.36.0, Mathlib v4.36.0. No `sorry`, no new axioms, no `native_decide`.
 The definitions are in `Folkman/Defs.lean`; `Challenge.lean` and `ChallengeK5.lean` repeat them next to the statements.
 
     lake exe cache get
-    lake build                                  # the first three
-    lake build SolutionK5                       # the fourth, about an hour of processor time
-    lake env lean tools/Axioms.lean             # the axioms: propext, Classical.choice, Quot.sound
+    lake build                                  # the first three (Solution.lean)
+    lake env lean tools/Axioms.lean             # 5 theorems: propext, Classical.choice, Quot.sound
+    lake build SolutionK5                       # the fourth (requires generated Folkman/data/K5, ~1h CPU)
+    lake env lean tools/AxiomsK5.lean           # 2 theorems: propext, Classical.choice, Quot.sound
 
 ## How the proof is organised
 

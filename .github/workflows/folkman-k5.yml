@@ -1,0 +1,37 @@
+name: lean-folkman-k5
+on:
+  push:
+    paths: ["folkman/**", ".github/workflows/folkman-k5.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean-folkman-k5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install CaDiCaL and Lean 4.36.0
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq cadical
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Generate K5 refutation data (123 MB, not stored in git)
+        run: |
+          set -euo pipefail
+          python3 folkman/verify.py --write 3 5 3
+          python3 folkman/lean/tools/export.py 3 5 3 folkman/proofs/K5_3C5-3_5.json.xz folkman/lean/Folkman/data/K5 24
+      - name: Build SolutionK5 and verify axioms
+        working-directory: folkman/lean
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build SolutionK5
+          lake env lean tools/AxiomsK5.lean | tee axioms_k5.txt
+          test "$(grep -c 'depends on axioms' axioms_k5.txt)" = 2
+          test "$(grep -c 'depends on axioms: \[propext, Classical.choice, Quot.sound\]$' axioms_k5.txt)" = 2

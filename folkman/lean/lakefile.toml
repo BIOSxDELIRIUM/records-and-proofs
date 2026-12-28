@@ -23,8 +23,10 @@ name = "Challenge"
 [[lean_lib]]
 name = "Solution"
 
-# the third theorem, about K_5 + C_5 + C_5 + C_5 (modules Folkman.K5.*), is not a default target:
-# the kernel needs about an hour of processor time
+# the fourth theorem, about K_5 + C_5 + C_5 + C_5 (modules Folkman.K5.*), is intentionally not in
+# defaultTargets because Folkman/data/K5 (123 MB, generated via folkman/verify.py --write 3 5 3 and
+# tools/export.py) is not committed in git and the kernel needs ~1 hour of CPU; CI builds and
+# checks SolutionK5 + tools/AxiomsK5.lean in .github/workflows/folkman-k5.yml.
 [[lean_lib]]
 name = "ChallengeK5"
 
