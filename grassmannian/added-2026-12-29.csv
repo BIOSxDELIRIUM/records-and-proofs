@@ -1,0 +1,10 @@
+m,n,N,table_2026_12_29,new,gain_over_table,best_public,best_public_source,gain_over_public,table_credit,found_by
+7,3,36,1.6955705557,1.697310426176,1.740e-03,1.695570555774,ours,1.740e-03,[31],symmetric search: orbits of Z3xZ3
+13,2,46,1.7277139551,1.728103694677,3.897e-04,1.727842015954,bentley,2.617e-04,[5],symmetric search: orbits of A4xZ3
+10,3,42,2.1508366563,2.151057158736,2.205e-04,2.150836656364,bentley,2.205e-04,[5],"symmetric search (group orbits), then every subspace freed and polished"
+4,2,99,0.5017508493,0.501845344529,9.450e-05,0.501750849345,bentley,9.450e-05,[5],basin hopping (shake)
+8,4,33,2.0615810063,2.061889251479,3.082e-04,2.061801608776,bentley,8.764e-05,[31],basin hopping (jit0.1)
+12,3,75,2.2613706256,2.261443830665,7.321e-05,2.261370625612,ours,7.321e-05,[31],built from the packing of row 12-3-76 (del1)
+10,2,31,1.6526916547,1.652723927197,3.227e-05,1.652691654752,meadows,3.227e-05,[50],basin hopping (jit0.25)
+5,2,79,0.8929330178,0.892954245893,2.123e-05,0.892933017889,bentley,2.123e-05,[5],basin hopping (jit0.002)
+8,3,30,1.9394352820,1.939452815025,1.753e-05,1.939435282019,bentley,1.753e-05,[5],"symmetric search (group orbits), then every subspace freed and polished"
