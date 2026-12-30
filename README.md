@@ -185,7 +185,7 @@ For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian pack
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->29 December 2026<!--/day--> the lab held <!--count-->35<!--/count--> of its entries (<!--shapes-->circle 12, convex 13, square 3, triangle 7<!--/shapes-->).
+On <!--day-->30 December 2026<!--/day--> the lab held <!--count-->35<!--/count--> of its entries (<!--shapes-->circle 12, convex 13, square 3, triangle 7<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -198,15 +198,17 @@ python3 heilbronn/verify.py
 
 The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value, to the last of about 30 decimals. There is no floating point in it.
 
-For <!--lean-->0<!--/lean--> entries there is also a certificate for the Lean 4.36 proof assistant ([how to install Lean](https://lean-lang.org/install/)):
+For <!--lean-->35<!--/lean--> current entries we supply standalone Lean 4.36 certificate sources. The first command above also rebuilds the expected text in memory and checks that every point file has exactly its matching source. To run the [Lean kernel](https://lean-lang.org/install/) on any row, follow the link in the table and use its file name. A fixed example remains available even after the standings change.
 
 ```
-lean +leanprover/lean4:v4.36.0 heilbronn/lean/Square44.lean
+lean +leanprover/lean4:v4.36.0 heilbronn/lean/Reference44.lean
 ```
 
-The last line of the output must be `'Square44.record' depends on axioms: [propext]`. When Lean certificates are present in `heilbronn/lean/`, they are checked in the same way. The theorem `record` at the end of each file says, for a list of n points with integer coordinates: there are n of them, they lie in the region (for "convex": no point lies outside the stated hull), every triple of them has |det| at least M, and this beats the entry of the public table of 21 December 2026.
+The fixed [44-point example](heilbronn/lean/Reference44.lean) is the [historical Square44 certificate](https://github.com/BIOSxDELIRIUM/records-and-proofs/blob/d572c56eb38b601abc2a7b3cebc0f34712a39d78/heilbronn/lean/Square44.lean). It is excluded from the current count. Its old comparison uses a literal reference value and 17 decimal places. The last line of its Lean output must be `'Square44.record' depends on axioms: [propext]`.
 
-Three things are outside Lean. The points in the Lean files are rounded to 17 decimals, so the value proved there is smaller than the one in the table below by up to one part in 10^14. The step from M to the value (division by pi for the circle, by the area of the hull for "convex") is done by `heilbronn/update.py`. And the old entry of the public table is typed in as a number.
+The [generator](heilbronn/certify.py) preserves **all decimal digits** of the current point files by clearing a common power of ten. The final theorem in each current file proves the number and distinctness of points, region checks, a positive lower bound for the absolute determinant of every triple, and a triple attaining that bound. It also proves the integer inequalities for rounding the indicated ratio down to 32 places. For a free convex region the check includes the supporting boundary and its signed doubled area. For a disk the certified ratio is triangle area **before** division by π. The Python verifier separately encloses π, checks normalization and compares with the source value. Neither check establishes global optimality or present-day precedence.
+
+The public verification workflow compiles all files in `heilbronn/lean/` with the original axiom check. To exercise updates and failure cases in a temporary directory run `python3 heilbronn/test_refresh.py`.
 
 ### What is claimed and what is not
 
@@ -223,56 +225,56 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 
 | n | value | Lean certificate |
 |---|---|---|
-| 33 | 0.005257607480243117 |  |
-| 34 | 0.004935704250283722 |  |
-| 60 | 0.001859536928026120 |  |
-| 64 | 0.001624006022644090 |  |
-| 66 | 0.001550628337112697 |  |
-| 74 | 0.001287100911487355 |  |
-| 76 | 0.001249156133280527 |  |
-| 80 | 0.001116144734160831 |  |
-| 84 | 0.001036292900031984 |  |
-| 85 | 0.001015171207306381 |  |
-| 86 | 0.001003519408526297 |  |
-| 89 | 0.000890386395396680 |  |
+| 33 | 0.005257607480243117 | [yes](heilbronn/lean/Circle33.lean) |
+| 34 | 0.004935704250283722 | [yes](heilbronn/lean/Circle34.lean) |
+| 60 | 0.001859536928026120 | [yes](heilbronn/lean/Circle60.lean) |
+| 64 | 0.001624006022644090 | [yes](heilbronn/lean/Circle64.lean) |
+| 66 | 0.001550628337112697 | [yes](heilbronn/lean/Circle66.lean) |
+| 74 | 0.001287100911487355 | [yes](heilbronn/lean/Circle74.lean) |
+| 76 | 0.001249156133280527 | [yes](heilbronn/lean/Circle76.lean) |
+| 80 | 0.001116144734160831 | [yes](heilbronn/lean/Circle80.lean) |
+| 84 | 0.001036292900031984 | [yes](heilbronn/lean/Circle84.lean) |
+| 85 | 0.001015171207306381 | [yes](heilbronn/lean/Circle85.lean) |
+| 86 | 0.001003519408526297 | [yes](heilbronn/lean/Circle86.lean) |
+| 89 | 0.000890386395396680 | [yes](heilbronn/lean/Circle89.lean) |
 
 ### Convex
 
 | n | value | Lean certificate |
 |---|---|---|
-| 56 | 0.002132541972300114 |  |
-| 60 | 0.001915161361603070 |  |
-| 64 | 0.001696801737145924 |  |
-| 73 | 0.001327290370374342 |  |
-| 82 | 0.001095340895767914 |  |
-| 83 | 0.001074222044935657 |  |
-| 85 | 0.001030107944997227 |  |
-| 86 | 0.001014703445690860 |  |
-| 87 | 0.000996474955699539 |  |
-| 88 | 0.000973024879610860 |  |
-| 91 | 0.000896195978754054 |  |
-| 92 | 0.000872536763457497 |  |
-| 93 | 0.000847802823967029 |  |
+| 56 | 0.002132541972300114 | [yes](heilbronn/lean/Convex56.lean) |
+| 60 | 0.001915161361603070 | [yes](heilbronn/lean/Convex60.lean) |
+| 64 | 0.001696801737145924 | [yes](heilbronn/lean/Convex64.lean) |
+| 73 | 0.001327290370374342 | [yes](heilbronn/lean/Convex73.lean) |
+| 82 | 0.001095340895767914 | [yes](heilbronn/lean/Convex82.lean) |
+| 83 | 0.001074222044935657 | [yes](heilbronn/lean/Convex83.lean) |
+| 85 | 0.001030107944997227 | [yes](heilbronn/lean/Convex85.lean) |
+| 86 | 0.001014703445690860 | [yes](heilbronn/lean/Convex86.lean) |
+| 87 | 0.000996474955699539 | [yes](heilbronn/lean/Convex87.lean) |
+| 88 | 0.000973024879610860 | [yes](heilbronn/lean/Convex88.lean) |
+| 91 | 0.000896195978754054 | [yes](heilbronn/lean/Convex91.lean) |
+| 92 | 0.000872536763457497 | [yes](heilbronn/lean/Convex92.lean) |
+| 93 | 0.000847802823967029 | [yes](heilbronn/lean/Convex93.lean) |
 
 ### Square
 
 | n | value | Lean certificate |
 |---|---|---|
-| 49 | 0.002416622030582844 |  |
-| 61 | 0.001629415709905587 |  |
-| 62 | 0.001599922249350978 |  |
+| 49 | 0.002416622030582844 | [yes](heilbronn/lean/Square49.lean) |
+| 61 | 0.001629415709905587 | [yes](heilbronn/lean/Square61.lean) |
+| 62 | 0.001599922249350978 | [yes](heilbronn/lean/Square62.lean) |
 
 ### Triangle
 
 | n | value | Lean certificate |
 |---|---|---|
-| 25 | 0.008158764665069688 |  |
-| 50 | 0.002230916113851504 |  |
-| 55 | 0.001846118855337859 |  |
-| 65 | 0.001344656372632299 |  |
-| 68 | 0.001236255438911795 |  |
-| 92 | 0.000689648874306641 |  |
-| 94 | 0.000664401817440360 |  |
+| 25 | 0.008158764665069688 | [yes](heilbronn/lean/Triangle25.lean) |
+| 50 | 0.002230916113851504 | [yes](heilbronn/lean/Triangle50.lean) |
+| 55 | 0.001846118855337859 | [yes](heilbronn/lean/Triangle55.lean) |
+| 65 | 0.001344656372632299 | [yes](heilbronn/lean/Triangle65.lean) |
+| 68 | 0.001236255438911795 | [yes](heilbronn/lean/Triangle68.lean) |
+| 92 | 0.000689648874306641 | [yes](heilbronn/lean/Triangle92.lean) |
+| 94 | 0.000664401817440360 | [yes](heilbronn/lean/Triangle94.lean) |
 <!--/table-->
 
 ## License
