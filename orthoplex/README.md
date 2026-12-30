@@ -14,7 +14,20 @@ These values cannot be improved: for N > D+1, D = (m-1)(m+2)/2, no packing of N 
 
 **Theorem 3.** Let n <= m/2. At most D + floor(D/r) subspaces of dimension n in R^m can have all pairwise d^2 >= n(m-n)/m, where r = ceil(m/n) if n does not divide m, and r = m/n - 1 if it does. For n = 4 this gives 58 in R^9 and 86 in R^11. (For n > m/2 replace n by m-n: orthogonal complements have the same chordal distances.)
 
-Theorems 1 and 2 are existence theorems. The decimals in [points](points) are not the packing itself: they miss the equations by about 1e-49, and the proof shows that an exact packing lies within 3e-47 of them. We have no closed form for it. We do not know whether the bound can be met for N = 51, ..., 58 in R^9 or N = 71, ..., 86 in R^11.
+Theorems 1 and 2 are existence theorems. The decimals in [points](points) are not the packing itself: they miss the equations by about 1e-49, and the proof shows that an exact packing lies within 3e-47 of them. We have no closed form for it.
+
+### Update on 30 December 2026
+
+For four-planes in real dimension eleven the maximum number meeting the squared-distance threshold 28/11 now lies **between 71 and 81**. [Duncan Bentley’s certificate](https://zenodo.org/records/25766119) attains 71. His [proof notes](https://gitlab.com/duncanmarcbentley/grassmannian-orbit-packings/-/raw/main/docs/exact-11-4-71.md) explain the connection to the construction above.
+
+Theorem 3 above remains valid. Our [new cardinality theorem](https://biosxdelirium.github.io/planes/orthoplex-81.pdf) uses a stronger constraint on the number of terms in a positive dependence of centered projections. Write g = gcd(m,n) and s = floor((m²−1)/(n(m−n)+g²)). The new bound is **D + floor(D/s)**, where D = (m−1)(m+2)/2. The parameter r in the earlier theorem keeps its original meaning.
+
+| m | n | D | Earlier r | New s | Theorem 3 | New upper bound |
+|---|---|---|---|---|---|---|
+| 9 | 4 | 44 | 3 | 3 | 58 | 58 |
+| 11 | 4 | 65 | 3 | 4 | 86 | **81** |
+
+For dimension eleven, s = floor(120/29) = 4, giving 65 + floor(65/4) = 81. The [Lean proof and replay instructions](https://biosxdelirium.github.io/planes/orthoplex-81.zip) cover all real dimensions with 0 < n < m. The [calculator](https://biosxdelirium.github.io/planes/) illustrates the count. These arguments leave sizes 72 through 81 open in dimension eleven and 51 through 58 in dimension nine. AI agents prepared the follow-up. It has had no external peer review.
 
 ## Check it yourself
 
