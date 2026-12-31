@@ -1,0 +1,31 @@
+export 198510256 0ab91cddbfa6a20b6b46514e57415e9c05d1c3204f042653bb7ecae163d5625c 15.25 s
+elapsed 68.6 return 0
+at 2))) :=
+  _
+
+theorem graphRamsey_C4_K3_14 :
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 14)))) (OfNat.ofNat 26) :=
+  _
+
+theorem ramsey_22_le37 :
+  LE.le
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 22)))) (OfNat.ofNat 37) :=
+  _
+
+theorem second_7_positive :
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 32)))) (OfNat.ofNat 51) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 31687 declarations with no errors
+

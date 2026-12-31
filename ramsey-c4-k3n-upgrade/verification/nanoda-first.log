@@ -1,0 +1,27 @@
+export 196554059 ba5477d7d7ffe6442ab8d929162cebee15726b17fe085df818c222a9a24b807f 24.44 s
+elapsed 69.87 return 0
+ycleGraph (OfNat.ofNat 4))
+        (completeBipartiteGraph (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 49)))) (OfNat.ofNat 72))
+    (RegularGirth5 (OfNat.ofNat 8) (OfNat.ofNat 71)) :=
+  _
+
+theorem ramsey49_lo_iff :
+  Iff
+    (Eq
+      (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+        (completeBipartiteGraph (Fin (OfNat.ofNat 3)) (Fin (OfNat.ofNat 49)))) (OfNat.ofNat 71))
+    (Not (RegularGirth5 (OfNat.ofNat 8) (OfNat.ofNat 71))) :=
+  _
+
+theorem no_excess_one_of_five (k : Nat) (hk : LE.le (OfNat.ofNat 5) k) :
+  Not (RegularGirth5 k (HAdd.hAdd (HMul.hMul k k) (OfNat.ofNat 2))) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 31535 declarations with no errors
+

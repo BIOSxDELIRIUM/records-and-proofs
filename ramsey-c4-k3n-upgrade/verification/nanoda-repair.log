@@ -1,0 +1,21 @@
+export 112968942 ae83c9e36e360d6a4ad8fe2be541f03f4cacf13518dbac325f76c4ae90d59ddb 128.03 s
+elapsed 137.55 return 0
+.card (SimpleGraph.edgeFinset G)))))) (MooreExists (OfNat.ofNat 57)) :=
+  _
+
+theorem MooreRepair.forced_gap (k : Nat) (hk : LE.le (OfNat.ofNat 4) k) (ne7 : Ne k (OfNat.ofNat 7))
+  (ne57 : Ne k (OfNat.ofNat 57)) (G : SimpleGraph (Fin (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1)))) :
+  forall [inst._@.RamseyDeficit.965813004._hygCtx._hyg.83 : DecidableRel (SimpleGraph.Adj G)],
+  MooreRepair.Admissible G k → LE.le
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Finset.card (SimpleGraph.edgeFinset G))) k)
+    (HMul.hMul (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1)) k) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 21957 declarations with no errors
+

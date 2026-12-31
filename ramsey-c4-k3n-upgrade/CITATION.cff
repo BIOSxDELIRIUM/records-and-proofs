@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or verification artifact, please cite it as below."
+title: "R(C_4, K_{3,n}) Parity-Free Endpoint Theorem and Moore-Graph 1-Edge Completion (Lean 4.36.0)"
+abstract: "Lean 4.36.0 formalization extending records-and-proofs/ramsey-c4-k3n by removing the even-parity restriction in the endpoint characterization R(C_4, K_{3,(q-1)^2}) = q^2 + q <-> RegularGirth5 q (q^2+q-1), proving 1-edge Moore completion for R(C_4, K_{3,k^2-3k+4}), and establishing MooreRepair.forced_gap, independently verified by Rust nanoda_bin across 31,687 declarations."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - Ramsey numbers
+  - Moore graphs
+  - R(C_4, K_{3,n})
+  - girth 5
+  - Lean 4
+  - formal verification
