@@ -1,0 +1,136 @@
+# nanoda_bin (29.27s, 1184104 export lines, sha256=2d78e9586ae9fe836e24a7f9e70d6ccf35591a81baf8fa05d2eda8ce29e87907): rc=0
+theorem FiveFinal.fivefoldTwoDeleted (k : Nat)
+  (D : List (Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))))
+  (p q : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) (hk : LE.le (OfNat.ofNat 6) k)
+  (hp : Membership.mem D p) (hq : Membership.mem D q) (hne : Ne p q) (dn : List.Nodup D)
+  (ds : Eq (List.length D) (HAdd.hAdd k (OfNat.ofNat 1)))
+  (hu :
+    FourfoldStructural.DifferenceUnique
+      (fun (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) => Membership.mem D x))
+  (cover :
+    (forall (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))),
+    Ne x (OfNat.ofNat 0) → Exists
+      (fun (a : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) =>
+      Exists
+        (fun (b : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) =>
+        And (Membership.mem D a) (And (Membership.mem D b) (Eq x (HSub.hSub a b))))))) :
+  forall (t : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))),
+  KSevenEightFive.FiveSum
+    (KSevenEightFive.DeletedTwo
+      (fun (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) => Membership.mem D x) p q) t :=
+  _
+
+theorem HallK5.uncenteredK5Six (D : HallK5.F → Prop) (l : List HallK5.F) (dn : List.Nodup l)
+  (ds : Eq (List.length l) (OfNat.ofNat 6)) (hd : (forall (x : HallK5.F), Iff (Membership.mem l x) (D x)))
+  (hu : FourfoldStructural.DifferenceUnique D)
+  (cover :
+    (forall (x : HallK5.F),
+    Ne x (OfNat.ofNat 0) → Exists
+      (fun (u : HallK5.F) => Exists (fun (v : HallK5.F) => And (D u) (And (D v) (Eq x (HSub.hSub u v)))))))
+  (p q t : HallK5.F) (hp : D p) (hq : D q) (hne : Ne p q) :
+  HallK5.SixSum (HallK5.DeletedTwo D p q) t :=
+  _
+
+theorem KSixImpossible.full6Impossible (D : List KSixImpossible.F6) (dn : List.Nodup D)
+  (ds : Eq (List.length D) (OfNat.ofNat 7))
+  (hu : FourfoldStructural.DifferenceUnique (fun (x : KSixImpossible.F6) => Membership.mem D x))
+  (cover :
+    (forall (x : KSixImpossible.F6),
+    Ne x (OfNat.ofNat 0) → Exists
+      (fun (a : KSixImpossible.F6) =>
+      Exists
+        (fun (b : KSixImpossible.F6) => And (Membership.mem D a) (And (Membership.mem D b) (Eq x (HSub.hSub a b))))))) :
+  False :=
+  _
+
+theorem KSevenEightFive.full7 (D : List KSevenEightFive.F7) (dn : List.Nodup D)
+  (ds : Eq (List.length D) (OfNat.ofNat 8))
+  (hu : FourfoldStructural.DifferenceUnique (fun (x : KSevenEightFive.F7) => Membership.mem D x))
+  (cover :
+    (forall (x : KSevenEightFive.F7),
+    Ne x (OfNat.ofNat 0) → Exists
+      (fun (a : KSevenEightFive.F7) =>
+      Exists
+        (fun (b : KSevenEightFive.F7) => And (Membership.mem D a) (And (Membership.mem D b) (Eq x (HSub.hSub a b)))))))
+  (p q t : KSevenEightFive.F7) (hp : Membership.mem D p) (hq : Membership.mem D q) (hne : Ne p q) :
+  KSevenEightFive.FiveSum (KSevenEightFive.DeletedTwo (fun (x : Fin (OfNat.ofNat 57)) => Membership.mem D x) p q) t :=
+  _
+
+theorem KSevenEightFive.full8 (D : List KSevenEightFive.F8) (dn : List.Nodup D)
+  (ds : Eq (List.length D) (OfNat.ofNat 9))
+  (hu : FourfoldStructural.DifferenceUnique (fun (x : KSevenEightFive.F8) => Membership.mem D x))
+  (cover :
+    (forall (x : KSevenEightFive.F8),
+    Ne x (OfNat.ofNat 0) → Exists
+      (fun (a : KSevenEightFive.F8) =>
+      Exists
+        (fun (b : KSevenEightFive.F8) => And (Membership.mem D a) (And (Membership.mem D b) (Eq x (HSub.hSub a b)))))))
+  (p q t : KSevenEightFive.F8) (hp : Membership.mem D p) (hq : Membership.mem D q) (hne : Ne p q) :
+  KSevenEightFive.FiveSum (KSevenEightFive.DeletedTwo (fun (x : Fin (OfNat.ofNat 73)) => Membership.mem D x) p q) t :=
+  _
+
+theorem FiveLarge.fiveLargeCyclic (m : Nat) :
+  forall [inst._@.FourfoldProof.FiveLarge.2035976672._hygCtx._hyg.3 :
+      NeZero (HAdd.hAdd (HAdd.hAdd (HMul.hMul m m) (HMul.hMul (OfNat.ofNat 3) m)) (OfNat.ofNat 3))],
+  LE.le (OfNat.ofNat 9) m → (forall (E :
+      List (Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul m m) (HMul.hMul (OfNat.ofNat 3) m)) (OfNat.ofNat 3)))),
+  List.Nodup E → Eq (List.length E) m → FourfoldStructural.DifferenceUnique
+      (fun (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul m m) (HMul.hMul (OfNat.ofNat 3) m)) (OfNat.ofNat 3))) =>
+      Membership.mem E x) →
+  (forall (t : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul m m) (HMul.hMul (OfNat.ofNat 3) m)) (OfNat.ofNat 3))),
+  KSevenEightFive.FiveSum
+    (fun (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul m m) (HMul.hMul (OfNat.ofNat 3) m)) (OfNat.ofNat 3))) =>
+    Membership.mem E x) t)) :=
+  _
+
+theorem FiveK9.fiveK9Cyclic (E : List FiveK9.F) (hn : List.Nodup E) (hl : Eq (List.length E) (OfNat.ofNat 8))
+  (hu : FourfoldStructural.DifferenceUnique (fun (x : FiveK9.F) => Membership.mem E x)) (t : Fin (OfNat.ofNat 91)) :
+  KSevenEightFive.FiveSum (fun (x : Fin (OfNat.ofNat 91)) => Membership.mem E x) t :=
+  _
+
+theorem EvenTwoDeletion.centeredEvenZero (k : Nat) :
+  forall [inst._@.FourfoldProof.EvenTwoDeletionV2.636233853._hygCtx._hyg.3 :
+      NeZero (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))]
+    (D : List (Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1)))),
+  LE.le (OfNat.ofNat 6) k → Dvd.dvd (OfNat.ofNat 2) k → List.Nodup D → Eq (List.length D)
+      (HAdd.hAdd k (OfNat.ofNat 1)) →
+  FourfoldStructural.DifferenceUnique
+      (fun (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) => Membership.mem D x) →
+  (forall (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))),
+    Ne x (OfNat.ofNat 0) → Exists
+      (fun (a : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) =>
+      Exists
+        (fun (b : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) =>
+        And (Membership.mem D a) (And (Membership.mem D b) (Eq x (HSub.hSub a b)))))) →
+  Eq (FourfoldOrbits.listTotal D) (OfNat.ofNat 0) → (forall (p q :
+      Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))),
+  FourfoldBridge.FourSum
+    (EvenTwoDeletion.DeletedTwo
+      (fun (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) => Membership.mem D x) p q)
+    (OfNat.ofNat 0)) :=
+  _
+
+theorem FourfoldSignatureCheck.exactChallenge : FourfoldIndependentChallenge.Statement := _
+
+theorem FivefoldArithmetic.quarter_exact (n m : Int) (hn : LE.le (OfNat.ofNat 481) n)
+  (hm : LE.le (HMul.hMul (OfNat.ofNat 3) n) (HMul.hMul (OfNat.ofNat 4) m)) (hmn : LE.le m n) :
+  And (LT.lt (OfNat.ofNat 0) (FivefoldArithmetic.L n m))
+    (LT.lt (HMul.hMul (HMul.hMul (HSub.hSub n (OfNat.ofNat 1)) (FivefoldArithmetic.T n m)) (FivefoldArithmetic.T n m))
+      (HMul.hMul (FivefoldArithmetic.L n m) (FivefoldArithmetic.L n m))) :=
+  _
+
+theorem FivefoldBridge.quarter_counts_positive :
+  forall {S : Type 0} (n m b : Int) (count : S → Nat),
+  LE.le (OfNat.ofNat 481) n → LE.le (HMul.hMul (OfNat.ofNat 3) n) (HMul.hMul (OfNat.ofNat 4) m) → LE.le m n →
+  LT.lt (OfNat.ofNat 0) b → Eq (HMul.hMul (OfNat.ofNat 2) b) (HMul.hMul m (HAdd.hAdd m (OfNat.ofNat 1))) →
+  (forall (t : S), FivefoldBridge.RepBound n m b (count t)) → (forall (t : S),
+  LT.lt (OfNat.ofNat 0) (count t)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 7669 declarations with no errors

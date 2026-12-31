@@ -1,0 +1,13 @@
+# Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+# All 22 modules + AllHeadlines compiled cleanly (341.65s)
+'FiveFinal.fivefoldTwoDeleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.uncenteredK5Six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSixImpossible.full6Impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSevenEightFive.full7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'KSevenEightFive.full8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveLarge.fiveLargeCyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FiveK9.fiveK9Cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenTwoDeletion.centeredEvenZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSignatureCheck.exactChallenge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivefoldArithmetic.quarter_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FivefoldBridge.quarter_counts_positive' depends on axioms: [propext, Classical.choice, Quot.sound]

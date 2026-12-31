@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this formalization or verification artifact, please cite it as below."
+title: "Unconditional Two-Deletion Fivefold Sums (k >= 6), Order-5 Sixfold Sums, and Order-6 Cyclic Nonexistence for Planar Difference Sets (Lean 4.37.1 + nanoda)"
+abstract: "Companion zero-Mathlib modular Lean 4.37.1 formalization extending planar-difference-sums/fourfold to two-point deletions: proves FiveFinal.fivefoldTwoDeleted (every cyclic planar difference set D of order k >= 6 with any two distinct points p, q removed satisfies 5(D \ {p,q}) = Z/(k^2+k+1)Z without assuming Desarguesian or prime-power order), HallK5.uncenteredK5Six (sixfold coverage for k = 5), KSixImpossible.full6Impossible (no cyclic planar difference set of order k = 6), even-order centered zero-coverage, and independent challenge-signature equivalence for the one-deletion fourfold theorem, replayed through leanchecker, leanchecker-paranoid, and the independent Rust kernel nanoda_bin."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - planar difference sets
+  - sumsets
+  - deletion resilience
+  - fivefold sums
+  - Sidon sets
+  - Lean 4
+  - nanoda

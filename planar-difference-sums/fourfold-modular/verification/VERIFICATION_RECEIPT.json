@@ -1,0 +1,49 @@
+{
+  "schema": "bios.multi_kernel_replay.v1",
+  "package": "fourfold_modular",
+  "lean_version": "Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+  "modules_compiled": 23,
+  "theorems_verified": 11,
+  "targets": [
+    "FiveFinal.fivefoldTwoDeleted",
+    "HallK5.uncenteredK5Six",
+    "KSixImpossible.full6Impossible",
+    "KSevenEightFive.full7",
+    "KSevenEightFive.full8",
+    "FiveLarge.fiveLargeCyclic",
+    "FiveK9.fiveK9Cyclic",
+    "EvenTwoDeletion.centeredEvenZero",
+    "FourfoldSignatureCheck.exactChallenge",
+    "FivefoldArithmetic.quarter_exact",
+    "FivefoldBridge.quarter_counts_positive"
+  ],
+  "target_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "leanexport": {
+    "exit_code": 0,
+    "seconds": 3.28,
+    "export_lines": 1184104,
+    "export_sha256": "2d78e9586ae9fe836e24a7f9e70d6ccf35591a81baf8fa05d2eda8ce29e87907"
+  },
+  "leanchecker": {
+    "exit_code": 0,
+    "seconds": 54.18,
+    "status": "PASS"
+  },
+  "leanchecker_paranoid": {
+    "exit_code": 0,
+    "seconds": 65.18,
+    "status": "PASS"
+  },
+  "nanoda_bin": {
+    "exit_code": 0,
+    "seconds": 29.27,
+    "declarations": 7669,
+    "status": "PASS",
+    "summary": "Checked 7669 declarations with no errors"
+  },
+  "all_gates_passed": true
+}
