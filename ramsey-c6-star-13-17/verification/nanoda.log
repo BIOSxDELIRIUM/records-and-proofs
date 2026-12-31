@@ -1,0 +1,19 @@
+=== RC6Star.lean ===
+theorem RC6Star.R_C6_K1_13_eq_18 : RC6Star.IsRamseyC6Star (OfNat.ofNat 13) (OfNat.ofNat 18) := _
+
+theorem RC6Star.R_C6_K1_14_eq_19 : RC6Star.IsRamseyC6Star (OfNat.ofNat 14) (OfNat.ofNat 19) := _
+
+theorem RC6Star.R_C6_K1_15_eq_20 : RC6Star.IsRamseyC6Star (OfNat.ofNat 15) (OfNat.ofNat 20) := _
+
+theorem RC6Star.R_C6_K1_16_eq_21 : RC6Star.IsRamseyC6Star (OfNat.ofNat 16) (OfNat.ofNat 21) := _
+
+theorem RC6Star.R_C6_K1_17_eq_22 : RC6Star.IsRamseyC6Star (OfNat.ofNat 17) (OfNat.ofNat 22) := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3796 declarations with no errors
+

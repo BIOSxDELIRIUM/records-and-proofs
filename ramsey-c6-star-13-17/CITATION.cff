@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or verification artifact, please cite it as below."
+title: "Exact Cycle-vs-Star Ramsey Numbers R(C_6, K_{1,n}) = n + 5 for n = 13..17 (Lean 4.36.0)"
+abstract: "Unconditional zero-import Lean 4.36.0 proofs of the five exact cycle-versus-star Ramsey numbers R(C_6, K_{1,n}) = n + 5 for n = 13, 14, 15, 16, 17, paired with an independent Lean textbook-definition fidelity bridge and verified through leanchecker, leanchecker-paranoid, and nanoda."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - Ramsey numbers
+  - cycle-star Ramsey
+  - R(C_6, K_{1,n})
+  - graph theory
+  - Lean 4
+  - formal verification

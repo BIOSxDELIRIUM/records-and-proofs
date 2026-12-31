@@ -1,0 +1,656 @@
+=== RC6Star.lean ===
+RC6Star.lean:354:19: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [degIn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:786:51: warning: This simp argument is unused:
+  Bool.not_eq_true'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nonN, List.mem_filter, Bool.and_eq_true] at hu'
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:853:84: warning: This simp argument is unused:
+  allFin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:928:36: warning: This simp argument is unused:
+  allFin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_filter, List.mem_finRange, true_and, Bool.and_eq_true, bne_iff_ne] at hy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1070:25: warning: This simp argument is unused:
+  decide_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hu, Bool.true_and, Bool.and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1070:38: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hu, decide_true, Bool.and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1070:53: warning: This simp argument is unused:
+  Bool.and_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hu, decide_true, Bool.true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1161:68: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1196:72: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1268:70: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1619:79: warning: This simp argument is unused:
+  sumNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, decide_false, Bool.false_eq_true, ↓reduceIte, Nat.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1645:30: warning: This simp argument is unused:
+  List.erase_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hne_b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1671:91: warning: This simp argument is unused:
+  sumNat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, decide_true, Bool.not_true, Bool.false_eq_true, ↓reduceIte, Nat.zero_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:1764:8: warning: This simp argument is unused:
+  bne_iff_ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [P, sumNat, deg_val, bne_self_eq_false, hirr, Bool.and_false, hab, hbc, hcd, no_ad,
+    show G b a = true by rw [hsym]; exact hab, show G c b = true by rw [hsym]; exact hbc,
+    show G d c = true by rw [hsym]; exact hcd, show G d a = false by rw [hsym]; exact no_ad,
+    show G c a = G a c by rw [hsym], show G d b = G b d by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:2527:21: warning: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sumNat]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3027:70: warning: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [singU, List.mem_filter, decide_eq_true_eq, true_and]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3027:74: warning: This simp argument is unused:
+  true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [singU, List.mem_filter, decide_eq_true_eq, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3082:90: warning: This simp argument is unused:
+  allFin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3479:60: warning: This simp argument is unused:
+  List.nodup_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp at hndF
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3632:45: warning: This simp argument is unused:
+  Bool.false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, h2, h3, ↓reduceIte] at na_2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3806:86: warning: This simp argument is unused:
+  List.erase_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [beq_false_of_ne htx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3823:74: warning: This simp argument is unused:
+  Bool.false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, ↓reduceIte, hirr, Bool.and_false, hau, hbu, hcu,
+    Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3823:90: warning: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, hirr, Bool.and_false, hau, hbu,
+    hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:16: warning: This simp argument is unused:
+  hau
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:21: warning: This simp argument is unused:
+  hbu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:26: warning: This simp argument is unused:
+  hcu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:31: warning: This simp argument is unused:
+  Ne.symm hau
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:44: warning: This simp argument is unused:
+  Ne.symm hbu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:57: warning: This simp argument is unused:
+  Ne.symm hcu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:70: warning: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:75: warning: This simp argument is unused:
+  hac
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:80: warning: This simp argument is unused:
+  hbc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, Ne.symm hab, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:85: warning: This simp argument is unused:
+  Ne.symm hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hac, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:98: warning: This simp argument is unused:
+  Ne.symm hac
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hbc, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3824:111: warning: This simp argument is unused:
+  Ne.symm hbc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, hz_info.2.1,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3825:16: warning: This simp argument is unused:
+  hz_info.2.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3825:29: warning: This simp argument is unused:
+  Ne.symm hz_info.2.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3825:50: warning: This simp argument is unused:
+  hza
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq,
+    not_false_eq_true, decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2,
+    show G a u = true by rw [hsym]; exact hua, show G b u = true by rw [hsym]; exact hub,
+    show G c u = true by rw [hsym]; exact huc, show G z u = false by rw [hsym]; exact hz_info.2.2,
+    show G b a = G a b by rw [hsym], show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym],
+    show G a z = G z a by rw [hsym], show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3825:55: warning: This simp argument is unused:
+  hzb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq,
+    not_false_eq_true, decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2,
+    show G a u = true by rw [hsym]; exact hua, show G b u = true by rw [hsym]; exact hub,
+    show G c u = true by rw [hsym]; exact huc, show G z u = false by rw [hsym]; exact hz_info.2.2,
+    show G b a = G a b by rw [hsym], show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym],
+    show G a z = G z a by rw [hsym], show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3825:60: warning: This simp argument is unused:
+  hzc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq,
+    not_false_eq_true, decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2,
+    show G a u = true by rw [hsym]; exact hua, show G b u = true by rw [hsym]; exact hub,
+    show G c u = true by rw [hsym]; exact huc, show G z u = false by rw [hsym]; exact hz_info.2.2,
+    show G b a = G a b by rw [hsym], show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym],
+    show G a z = G z a by rw [hsym], show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3825:65: warning: This simp argument is unused:
+  Ne.symm hza
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3825:78: warning: This simp argument is unused:
+  Ne.symm hzb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzc, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3825:91: warning: This simp argument is unused:
+  Ne.symm hzc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, bne_iff_ne, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3826:16: warning: This simp argument is unused:
+  bne_iff_ne
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, ne_eq, not_false_eq_true,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3826:28: warning: This simp argument is unused:
+  ne_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne,
+    not_false_eq_true, decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2,
+    show G a u = true by rw [hsym]; exact hua, show G b u = true by rw [hsym]; exact hub,
+    show G c u = true by rw [hsym]; exact huc, show G z u = false by rw [hsym]; exact hz_info.2.2,
+    show G b a = G a b by rw [hsym], show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym],
+    show G a z = G z a by rw [hsym], show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3826:35: warning: This simp argument is unused:
+  not_false_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq,
+    decide_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3826:54: warning: This simp argument is unused:
+  decide_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq,
+    not_false_eq_true, Bool.true_and, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3826:67: warning: This simp argument is unused:
+  Bool.true_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumNat, hdeg_5, degIn_eq_sum, bne_self_eq_false, Bool.false_and, ↓reduceIte, hirr, Bool.and_false,
+    hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc,
+    hz_info.2.1, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc, bne_iff_ne, ne_eq,
+    not_false_eq_true, decide_true, hua, hub, huc, hz_info.2.2, show G a u = true by rw [hsym]; exact hua,
+    show G b u = true by rw [hsym]; exact hub, show G c u = true by rw [hsym]; exact huc,
+    show G z u = false by rw [hsym]; exact hz_info.2.2, show G b a = G a b by rw [hsym],
+    show G c a = G a c by rw [hsym], show G c b = G b c by rw [hsym], show G a z = G z a by rw [hsym],
+    show G b z = G z b by rw [hsym], show G c z = G z c by rw [hsym]]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3841:22: warning: This simp argument is unused:
+  hz_info.2.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac,
+    Ne.symm hbc, Ne.symm hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3841:35: warning: This simp argument is unused:
+  Ne.symm hz_info.2.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hau, hbu, hcu, Ne.symm hau, Ne.symm hbu, Ne.symm hcu, hab, hac, hbc, Ne.symm hab, Ne.symm hac,
+    Ne.symm hbc, hz_info.2.1, hza, hzb, hzc, Ne.symm hza, Ne.symm hzb, Ne.symm hzc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:3936:75: warning: This simp argument is unused:
+  List.erase_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [beq_false_of_ne htv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4138:90: warning: This simp argument is unused:
+  allFin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4533:41: warning: This simp argument is unused:
+  huU
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.mem_filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4599:70: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4630:80: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4834:24: warning: This simp argument is unused:
+  hw1d
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [S4, sumNat, hw2d, hw3d, hw4d] at hgold
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4834:30: warning: This simp argument is unused:
+  hw2d
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [S4, sumNat, hw1d, hw3d, hw4d] at hgold
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4834:36: warning: This simp argument is unused:
+  hw3d
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [S4, sumNat, hw1d, hw2d, hw4d] at hgold
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4834:42: warning: This simp argument is unused:
+  hw4d
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [S4, sumNat, hw1d, hw2d, hw3d] at hgold
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4873:72: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4905:84: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:4981:76: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:5012:76: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:5107:72: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+RC6Star.lean:5119:72: warning: This simp argument is unused:
+  Fin.val_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at hv
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'RC6Star.R_C6_K1_13_eq_18' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC6Star.R_C6_K1_14_eq_19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC6Star.R_C6_K1_15_eq_20' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC6Star.R_C6_K1_16_eq_21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC6Star.R_C6_K1_17_eq_22' depends on axioms: [propext, Classical.choice, Quot.sound]
+

@@ -1,0 +1,58 @@
+{
+  "slug": "ramsey-c6-star-13-17-7034413",
+  "all_gates_passed": true,
+  "lean_version": "4.36.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "files": [
+    {
+      "file": "RC6Star.lean",
+      "sha256": "62e3fbd5548c29469675181d9539080efd31be2796328c65654cc9e308ee79a4",
+      "target_declarations": [
+        "RC6Star.R_C6_K1_13_eq_18",
+        "RC6Star.R_C6_K1_14_eq_19",
+        "RC6Star.R_C6_K1_15_eq_20",
+        "RC6Star.R_C6_K1_16_eq_21",
+        "RC6Star.R_C6_K1_17_eq_22"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 5,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 59.19
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 4.14,
+        "ndjson_bytes": 35927270
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 12.78,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 17.16,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 8.38,
+        "status": "PASS",
+        "declarations_checked": 3796
+      }
+    }
+  ]
+}
