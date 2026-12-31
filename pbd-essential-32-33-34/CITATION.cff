@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or verification artifact, please cite it as below."
+title: "PBD Essentiality of 32, 33, and 34 in N_5^infty (Zero-Import Lean 4.36.0)"
+abstract: "Unconditional zero-import Lean 4.36.0 proofs that no nontrivial pairwise balanced design with block sizes in {v >= 5} exists on 32, 33, or 34 points (establishing essentiality of 32, 33, and 34 in N_5^infty), paired with a non-vacuity positive control on 31 points via PG(2,5) and independent kernel verification through leanchecker, leanchecker-paranoid, and nanoda."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - pairwise balanced design
+  - PBD-closed sets
+  - essential elements
+  - combinatorial design theory
+  - Lean 4
+  - formal verification

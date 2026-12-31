@@ -1,0 +1,7 @@
+=== PbdEssential323334.lean ===
+'PbdEssential323334.pbd_31_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PbdEssential323334.no_pbd_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PbdEssential323334.no_pbd_33' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PbdEssential323334.no_pbd_34' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PbdEssential323334.essential_32_33_34_in_N5' depends on axioms: [propext, Classical.choice, Quot.sound]
+

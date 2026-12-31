@@ -1,0 +1,23 @@
+=== PbdEssential323334.lean ===
+theorem PbdEssential323334.pbd_31_exists : Nonempty (PbdEssential323334.NontrivialPBD5 (OfNat.ofNat 31)) := _
+
+theorem PbdEssential323334.no_pbd_32 (P : PbdEssential323334.NontrivialPBD5 (OfNat.ofNat 32)) : False := _
+
+theorem PbdEssential323334.no_pbd_33 (P : PbdEssential323334.NontrivialPBD5 (OfNat.ofNat 33)) : False := _
+
+theorem PbdEssential323334.no_pbd_34 (P : PbdEssential323334.NontrivialPBD5 (OfNat.ofNat 34)) : False := _
+
+theorem PbdEssential323334.essential_32_33_34_in_N5 :
+  And (PbdEssential323334.NontrivialPBD5 (OfNat.ofNat 32) → False)
+    (And (PbdEssential323334.NontrivialPBD5 (OfNat.ofNat 33) → False)
+      (PbdEssential323334.NontrivialPBD5 (OfNat.ofNat 34) → False)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 3289 declarations with no errors
+
