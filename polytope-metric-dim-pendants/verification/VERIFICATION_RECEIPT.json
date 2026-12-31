@@ -1,0 +1,112 @@
+{
+  "slug": "polytope-metric-dim-pendants-6644180",
+  "all_gates_passed": true,
+  "lean_version": "4.36.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "files": [
+    {
+      "file": "InfiniteFamily6644180.lean",
+      "sha256": "6e17f0c5024523b1ede213286c80c5cf3151a2eab956ded64bc127d38b045b78",
+      "target_declarations": [
+        "InfFam6644180.infinite_family_main"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 1,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 19.13
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 3.74,
+        "ndjson_bytes": 18099325
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 6.46,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 10.25,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 4.05,
+        "status": "PASS",
+        "declarations_checked": 3118
+      }
+    },
+    {
+      "file": "Proof6644180_full.lean",
+      "sha256": "06ba2e6f33e4c8f837bf64b1285477c7f100c9cfb6c3fdbb79e6086da43a1c90",
+      "target_declarations": [
+        "MetricDim6644180.isDist_of_cert",
+        "MetricDim6644180.resolves_proj_of_resolves_pendants",
+        "MetricDim6644180.resolves_swapPend",
+        "MetricDim6644180.w5_three_conn",
+        "MetricDim6644180.w5_planar",
+        "MetricDim6644180.w5_outer_mem",
+        "MetricDim6644180.w5_dist_Gp_exact",
+        "MetricDim6644180.w5_dim_G",
+        "MetricDim6644180.w5_dim_Gp",
+        "MetricDim6644180.u8_three_conn",
+        "MetricDim6644180.u8_planar",
+        "MetricDim6644180.u8_outer_mem",
+        "MetricDim6644180.u8_outer_unique_longest",
+        "MetricDim6644180.u8_dist_Gp_exact",
+        "MetricDim6644180.u8_dim_G",
+        "MetricDim6644180.u8_dim_Gp",
+        "MetricDim6644180.w5_pent_dist_exact",
+        "MetricDim6644180.w5_pent_dim_Gp"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 0,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 7.78
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 1.12,
+        "ndjson_bytes": 9519806
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 2.04,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 2.68,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 0.96,
+        "status": "PASS",
+        "declarations_checked": 2655
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+=== InfiniteFamily6644180.lean ===
+theorem InfFam6644180.infinite_family_main :
+  forall {t : Nat} (ht : LE.le (OfNat.ofNat 3) t) {dist : InfFam6644180.V t → InfFam6644180.V t → Nat},
+  InfFam6644180.IsDistV dist → And
+    (forall (u v : InfFam6644180.V t), Eq (InfFam6644180.famAdj u v) (InfFam6644180.famAdj v u))
+    (And (forall (u : InfFam6644180.V t), Eq (InfFam6644180.famAdj u u) Bool.false)
+      (And
+        (forall (b1 b2 u v : InfFam6644180.V t),
+        Ne u b1 → Ne u b2 → Ne v b1 → Ne v b2 → Exists (fun (k : Nat) => InfFam6644180.WalkAvoid b1 b2 k u v))
+        (And
+          (Exists
+            (fun (W : List (InfFam6644180.V t)) =>
+            And (Eq (List.length W) t)
+              (forall (a b : InfFam6644180.V t),
+              (forall (w : InfFam6644180.V t), Membership.mem W w → Eq (dist w a) (dist w b)) → Eq a b)))
+          (forall (W' : List (InfFam6644180.VP t)),
+          (forall (a b : InfFam6644180.VP t),
+            (forall (w : InfFam6644180.VP t),
+              Membership.mem W' w → Eq (InfFam6644180.pendDistVP dist w a) (InfFam6644180.pendDistVP dist w b)) →
+            Eq a b) →
+          LE.le (HMul.hMul (OfNat.ofNat 2) t) (List.length W'))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3118 declarations with no errors
+
+
+=== Proof6644180_full.lean ===
+theorem MetricDim6644180.isDist_of_cert :
+  forall {n : Nat} {G : MetricDim6644180.Graph n} {d : Fin n → Fin n → Nat},
+  MetricDim6644180.DistCert G d → MetricDim6644180.IsDist G d :=
+  _
+
+theorem MetricDim6644180.resolves_proj_of_resolves_pendants :
+  forall {n : Nat} {G : MetricDim6644180.Graph n} {dG : Fin n → Fin n → Nat} {face : List (Fin n)}
+    (hdG : MetricDim6644180.IsDist G dG) {W' : List (Fin (HAdd.hAdd n (List.length face)))},
+  MetricDim6644180.Resolves (MetricDim6644180.pendDist dG face) W' → MetricDim6644180.Resolves dG
+    (List.map (MetricDim6644180.proj face) W') :=
+  _
+
+theorem MetricDim6644180.resolves_swapPend :
+  forall {n : Nat} {G : MetricDim6644180.Graph n} {dG : Fin n → Fin n → Nat} {face : List (Fin n)}
+    (hdG : MetricDim6644180.IsDist G dG) {W' : List (Fin (HAdd.hAdd n (List.length face)))},
+  MetricDim6644180.Resolves (MetricDim6644180.pendDist dG face) W' → MetricDim6644180.Resolves
+    (MetricDim6644180.pendDist dG face) (List.map (MetricDim6644180.swapPend face) W') :=
+  _
+
+theorem MetricDim6644180.w5_three_conn : MetricDim6644180.IsThreeConnected MetricDim6644180.w5Graph := _
+
+theorem MetricDim6644180.w5_planar :
+  Eq (MetricDim6644180.isValidPlanarEmbedding MetricDim6644180.w5Graph MetricDim6644180.w5Rot MetricDim6644180.w5Faces)
+    Bool.true :=
+  _
+
+theorem MetricDim6644180.w5_outer_mem : Membership.mem MetricDim6644180.w5Faces MetricDim6644180.w5Outer := _
+
+theorem MetricDim6644180.w5_dist_Gp_exact :
+  MetricDim6644180.IsDist (MetricDim6644180.attachPendants MetricDim6644180.w5Graph MetricDim6644180.w5Outer)
+    (MetricDim6644180.pendDist MetricDim6644180.w5Dist MetricDim6644180.w5Outer) :=
+  _
+
+theorem MetricDim6644180.w5_dim_G : MetricDim6644180.HasDim MetricDim6644180.w5Dist (OfNat.ofNat 2) := _
+
+theorem MetricDim6644180.w5_dim_Gp :
+  MetricDim6644180.HasDim (MetricDim6644180.pendDist MetricDim6644180.w5Dist MetricDim6644180.w5Outer)
+    (OfNat.ofNat 3) :=
+  _
+
+theorem MetricDim6644180.u8_three_conn : MetricDim6644180.IsThreeConnected MetricDim6644180.u8Graph := _
+
+theorem MetricDim6644180.u8_planar :
+  Eq (MetricDim6644180.isValidPlanarEmbedding MetricDim6644180.u8Graph MetricDim6644180.u8Rot MetricDim6644180.u8Faces)
+    Bool.true :=
+  _
+
+theorem MetricDim6644180.u8_outer_mem : Membership.mem MetricDim6644180.u8Faces MetricDim6644180.u8Outer := _
+
+theorem MetricDim6644180.u8_outer_unique_longest :
+  forall (f : List (Fin (OfNat.ofNat 8))),
+  Membership.mem MetricDim6644180.u8Faces f → Ne f MetricDim6644180.u8Outer → LT.lt (List.length f)
+    (List.length MetricDim6644180.u8Outer) :=
+  _
+
+theorem MetricDim6644180.u8_dist_Gp_exact :
+  MetricDim6644180.IsDist (MetricDim6644180.attachPendants MetricDim6644180.u8Graph MetricDim6644180.u8Outer)
+    (MetricDim6644180.pendDist MetricDim6644180.u8Dist MetricDim6644180.u8Outer) :=
+  _
+
+theorem MetricDim6644180.u8_dim_G : MetricDim6644180.HasDim MetricDim6644180.u8Dist (OfNat.ofNat 2) := _
+
+theorem MetricDim6644180.u8_dim_Gp :
+  MetricDim6644180.HasDim (MetricDim6644180.pendDist MetricDim6644180.u8Dist MetricDim6644180.u8Outer)
+    (OfNat.ofNat 3) :=
+  _
+
+theorem MetricDim6644180.w5_pent_dist_exact :
+  MetricDim6644180.IsDist (MetricDim6644180.attachPendants MetricDim6644180.w5Graph MetricDim6644180.w5Pent)
+    (MetricDim6644180.pendDist MetricDim6644180.w5Dist MetricDim6644180.w5Pent) :=
+  _
+
+theorem MetricDim6644180.w5_pent_dim_Gp :
+  MetricDim6644180.HasDim (MetricDim6644180.pendDist MetricDim6644180.w5Dist MetricDim6644180.w5Pent) (OfNat.ofNat 2) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2655 declarations with no errors
+
