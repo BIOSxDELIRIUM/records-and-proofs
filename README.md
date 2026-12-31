@@ -196,11 +196,11 @@ For [Henry Cohn's table](https://cohn.mit.edu/grassmannian) of Grassmannian pack
 
 ## Heilbronn triangle problem
 
-<!--count-->35<!--/count--> entries of the public table stand in the name of the lab.
+<!--count-->11<!--/count--> entries of the public table stand in the name of the lab.
 
 Place n points in a region so that the smallest triangle formed by any three of them is as large as possible.
 The public table [math.tejstead.com/heilbronn](https://math.tejstead.com/heilbronn) keeps the best known values for n up to 100 in four regions.
-On <!--day-->30 December 2026<!--/day--> the lab held <!--count-->35<!--/count--> of its entries (<!--shapes-->circle 12, convex 13, square 3, triangle 7<!--/shapes-->).
+On <!--day-->31 December 2026<!--/day--> the lab held <!--count-->11<!--/count--> of its entries (<!--shapes-->circle 5, convex 6<!--/shapes-->).
 These are best known values, not final ones, and they change fast: of the 80 entries listed here at 11:23 UTC on 22 December 2026, 13 had been improved by Nathan Sudermann-Merx by 17:00 UTC.
 A scheduled job updates this list from the table, and entries improved by other people drop out. It can be hours behind; the table itself is right.
 Every entry was accepted there after the site's own exact check: [merged submissions](https://github.com/tejstead/heilbronn-site/pulls?q=is%3Apr+author%3ABIOSxDELIRIUM+is%3Amerged).
@@ -213,7 +213,7 @@ python3 heilbronn/verify.py
 
 The script needs nothing but Python. It reads the coordinates as exact fractions, tests the region, measures every triple of points and compares the smallest triangle with the stated value, to the last of about 30 decimals. There is no floating point in it.
 
-For <!--lean-->35<!--/lean--> current entries we supply standalone Lean 4.36 certificate sources. The first command above also rebuilds the expected text in memory and checks that every point file has exactly its matching source. To run the [Lean kernel](https://lean-lang.org/install/) on any row, follow the link in the table and use its file name. A fixed example remains available even after the standings change.
+For <!--lean-->11<!--/lean--> current entries we supply standalone Lean 4.36 certificate sources. The first command above also rebuilds the expected text in memory and checks that every point file has exactly its matching source. To run the [Lean kernel](https://lean-lang.org/install/) on any row, follow the link in the table and use its file name. A fixed example remains available even after the standings change.
 
 ```
 lean +leanprover/lean4:v4.36.0 heilbronn/lean/Reference44.lean
@@ -240,56 +240,22 @@ Values use the normalisation of the public table. Coordinates are in [heilbronn/
 
 | n | value | Lean certificate |
 |---|---|---|
-| 33 | 0.005257607480243117 | [yes](heilbronn/lean/Circle33.lean) |
-| 34 | 0.004935704250283722 | [yes](heilbronn/lean/Circle34.lean) |
-| 60 | 0.001859536928026120 | [yes](heilbronn/lean/Circle60.lean) |
-| 64 | 0.001624006022644090 | [yes](heilbronn/lean/Circle64.lean) |
-| 66 | 0.001550628337112697 | [yes](heilbronn/lean/Circle66.lean) |
 | 74 | 0.001287100911487355 | [yes](heilbronn/lean/Circle74.lean) |
 | 76 | 0.001249156133280527 | [yes](heilbronn/lean/Circle76.lean) |
-| 80 | 0.001116144734160831 | [yes](heilbronn/lean/Circle80.lean) |
 | 84 | 0.001036292900031984 | [yes](heilbronn/lean/Circle84.lean) |
 | 85 | 0.001015171207306381 | [yes](heilbronn/lean/Circle85.lean) |
 | 86 | 0.001003519408526297 | [yes](heilbronn/lean/Circle86.lean) |
-| 89 | 0.000890386395396680 | [yes](heilbronn/lean/Circle89.lean) |
 
 ### Convex
 
 | n | value | Lean certificate |
 |---|---|---|
-| 56 | 0.002132541972300114 | [yes](heilbronn/lean/Convex56.lean) |
-| 60 | 0.001915161361603070 | [yes](heilbronn/lean/Convex60.lean) |
-| 64 | 0.001696801737145924 | [yes](heilbronn/lean/Convex64.lean) |
 | 73 | 0.001327290370374342 | [yes](heilbronn/lean/Convex73.lean) |
 | 82 | 0.001095340895767914 | [yes](heilbronn/lean/Convex82.lean) |
 | 83 | 0.001074222044935657 | [yes](heilbronn/lean/Convex83.lean) |
-| 85 | 0.001030107944997227 | [yes](heilbronn/lean/Convex85.lean) |
 | 86 | 0.001014703445690860 | [yes](heilbronn/lean/Convex86.lean) |
 | 87 | 0.000996474955699539 | [yes](heilbronn/lean/Convex87.lean) |
-| 88 | 0.000973024879610860 | [yes](heilbronn/lean/Convex88.lean) |
 | 91 | 0.000896195978754054 | [yes](heilbronn/lean/Convex91.lean) |
-| 92 | 0.000872536763457497 | [yes](heilbronn/lean/Convex92.lean) |
-| 93 | 0.000847802823967029 | [yes](heilbronn/lean/Convex93.lean) |
-
-### Square
-
-| n | value | Lean certificate |
-|---|---|---|
-| 49 | 0.002416622030582844 | [yes](heilbronn/lean/Square49.lean) |
-| 61 | 0.001629415709905587 | [yes](heilbronn/lean/Square61.lean) |
-| 62 | 0.001599922249350978 | [yes](heilbronn/lean/Square62.lean) |
-
-### Triangle
-
-| n | value | Lean certificate |
-|---|---|---|
-| 25 | 0.008158764665069688 | [yes](heilbronn/lean/Triangle25.lean) |
-| 50 | 0.002230916113851504 | [yes](heilbronn/lean/Triangle50.lean) |
-| 55 | 0.001846118855337859 | [yes](heilbronn/lean/Triangle55.lean) |
-| 65 | 0.001344656372632299 | [yes](heilbronn/lean/Triangle65.lean) |
-| 68 | 0.001236255438911795 | [yes](heilbronn/lean/Triangle68.lean) |
-| 92 | 0.000689648874306641 | [yes](heilbronn/lean/Triangle92.lean) |
-| 94 | 0.000664401817440360 | [yes](heilbronn/lean/Triangle94.lean) |
 <!--/table-->
 
 ## License
