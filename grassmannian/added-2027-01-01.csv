@@ -1,0 +1,7 @@
+m,n,N,table_2027_01_01,new,gain_over_table,best_public,best_public_source,gain_over_public,table_credit,found_by
+7,3,36,1.6973104261,1.698663119431,1.353e-03,1.697310426176,ours,1.353e-03,[33],built from the packing of row 7-3-35 (add1)
+8,3,30,1.9394821571,1.939608661444,1.265e-04,1.939452815025,ours,1.265e-04,[52],"symmetric search (group orbits), then every subspace freed and polished"
+9,4,45,2.2705036562,2.270569774795,6.612e-05,2.270503656270,bentley,6.612e-05,[5],symmetric search: orbits of Z3xZ6
+12,2,42,1.7058461336,1.705863355590,1.722e-05,1.705846133658,ours,1.722e-05,[33],basin hopping (jit0.25)
+9,1,64,0.8118897599,0.811905472852,1.571e-05,0.811889759900,ours,1.571e-05,[33],built from the packing of row 9-1-63 (add1)
+9,1,69,0.7989737323,0.798974818797,1.086e-06,0.798973732353,ours,1.086e-06,[33],basin hopping (shake)
