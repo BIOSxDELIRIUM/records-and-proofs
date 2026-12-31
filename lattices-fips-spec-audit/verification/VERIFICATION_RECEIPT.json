@@ -1,0 +1,62 @@
+{
+  "schema": "bios.multi_kernel_replay.v1",
+  "package": "lattices_spec_audit",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "theorems_verified": 6,
+  "target_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "lake_build": {
+    "exit_code": 0,
+    "seconds": 28.15
+  },
+  "leanexport": {
+    "exit_code": 0,
+    "seconds": 1.2,
+    "export_lines": 306487,
+    "export_sha256": "6fcdc7dceb6e166012592fecea0691107ddab068881fd25b53d46398f0e753b3"
+  },
+  "leanchecker": {
+    "exit_code": 0,
+    "seconds": 6.47,
+    "status": "PASS"
+  },
+  "leanchecker_paranoid": {
+    "exit_code": 0,
+    "seconds": 7.67,
+    "status": "PASS"
+  },
+  "nanoda_bin": {
+    "exit_code": 0,
+    "seconds": 5.18,
+    "declarations": 3550,
+    "status": "PASS",
+    "summary": "Checked 3550 declarations with no errors"
+  },
+  "negative_controls": {
+    "neg_1_mldsa_range_off_by_one.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_2_mlkem_ubits_too_tight.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_3_fips203_sum_wrong.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_4_schur_weyl_wrong_factor.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_5_sorry_poison.lean": {
+      "rc": 1,
+      "flag": "-DwarningAsError=true",
+      "rejected": true
+    }
+  },
+  "all_gates_passed": true
+}

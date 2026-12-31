@@ -1,0 +1,11 @@
+name = "latticesFipsAudit"
+defaultTargets = ["LatticesAudit", "Solution"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "LatticesAudit"
+
+[[lean_lib]]
+name = "Solution"

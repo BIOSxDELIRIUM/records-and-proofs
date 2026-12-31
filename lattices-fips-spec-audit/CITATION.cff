@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this audit or formalization, please cite it as below."
+title: "Independent Specification-Fidelity Audit of anthropics/formal-math/lattices (FIPS 203/204 + 6 Zero-Mathlib Lean 4.36.0 Theorems)"
+abstract: "Line-by-line specification-fidelity audit of anthropics/formal-math/lattices (commit 6bb031d7) covering PaperDefs/P01/Cases.lean, CryptoDefs/, Challenge/Machine.lean, PaperDefs/P02-P04, and proof/QLStatement/, accompanied by 6 zero-Mathlib Lean 4.36.0 theorems (replayed through leanchecker, leanchecker-paranoid, and Rust nanoda_bin) and 5 negative controls formalizing the FIPS 203/204 parameter-drift inequalities, exact rounding moments, Schur-Weyl exponent tightenings, and negacyclic ring laws."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - FIPS 203
+  - FIPS 204
+  - ML-KEM
+  - ML-DSA
+  - formal verification
+  - Lean 4
+  - nanoda

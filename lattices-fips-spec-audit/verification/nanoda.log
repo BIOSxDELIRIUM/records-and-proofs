@@ -1,0 +1,261 @@
+# nanoda_bin (5.18s, 306487 export lines, sha256=6fcdc7dceb6e166012592fecea0691107ddab068881fd25b53d46398f0e753b3): rc=0
+theorem mldsa_power2round_exact_range :
+  forall (t : Int),
+  let r : Prod Int Int := LatticesAudit.power2Round13 t;
+  And (Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 8192) (Prod.fst r)) (Prod.snd r)) t)
+    (And (LT.lt (Neg.neg (OfNat.ofNat 4096)) (Prod.snd r))
+      (And (LE.le (Prod.snd r) (OfNat.ofNat 4096)) (LE.le (Int.natAbs (Prod.snd r)) (OfNat.ofNat 4096)))) :=
+  _
+
+theorem mldsa_frozen_d13_noise_collapse :
+  And
+    (And (Eq (Prod.snd (LatticesAudit.power2Round13 (OfNat.ofNat 4096))) (OfNat.ofNat 4096))
+      (And (GT.gt (HMul.hMul (OfNat.ofNat 4096) (OfNat.ofNat 2048)) (OfNat.ofNat 8380417))
+        (And
+          (GT.gt
+            (HMul.hMul (OfNat.ofNat 4096) (HMul.hMul (OfNat.ofNat 1023) (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 23))))
+            (HMul.hMul (OfNat.ofNat 4190000) (OfNat.ofNat 8380417)))
+          (GT.gt (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 33)) (OfNat.ofNat 4096))
+            (HMul.hMul (OfNat.ofNat 32736) (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 30)))))))
+    (And
+      (forall (n q : Nat),
+      LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 30)) n → LE.le (HMul.hMul (OfNat.ofNat 32736) n) q →
+      (forall (t : Int),
+      And
+        (LE.le
+          (HMul.hMul (HMul.hMul (OfNat.ofNat 1023) (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 23)))
+            (Int.natAbs (Prod.snd (LatticesAudit.power2Round13 t)))) q)
+        (LE.le
+          (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 32))
+            (Int.natAbs (Prod.snd (LatticesAudit.power2Round13 t)))) q)))
+      (And
+        (And (Eq LatticesAudit.t0SqSum (OfNat.ofNat 45812985856))
+          (And
+            (LT.lt (HMul.hMul (OfNat.ofNat 100499) (OfNat.ofNat 11184815))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 100000) (OfNat.ofNat 2)) (OfNat.ofNat 5620369)))
+            (And
+              (LT.lt (HMul.hMul (HMul.hMul (OfNat.ofNat 100000) (OfNat.ofNat 2)) (OfNat.ofNat 5620369))
+                (HMul.hMul (OfNat.ofNat 100501) (OfNat.ofNat 11184815)))
+              (And
+                (LT.lt (HMul.hMul (OfNat.ofNat 100499) (OfNat.ofNat 33554473))
+                  (HMul.hMul (HMul.hMul (OfNat.ofNat 100000) (OfNat.ofNat 4)) (OfNat.ofNat 8430561)))
+                (LT.lt (HMul.hMul (HMul.hMul (OfNat.ofNat 100000) (OfNat.ofNat 4)) (OfNat.ofNat 8430561))
+                  (HMul.hMul (OfNat.ofNat 100501) (OfNat.ofNat 33554473)))))))
+        (And
+          (And
+            (GT.gt
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 9) (OfNat.ofNat 11184815))
+                (HMul.hMul (OfNat.ofNat 8) (OfNat.ofNat 256)))
+              (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (OfNat.ofNat 110) (OfNat.ofNat 2)))
+                (OfNat.ofNat 8380417)))
+            (GT.gt
+              (HMul.hMul
+                (HMul.hMul
+                  (HPow.hPow (HMul.hMul (HMul.hMul (OfNat.ofNat 9) (OfNat.ofNat 8)) (OfNat.ofNat 256)) (OfNat.ofNat 8))
+                  (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 4))
+                    (HPow.hPow (OfNat.ofNat 11184815) (OfNat.ofNat 4)))) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 16)))
+              (HMul.hMul
+                (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 4)) (HPow.hPow (OfNat.ofNat 27) (OfNat.ofNat 16)))
+                (HPow.hPow (OfNat.ofNat 8380417) (OfNat.ofNat 8)))))
+          (And
+            (And
+              (GT.gt
+                (HPow.hPow
+                  (HMul.hMul (HMul.hMul (OfNat.ofNat 9) (OfNat.ofNat 33554473))
+                    (HMul.hMul (OfNat.ofNat 11) (OfNat.ofNat 256))) (OfNat.ofNat 11))
+                (HMul.hMul
+                  (HMul.hMul (HPow.hPow (OfNat.ofNat 6) (OfNat.ofNat 11)) (HPow.hPow (OfNat.ofNat 63) (OfNat.ofNat 22)))
+                  (HPow.hPow (OfNat.ofNat 8380417) (OfNat.ofNat 12))))
+              (GT.gt
+                (HMul.hMul
+                  (HMul.hMul
+                    (HPow.hPow (HMul.hMul (HMul.hMul (OfNat.ofNat 9) (OfNat.ofNat 11)) (OfNat.ofNat 256))
+                      (OfNat.ofNat 11))
+                    (HMul.hMul (HPow.hPow (OfNat.ofNat 20) (OfNat.ofNat 5))
+                      (HPow.hPow (OfNat.ofNat 33554473) (OfNat.ofNat 6))))
+                  (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 22)))
+                (HMul.hMul
+                  (HMul.hMul
+                    (HMul.hMul (HPow.hPow (OfNat.ofNat 3) (OfNat.ofNat 5)) (HPow.hPow (OfNat.ofNat 6) (OfNat.ofNat 6)))
+                    (HPow.hPow (OfNat.ofNat 28) (OfNat.ofNat 22))) (HPow.hPow (OfNat.ofNat 8380417) (OfNat.ofNat 12)))))
+            (And
+              (GT.gt
+                (HPow.hPow
+                  (HMul.hMul (HMul.hMul (OfNat.ofNat 9) (OfNat.ofNat 11184815))
+                    (HMul.hMul (OfNat.ofNat 15) (OfNat.ofNat 256))) (OfNat.ofNat 15))
+                (HMul.hMul
+                  (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 15)) (HPow.hPow (OfNat.ofNat 89) (OfNat.ofNat 30)))
+                  (HPow.hPow (OfNat.ofNat 8380417) (OfNat.ofNat 16))))
+              (GT.gt
+                (HMul.hMul
+                  (HMul.hMul
+                    (HPow.hPow (HMul.hMul (HMul.hMul (OfNat.ofNat 9) (OfNat.ofNat 15)) (OfNat.ofNat 256))
+                      (OfNat.ofNat 15))
+                    (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 7))
+                      (HPow.hPow (OfNat.ofNat 11184815) (OfNat.ofNat 8))))
+                  (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 30)))
+                (HMul.hMul
+                  (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 8)) (HPow.hPow (OfNat.ofNat 27) (OfNat.ofNat 30)))
+                  (HPow.hPow (OfNat.ofNat 8380417) (OfNat.ofNat 16))))))))) :=
+  _
+
+theorem mlkem_ubits_forced_growth :
+  And
+    (forall (a q uBits : Nat),
+    LE.le (HMul.hMul (OfNat.ofNat 13) (HPow.hPow (OfNat.ofNat 2) a)) q → And
+      (LE.le (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 10)) q)
+          (HMul.hMul (OfNat.ofNat 3329) (HPow.hPow (OfNat.ofNat 2) uBits)) →
+      LE.le (HAdd.hAdd a (OfNat.ofNat 2)) uBits)
+      (LE.le (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 11)) q)
+          (HMul.hMul (OfNat.ofNat 3329) (HPow.hPow (OfNat.ofNat 2) uBits)) →
+      LE.le (HAdd.hAdd a (OfNat.ofNat 3)) uBits))
+    (And
+      (forall (n q uBits : Nat),
+      LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 30)) n → LE.le (HMul.hMul (OfNat.ofNat 13) n) q → And
+        (LE.le (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 10)) q)
+            (HMul.hMul (OfNat.ofNat 3329) (HPow.hPow (OfNat.ofNat 2) uBits)) →
+        LE.le (OfNat.ofNat 32) uBits)
+        (LE.le (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 11)) q)
+            (HMul.hMul (OfNat.ofNat 3329) (HPow.hPow (OfNat.ofNat 2) uBits)) →
+        LE.le (OfNat.ofNat 33) uBits))
+      (forall (n uBits : Nat),
+      LE.le (OfNat.ofNat 1) n → And
+        (LE.le (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 10)) (HPow.hPow (OfNat.ofNat 2) n))
+            (HMul.hMul (OfNat.ofNat 3329) (HPow.hPow (OfNat.ofNat 2) uBits)) →
+        LE.le (HSub.hSub n (OfNat.ofNat 1)) uBits)
+        (LE.le (HMul.hMul (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 11)) (HPow.hPow (OfNat.ofNat 2) n))
+            (HMul.hMul (OfNat.ofNat 3329) (HPow.hPow (OfNat.ofNat 2) uBits)) →
+        LE.le n uBits))) :=
+  _
+
+theorem mlkem_fips203_exact_rounding_moments :
+  And
+    (And (Eq (LatticesAudit.fips203ErrMax (OfNat.ofNat 10)) (OfNat.ofNat 2))
+      (And
+        (forall (x : Nat),
+        LT.lt x (OfNat.ofNat 3329) → LE.le
+          (Int.natAbs (LatticesAudit.fipsRoundErr (OfNat.ofNat 3329) (OfNat.ofNat 10) (Nat.cast x))) (OfNat.ofNat 2))
+        (Eq (LatticesAudit.fips203ErrSqSum (OfNat.ofNat 10)) (OfNat.ofNat 3076))))
+    (And
+      (And (Eq (LatticesAudit.fips203ErrMax (OfNat.ofNat 11)) (OfNat.ofNat 1))
+        (And
+          (forall (x : Nat),
+          LT.lt x (OfNat.ofNat 3329) → LE.le
+            (Int.natAbs (LatticesAudit.fipsRoundErr (OfNat.ofNat 3329) (OfNat.ofNat 11) (Nat.cast x))) (OfNat.ofNat 1))
+          (Eq (LatticesAudit.fips203ErrSqSum (OfNat.ofNat 11)) (OfNat.ofNat 1281))))
+      (And (Eq (LatticesAudit.fipsDecompressBit (OfNat.ofNat 3329) Bool.false) (OfNat.ofNat 0))
+        (Eq (LatticesAudit.fipsDecompressBit (OfNat.ofNat 3329) Bool.true) (OfNat.ofNat 1665)))) :=
+  _
+
+theorem schur_weyl_exponent_tightening :
+  And
+    (forall (δ g : Nat),
+    LE.le g δ → LE.le (HMul.hMul (OfNat.ofNat 4) (HMul.hMul g (HSub.hSub δ g))) (HMul.hMul δ δ))
+    (And
+      (forall (t g : Nat),
+      LE.le g (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) t) (OfNat.ofNat 1)) → LE.le
+        (HAdd.hAdd
+          (HMul.hMul (OfNat.ofNat 4)
+            (HMul.hMul g (HSub.hSub (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) t) (OfNat.ofNat 1)) g))) (OfNat.ofNat 1))
+        (HMul.hMul (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) t) (OfNat.ofNat 1))
+          (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) t) (OfNat.ofNat 1))))
+      (And
+        (forall (m δ g : Nat),
+        LE.le g δ → LE.le
+          (HPow.hPow (HPow.hPow (HAdd.hAdd m (OfNat.ofNat 1)) (HMul.hMul g (HSub.hSub δ g))) (OfNat.ofNat 4))
+          (HPow.hPow (HAdd.hAdd m (OfNat.ofNat 1)) (HMul.hMul δ δ)))
+        (And
+          (forall (δ : Nat),
+          LE.le (OfNat.ofNat 2) δ → And
+            (Eq (HMul.hMul (OfNat.ofNat 2) (LatticesAudit.weylExp δ)) (HMul.hMul δ (HSub.hSub δ (OfNat.ofNat 1))))
+            (LT.lt (HMul.hMul (OfNat.ofNat 2) (LatticesAudit.weylExp δ)) (HMul.hMul δ δ)))
+          (And
+            (forall (s a : Nat),
+            LE.le (OfNat.ofNat 2) s → LE.le (OfNat.ofNat 1) a → LT.lt
+              (HMul.hMul (OfNat.ofNat 4)
+                (HPow.hPow
+                  (HAdd.hAdd (HMul.hMul (LatticesAudit.weylExp s) a)
+                    (HPow.hPow (LatticesAudit.weylExp s) (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+              (HPow.hPow (HAdd.hAdd (HMul.hMul (HPow.hPow s (OfNat.ofNat 2)) a) (HPow.hPow s (OfNat.ofNat 4)))
+                (OfNat.ofNat 2)))
+            (And
+              (forall (s a : Nat),
+              LE.le (OfNat.ofNat 2) s → LE.le (OfNat.ofNat 1) a → LE.le a (HPow.hPow s (OfNat.ofNat 2)) → LT.lt
+                (HMul.hMul (OfNat.ofNat 64)
+                  (HPow.hPow
+                    (HAdd.hAdd (HMul.hMul (LatticesAudit.weylExp s) a)
+                      (HPow.hPow (LatticesAudit.weylExp s) (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+                (HMul.hMul (OfNat.ofNat 9)
+                  (HPow.hPow (HAdd.hAdd (HMul.hMul (HPow.hPow s (OfNat.ofNat 2)) a) (HPow.hPow s (OfNat.ofNat 4)))
+                    (OfNat.ofNat 2))))
+              (And
+                (forall (s a : Nat),
+                LE.le (OfNat.ofNat 2) s → LE.le (OfNat.ofNat 1) a → LE.le (HMul.hMul (OfNat.ofNat 2) a)
+                    (HPow.hPow s (OfNat.ofNat 2)) →
+                LT.lt
+                  (HMul.hMul (OfNat.ofNat 9)
+                    (HPow.hPow
+                      (HAdd.hAdd (HMul.hMul (LatticesAudit.weylExp s) a)
+                        (HPow.hPow (LatticesAudit.weylExp s) (OfNat.ofNat 2))) (OfNat.ofNat 2)))
+                  (HPow.hPow (HAdd.hAdd (HMul.hMul (HPow.hPow s (OfNat.ofNat 2)) a) (HPow.hPow s (OfNat.ofNat 4)))
+                    (OfNat.ofNat 2)))
+                (forall (s a : Nat),
+                LE.le (OfNat.ofNat 1) s → LE.le (OfNat.ofNat 1) a → And
+                  (LE.le (HAdd.hAdd (HMul.hMul (HPow.hPow s (OfNat.ofNat 2)) a) (HPow.hPow s (OfNat.ofNat 4)))
+                    (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (HPow.hPow s (OfNat.ofNat 4))) a))
+                  (LE.le
+                    (HPow.hPow (HAdd.hAdd (HMul.hMul (HPow.hPow s (OfNat.ofNat 2)) a) (HPow.hPow s (OfNat.ofNat 4)))
+                      (OfNat.ofNat 2))
+                    (HMul.hMul (HMul.hMul (OfNat.ofNat 4) (HPow.hPow s (OfNat.ofNat 8)))
+                      (HPow.hPow a (OfNat.ofNat 2))))))))))) :=
+  _
+
+theorem negacyclic_ring_exact_laws :
+  And
+    (forall {n : Nat} (f g : Fin n → Int) (t : Fin n),
+    Eq (LatticesAudit.negacyclic f g t) (LatticesAudit.negacyclic g f t))
+    (And
+      (forall (n : Nat) (f1 f2 : Fin n → Int) (g : Fin n → Int) (t : Fin n),
+      Eq (LatticesAudit.negacyclic (fun (i : Fin n) => HAdd.hAdd (f1 i) (f2 i)) g t)
+        (HAdd.hAdd (LatticesAudit.negacyclic f1 g t) (LatticesAudit.negacyclic f2 g t)))
+      (And
+        (forall (n : Nat) (c : Int) (f : Fin n → Int) (g : Fin n → Int) (t : Fin n),
+        Eq (LatticesAudit.negacyclic (fun (i : Fin n) => HMul.hMul c (f i)) g t)
+          (HMul.hMul c (LatticesAudit.negacyclic f g t)))
+        (And
+          (forall (n : Nat) (hn : LT.lt (OfNat.ofNat 0) n) (f : Fin n → Int) (t : Fin n),
+          Eq (LatticesAudit.negacyclic (LatticesAudit.monomial n (Fin.mk (OfNat.ofNat 0) _)) f t) (f t))
+          (And
+            (forall (n : Nat) (i j t : Fin n),
+            Eq (LatticesAudit.negacyclic (LatticesAudit.monomial n i) (LatticesAudit.monomial n j) t)
+              (ite (LT.lt (HAdd.hAdd (Fin.val i) (Fin.val j)) n)
+                (ite (Eq (Fin.val t) (HAdd.hAdd (Fin.val i) (Fin.val j))) (OfNat.ofNat 1) (OfNat.ofNat 0))
+                (ite (Eq (Fin.val t) (HSub.hSub (HAdd.hAdd (Fin.val i) (Fin.val j)) n)) (Neg.neg (OfNat.ofNat 1))
+                  (OfNat.ofNat 0))))
+            (And
+              (Eq
+                (LatticesAudit.negacyclic (LatticesAudit.monomial (OfNat.ofNat 4) (Fin.mk (OfNat.ofNat 3) _))
+                  (LatticesAudit.monomial (OfNat.ofNat 4) (Fin.mk (OfNat.ofNat 2) _)) (Fin.mk (OfNat.ofNat 1) _))
+                (Neg.neg (OfNat.ofNat 1)))
+              (let a : Fin (OfNat.ofNat 4) → Int :=
+                LatticesAudit.vec4 (OfNat.ofNat 1234567) (OfNat.ofNat 2345678) (OfNat.ofNat 3456789)
+                  (OfNat.ofNat 4567890);
+              let s : Fin (OfNat.ofNat 4) → Int :=
+                LatticesAudit.vec4 (OfNat.ofNat 1) (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 0) (OfNat.ofNat 2);
+              let e : Fin (OfNat.ofNat 4) → Int :=
+                LatticesAudit.vec4 (Neg.neg (OfNat.ofNat 1)) (OfNat.ofNat 2) (Neg.neg (OfNat.ofNat 2)) (OfNat.ofNat 1);
+              forall (t : Fin (OfNat.ofNat 4)),
+              let v : Int := Int.emod (HAdd.hAdd (LatticesAudit.negacyclic a s t) (e t)) (OfNat.ofNat 8380417);
+              let pr : Prod Int Int := LatticesAudit.power2Round13 v;
+              And (Eq (HAdd.hAdd (HMul.hMul (OfNat.ofNat 8192) (Prod.fst pr)) (Prod.snd pr)) v)
+                (And (LT.lt (Neg.neg (OfNat.ofNat 4096)) (Prod.snd pr))
+                  (LE.le (Prod.snd pr) (OfNat.ofNat 4096))))))))) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3550 declarations with no errors

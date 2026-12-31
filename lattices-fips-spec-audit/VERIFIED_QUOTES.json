@@ -1,0 +1,23 @@
+{
+  "source_repo": "https://github.com/anthropics/formal-math",
+  "commit": "6bb031d7",
+  "verified_at_utc": "2026-12-31T03:20:00Z",
+  "verified_quotes": [
+    {
+      "file": "lattices/CryptoDefs/Complexity.lean:24",
+      "text": "The literals of a text may be advice, whose precomputation is not in time."
+    },
+    {
+      "file": "lattices/proof/QLStatement/P01/Keys/MLKEM.lean:14-15",
+      "text": "The computed constants K, d, c are so large that exhaustive search meets the time bound far beyond the degree from which success is proved."
+    },
+    {
+      "file": "lattices/proof/QLStatement/P01/Keys/MLDSA.lean:15-16",
+      "text": "The degree 2^30 marks where success is proved; with the computed constants exhaustive search meets the bound for the time for far larger n."
+    },
+    {
+      "file": "lattices/proof/QLStatement/P01/Keys/MLDSA.lean:126",
+      "text": "How often a round returns is not claimed, as in Section 12.5."
+    }
+  ]
+}

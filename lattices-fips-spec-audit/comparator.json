@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "open_namespace": "LatticesAudit",
+  "theorem_names": [
+    "mldsa_power2round_exact_range",
+    "mldsa_frozen_d13_noise_collapse",
+    "mlkem_ubits_forced_growth",
+    "mlkem_fips203_exact_rounding_moments",
+    "schur_weyl_exponent_tightening",
+    "negacyclic_ring_exact_laws"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

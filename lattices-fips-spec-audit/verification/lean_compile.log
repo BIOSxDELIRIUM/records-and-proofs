@@ -1,0 +1,8 @@
+# Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+# lake build (28.15s): rc=0
+'mldsa_power2round_exact_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mldsa_frozen_d13_noise_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'mlkem_ubits_forced_growth' depends on axioms: [propext, Quot.sound]
+'mlkem_fips203_exact_rounding_moments' depends on axioms: [propext, Quot.sound]
+'schur_weyl_exponent_tightening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'negacyclic_ring_exact_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
