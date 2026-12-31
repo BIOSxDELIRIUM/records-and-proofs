@@ -1,0 +1,458 @@
+{
+  "RamseyC4K3_MooreDefs": {
+    "imports": [],
+    "sha256": "c6a542c72995dfa729aefdb8bcd96ec22aff8e40f51ad20fafe750207d3e9124"
+  },
+  "RamseyC4K3_LowerPlane": {
+    "imports": [],
+    "sha256": "cdead372c2ac453d694291a537f8ec43f42dc9343b53d477da53d8c0d8245a90"
+  },
+  "RamseyC4K3_LowerField": {
+    "imports": [],
+    "sha256": "6f6d97c846bfb293d03c045b62aae0c9272994d8ff10c584a4ba3a4806204a1a"
+  },
+  "RamseyC4K3_Local": {
+    "imports": [],
+    "sha256": "9891794532f530a8d7eed4c3307a8f6c90902ed86ba683ef3855d971435bc78e"
+  },
+  "RamseyC4K3_Defs": {
+    "imports": [],
+    "sha256": "1719294adad5d67900b9b7fee9bcf8da4b1e901aed671b124134196fbdaac853"
+  },
+  "RamseyC4K3_MooreHoffmanSingletonTheorem": {
+    "imports": [
+      "RamseyC4K3_MooreDefs"
+    ],
+    "sha256": "0cb30ac33c77d8099b2fe879eb30b41e8cc071b2858724926b76f8f40f860d39"
+  },
+  "RamseyC4K3_MooreSmall": {
+    "imports": [
+      "RamseyC4K3_MooreDefs"
+    ],
+    "sha256": "0301d646b836f867c9c595709dfbd14a7b9582623977f30ca2a880899843dfe0"
+  },
+  "RamseyC4K3_K4Base": {
+    "imports": [
+      "RamseyC4K3_Local"
+    ],
+    "sha256": "e25b53e4d730c685996144ef1a3771f3fb05392d10d0bba414f70ed58d42591d"
+  },
+  "RamseyC4K3_MooreHyp": {
+    "imports": [
+      "RamseyC4K3_Local"
+    ],
+    "sha256": "ad0ccd9cdf660b37cb7364c41787baa92454fe2a66109f89a39029db720616b9"
+  },
+  "RamseyC4K3_UpperRegular": {
+    "imports": [
+      "RamseyC4K3_Local"
+    ],
+    "sha256": "eb7974869b294b92ffdb59440611c4a4cc10c016bb239972ea8cf1feeb356e37"
+  },
+  "Cut": {
+    "imports": [
+      "RamseyC4K3_Local",
+      "RamseyC4K3_MooreDefs"
+    ],
+    "sha256": "c32c9527df2c67e7443cc3e0632c99e41df167c0a65cabe785ae058f0f3513df"
+  },
+  "RamseyC4K3_LowerCount": {
+    "imports": [
+      "RamseyC4K3_Defs"
+    ],
+    "sha256": "4ff2a2cf51509f08782167ee198693a3ffdd79d4a0ca602abd9ddf9f4b390c06"
+  },
+  "RamseyPolarStrip": {
+    "imports": [
+      "RamseyC4K3_Defs"
+    ],
+    "sha256": "73434ba139ebd9a63e8d3d3887a67295e9a68f42d03a0dba4313112f650f0035"
+  },
+  "RamseyC4K3_K4Upper": {
+    "imports": [
+      "RamseyC4K3_K4Base"
+    ],
+    "sha256": "0ddbf55cc334861bc6a114015df4ee889a6ddc9a4a9ad7f7948708d4cc3e0082"
+  },
+  "RamseyC4K3_MooreLower": {
+    "imports": [
+      "RamseyC4K3_MooreHyp",
+      "RamseyC4K3_Defs",
+      "RamseyC4K3_MooreDefs"
+    ],
+    "sha256": "a105ae12484a2cc2544d4c47dfb0b97c4cc0877cac2492b070da570855550737"
+  },
+  "RamseyC4K3_MooreUpperTwo": {
+    "imports": [
+      "RamseyC4K3_MooreHyp",
+      "RamseyC4K3_Defs"
+    ],
+    "sha256": "e867dbdeca802bd2cf57e122ca03d2f9329cad486e43a987575d2b0cadac4860"
+  },
+  "RamseyC4K3_MooreDegrees": {
+    "imports": [
+      "RamseyC4K3_MooreHyp"
+    ],
+    "sha256": "57434caf148a3b179154a6c382a7d9d9900bf006325f9352644cd89ba0c6620f"
+  },
+  "RamseyC4K3_UpperHarborthMengersen": {
+    "imports": [
+      "RamseyC4K3_UpperRegular"
+    ],
+    "sha256": "cc037a6af96020d5497bb29b728e91cff4c5bb58f09c007cada86737e3a9244d"
+  },
+  "RamseyNearBounds": {
+    "imports": [
+      "RamseyC4K3_UpperRegular"
+    ],
+    "sha256": "7351a9e62a1a449f5b0883cddea38662ef7502f34b2eb1066a42d7ffb3802574"
+  },
+  "BaerMoore": {
+    "imports": [
+      "Cut"
+    ],
+    "sha256": "21d6354a9eefac04f3b4154339c33af579052cc32d265f1511b2fe098c239f90"
+  },
+  "BaerLower": {
+    "imports": [
+      "RamseyPolarStrip"
+    ],
+    "sha256": "bf83976c54a86f35f8eb0d0e8c5012b1fc9f8595f8cfd1011dffd55f8b1eb80a"
+  },
+  "RamseyC4K3_KmnBase": {
+    "imports": [
+      "RamseyC4K3_K4Upper"
+    ],
+    "sha256": "3323b6495eec0d5ff1c808516223482fd5fa91225a496a9ae9c9b3041cd50428"
+  },
+  "RamseyC4K3_MooreTypes": {
+    "imports": [
+      "RamseyC4K3_MooreDegrees"
+    ],
+    "sha256": "6cf8c589c97586f85cefc23d504b2d9ca9d0d1af683fd046bad669a5053ddf68"
+  },
+  "RamseyC4K3_Sharp": {
+    "imports": [
+      "RamseyC4K3_UpperHarborthMengersen",
+      "RamseyC4K3_MooreLower"
+    ],
+    "sha256": "bd501a0e02f64fb4b883159e352fbe40ec7f3cddb6ff92d951f52de47b81e56a"
+  },
+  "RamseyNearTriangles": {
+    "imports": [
+      "RamseyNearBounds"
+    ],
+    "sha256": "92b0bf437088754530d51a1fb4500ed78676fcc89fd86666673d6d267143f273"
+  },
+  "BaerUniform": {
+    "imports": [
+      "BaerMoore"
+    ],
+    "sha256": "69f55cca4ad3f2122de4d80a73bff49444e0690900456b1aaf947d7c525903b7"
+  },
+  "RamseyC4K3_KmnUpper": {
+    "imports": [
+      "RamseyC4K3_KmnBase"
+    ],
+    "sha256": "219775fe8d3a038e347b2964f1d44f46de220f2fae980901493e0d69198499bd"
+  },
+  "RamseyC4K3_MooreNoC": {
+    "imports": [
+      "RamseyC4K3_MooreTypes"
+    ],
+    "sha256": "a8df5463c81883423f390001c4c21efad2f7b288883ed2098217c949d736fffd"
+  },
+  "RamseyExcessOne": {
+    "imports": [
+      "RamseyC4K3_Sharp",
+      "RamseyC4K3_MooreHoffmanSingletonTheorem"
+    ],
+    "sha256": "e7fbacde6d2a0a234f44474ce60655f05609942bc55cfb65b1a2b39db8d6b834"
+  },
+  "RamseyC4K3_Main": {
+    "imports": [
+      "RamseyC4K3_Sharp",
+      "RamseyC4K3_LowerCount",
+      "RamseyC4K3_LowerField",
+      "RamseyC4K3_LowerPlane"
+    ],
+    "sha256": "1a90d30fb3f8fda730a89630af6d04c1ae934e5efa3d8b33aea40829e1d49eef"
+  },
+  "BaerUpper": {
+    "imports": [
+      "RamseyC4K3_Sharp"
+    ],
+    "sha256": "4748680a523bb9e3bf45d92cf712a3215a333b36d3f576469da6994c9b1c044c"
+  },
+  "RamseyNearHigh": {
+    "imports": [
+      "RamseyNearTriangles"
+    ],
+    "sha256": "f2ffcdd7306ebcad2166e12e46275c3d502861bff49a34db65f20916dfa02626"
+  },
+  "RamseyC4K3_MooreExtend": {
+    "imports": [
+      "RamseyC4K3_MooreNoC",
+      "RamseyC4K3_MooreDefs"
+    ],
+    "sha256": "43f4c4fb563a13d94fa8c9e9bef6319671d500382ea7fa5b6b0e17957b73016c"
+  },
+  "RamseyExcessBounds": {
+    "imports": [
+      "RamseyExcessOne"
+    ],
+    "sha256": "382b130eea8d15907694b5bc1a99d6062798619167c61f3dffd0cce820741c03"
+  },
+  "SharpBasics": {
+    "imports": [
+      "RamseyC4K3_KmnBase",
+      "BaerUpper"
+    ],
+    "sha256": "b184cf059d41263d62e80f4b89d6189b9d25404b68a3591be868f96ef48c117f"
+  },
+  "RamseyNearFar": {
+    "imports": [
+      "RamseyNearHigh"
+    ],
+    "sha256": "a39434e205c7e7b67419ef79699b040f44b167eae5b140e89b1d2930af3f60b7"
+  },
+  "RamseyC4K3_MooreMain": {
+    "imports": [
+      "RamseyC4K3_MooreExtend",
+      "RamseyC4K3_MooreLower",
+      "RamseyC4K3_MooreUpperTwo",
+      "RamseyC4K3_MooreSmall"
+    ],
+    "sha256": "7299ff54be97b94978a3cecdae7a3931b63f68e9d4b9b4af9e0b187b2a287baa"
+  },
+  "SharpStep": {
+    "imports": [
+      "SharpBasics",
+      "RamseyC4K3_KmnUpper"
+    ],
+    "sha256": "0a71134c3c14c73575f9f18710631397b0855c81d482b270317e0dcb8627d173"
+  },
+  "RamseyNearComplete": {
+    "imports": [
+      "RamseyNearFar",
+      "RamseyExcessOne",
+      "RamseyC4K3_MooreExtend"
+    ],
+    "sha256": "71cb39853b09cca44cee2ff95a9117770245cea2ef664338843c9bc787eef63c"
+  },
+  "RamseyC4K3_MooreUnconditional": {
+    "imports": [
+      "RamseyC4K3_MooreMain",
+      "RamseyC4K3_MooreHoffmanSingletonTheorem"
+    ],
+    "sha256": "06cc2765c5e54ee4afcd142ec5c2fe374b45a88fc105358bd4b88162c4f62297"
+  },
+  "RamseySecondMoore": {
+    "imports": [
+      "RamseyNearComplete",
+      "RamseyExcessBounds"
+    ],
+    "sha256": "84b4f6ae10ba3763f3eece1deca15db615dbd00a3c26d8f13bdeff187dd2b185"
+  },
+  "RamseyC4K3_MooreValues": {
+    "imports": [
+      "RamseyC4K3_MooreUnconditional"
+    ],
+    "sha256": "d129f9cb7900506bd45eac7f6df5eb9a861ec491cfde90b55a4c6d35848542d5"
+  },
+  "RamseyC4K3_Values": {
+    "imports": [
+      "RamseyC4K3_Sharp",
+      "RamseyC4K3_MooreUnconditional"
+    ],
+    "sha256": "45747a54507077a33d0304311191fd8be36a729ccf3e51678818d27b419de1fa"
+  },
+  "RamseyC4K3_Graph": {
+    "imports": [
+      "RamseyC4K3_Main",
+      "RamseyC4K3_Values",
+      "RamseyC4K3_MooreValues"
+    ],
+    "sha256": "688a43e32d967551c52318555e4c8ce70ea820411b9d3952c25b9dc1c971d35e"
+  },
+  "RamseyEndpoint": {
+    "imports": [
+      "RamseyC4K3_Graph"
+    ],
+    "sha256": "3e06b543261ee47ffc3365182f22eef2c94bc9c0a770392cde0d3a44a207df33"
+  },
+  "BaerExact": {
+    "imports": [
+      "BaerLower",
+      "BaerUpper",
+      "RamseyC4K3_Graph"
+    ],
+    "sha256": "ea47c34c0bba5f6aaf52a583abf588353b269741768e9a480653a286fd2d475c"
+  },
+  "RamseyC4K3_K4Main": {
+    "imports": [
+      "RamseyC4K3_K4Upper",
+      "RamseyC4K3_Graph"
+    ],
+    "sha256": "c38ff62b77c0de47bfc0a381463385d012757b4c9050791bfdf6e1d1e30621a9"
+  },
+  "RamseySecondGraph": {
+    "imports": [
+      "RamseySecondMoore",
+      "RamseyEndpoint"
+    ],
+    "sha256": "1a0e0bf292477846df487b0d629ee04e13f63d7de3c370f02fde909675f70211"
+  },
+  "MooreCover": {
+    "imports": [
+      "RamseyC4K3_K4Main",
+      "RamseyC4K3_KmnBase"
+    ],
+    "sha256": "557d5024352ad087904d31f27c35d203bde25172ebcc994375e199f826ec4ebf"
+  },
+  "BaerPair": {
+    "imports": [
+      "BaerLower",
+      "BaerUpper",
+      "RamseyC4K3_K4Main"
+    ],
+    "sha256": "9d7980b0651ecc2d664633ec81f578dac5748f55f403135b7aff30f9713104a4"
+  },
+  "RamseyNewFamily": {
+    "imports": [
+      "RamseyPolarStrip",
+      "RamseySecondGraph"
+    ],
+    "sha256": "aa9a139f20a828d61fcb38af55dfa359f205e05b19511af532957bba3336a347"
+  },
+  "SharpEnd": {
+    "imports": [
+      "SharpStep",
+      "BaerPair"
+    ],
+    "sha256": "2457bf7fc67209b57461a8e1f51af1fe6715fbaa119fc8b97caf2c32f411d87d"
+  },
+  "BaerBoth": {
+    "imports": [
+      "BaerExact",
+      "BaerPair"
+    ],
+    "sha256": "4fad91a3658d664d3a95ca7ebef58f5109d9bb185c9ae2e2f6ae9903246a2c16"
+  },
+  "SharpE": {
+    "imports": [
+      "SharpEnd"
+    ],
+    "sha256": "9b7e872660e5e679cdb806f33c3d7b303ce89af9fc0cb7923ef3bb5d8863b347"
+  },
+  "MooreFive": {
+    "imports": [
+      "SharpE"
+    ],
+    "sha256": "6fa6eb171016dbf7f615a6e880340dd66a8f5b91e5f926ad321ab0a8ac900bbf"
+  },
+  "MooreResults": {
+    "imports": [
+      "MooreCover",
+      "MooreFive",
+      "RamseySecondGraph"
+    ],
+    "sha256": "264bcf9aa7f451de9ec83479527355377b56a49b6a6ea7d16e6b76cf89c4046b"
+  },
+  "MooreLower": {
+    "imports": [
+      "MooreResults"
+    ],
+    "sha256": "50ec56ab0cb78f13f40fb1f462ec109705ea6d8f15e8e3778042971638f69d6e"
+  },
+  "OddCount": {
+    "imports": [
+      "MooreResults"
+    ],
+    "sha256": "9c4eec426eb07eef43d0a33c5e8c93bc87b5313a9e78344a1c9d2cc26b3eb980"
+  },
+  "Cross": {
+    "imports": [
+      "SharpE",
+      "MooreLower",
+      "BaerBoth"
+    ],
+    "sha256": "4034219dbd0809783ca02985dff04fc09ca1d3f0efffff6e4ba168876dffd089"
+  },
+  "OddStar": {
+    "imports": [
+      "OddCount"
+    ],
+    "sha256": "014f46178ece065ea93dc5b6b0ce1dcfbd227e44df9e8c284d77e5fdbc147d98"
+  },
+  "OddBudget": {
+    "imports": [
+      "OddStar"
+    ],
+    "sha256": "08b8e02eb893151e9c4db8cdab0d02b460d3338a7eb2d23f61a07080155011de"
+  },
+  "OddDescent": {
+    "imports": [
+      "OddBudget"
+    ],
+    "sha256": "12b1e6d967dd93c3e6c785d2485cfd688cf4be8d5833c3f00681b7654a9d586b"
+  },
+  "OddResults": {
+    "imports": [
+      "OddDescent",
+      "MooreLower"
+    ],
+    "sha256": "658b13b2fd5267e2b7fcf74c1f30be42b154b9069bbde305c82af0434d47c7f3"
+  },
+  "DoubleCount": {
+    "imports": [
+      "OddResults"
+    ],
+    "sha256": "88adcb1b347d3cfb4afd61507a59332f62e4f1a85c2f6321930f4a66d8d716ae"
+  },
+  "ElevenTools": {
+    "imports": [
+      "DoubleCount"
+    ],
+    "sha256": "a9d6ade80aae35518510b1d9e9f84c1c9a057f6094cfdf81847dc8363479f3d8"
+  },
+  "ElevenStep": {
+    "imports": [
+      "ElevenTools"
+    ],
+    "sha256": "1ee43181ca80bab7d5d35a16309e1566a74ef92e37d1b13ef9a725635f1cc3cb"
+  },
+  "Eleven": {
+    "imports": [
+      "ElevenStep"
+    ],
+    "sha256": "d492b4bfc6f3ee46c2de176e14740c404020114c242727033f55ef93e9190ea1"
+  },
+  "TenTests": {
+    "imports": [
+      "Eleven",
+      "RamseyNewFamily"
+    ],
+    "sha256": "19f4fe6438a806da02bb59f7bdfdc6423f1f473829f499ae633f39d28de28f2e"
+  },
+  "ThirteenTools": {
+    "imports": [
+      "TenTests"
+    ],
+    "sha256": "796bbf9272419872ecd8ea65b2dff1aad23e437539347d6f3e8a30fd279b2976"
+  },
+  "Thirteen": {
+    "imports": [
+      "ThirteenTools"
+    ],
+    "sha256": "edf85853c5c24bb754f1f16841b9eadd66832de25914284af5f4a94f6cab2591"
+  },
+  "Results": {
+    "imports": [
+      "Cross",
+      "Thirteen",
+      "BaerUniform"
+    ],
+    "sha256": "e653ba10d590666f14f69997b805335e370b392a93d15a9eba60ad2fed92979f"
+  }
+}

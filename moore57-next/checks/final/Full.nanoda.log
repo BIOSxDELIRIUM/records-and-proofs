@@ -1,0 +1,574 @@
+theorem Band.band_upper (m q r N n : Nat) (hm : LE.le (OfNat.ofNat 2) m)
+  (hr : LE.le (HMul.hMul (OfNat.ofNat 2) (HPow.hPow m (OfNat.ofNat 2))) (HAdd.hAdd r (OfNat.ofNat 1)))
+  (hq : LE.le r (HMul.hMul (OfNat.ofNat 2) q))
+  (hsize : LE.le (HMul.hMul (OfNat.ofNat 2) (HPow.hPow m (OfNat.ofNat 2))) (HAdd.hAdd q (OfNat.ofNat 1)))
+  (hN : Eq (HAdd.hAdd N r) (HAdd.hAdd (HMul.hMul q q) (OfNat.ofNat 1)))
+  (hn : Eq (HAdd.hAdd n (HMul.hMul m q)) (HAdd.hAdd N (Nat.choose m (OfNat.ofNat 2)))) :
+  Forces (SimpleGraph.cycleGraph (OfNat.ofNat 4)) (completeBipartiteGraph (Fin m) (Fin n)) N :=
+  _
+
+theorem Band.graphRamsey_baer_all (r m : Nat) (hp : IsPrimePow r) (hm : LE.le (OfNat.ofNat 2) m)
+  (hr : LE.le (HMul.hMul (OfNat.ofNat 2) (HPow.hPow m (OfNat.ofNat 2))) (HAdd.hAdd r (OfNat.ofNat 1))) :
+  let q : Nat := HPow.hPow r (OfNat.ofNat 2);
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin m)
+        (Fin
+          (HAdd.hAdd
+            (HAdd.hAdd (HSub.hSub (HSub.hSub (HPow.hPow q (OfNat.ofNat 2)) r) (HMul.hMul m q))
+              (Nat.choose m (OfNat.ofNat 2))) (OfNat.ofNat 1)))))
+    (HAdd.hAdd (HSub.hSub (HPow.hPow q (OfNat.ofNat 2)) r) (OfNat.ofNat 1)) :=
+  _
+
+theorem Band.plane_formula (m q : Nat) (hm : LE.le (OfNat.ofNat 2) m) (hp : IsPrimePow q)
+  (hq : LE.le (HMul.hMul (OfNat.ofNat 2) (HPow.hPow m (OfNat.ofNat 2))) (HAdd.hAdd q (OfNat.ofNat 1))) :
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin m)
+        (Fin
+          (HAdd.hAdd
+            (HAdd.hAdd (HSub.hSub (HPow.hPow q (OfNat.ofNat 2)) (HMul.hMul (HSub.hSub m (OfNat.ofNat 1)) q))
+              (Nat.choose (HSub.hSub m (OfNat.ofNat 1)) (OfNat.ofNat 2))) (OfNat.ofNat 1)))))
+    (HAdd.hAdd (HAdd.hAdd (HPow.hPow q (OfNat.ofNat 2)) q) (OfNat.ofNat 2)) :=
+  _
+
+theorem Band.plane_upper (m q n : Nat) (hm : LE.le (OfNat.ofNat 2) m)
+  (hq : LE.le (HMul.hMul (OfNat.ofNat 2) (HPow.hPow m (OfNat.ofNat 2))) (HAdd.hAdd q (OfNat.ofNat 1)))
+  (hn :
+    Eq (HAdd.hAdd n (HMul.hMul (HSub.hSub m (OfNat.ofNat 1)) q))
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow q (OfNat.ofNat 2)) (Nat.choose (HSub.hSub m (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+        (OfNat.ofNat 1))) :
+  Forces (SimpleGraph.cycleGraph (OfNat.ofNat 4)) (completeBipartiteGraph (Fin m) (Fin n))
+    (HAdd.hAdd (HAdd.hAdd (HPow.hPow q (OfNat.ofNat 2)) q) (OfNat.ofNat 2)) :=
+  _
+
+theorem Band.plane_exact (m q n : Nat) (hm : LE.le (OfNat.ofNat 2) m) (hp : IsPrimePow q)
+  (hq : LE.le (HMul.hMul (OfNat.ofNat 2) (HPow.hPow m (OfNat.ofNat 2))) (HAdd.hAdd q (OfNat.ofNat 1)))
+  (hn :
+    Eq (HAdd.hAdd n (HMul.hMul (HSub.hSub m (OfNat.ofNat 1)) q))
+      (HAdd.hAdd (HAdd.hAdd (HPow.hPow q (OfNat.ofNat 2)) (Nat.choose (HSub.hSub m (OfNat.ofNat 1)) (OfNat.ofNat 2)))
+        (OfNat.ofNat 1))) :
+  Eq (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4)) (completeBipartiteGraph (Fin m) (Fin n)))
+    (HAdd.hAdd (HAdd.hAdd (HPow.hPow q (OfNat.ofNat 2)) q) (OfNat.ofNat 2)) :=
+  _
+
+theorem Band.five49 :
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin (OfNat.ofNat 5)) (Fin (OfNat.ofNat 2212)))) (OfNat.ofNat 2452) :=
+  _
+
+theorem Band.five59 :
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin (OfNat.ofNat 5)) (Fin (OfNat.ofNat 3252)))) (OfNat.ofNat 3542) :=
+  _
+
+theorem Band.five211 :
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin (OfNat.ofNat 5)) (Fin (OfNat.ofNat 43684)))) (OfNat.ofNat 44734) :=
+  _
+
+theorem Band.five256 :
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin (OfNat.ofNat 5)) (Fin (OfNat.ofNat 64519)))) (OfNat.ofNat 65794) :=
+  _
+
+theorem Baer.simultaneous (r : Nat) (hr : IsPrimePow r) :
+  let q : Nat := HPow.hPow r (OfNat.ofNat 2);
+  And
+    (Eq
+      (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+        (completeBipartiteGraph (Fin (OfNat.ofNat 2))
+          (Fin
+            (HSub.hSub
+              (HAdd.hAdd (HSub.hSub (HPow.hPow q (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 2) q)) (OfNat.ofNat 2)) r))))
+      (HAdd.hAdd (HSub.hSub (HPow.hPow q (OfNat.ofNat 2)) r) (OfNat.ofNat 1)))
+    (Eq
+      (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+        (completeBipartiteGraph (Fin (OfNat.ofNat 3))
+          (Fin
+            (HSub.hSub
+              (HAdd.hAdd (HSub.hSub (HPow.hPow q (OfNat.ofNat 2)) (HMul.hMul (OfNat.ofNat 3) q)) (OfNat.ofNat 4)) r))))
+      (HAdd.hAdd (HSub.hSub (HPow.hPow q (OfNat.ofNat 2)) r) (OfNat.ofNat 1))) :=
+  _
+
+theorem Baer.lower_for_all (r m n : Nat) (hr : IsPrimePow r)
+  (hn :
+    LT.lt
+      (HAdd.hAdd (HSub.hSub (HPow.hPow (HPow.hPow r (OfNat.ofNat 2)) (OfNat.ofNat 2)) r) (Nat.choose m (OfNat.ofNat 2)))
+      (HAdd.hAdd n (HMul.hMul m (HPow.hPow r (OfNat.ofNat 2))))) :
+  Not
+    (Forces (SimpleGraph.cycleGraph (OfNat.ofNat 4)) (completeBipartiteGraph (Fin m) (Fin n))
+      (HSub.hSub (HPow.hPow (HPow.hPow r (OfNat.ofNat 2)) (OfNat.ofNat 2)) r)) :=
+  _
+
+theorem Baer.r6 : Eq (ramseyC4K3 (OfNat.ofNat 6)) (OfNat.ofNat 15) := _
+
+theorem Baer.r55 : Eq (ramseyC4K3 (OfNat.ofNat 55)) (OfNat.ofNat 79) := _
+
+theorem Baer.r208 : Eq (ramseyC4K3 (OfNat.ofNat 208)) (OfNat.ofNat 253) := _
+
+theorem Baer.r549 : Eq (ramseyC4K3 (OfNat.ofNat 549)) (OfNat.ofNat 621) := _
+
+theorem Baer.r2251 : Eq (ramseyC4K3 (OfNat.ofNat 2251)) (OfNat.ofNat 2395) := _
+
+theorem Baer.pair62 :
+  Eq
+    (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+      (completeBipartiteGraph (Fin (OfNat.ofNat 2)) (Fin (OfNat.ofNat 62)))) (OfNat.ofNat 79) :=
+  _
+
+theorem MooreBand.cover.{u_1} :
+  forall {V : Type u_1} [inst._@.MooreCover.583696773._hygCtx._hyg.3 : Fintype V]
+    [inst._@.MooreCover.583696773._hygCtx._hyg.6 : DecidableEq V] {g : V → V → Prop}
+    [inst._@.MooreCover.583696773._hygCtx._hyg.14 : DecidableRel g] {k : Nat},
+  LocalCount.C4Free g → (forall (x : V), Eq (Finset.card (LocalCount.nb g x)) k) → (forall (x y z : V),
+    g x y → g y z → Not (g z x)) →
+  (forall (S : Finset V),
+  LE.le
+    (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HMul.hMul (Finset.card S) k)) (HMul.hMul (OfNat.ofNat 2) (Finset.card S)))
+    (HAdd.hAdd (HMul.hMul (Finset.card S) (Finset.card S)) (HMul.hMul (OfNat.ofNat 2) (Finset.card (Km.cov g S))))) :=
+  _
+
+theorem MooreBand.not_forces_of_moore :
+  forall {k : Nat} (h : MooreExists k) (m n : Nat),
+  LT.lt
+      (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1))) (HMul.hMul m m))
+      (HAdd.hAdd (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) n) (HMul.hMul (OfNat.ofNat 2) (HMul.hMul m k)))
+        (HMul.hMul (OfNat.ofNat 2) m)) →
+  Not
+    (Forces (SimpleGraph.cycleGraph (OfNat.ofNat 4)) (completeBipartiteGraph (Fin m) (Fin n))
+      (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1))) :=
+  _
+
+theorem MooreBand.descent :
+  forall {N n : Nat},
+  LE.le (OfNat.ofNat 3249) N → LE.le N (OfNat.ofNat 3251) → LE.le (OfNat.ofNat 2973) n → LE.le n
+      (OfNat.ofNat 2974) →
+  (forall (G : SimpleGraph (Fin N)),
+  Not (SimpleGraph.IsContained (SimpleGraph.cycleGraph (OfNat.ofNat 4)) G) → Not
+      (SimpleGraph.IsContained (completeBipartiteGraph (Fin (OfNat.ofNat 5)) (Fin n)) (Compl.compl G)) →
+  Not
+    (SimpleGraph.IsContained (completeBipartiteGraph (Fin (OfNat.ofNat 3)) (Fin (HAdd.hAdd n (OfNat.ofNat 108))))
+      (Compl.compl G))) :=
+  _
+
+theorem MooreBand.transfer :
+  forall {N n : Nat},
+  LE.le (OfNat.ofNat 3249) N → LE.le N (OfNat.ofNat 3251) → LE.le (OfNat.ofNat 2973) n → LE.le n
+      (OfNat.ofNat 2974) →
+  Arrows N (HAdd.hAdd n (OfNat.ofNat 108)) → Forces (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+    (MooreBand.K (OfNat.ofNat 5) n) N :=
+  _
+
+theorem MooreBand.first_iff :
+  Iff
+    (Eq
+      (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+        (completeBipartiteGraph (Fin (OfNat.ofNat 5)) (Fin (OfNat.ofNat 2973)))) (OfNat.ofNat 3251))
+    (MooreExists (OfNat.ofNat 57)) :=
+  _
+
+theorem MooreBand.second_iff :
+  Iff
+    (Eq
+      (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+        (completeBipartiteGraph (Fin (OfNat.ofNat 5)) (Fin (OfNat.ofNat 2974)))) (OfNat.ofNat 3251))
+    (MooreExists (OfNat.ofNat 57)) :=
+  _
+
+theorem MooreBand.first_gap : Ne (MooreBand.R (OfNat.ofNat 2973)) (OfNat.ofNat 3250) := _
+
+theorem MooreBand.dichotomy :
+  Or
+    (And (MooreExists (OfNat.ofNat 57))
+      (And (Eq (MooreBand.R (OfNat.ofNat 2973)) (OfNat.ofNat 3251))
+        (Eq (MooreBand.R (OfNat.ofNat 2974)) (OfNat.ofNat 3251))))
+    (And (Not (MooreExists (OfNat.ofNat 57)))
+      (And (LE.le (MooreBand.R (OfNat.ofNat 2973)) (OfNat.ofNat 3249))
+        (LE.le (MooreBand.R (OfNat.ofNat 2974)) (OfNat.ofNat 3250)))) :=
+  _
+
+theorem MooreBand.first_graph (G : SimpleGraph (Fin (OfNat.ofNat 3250))) :
+  Iff
+    (And (Not (SimpleGraph.IsContained (SimpleGraph.cycleGraph (OfNat.ofNat 4)) G))
+      (Not (SimpleGraph.IsContained (MooreBand.K (OfNat.ofNat 5) (OfNat.ofNat 2973)) (Compl.compl G))))
+    (IsMoore (OfNat.ofNat 57) G) :=
+  _
+
+theorem MooreBand.second_graph (G : SimpleGraph (Fin (OfNat.ofNat 3250))) :
+  Iff
+    (And (Not (SimpleGraph.IsContained (SimpleGraph.cycleGraph (OfNat.ofNat 4)) G))
+      (Not (SimpleGraph.IsContained (MooreBand.K (OfNat.ofNat 5) (OfNat.ofNat 2974)) (Compl.compl G))))
+    (Exists
+      (fun (M : SimpleGraph (Fin (OfNat.ofNat 3250))) =>
+      And (IsMoore (OfNat.ofNat 57) M) (NearMoore.OneAway (SimpleGraph.Adj G) M))) :=
+  _
+
+theorem MooreBand.strip_any (q t u N m n : Nat) (hp : IsPrimePow q) (ht : LT.lt t q) (hu : LE.le u q)
+  (hN : Eq N (HAdd.hAdd (HAdd.hAdd (HMul.hMul t (HAdd.hAdd q (OfNat.ofNat 1))) (OfNat.ofNat 1)) u))
+  (hn : LT.lt (HAdd.hAdd N (Nat.choose m (OfNat.ofNat 2))) (HAdd.hAdd n (HMul.hMul m (HAdd.hAdd t (OfNat.ofNat 1))))) :
+  Not (Forces (SimpleGraph.cycleGraph (OfNat.ofNat 4)) (MooreBand.K m n) N) :=
+  _
+
+theorem MooreBand.intervals :
+  Or
+    (And (MooreExists (OfNat.ofNat 57))
+      (And (Eq (MooreBand.R (OfNat.ofNat 2973)) (OfNat.ofNat 3251))
+        (Eq (MooreBand.R (OfNat.ofNat 2974)) (OfNat.ofNat 3251))))
+    (And (Not (MooreExists (OfNat.ofNat 57)))
+      (And (LE.le (OfNat.ofNat 3233) (MooreBand.R (OfNat.ofNat 2973)))
+        (And (LE.le (MooreBand.R (OfNat.ofNat 2973)) (OfNat.ofNat 3249))
+          (And (LE.le (OfNat.ofNat 3234) (MooreBand.R (OfNat.ofNat 2974)))
+            (LE.le (MooreBand.R (OfNat.ofNat 2974)) (OfNat.ofNat 3250)))))) :=
+  _
+
+theorem tight_alternatives_57 :
+  Or
+    (And (MooreExists (OfNat.ofNat 57))
+      (And (Eq (ramseyC4K3 (OfNat.ofNat 3081)) (OfNat.ofNat 3251))
+        (Eq (ramseyC4K3 (OfNat.ofNat 3082)) (OfNat.ofNat 3251))))
+    (And (Not (MooreExists (OfNat.ofNat 57)))
+      (And (LE.le (OfNat.ofNat 3243) (ramseyC4K3 (OfNat.ofNat 3081)))
+        (And (LE.le (ramseyC4K3 (OfNat.ofNat 3081)) (OfNat.ofNat 3249))
+          (And (LE.le (OfNat.ofNat 3244) (ramseyC4K3 (OfNat.ofNat 3082)))
+            (LE.le (ramseyC4K3 (OfNat.ofNat 3082)) (OfNat.ofNat 3250)))))) :=
+  _
+
+theorem OddStep.descent :
+  forall {s n d e N : Nat},
+  OddStep.Range s n d e → LE.le (OfNat.ofNat 3249) N → LE.le N (OfNat.ofNat 3251) → (forall (G :
+      SimpleGraph (Fin N)),
+  Not (SimpleGraph.IsContained (SimpleGraph.cycleGraph (OfNat.ofNat 4)) G) → Not
+      (SimpleGraph.IsContained (MooreBand.K (HAdd.hAdd s (OfNat.ofNat 2)) n) (Compl.compl G)) →
+  Not (SimpleGraph.IsContained (MooreBand.K s (HAdd.hAdd n (HMul.hMul (OfNat.ofNat 2) d))) (Compl.compl G))) :=
+  _
+
+theorem OddStep.eleven_descent :
+  forall {N n : Nat},
+  LE.le (OfNat.ofNat 2673) n → LE.le n (OfNat.ofNat 2674) → LE.le (HAdd.hAdd n (OfNat.ofNat 576)) N → LE.le N
+      (OfNat.ofNat 3251) →
+  (forall (G : SimpleGraph (Fin N)),
+  Not (SimpleGraph.IsContained (SimpleGraph.cycleGraph (OfNat.ofNat 4)) G) → Not
+      (SimpleGraph.IsContained (MooreBand.K (OfNat.ofNat 11) n) (Compl.compl G)) →
+  Not (SimpleGraph.IsContained (MooreBand.K (OfNat.ofNat 9) (HAdd.hAdd n (OfNat.ofNat 96))) (Compl.compl G))) :=
+  _
+
+theorem OddStep.six_equivalences :
+  And
+    (Iff
+      (Eq
+        (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+          (completeBipartiteGraph (Fin (OfNat.ofNat 7)) (Fin (OfNat.ofNat 2869)))) (OfNat.ofNat 3251))
+      (MooreExists (OfNat.ofNat 57)))
+    (And
+      (Iff
+        (Eq
+          (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+            (completeBipartiteGraph (Fin (OfNat.ofNat 7)) (Fin (OfNat.ofNat 2870)))) (OfNat.ofNat 3251))
+        (MooreExists (OfNat.ofNat 57)))
+      (And
+        (Iff
+          (Eq
+            (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+              (completeBipartiteGraph (Fin (OfNat.ofNat 9)) (Fin (OfNat.ofNat 2769)))) (OfNat.ofNat 3251))
+          (MooreExists (OfNat.ofNat 57)))
+        (And
+          (Iff
+            (Eq
+              (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+                (completeBipartiteGraph (Fin (OfNat.ofNat 9)) (Fin (OfNat.ofNat 2770)))) (OfNat.ofNat 3251))
+            (MooreExists (OfNat.ofNat 57)))
+          (And
+            (Iff
+              (Eq
+                (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+                  (completeBipartiteGraph (Fin (OfNat.ofNat 11)) (Fin (OfNat.ofNat 2673)))) (OfNat.ofNat 3251))
+              (MooreExists (OfNat.ofNat 57)))
+            (Iff
+              (Eq
+                (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+                  (completeBipartiteGraph (Fin (OfNat.ofNat 11)) (Fin (OfNat.ofNat 2674)))) (OfNat.ofNat 3251))
+              (MooreExists (OfNat.ofNat 57))))))) :=
+  _
+
+theorem OddStep.ten :
+  forall {m : Nat},
+  OddStep.listed m → And
+    (Iff
+      (Eq
+        (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4)) (completeBipartiteGraph (Fin m) (Fin (OddStep.start m))))
+        (OfNat.ofNat 3251)) (MooreExists (OfNat.ofNat 57)))
+    (And
+      (Iff
+        (Eq
+          (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+            (completeBipartiteGraph (Fin m) (Fin (HAdd.hAdd (OddStep.start m) (OfNat.ofNat 1))))) (OfNat.ofNat 3251))
+        (MooreExists (OfNat.ofNat 57)))
+      (Not (MooreExists (OfNat.ofNat 57)) → And (LE.le (OddStep.value m (OddStep.start m)) (OfNat.ofNat 3249))
+        (LE.le (OddStep.value m (HAdd.hAdd (OddStep.start m) (OfNat.ofNat 1))) (OfNat.ofNat 3250)))) :=
+  _
+
+theorem OddStep.rigid (G : SimpleGraph (Fin (OfNat.ofNat 3250))) :
+  forall {m : Nat}, OddStep.listed m → Iff (OddStep.Good G m (OddStep.start m)) (IsMoore (OfNat.ofNat 57) G) :=
+  _
+
+theorem OddStep.one_edge (G : SimpleGraph (Fin (OfNat.ofNat 3250))) :
+  forall {m : Nat},
+  OddStep.listed m → Iff (OddStep.Good G m (HAdd.hAdd (OddStep.start m) (OfNat.ofNat 1)))
+    (Exists
+      (fun (M : SimpleGraph (Fin (OfNat.ofNat 3250))) =>
+      And (IsMoore (OfNat.ofNat 57) M) (NearMoore.OneAway (SimpleGraph.Adj G) M))) :=
+  _
+
+theorem OddStep.missing_value :
+  forall {m : Nat}, OddStep.listed m → Ne (OddStep.value m (OddStep.start m)) (OfNat.ofNat 3250) :=
+  _
+
+theorem OddStep.lower_all :
+  And (LE.le (OfNat.ofNat 3243) (OddStep.value (OfNat.ofNat 3) (OfNat.ofNat 3081)))
+    (And (LE.le (OfNat.ofNat 3244) (OddStep.value (OfNat.ofNat 3) (OfNat.ofNat 3082)))
+      (And (LE.le (OfNat.ofNat 3233) (OddStep.value (OfNat.ofNat 5) (OfNat.ofNat 2973)))
+        (And (LE.le (OfNat.ofNat 3234) (OddStep.value (OfNat.ofNat 5) (OfNat.ofNat 2974)))
+          (And (LE.le (OfNat.ofNat 3226) (OddStep.value (OfNat.ofNat 7) (OfNat.ofNat 2869)))
+            (And (LE.le (OfNat.ofNat 3227) (OddStep.value (OfNat.ofNat 7) (OfNat.ofNat 2870)))
+              (And (LE.le (OfNat.ofNat 3219) (OddStep.value (OfNat.ofNat 9) (OfNat.ofNat 2769)))
+                (And (LE.le (OfNat.ofNat 3220) (OddStep.value (OfNat.ofNat 9) (OfNat.ofNat 2770)))
+                  (And (LE.le (OfNat.ofNat 3212) (OddStep.value (OfNat.ofNat 11) (OfNat.ofNat 2673)))
+                    (LE.le (OfNat.ofNat 3213) (OddStep.value (OfNat.ofNat 11) (OfNat.ofNat 2674))))))))))) :=
+  _
+
+theorem BaerMoore.arbitrary (G : SimpleGraph BaerMoore.Node) :
+  forall [inst._@.BaerMoore.3653345683._hygCtx._hyg.4 : DecidableRel (SimpleGraph.Adj G)]
+    (ok : IsMoore (OfNat.ofNat 57) G) (S T : Finset BaerMoore.Node),
+  Disjoint S T → Eq (Finset.card S) (OfNat.ofNat 336) → Eq (Finset.card T) (OfNat.ofNat 2058) → LE.le
+    (BaerMoore.between (SimpleGraph.Adj G) S T) (OfNat.ofNat 15752) :=
+  _
+
+theorem BaerMoore.aligned (G : SimpleGraph BaerMoore.Node) :
+  forall [inst._@.BaerMoore.3785902163._hygCtx._hyg.4 : DecidableRel (SimpleGraph.Adj G)]
+    (ok : IsMoore (OfNat.ofNat 57) G) (S T U : Finset BaerMoore.Node),
+  Disjoint S T → Disjoint (Max.max S T) U → Eq (Finset.card S) (OfNat.ofNat 336) → Eq (Finset.card T)
+      (OfNat.ofNat 2058) →
+  Eq (Finset.card U) (OfNat.ofNat 58) → Eq (BaerMoore.between (SimpleGraph.Adj G) S U) (OfNat.ofNat 336) → Eq
+      (Finset.sum U
+        (fun (v : BaerMoore.Node) =>
+        HMul.hMul (CutCertificate.row (SimpleGraph.Adj G) S v) (CutCertificate.row (SimpleGraph.Adj G) S v)))
+      (OfNat.ofNat 2352) →
+  LE.le (BaerMoore.between (SimpleGraph.Adj G) S T) (OfNat.ofNat 15656) :=
+  _
+
+theorem BaerMoore.loss376 (seed : BaerMoore.Node → BaerMoore.Node → Prop) :
+  forall [inst._@.BaerMoore.2622807285._hygCtx._hyg.7 : DecidableRel seed] (G : SimpleGraph BaerMoore.Node)
+    [inst._@.BaerMoore.2622807285._hygCtx._hyg.12 : DecidableRel (SimpleGraph.Adj G)] (ok : IsMoore (OfNat.ofNat 57) G)
+    (S T : Finset BaerMoore.Node),
+  Disjoint S T → Eq (Finset.card S) (OfNat.ofNat 336) → Eq (Finset.card T) (OfNat.ofNat 2058) → Eq
+      (BaerMoore.between seed S T) (OfNat.ofNat 16128) →
+  LE.le (OfNat.ofNat 376)
+    (BaerMoore.between (fun (x y : BaerMoore.Node) => And (seed x y) (Not (SimpleGraph.Adj G x y))) S T) :=
+  _
+
+theorem BaerMoore.loss472 (seed : BaerMoore.Node → BaerMoore.Node → Prop) :
+  forall [inst._@.BaerMoore.2201174381._hygCtx._hyg.7 : DecidableRel seed] (G : SimpleGraph BaerMoore.Node)
+    [inst._@.BaerMoore.2201174381._hygCtx._hyg.12 : DecidableRel (SimpleGraph.Adj G)] (ok : IsMoore (OfNat.ofNat 57) G)
+    (S T U : Finset BaerMoore.Node),
+  Disjoint S T → Disjoint (Max.max S T) U → Eq (Finset.card S) (OfNat.ofNat 336) → Eq (Finset.card T)
+      (OfNat.ofNat 2058) →
+  Eq (Finset.card U) (OfNat.ofNat 58) → Eq (BaerMoore.between (SimpleGraph.Adj G) S U) (OfNat.ofNat 336) → Eq
+      (Finset.sum U
+        (fun (v : BaerMoore.Node) =>
+        HMul.hMul (CutCertificate.row (SimpleGraph.Adj G) S v) (CutCertificate.row (SimpleGraph.Adj G) S v)))
+      (OfNat.ofNat 2352) →
+  Eq (BaerMoore.between seed S T) (OfNat.ofNat 16128) → LE.le (OfNat.ofNat 472)
+    (BaerMoore.between (fun (x y : BaerMoore.Node) => And (seed x y) (Not (SimpleGraph.Adj G x y))) S T) :=
+  _
+
+theorem BaerUniform.cut (G : SimpleGraph BaerMoore.Node) :
+  forall [inst._@.BaerUniform.591301640._hygCtx._hyg.4 : DecidableRel (SimpleGraph.Adj G)]
+    (ok : IsMoore (OfNat.ofNat 57) G) (S T U : Finset BaerMoore.Node),
+  Disjoint S T → Disjoint (Max.max S T) U → Eq (HAdd.hAdd (Finset.card S) (Finset.card T)) (OfNat.ofNat 2394) →
+  LE.le
+    (HAdd.hAdd
+      (HAdd.hAdd
+        (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) (BaerMoore.between (SimpleGraph.Adj G) S T))
+          (HMul.hMul (OfNat.ofNat 336) (Finset.card S))) (HMul.hMul (OfNat.ofNat 9) (Finset.card U)))
+      (Finset.sum U
+        (fun (v : BaerMoore.Node) =>
+        HMul.hMul (CutCertificate.row (SimpleGraph.Adj G) S v) (CutCertificate.row (SimpleGraph.Adj G) S v))))
+    (HAdd.hAdd (HAdd.hAdd (HMul.hMul (Finset.card S) (Finset.card S)) (OfNat.ofNat 141768))
+      (HMul.hMul (OfNat.ofNat 6) (BaerMoore.between (SimpleGraph.Adj G) S U))) :=
+  _
+
+theorem BaerUniform.absolute_bound (a : Nat)
+  (sq :
+    LE.le (HPow.hPow (HMul.hMul (OfNat.ofNat 49) (HAdd.hAdd a (OfNat.ofNat 8))) (OfNat.ofNat 2))
+      (HSub.hSub
+        (HMul.hMul (OfNat.ofNat 2451)
+          (HAdd.hAdd (HMul.hMul (OfNat.ofNat 48) (HAdd.hAdd a (OfNat.ofNat 8)))
+            (HPow.hPow (HAdd.hAdd a (OfNat.ofNat 8)) (OfNat.ofNat 2))))
+        (HMul.hMul (HAdd.hAdd a (OfNat.ofNat 8))
+          (HAdd.hAdd (HMul.hMul (OfNat.ofNat 48) (HAdd.hAdd a (OfNat.ofNat 8)))
+            (HPow.hPow (HAdd.hAdd a (OfNat.ofNat 8)) (OfNat.ofNat 2)))))) :
+  LE.le a (OfNat.ofNat 336) :=
+  _
+
+theorem BaerUniform.arbitrary (G : SimpleGraph BaerMoore.Node) :
+  forall [inst._@.BaerUniform.3653345683._hygCtx._hyg.4 : DecidableRel (SimpleGraph.Adj G)]
+    (ok : IsMoore (OfNat.ofNat 57) G) (S T : Finset BaerMoore.Node),
+  Disjoint S T → Eq (HAdd.hAdd (Finset.card S) (Finset.card T)) (OfNat.ofNat 2394) → LE.le (Finset.card S)
+      (OfNat.ofNat 336) →
+  Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 14)) (OfNat.ofNat 0) → (forall (E : Nat),
+  LE.le (HMul.hMul (OfNat.ofNat 2) E) (HAdd.hAdd (OfNat.ofNat 78890) (HMul.hMul (OfNat.ofNat 31) (Finset.card S))) →
+  LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) E) (HMul.hMul (OfNat.ofNat 65) (Finset.card S)))
+      (HAdd.hAdd (OfNat.ofNat 78890) (HMul.hMul (OfNat.ofNat 2) (BaerMoore.between (SimpleGraph.Adj G) S T))) →
+  LE.le E (OfNat.ofNat 44277)) :=
+  _
+
+theorem BaerUniform.aligned (G : SimpleGraph BaerMoore.Node) :
+  forall [inst._@.BaerUniform.3785902163._hygCtx._hyg.4 : DecidableRel (SimpleGraph.Adj G)]
+    (ok : IsMoore (OfNat.ofNat 57) G) (S T U : Finset BaerMoore.Node),
+  Disjoint S T → Disjoint (Max.max S T) U → Eq (HAdd.hAdd (Finset.card S) (Finset.card T)) (OfNat.ofNat 2394) → Eq
+      (Finset.card U) (OfNat.ofNat 58) →
+  LE.le (Finset.card S) (OfNat.ofNat 336) → Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 14)) (OfNat.ofNat 0) → Eq
+      (BaerMoore.between (SimpleGraph.Adj G) S U) (Finset.card S) →
+  LE.le (HMul.hMul (Finset.card S) (Finset.card S))
+      (HMul.hMul (OfNat.ofNat 49)
+        (Finset.sum U
+          (fun (v : BaerMoore.Node) =>
+          HMul.hMul (CutCertificate.row (SimpleGraph.Adj G) S v) (CutCertificate.row (SimpleGraph.Adj G) S v)))) →
+  (Eq (Finset.card S) (OfNat.ofNat 336) → LE.le (OfNat.ofNat 2352)
+      (Finset.sum U
+        (fun (v : BaerMoore.Node) =>
+        HMul.hMul (CutCertificate.row (SimpleGraph.Adj G) S v) (CutCertificate.row (SimpleGraph.Adj G) S v)))) →
+  (forall (E : Nat),
+  LE.le E (HAdd.hAdd (OfNat.ofNat 38416) (HMul.hMul (OfNat.ofNat 16) (Finset.card S))) → LE.le
+      (HAdd.hAdd E (HMul.hMul (OfNat.ofNat 32) (Finset.card S)))
+      (HAdd.hAdd (OfNat.ofNat 38416) (BaerMoore.between (SimpleGraph.Adj G) S T)) →
+  LE.le E (OfNat.ofNat 43320)) :=
+  _
+
+theorem OddStep.thirteen_contract.{u_1} :
+  forall {V : Type u_1} [inst._@.Thirteen.3130267389._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Thirteen.3130267389._hygCtx._hyg.6 : DecidableEq V] {g : V → V → Prop}
+    [inst._@.Thirteen.3130267389._hygCtx._hyg.14 : DecidableRel g] {n : Nat},
+  LocalCount.C4Free g → OddStep.Wide g (OfNat.ofNat 13) n → LE.le n (OfNat.ofNat 2582) → LE.le (OfNat.ofNat 3250)
+      (Fintype.card V) →
+  LE.le (Fintype.card V) (OfNat.ofNat 3251) → OddStep.Wide g (OfNat.ofNat 11) (HAdd.hAdd n (OfNat.ofNat 93)) :=
+  _
+
+theorem OddStep.thirteen_iff :
+  And
+    (Iff
+      (Eq
+        (graphRamsey (SimpleGraph.cycleGraph (OfNat.ofNat 4))
+          (completeBipartiteGraph (Fin (OfNat.ofNat 13)) (Fin (OfNat.ofNat 2581)))) (OfNat.ofNat 3251))
+      (MooreExists (OfNat.ofNat 57)))
+    (Not (MooreExists (OfNat.ofNat 57)) → LE.le (OddStep.value (OfNat.ofNat 13) (OfNat.ofNat 2581))
+      (OfNat.ofNat 3250)) :=
+  _
+
+theorem OddStep.lower13 : LE.le (OfNat.ofNat 3205) (OddStep.value (OfNat.ofNat 13) (OfNat.ofNat 2581)) := _
+
+theorem ThirteenAudit.witness.{u_1} :
+  forall {V : Type u_1} [inst._@.RigidWitness.1754014652._hygCtx._hyg.3 : Fintype V]
+    [inst._@.RigidWitness.1754014652._hygCtx._hyg.6 : DecidableEq V] {g : V → V → Prop}
+    [inst._@.RigidWitness.1754014652._hygCtx._hyg.14 : DecidableRel g] (H : ThirteenAudit.Model g) {u v : V},
+  g u v → Exists
+    (fun (T : Finset V) =>
+    And (Eq (Finset.card T) (OfNat.ofNat 13))
+      (And (Membership.mem T u)
+        (And (forall (x : V), Membership.mem T x → Ne x u → Not (Membership.mem (K4.cl g v) x))
+          (Eq (Finset.card (Km.cov g T)) (OfNat.ofNat 670))))) :=
+  _
+
+theorem ThirteenAudit.missing.{u_1} :
+  forall {V : Type u_1} [inst._@.RigidWitness.1437676903._hygCtx._hyg.3 : Fintype V]
+    [inst._@.RigidWitness.1437676903._hygCtx._hyg.6 : DecidableEq V] {g : V → V → Prop}
+    [inst._@.RigidWitness.1437676903._hygCtx._hyg.14 : DecidableRel g] (H : ThirteenAudit.Model g) {u v : V}
+    (uv : g u v) {f : V → V → Prop} [inst._@.RigidWitness.1437676903._hygCtx._hyg.32 : DecidableRel f],
+  (forall (x y : V), f x y → g x y) → Not (f u v) → Exists
+    (fun (T : Finset V) =>
+    And (Eq (Finset.card T) (OfNat.ofNat 13)) (LE.le (Finset.card (Km.cov f T)) (OfNat.ofNat 669))) :=
+  _
+
+theorem ThirteenAudit.deleted13 (G M : SimpleGraph (Fin (OfNat.ofNat 3250))) (m : IsMoore (OfNat.ofNat 57) M)
+  (sub : (forall (x y : Fin (OfNat.ofNat 3250)), SimpleGraph.Adj G x y → SimpleGraph.Adj M x y)) :
+  forall {u v : Fin (OfNat.ofNat 3250)},
+  SimpleGraph.Adj M u v → Not (SimpleGraph.Adj G u v) → SimpleGraph.IsContained
+    (completeBipartiteGraph (Fin (OfNat.ofNat 13)) (Fin (OfNat.ofNat 2581))) (Compl.compl G) :=
+  _
+
+theorem ThirteenAudit.rigid13 (G : SimpleGraph (Fin (OfNat.ofNat 3250))) :
+  Iff
+    (And (Not (SimpleGraph.IsContained (SimpleGraph.cycleGraph (OfNat.ofNat 4)) G))
+      (Not
+        (SimpleGraph.IsContained (completeBipartiteGraph (Fin (OfNat.ofNat 13)) (Fin (OfNat.ofNat 2581)))
+          (Compl.compl G)))) (IsMoore (OfNat.ofNat 57) G) :=
+  _
+
+theorem ThirteenAudit.noExtraMate.{u_1} :
+  forall {V : Type u_1} [inst._@.RigidMultiplicity.4049731808._hygCtx._hyg.3 : Fintype V]
+    [inst._@.RigidMultiplicity.4049731808._hygCtx._hyg.6 : DecidableEq V] {g : V → V → Prop}
+    [inst._@.RigidMultiplicity.4049731808._hygCtx._hyg.19 : DecidableRel g] (H : ThirteenAudit.Model g) {u v w : V}
+    {S : Finset V},
+  g u v → Ne w v → g u w → ThirteenAudit.Rooted g u v S → Eq (Finset.card S) (OfNat.ofNat 12) → Membership.mem
+      S w →
+  LE.le (OfNat.ofNat 135)
+    (Finset.card
+      (SDiff.sdiff
+        (Compl.compl
+          (Max.max (Max.max (Max.max S (ThirteenAudit.doubles g S)) (ThirteenAudit.touch g (ThirteenAudit.doubles g S)))
+            (K4.cl g v))) (LocalCount.nb g u))) :=
+  _
+
+theorem ThirteenAudit.forMate.{u_1} :
+  forall {V : Type u_1} [inst._@.RigidMultiplicity.6237381._hygCtx._hyg.3 : Fintype V]
+    [inst._@.RigidMultiplicity.6237381._hygCtx._hyg.6 : DecidableEq V] {g f : V → V → Prop}
+    [inst._@.RigidMultiplicity.6237381._hygCtx._hyg.19 : DecidableRel g]
+    [inst._@.RigidMultiplicity.6237381._hygCtx._hyg.22 : DecidableRel f] (H : ThirteenAudit.Model g) {u v w : V},
+  g u v → (forall (x y : V), f x y → g x y) → Not (f u v) → Ne w v → g u w → Exists
+    (fun (F : Finset (Finset V)) =>
+    And (LE.le (OfNat.ofNat 135) (Finset.card F))
+      (forall (T : Finset V), Membership.mem F T → ThirteenAudit.Named g f u v w T)) :=
+  _
+
+theorem ThirteenAudit.oriented.{u_1} :
+  forall {V : Type u_1} [inst._@.RigidMultiplicity.1978053686._hygCtx._hyg.3 : Fintype V]
+    [inst._@.RigidMultiplicity.1978053686._hygCtx._hyg.6 : DecidableEq V] {g f : V → V → Prop}
+    [inst._@.RigidMultiplicity.1978053686._hygCtx._hyg.19 : DecidableRel g]
+    [inst._@.RigidMultiplicity.1978053686._hygCtx._hyg.22 : DecidableRel f] (H : ThirteenAudit.Model g) {u v : V},
+  g u v → (forall (x y : V), f x y → g x y) → Not (f u v) → Exists
+    (fun (F : Finset (Finset V)) =>
+    And (LE.le (OfNat.ofNat 7560) (Finset.card F))
+      (forall (T : Finset V),
+      Membership.mem F T → And (Eq (Finset.card T) (OfNat.ofNat 13))
+        (And (LE.le (Finset.card (Km.cov f T)) (OfNat.ofNat 669))
+          (And (Membership.mem T u) (Not (Membership.mem T v)))))) :=
+  _
+
+theorem ThirteenAudit.many13 (G M : SimpleGraph (Fin (OfNat.ofNat 3250))) (m : IsMoore (OfNat.ofNat 57) M)
+  (sub : (forall (x y : Fin (OfNat.ofNat 3250)), SimpleGraph.Adj G x y → SimpleGraph.Adj M x y)) :
+  forall {u v : Fin (OfNat.ofNat 3250)},
+  SimpleGraph.Adj M u v → Not (SimpleGraph.Adj G u v) → Exists
+    (fun (F : Finset (Finset (Fin (OfNat.ofNat 3250)))) =>
+    And (LE.le (OfNat.ofNat 15120) (Finset.card F))
+      (forall (T : Finset (Fin (OfNat.ofNat 3250))),
+      Membership.mem F T → And (Eq (Finset.card T) (OfNat.ofNat 13))
+        (Exists
+          (fun (R : Finset (Fin (OfNat.ofNat 3250))) =>
+          And (Eq (Finset.card R) (OfNat.ofNat 2581))
+            (forall (t : Fin (OfNat.ofNat 3250)) (a._@._internal._hyg.0 : Membership.mem T t)
+              (x : Fin (OfNat.ofNat 3250)),
+            Membership.mem R x → And (Ne x t) (Not (SimpleGraph.Adj G t x))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 32840 declarations with no errors

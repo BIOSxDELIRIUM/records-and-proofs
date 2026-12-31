@@ -1,0 +1,72 @@
+Negative.lean:4:32: error: Type mismatch
+  Baer.r55
+has type
+  ramseyC4K3 55 = 79
+but is expected to have type
+  ramseyC4K3 55 = 80
+Negative.lean:6:32: error: Type mismatch
+  Baer.r55
+has type
+  ramseyC4K3 55 = 79
+but is expected to have type
+  ramseyC4K3 54 = 79
+Negative.lean:9:54: error: Type mismatch
+  MooreBand.first_iff
+has type
+  graphRamsey (SimpleGraph.cycleGraph 4) (completeBipartiteGraph (Fin 5) (Fin 2973)) = 3251 ↔ MooreExists 57
+but is expected to have type
+  MooreBand.R 2973 = 3250 ↔ MooreExists 57
+Negative.lean:10:54: error: Type mismatch
+  MooreBand.second_iff
+has type
+  graphRamsey (SimpleGraph.cycleGraph 4) (completeBipartiteGraph (Fin 5) (Fin 2974)) = 3251 ↔ MooreExists 57
+but is expected to have type
+  MooreBand.R 2975 = 3251 ↔ MooreExists 57
+Negative.lean:13:58: error: Type mismatch
+  Band.five49
+has type
+  graphRamsey (SimpleGraph.cycleGraph 4) (completeBipartiteGraph (Fin 5) (Fin 2212)) = 2452
+but is expected to have type
+  graphRamsey (SimpleGraph.cycleGraph 4) (completeBipartiteGraph (Fin 5) (Fin 2212)) = 2453
+Negative.lean:14:58: error: Type mismatch
+  OddStep.seven0.left
+has type
+  OddStep.value 7 2869 = 3251 ↔ MooreExists 57
+but is expected to have type
+  OddStep.value 7 2869 = 3250 ↔ MooreExists 57
+Negative.lean:15:58: error: Type mismatch
+  OddStep.seven1.left
+has type
+  OddStep.value 7 2870 = 3251 ↔ MooreExists 57
+but is expected to have type
+  OddStep.value 7 2870 = 3250 ↔ MooreExists 57
+Negative.lean:16:58: error: Type mismatch
+  OddStep.nine0.left
+has type
+  OddStep.value 9 2769 = 3251 ↔ MooreExists 57
+but is expected to have type
+  OddStep.value 9 2769 = 3250 ↔ MooreExists 57
+Negative.lean:17:58: error: Type mismatch
+  OddStep.nine1.left
+has type
+  OddStep.value 9 2770 = 3251 ↔ MooreExists 57
+but is expected to have type
+  OddStep.value 9 2770 = 3250 ↔ MooreExists 57
+Negative.lean:18:59: error: Type mismatch
+  OddStep.eleven0.left
+has type
+  OddStep.value 11 2673 = 3251 ↔ MooreExists 57
+but is expected to have type
+  OddStep.value 11 2673 = 3250 ↔ MooreExists 57
+Negative.lean:19:59: error: Type mismatch
+  OddStep.eleven1.left
+has type
+  OddStep.value 11 2674 = 3251 ↔ MooreExists 57
+but is expected to have type
+  OddStep.value 11 2674 = 3250 ↔ MooreExists 57
+Negative.lean:20:59: error: Type mismatch
+  OddStep.thirteen_iff.left
+has type
+  graphRamsey (SimpleGraph.cycleGraph 4) (completeBipartiteGraph (Fin 13) (Fin 2581)) = 3251 ↔ MooreExists 57
+but is expected to have type
+  OddStep.value 13 2581 = 3250 ↔ MooreExists 57

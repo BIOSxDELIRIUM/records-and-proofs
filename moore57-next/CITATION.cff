@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or verification artifact, please cite it as below."
+title: "Eleven Ramsey Tests for the Missing Moore Graph of Degree 57 and Quadratic-Threshold Full-Plane Ramsey Bounds"
+abstract: "Lean 4.36.0 + Mathlib + Rust nanoda formalization (78 modules, 57 named results, 32,840 kernel declarations, 20 mutated negative controls) establishing eleven R(C_4, K_{m,n}) = 3251 equivalences for the missing degree-57 Moore graph up to m = 13, the 15,120-subset rigidity bound at (13, 2581), unconditional Baer-subplane equalities, and the quadratic prime-power threshold q >= 2m^2 - 1 for full-plane R(C_4, K_{m,n}), plus 11 compressed lower-bound witness graphs verified across 114,308,528 pair checks."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - Moore graph of degree 57
+  - Ramsey numbers
+  - four-cycle
+  - Baer subplane
+  - Lean 4
+  - nanoda

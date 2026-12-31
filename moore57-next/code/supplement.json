@@ -1,0 +1,21 @@
+{
+  "modules": {
+    "RigidMoments": "bffb3b19589922c31330f33af7f7a1dad66a9ca8fbc99b302db0fbf5a07a2a6d",
+    "RigidPacking": "4493a760bea39eceb31c3b1e9454476e5fd7bccc3e3c86fc37f61865798ec5a9",
+    "RigidMatching": "30fcc8c5de5c2d57b7eafde3df05ca5bd564f68e2a6e9edfbfcbbd6a7d906bd2",
+    "RigidWitness": "c69002ed3ef8e465ddcc71c69a12002fd2914bf6f99ca706f94822ec9fb2b09e",
+    "RigidThirteen": "990a026291f11b9f0705ce072c59e6064231f4d7986b12f16006bc90dff872d4",
+    "RigidMultiplicity": "c3726b95fae49326b6b2615e984f40ee6709fca51ff6dfd83b28421914316855",
+    "Full": "ea02661ce57e4a0eb371f1625a01d400749e2a7d37159f1310dfff7646d86eaa"
+  },
+  "names": [
+    "ThirteenAudit.witness",
+    "ThirteenAudit.missing",
+    "ThirteenAudit.deleted13",
+    "ThirteenAudit.rigid13",
+    "ThirteenAudit.noExtraMate",
+    "ThirteenAudit.forMate",
+    "ThirteenAudit.oriented",
+    "ThirteenAudit.many13"
+  ]
+}

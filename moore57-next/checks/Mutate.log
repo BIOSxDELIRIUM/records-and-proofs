@@ -1,0 +1,132 @@
+Mutate.lean:5:108: error: Type mismatch
+  (OddStep.ten ?m.16).left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 3) (Fin (OddStep.start 3))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 3) (Fin 3082)) = 3251 ↔ MooreExists 57
+Mutate.lean:6:137: error: Type mismatch
+  OddStep.rigid G ?m.20
+has type
+  OddStep.Good G 3 (OddStep.start 3) ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 3) (Fin 3082) ⊑ Gᶜ ↔ IsMoore 57 G
+Mutate.lean:7:108: error: Type mismatch
+  (OddStep.ten ?m.16).right.left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 3) (Fin (OddStep.start 3 + 1))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 3) (Fin 3083)) = 3251 ↔ MooreExists 57
+Mutate.lean:8:197: error: Type mismatch
+  OddStep.one_edge G ?m.25
+has type
+  OddStep.Good G 3 (OddStep.start 3 + 1) ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 3) (Fin 3081) ⊑ Gᶜ ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+Mutate.lean:9:108: error: Type mismatch
+  (OddStep.ten ?m.16).left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 5) (Fin (OddStep.start 5))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 5) (Fin 2974)) = 3251 ↔ MooreExists 57
+Mutate.lean:10:137: error: Type mismatch
+  OddStep.rigid G ?m.20
+has type
+  OddStep.Good G 5 (OddStep.start 5) ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 5) (Fin 2974) ⊑ Gᶜ ↔ IsMoore 57 G
+Mutate.lean:11:108: error: Type mismatch
+  (OddStep.ten ?m.16).right.left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 5) (Fin (OddStep.start 5 + 1))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 5) (Fin 2975)) = 3251 ↔ MooreExists 57
+Mutate.lean:12:197: error: Type mismatch
+  OddStep.one_edge G ?m.25
+has type
+  OddStep.Good G 5 (OddStep.start 5 + 1) ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 5) (Fin 2973) ⊑ Gᶜ ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+Mutate.lean:13:108: error: Type mismatch
+  (OddStep.ten ?m.16).left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 7) (Fin (OddStep.start 7))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 7) (Fin 2870)) = 3251 ↔ MooreExists 57
+Mutate.lean:14:137: error: Type mismatch
+  OddStep.rigid G ?m.20
+has type
+  OddStep.Good G 7 (OddStep.start 7) ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 7) (Fin 2870) ⊑ Gᶜ ↔ IsMoore 57 G
+Mutate.lean:15:108: error: Type mismatch
+  (OddStep.ten ?m.16).right.left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 7) (Fin (OddStep.start 7 + 1))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 7) (Fin 2871)) = 3251 ↔ MooreExists 57
+Mutate.lean:16:197: error: Type mismatch
+  OddStep.one_edge G ?m.25
+has type
+  OddStep.Good G 7 (OddStep.start 7 + 1) ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 7) (Fin 2869) ⊑ Gᶜ ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+Mutate.lean:17:108: error: Type mismatch
+  (OddStep.ten ?m.16).left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 9) (Fin (OddStep.start 9))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 9) (Fin 2770)) = 3251 ↔ MooreExists 57
+Mutate.lean:18:137: error: Type mismatch
+  OddStep.rigid G ?m.20
+has type
+  OddStep.Good G 9 (OddStep.start 9) ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 9) (Fin 2770) ⊑ Gᶜ ↔ IsMoore 57 G
+Mutate.lean:19:108: error: Type mismatch
+  (OddStep.ten ?m.16).right.left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 9) (Fin (OddStep.start 9 + 1))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 9) (Fin 2771)) = 3251 ↔ MooreExists 57
+Mutate.lean:20:197: error: Type mismatch
+  OddStep.one_edge G ?m.25
+has type
+  OddStep.Good G 9 (OddStep.start 9 + 1) ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 9) (Fin 2769) ⊑ Gᶜ ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+Mutate.lean:21:109: error: Type mismatch
+  (OddStep.ten ?m.16).left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 11) (Fin (OddStep.start 11))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 11) (Fin 2674)) = 3251 ↔ MooreExists 57
+Mutate.lean:22:138: error: Type mismatch
+  OddStep.rigid G ?m.20
+has type
+  OddStep.Good G 11 (OddStep.start 11) ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 11) (Fin 2674) ⊑ Gᶜ ↔ IsMoore 57 G
+Mutate.lean:23:109: error: Type mismatch
+  (OddStep.ten ?m.16).right.left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 11) (Fin (OddStep.start 11 + 1))) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 11) (Fin 2675)) = 3251 ↔ MooreExists 57
+Mutate.lean:24:198: error: Type mismatch
+  OddStep.one_edge G ?m.25
+has type
+  OddStep.Good G 11 (OddStep.start 11 + 1) ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 11) (Fin 2673) ⊑ Gᶜ ↔ ∃ M, IsMoore 57 M ∧ NearMoore.OneAway G.Adj M
+Mutate.lean:25:109: error: Type mismatch
+  OddStep.thirteen_iff.left
+has type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 13) (Fin 2581)) = 3251 ↔ MooreExists 57
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 13) (Fin 2582)) = 3251 ↔ MooreExists 57
+Mutate.lean:26:92: error: Type mismatch
+  OddStep.missing_value ?m.14
+has type
+  OddStep.value 11 (OddStep.start 11) ≠ 3250
+but is expected to have type
+  graphRamsey (cycleGraph 4) (completeBipartiteGraph (Fin 13) (Fin 2581)) ≠ 3250

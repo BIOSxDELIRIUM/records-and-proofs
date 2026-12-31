@@ -1,0 +1,53 @@
+import Cross
+import Thirteen
+import BaerUniform
+
+#print axioms Band.band_upper
+#print axioms Band.graphRamsey_baer_all
+#print axioms Band.plane_formula
+#print axioms Band.plane_upper
+#print axioms Band.plane_exact
+#print axioms Band.five49
+#print axioms Band.five59
+#print axioms Band.five211
+#print axioms Band.five256
+#print axioms Baer.simultaneous
+#print axioms Baer.lower_for_all
+#print axioms Baer.r6
+#print axioms Baer.r55
+#print axioms Baer.r208
+#print axioms Baer.r549
+#print axioms Baer.r2251
+#print axioms Baer.pair62
+#print axioms MooreBand.cover
+#print axioms MooreBand.not_forces_of_moore
+#print axioms MooreBand.descent
+#print axioms MooreBand.transfer
+#print axioms MooreBand.first_iff
+#print axioms MooreBand.second_iff
+#print axioms MooreBand.first_gap
+#print axioms MooreBand.dichotomy
+#print axioms MooreBand.first_graph
+#print axioms MooreBand.second_graph
+#print axioms MooreBand.strip_any
+#print axioms MooreBand.intervals
+#print axioms tight_alternatives_57
+#print axioms OddStep.descent
+#print axioms OddStep.eleven_descent
+#print axioms OddStep.six_equivalences
+#print axioms OddStep.ten
+#print axioms OddStep.rigid
+#print axioms OddStep.one_edge
+#print axioms OddStep.missing_value
+#print axioms OddStep.lower_all
+#print axioms BaerMoore.arbitrary
+#print axioms BaerMoore.aligned
+#print axioms BaerMoore.loss376
+#print axioms BaerMoore.loss472
+#print axioms BaerUniform.cut
+#print axioms BaerUniform.absolute_bound
+#print axioms BaerUniform.arbitrary
+#print axioms BaerUniform.aligned
+#print axioms OddStep.thirteen_contract
+#print axioms OddStep.thirteen_iff
+#print axioms OddStep.lower13

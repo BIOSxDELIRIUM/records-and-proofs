@@ -1,0 +1,48 @@
+ExtraNegative.lean:6:20: error: Type mismatch
+  rigid13 G
+has type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 13) (Fin 2581) ⊑ Gᶜ ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 13) (Fin 2582) ⊑ Gᶜ ↔ IsMoore 57 G
+ExtraNegative.lean:9:20: error: Type mismatch
+  rigid13 G
+has type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 13) (Fin 2581) ⊑ Gᶜ ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 13) (Fin 2580) ⊑ Gᶜ ↔ IsMoore 57 G
+ExtraNegative.lean:12:20: error: Type mismatch
+  rigid13 G
+has type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 13) (Fin 2581) ⊑ Gᶜ ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 12) (Fin 2581) ⊑ Gᶜ ↔ IsMoore 57 G
+ExtraNegative.lean:16:20: error: Type mismatch
+  rigid13 G
+has type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 13) (Fin 2581) ⊑ Gᶜ ↔ IsMoore 57 G
+but is expected to have type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 13) (Fin 2581) ⊑ G ↔ IsMoore 57 G
+ExtraNegative.lean:18:73: error: Type mismatch
+  rigid13 G
+has type
+  ¬cycleGraph 4 ⊑ G ∧ ¬completeBipartiteGraph (Fin 13) (Fin 2581) ⊑ Gᶜ ↔ IsMoore 57 G
+but is expected to have type
+  ¬completeBipartiteGraph (Fin 13) (Fin 2581) ⊑ Gᶜ ↔ IsMoore 57 G
+ExtraNegative.lean:22:73: error: Type mismatch
+  finishers H p s v
+has type
+  180 ≤ #(S ∪ doubles g S ∪ touch g (doubles g S) ∪ K4.cl g v)ᶜ
+but is expected to have type
+  181 ≤ #(S ∪ doubles g S ∪ touch g (doubles g S) ∪ K4.cl g v)ᶜ
+ExtraNegative.lean:25:67: error: Type mismatch
+  witness H uv
+has type
+  ∃ T, #T = 13 ∧ u ∈ T ∧ (∀ x ∈ T, x ≠ u → x ∉ K4.cl g v) ∧ #(cov g T) = 670
+but is expected to have type
+  ∃ T, #T = 13 ∧ u ∈ T ∧ (∀ x ∈ T, x ≠ u → x ∉ K4.cl g v) ∧ #(cov g T) = 669
+ExtraNegative.lean:31:4: error: Type mismatch
+  many13 G M m sub uv miss
+has type
+  ∃ F, 15120 ≤ #F ∧ ∀ T ∈ F, #T = 13 ∧ ∃ R, #R = 2581 ∧ ∀ x ∈ T, ∀ y ∈ R, y ≠ x ∧ ¬G.Adj x y
+but is expected to have type
+  ∃ F, 15121 ≤ #F ∧ ∀ T ∈ F, #T = 13 ∧ ∃ R, #R = 2581 ∧ ∀ x ∈ T, ∀ y ∈ R, y ≠ x ∧ ¬G.Adj x y

@@ -1,0 +1,8 @@
+'ThirteenAudit.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirteenAudit.missing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirteenAudit.deleted13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirteenAudit.rigid13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirteenAudit.noExtraMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirteenAudit.forMate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirteenAudit.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThirteenAudit.many13' depends on axioms: [propext, Classical.choice, Quot.sound]

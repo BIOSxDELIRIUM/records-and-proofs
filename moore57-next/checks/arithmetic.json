@@ -1,0 +1,87 @@
+{
+  "first": {
+    "3": {
+      "tests": 48,
+      "minimum_Delta": 1678342,
+      "at": {
+        "L": 3089,
+        "t": 157,
+        "F": 2401,
+        "n": 2974,
+        "M": 3249
+      }
+    },
+    "5": {
+      "tests": 72,
+      "minimum_Delta": 653196,
+      "at": {
+        "L": 2985,
+        "t": 259,
+        "F": 1733,
+        "n": 2870,
+        "M": 3249
+      }
+    },
+    "7": {
+      "tests": 96,
+      "minimum_Delta": 1400,
+      "at": {
+        "L": 2885,
+        "t": 357,
+        "F": 845,
+        "n": 2770,
+        "M": 3249
+      }
+    },
+    "9": {
+      "tests": 18,
+      "minimum_Delta": 56202,
+      "at": {
+        "L": 2773,
+        "t": 467,
+        "F": 649,
+        "n": 2674,
+        "M": 3249
+      }
+    }
+  },
+  "eleven": {
+    "far_cases": 96,
+    "far_min": 202368,
+    "r_grid": 13842,
+    "tiny_min": 40120,
+    "max_constant": -42476,
+    "least_possible_r_first_count": 443,
+    "second_mins": [
+      486,
+      21174,
+      728520
+    ]
+  },
+  "thirteen": {
+    "2581": {
+      "L_M_pairs": 46,
+      "minimum_full_excess": 30,
+      "boundary_excess": [
+        159,
+        600,
+        139
+      ]
+    },
+    "2582": {
+      "L_M_pairs": 46,
+      "minimum_full_excess": 29,
+      "boundary_excess": [
+        101,
+        541,
+        79
+      ]
+    }
+  },
+  "counterchecks": {
+    "plus92_full_at_a46_left_minus_right": -4,
+    "naive_plus96_excess": -149240,
+    "n2582_transfers_to": 2675,
+    "last_covered_n11": 2674
+  }
+}

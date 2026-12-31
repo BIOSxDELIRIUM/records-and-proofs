@@ -1,0 +1,167 @@
+{
+  "results": [
+    {
+      "m": 3,
+      "n": 3081,
+      "lower": 3243,
+      "vertices": 3242,
+      "edges": 89289,
+      "row_size": 55,
+      "partial_size": 1,
+      "covered_at_least": 162,
+      "common_non_neighbors_at_most": 3080,
+      "pairs_per_test": 5253661,
+      "graph_and_rows_sha256": "eeb58ac42387c121964806c1a7b3186c50b84cab68e2d1b29463a916011c2060"
+    },
+    {
+      "m": 3,
+      "n": 3082,
+      "lower": 3244,
+      "vertices": 3243,
+      "edges": 89343,
+      "row_size": 55,
+      "partial_size": 2,
+      "covered_at_least": 162,
+      "common_non_neighbors_at_most": 3081,
+      "pairs_per_test": 5256903,
+      "graph_and_rows_sha256": "2bce6507e7a43ed7d8429fe99e90a7fbde431620f05272b7a0a0dbdc9fe64693"
+    },
+    {
+      "m": 5,
+      "n": 2973,
+      "lower": 3233,
+      "vertices": 3232,
+      "edges": 88722,
+      "row_size": 54,
+      "partial_size": 51,
+      "covered_at_least": 260,
+      "common_non_neighbors_at_most": 2972,
+      "pairs_per_test": 5221296,
+      "graph_and_rows_sha256": "b6eaa18acecf8ca73f3ba0bf61ce7dde1a038622ec6ae8081933500b473efbe4"
+    },
+    {
+      "m": 5,
+      "n": 2974,
+      "lower": 3234,
+      "vertices": 3233,
+      "edges": 88775,
+      "row_size": 54,
+      "partial_size": 52,
+      "covered_at_least": 260,
+      "common_non_neighbors_at_most": 2973,
+      "pairs_per_test": 5224528,
+      "graph_and_rows_sha256": "13df67da50d600668d77a11ae9a221ae1a8910a0f69d72c78335a5207d20cb01"
+    },
+    {
+      "m": 7,
+      "n": 2869,
+      "lower": 3226,
+      "vertices": 3225,
+      "edges": 88351,
+      "row_size": 54,
+      "partial_size": 44,
+      "covered_at_least": 357,
+      "common_non_neighbors_at_most": 2868,
+      "pairs_per_test": 5198700,
+      "graph_and_rows_sha256": "39890bcb887ac3d600e683458cd2e44851d68edcf50b43d8d90d218ea13c6f75"
+    },
+    {
+      "m": 7,
+      "n": 2870,
+      "lower": 3227,
+      "vertices": 3226,
+      "edges": 88404,
+      "row_size": 54,
+      "partial_size": 45,
+      "covered_at_least": 357,
+      "common_non_neighbors_at_most": 2869,
+      "pairs_per_test": 5201925,
+      "graph_and_rows_sha256": "f51caf6e207ef060f74f956618ca9f59a7ef5f15c38a1e15853db981c18352ba"
+    },
+    {
+      "m": 9,
+      "n": 2769,
+      "lower": 3219,
+      "vertices": 3218,
+      "edges": 87980,
+      "row_size": 54,
+      "partial_size": 37,
+      "covered_at_least": 450,
+      "common_non_neighbors_at_most": 2768,
+      "pairs_per_test": 5176153,
+      "graph_and_rows_sha256": "d029e4711095a8cb19dcce9ebc6683a612f4cd609145f492f11c792d29c3658a"
+    },
+    {
+      "m": 9,
+      "n": 2770,
+      "lower": 3220,
+      "vertices": 3219,
+      "edges": 88033,
+      "row_size": 54,
+      "partial_size": 38,
+      "covered_at_least": 450,
+      "common_non_neighbors_at_most": 2769,
+      "pairs_per_test": 5179371,
+      "graph_and_rows_sha256": "f2defc0c01223cc0d37cd8939423c5b7ad9b0f78bb1e41ca256610cdd92cbc78"
+    },
+    {
+      "m": 11,
+      "n": 2673,
+      "lower": 3212,
+      "vertices": 3211,
+      "edges": 87609,
+      "row_size": 54,
+      "partial_size": 30,
+      "covered_at_least": 539,
+      "common_non_neighbors_at_most": 2672,
+      "pairs_per_test": 5153655,
+      "graph_and_rows_sha256": "a70c71959d555f4a7107f81ffcab3d0f054ab98e87d1b0428f850de810d645e0"
+    },
+    {
+      "m": 11,
+      "n": 2674,
+      "lower": 3213,
+      "vertices": 3212,
+      "edges": 87662,
+      "row_size": 54,
+      "partial_size": 31,
+      "covered_at_least": 539,
+      "common_non_neighbors_at_most": 2673,
+      "pairs_per_test": 5156866,
+      "graph_and_rows_sha256": "bd3fc1e525509cd895ea9f524769630761152b95ecdb829ea4950596ac489f68"
+    },
+    {
+      "m": 13,
+      "n": 2581,
+      "lower": 3205,
+      "vertices": 3204,
+      "edges": 87238,
+      "row_size": 54,
+      "partial_size": 23,
+      "covered_at_least": 624,
+      "common_non_neighbors_at_most": 2580,
+      "pairs_per_test": 5131206,
+      "graph_and_rows_sha256": "4d1144813b86b7fb44413c8a81100b59deb525c526375c1020edf39e1f3ea3dc"
+    }
+  ],
+  "tests_per_pair": 2,
+  "pair_tests": 114308528,
+  "controls": [
+    [
+      "loop",
+      "simple undirected graph"
+    ],
+    [
+      "remove",
+      "short or uncovered row"
+    ],
+    [
+      "overstate",
+      "insufficient coverage"
+    ],
+    [
+      "square",
+      "four-cycle"
+    ]
+  ]
+}

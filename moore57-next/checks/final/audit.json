@@ -1,0 +1,396 @@
+{
+  "toolchain": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "modules": 78,
+  "theorems": 57,
+  "mutations": 20,
+  "source_index": "deeb95a459e7dfa21f4a452aacd1aefa81008c93938ee84bd35cc4d2dd3ee101",
+  "targets": "599a9991d3cfb02de7b096b55f8d89cc8656ce08fca350a3f7dc01dbf1f547d5",
+  "supplement_index": "53d9aa3a7735317df92f93473417a1956b676470fae1ea73d19879128288c89d",
+  "checks": {
+    "RamseyC4K3_MooreDefs": {
+      "seconds": 1.541,
+      "source": "c6a542c72995dfa729aefdb8bcd96ec22aff8e40f51ad20fafe750207d3e9124"
+    },
+    "RamseyC4K3_LowerPlane": {
+      "seconds": 7.102,
+      "source": "cdead372c2ac453d694291a537f8ec43f42dc9343b53d477da53d8c0d8245a90"
+    },
+    "RamseyC4K3_LowerField": {
+      "seconds": 2.66,
+      "source": "6f6d97c846bfb293d03c045b62aae0c9272994d8ff10c584a4ba3a4806204a1a"
+    },
+    "RamseyC4K3_Local": {
+      "seconds": 2.731,
+      "source": "9891794532f530a8d7eed4c3307a8f6c90902ed86ba683ef3855d971435bc78e"
+    },
+    "RamseyC4K3_Defs": {
+      "seconds": 1.59,
+      "source": "1719294adad5d67900b9b7fee9bcf8da4b1e901aed671b124134196fbdaac853"
+    },
+    "RamseyC4K3_MooreHoffmanSingletonTheorem": {
+      "seconds": 3.836,
+      "source": "0cb30ac33c77d8099b2fe879eb30b41e8cc071b2858724926b76f8f40f860d39"
+    },
+    "RamseyC4K3_MooreSmall": {
+      "seconds": 23.505,
+      "source": "0301d646b836f867c9c595709dfbd14a7b9582623977f30ca2a880899843dfe0"
+    },
+    "RamseyC4K3_K4Base": {
+      "seconds": 5.526,
+      "source": "e25b53e4d730c685996144ef1a3771f3fb05392d10d0bba414f70ed58d42591d"
+    },
+    "RamseyC4K3_MooreHyp": {
+      "seconds": 1.253,
+      "source": "ad0ccd9cdf660b37cb7364c41787baa92454fe2a66109f89a39029db720616b9"
+    },
+    "RamseyC4K3_UpperRegular": {
+      "seconds": 2.902,
+      "source": "eb7974869b294b92ffdb59440611c4a4cc10c016bb239972ea8cf1feeb356e37"
+    },
+    "Cut": {
+      "seconds": 2.666,
+      "source": "c32c9527df2c67e7443cc3e0632c99e41df167c0a65cabe785ae058f0f3513df"
+    },
+    "RamseyC4K3_LowerCount": {
+      "seconds": 2.677,
+      "source": "4ff2a2cf51509f08782167ee198693a3ffdd79d4a0ca602abd9ddf9f4b390c06"
+    },
+    "RamseyPolarStrip": {
+      "seconds": 7.026,
+      "source": "73434ba139ebd9a63e8d3d3887a67295e9a68f42d03a0dba4313112f650f0035"
+    },
+    "RamseyC4K3_K4Upper": {
+      "seconds": 4.14,
+      "source": "0ddbf55cc334861bc6a114015df4ee889a6ddc9a4a9ad7f7948708d4cc3e0082"
+    },
+    "RamseyC4K3_MooreLower": {
+      "seconds": 2.27,
+      "source": "a105ae12484a2cc2544d4c47dfb0b97c4cc0877cac2492b070da570855550737"
+    },
+    "RamseyC4K3_MooreUpperTwo": {
+      "seconds": 3.064,
+      "source": "e867dbdeca802bd2cf57e122ca03d2f9329cad486e43a987575d2b0cadac4860"
+    },
+    "RamseyC4K3_MooreDegrees": {
+      "seconds": 4.881,
+      "source": "57434caf148a3b179154a6c382a7d9d9900bf006325f9352644cd89ba0c6620f"
+    },
+    "RamseyC4K3_UpperHarborthMengersen": {
+      "seconds": 2.06,
+      "source": "cc037a6af96020d5497bb29b728e91cff4c5bb58f09c007cada86737e3a9244d"
+    },
+    "RamseyNearBounds": {
+      "seconds": 6.488,
+      "source": "7351a9e62a1a449f5b0883cddea38662ef7502f34b2eb1066a42d7ffb3802574"
+    },
+    "BaerMoore": {
+      "seconds": 1.778,
+      "source": "21d6354a9eefac04f3b4154339c33af579052cc32d265f1511b2fe098c239f90"
+    },
+    "BaerLower": {
+      "seconds": 2.531,
+      "source": "bf83976c54a86f35f8eb0d0e8c5012b1fc9f8595f8cfd1011dffd55f8b1eb80a"
+    },
+    "RamseyC4K3_KmnBase": {
+      "seconds": 8.326,
+      "source": "3323b6495eec0d5ff1c808516223482fd5fa91225a496a9ae9c9b3041cd50428"
+    },
+    "RamseyC4K3_MooreTypes": {
+      "seconds": 1.806,
+      "source": "6cf8c589c97586f85cefc23d504b2d9ca9d0d1af683fd046bad669a5053ddf68"
+    },
+    "RamseyC4K3_Sharp": {
+      "seconds": 2.149,
+      "source": "bd501a0e02f64fb4b883159e352fbe40ec7f3cddb6ff92d951f52de47b81e56a"
+    },
+    "RamseyNearTriangles": {
+      "seconds": 1.945,
+      "source": "92b0bf437088754530d51a1fb4500ed78676fcc89fd86666673d6d267143f273"
+    },
+    "BaerUniform": {
+      "seconds": 2.145,
+      "source": "69f55cca4ad3f2122de4d80a73bff49444e0690900456b1aaf947d7c525903b7"
+    },
+    "RamseyC4K3_KmnUpper": {
+      "seconds": 6.342,
+      "source": "219775fe8d3a038e347b2964f1d44f46de220f2fae980901493e0d69198499bd"
+    },
+    "RamseyC4K3_MooreNoC": {
+      "seconds": 1.804,
+      "source": "a8df5463c81883423f390001c4c21efad2f7b288883ed2098217c949d736fffd"
+    },
+    "RamseyExcessOne": {
+      "seconds": 4.517,
+      "source": "e7fbacde6d2a0a234f44474ce60655f05609942bc55cfb65b1a2b39db8d6b834"
+    },
+    "RamseyC4K3_Main": {
+      "seconds": 3.178,
+      "source": "1a90d30fb3f8fda730a89630af6d04c1ae934e5efa3d8b33aea40829e1d49eef"
+    },
+    "BaerUpper": {
+      "seconds": 4.646,
+      "source": "4748680a523bb9e3bf45d92cf712a3215a333b36d3f576469da6994c9b1c044c"
+    },
+    "RamseyNearHigh": {
+      "seconds": 4.428,
+      "source": "f2ffcdd7306ebcad2166e12e46275c3d502861bff49a34db65f20916dfa02626"
+    },
+    "RamseyC4K3_MooreExtend": {
+      "seconds": 1.838,
+      "source": "43f4c4fb563a13d94fa8c9e9bef6319671d500382ea7fa5b6b0e17957b73016c"
+    },
+    "RamseyExcessBounds": {
+      "seconds": 2.274,
+      "source": "382b130eea8d15907694b5bc1a99d6062798619167c61f3dffd0cce820741c03"
+    },
+    "SharpBasics": {
+      "seconds": 6.876,
+      "source": "b184cf059d41263d62e80f4b89d6189b9d25404b68a3591be868f96ef48c117f"
+    },
+    "RamseyNearFar": {
+      "seconds": 2.883,
+      "source": "a39434e205c7e7b67419ef79699b040f44b167eae5b140e89b1d2930af3f60b7"
+    },
+    "RamseyC4K3_MooreMain": {
+      "seconds": 1.413,
+      "source": "7299ff54be97b94978a3cecdae7a3931b63f68e9d4b9b4af9e0b187b2a287baa"
+    },
+    "SharpStep": {
+      "seconds": 3.156,
+      "source": "0a71134c3c14c73575f9f18710631397b0855c81d482b270317e0dcb8627d173"
+    },
+    "RamseyNearComplete": {
+      "seconds": 2.057,
+      "source": "71cb39853b09cca44cee2ff95a9117770245cea2ef664338843c9bc787eef63c"
+    },
+    "RamseyC4K3_MooreUnconditional": {
+      "seconds": 1.734,
+      "source": "06cc2765c5e54ee4afcd142ec5c2fe374b45a88fc105358bd4b88162c4f62297"
+    },
+    "RamseySecondMoore": {
+      "seconds": 2.173,
+      "source": "84b4f6ae10ba3763f3eece1deca15db615dbd00a3c26d8f13bdeff187dd2b185"
+    },
+    "RamseyC4K3_MooreValues": {
+      "seconds": 30.124,
+      "source": "d129f9cb7900506bd45eac7f6df5eb9a861ec491cfde90b55a4c6d35848542d5"
+    },
+    "RamseyC4K3_Values": {
+      "seconds": 11.212,
+      "source": "45747a54507077a33d0304311191fd8be36a729ccf3e51678818d27b419de1fa"
+    },
+    "RamseyC4K3_Graph": {
+      "seconds": 3.383,
+      "source": "688a43e32d967551c52318555e4c8ce70ea820411b9d3952c25b9dc1c971d35e"
+    },
+    "RamseyEndpoint": {
+      "seconds": 2.321,
+      "source": "3e06b543261ee47ffc3365182f22eef2c94bc9c0a770392cde0d3a44a207df33"
+    },
+    "BaerExact": {
+      "seconds": 2.779,
+      "source": "ea47c34c0bba5f6aaf52a583abf588353b269741768e9a480653a286fd2d475c"
+    },
+    "RamseyC4K3_K4Main": {
+      "seconds": 3.198,
+      "source": "c38ff62b77c0de47bfc0a381463385d012757b4c9050791bfdf6e1d1e30621a9"
+    },
+    "RamseySecondGraph": {
+      "seconds": 2.564,
+      "source": "1a0e0bf292477846df487b0d629ee04e13f63d7de3c370f02fde909675f70211"
+    },
+    "MooreCover": {
+      "seconds": 3.177,
+      "source": "557d5024352ad087904d31f27c35d203bde25172ebcc994375e199f826ec4ebf"
+    },
+    "BaerPair": {
+      "seconds": 4.028,
+      "source": "9d7980b0651ecc2d664633ec81f578dac5748f55f403135b7aff30f9713104a4"
+    },
+    "RamseyNewFamily": {
+      "seconds": 2.645,
+      "source": "aa9a139f20a828d61fcb38af55dfa359f205e05b19511af532957bba3336a347"
+    },
+    "SharpEnd": {
+      "seconds": 4.152,
+      "source": "2457bf7fc67209b57461a8e1f51af1fe6715fbaa119fc8b97caf2c32f411d87d"
+    },
+    "BaerBoth": {
+      "seconds": 2.235,
+      "source": "4fad91a3658d664d3a95ca7ebef58f5109d9bb185c9ae2e2f6ae9903246a2c16"
+    },
+    "SharpE": {
+      "seconds": 2.353,
+      "source": "9b7e872660e5e679cdb806f33c3d7b303ce89af9fc0cb7923ef3bb5d8863b347"
+    },
+    "MooreFive": {
+      "seconds": 2.92,
+      "source": "6fa6eb171016dbf7f615a6e880340dd66a8f5b91e5f926ad321ab0a8ac900bbf"
+    },
+    "MooreResults": {
+      "seconds": 2.226,
+      "source": "264bcf9aa7f451de9ec83479527355377b56a49b6a6ea7d16e6b76cf89c4046b"
+    },
+    "MooreLower": {
+      "seconds": 2.299,
+      "source": "50ec56ab0cb78f13f40fb1f462ec109705ea6d8f15e8e3778042971638f69d6e"
+    },
+    "OddCount": {
+      "seconds": 2.997,
+      "source": "9c4eec426eb07eef43d0a33c5e8c93bc87b5313a9e78344a1c9d2cc26b3eb980"
+    },
+    "Cross": {
+      "seconds": 2.234,
+      "source": "4034219dbd0809783ca02985dff04fc09ca1d3f0efffff6e4ba168876dffd089"
+    },
+    "OddStar": {
+      "seconds": 2.996,
+      "source": "014f46178ece065ea93dc5b6b0ce1dcfbd227e44df9e8c284d77e5fdbc147d98"
+    },
+    "OddBudget": {
+      "seconds": 3.134,
+      "source": "08b8e02eb893151e9c4db8cdab0d02b460d3338a7eb2d23f61a07080155011de"
+    },
+    "OddDescent": {
+      "seconds": 8.059,
+      "source": "12b1e6d967dd93c3e6c785d2485cfd688cf4be8d5833c3f00681b7654a9d586b"
+    },
+    "OddResults": {
+      "seconds": 10.031,
+      "source": "658b13b2fd5267e2b7fcf74c1f30be42b154b9069bbde305c82af0434d47c7f3"
+    },
+    "DoubleCount": {
+      "seconds": 7.375,
+      "source": "88adcb1b347d3cfb4afd61507a59332f62e4f1a85c2f6321930f4a66d8d716ae"
+    },
+    "ElevenTools": {
+      "seconds": 3.763,
+      "source": "a9d6ade80aae35518510b1d9e9f84c1c9a057f6094cfdf81847dc8363479f3d8"
+    },
+    "ElevenStep": {
+      "seconds": 4.631,
+      "source": "1ee43181ca80bab7d5d35a16309e1566a74ef92e37d1b13ef9a725635f1cc3cb"
+    },
+    "Eleven": {
+      "seconds": 2.942,
+      "source": "d492b4bfc6f3ee46c2de176e14740c404020114c242727033f55ef93e9190ea1"
+    },
+    "TenTests": {
+      "seconds": 2.985,
+      "source": "19f4fe6438a806da02bb59f7bdfdc6423f1f473829f499ae633f39d28de28f2e"
+    },
+    "ThirteenTools": {
+      "seconds": 3.866,
+      "source": "796bbf9272419872ecd8ea65b2dff1aad23e437539347d6f3e8a30fd279b2976"
+    },
+    "Thirteen": {
+      "seconds": 2.771,
+      "source": "edf85853c5c24bb754f1f16841b9eadd66832de25914284af5f4a94f6cab2591"
+    },
+    "Results": {
+      "seconds": 1.774,
+      "source": "e653ba10d590666f14f69997b805335e370b392a93d15a9eba60ad2fed92979f"
+    },
+    "RigidMoments": {
+      "seconds": 2.746,
+      "source": "bffb3b19589922c31330f33af7f7a1dad66a9ca8fbc99b302db0fbf5a07a2a6d"
+    },
+    "RigidPacking": {
+      "seconds": 2.803,
+      "source": "4493a760bea39eceb31c3b1e9454476e5fd7bccc3e3c86fc37f61865798ec5a9"
+    },
+    "RigidMatching": {
+      "seconds": 3.382,
+      "source": "30fcc8c5de5c2d57b7eafde3df05ca5bd564f68e2a6e9edfbfcbbd6a7d906bd2"
+    },
+    "RigidWitness": {
+      "seconds": 7.436,
+      "source": "c69002ed3ef8e465ddcc71c69a12002fd2914bf6f99ca706f94822ec9fb2b09e"
+    },
+    "RigidThirteen": {
+      "seconds": 20.555,
+      "source": "990a026291f11b9f0705ce072c59e6064231f4d7986b12f16006bc90dff872d4"
+    },
+    "RigidMultiplicity": {
+      "seconds": 13.925,
+      "source": "c3726b95fae49326b6b2615e984f40ee6709fca51ff6dfd83b28421914316855"
+    },
+    "Full": {
+      "seconds": 12.15,
+      "source": "ea02661ce57e4a0eb371f1625a01d400749e2a7d37159f1310dfff7646d86eaa"
+    }
+  },
+  "nanoda": {
+    "module": "Full",
+    "declarations": [
+      "Band.band_upper",
+      "Band.graphRamsey_baer_all",
+      "Band.plane_formula",
+      "Band.plane_upper",
+      "Band.plane_exact",
+      "Band.five49",
+      "Band.five59",
+      "Band.five211",
+      "Band.five256",
+      "Baer.simultaneous",
+      "Baer.lower_for_all",
+      "Baer.r6",
+      "Baer.r55",
+      "Baer.r208",
+      "Baer.r549",
+      "Baer.r2251",
+      "Baer.pair62",
+      "MooreBand.cover",
+      "MooreBand.not_forces_of_moore",
+      "MooreBand.descent",
+      "MooreBand.transfer",
+      "MooreBand.first_iff",
+      "MooreBand.second_iff",
+      "MooreBand.first_gap",
+      "MooreBand.dichotomy",
+      "MooreBand.first_graph",
+      "MooreBand.second_graph",
+      "MooreBand.strip_any",
+      "MooreBand.intervals",
+      "tight_alternatives_57",
+      "OddStep.descent",
+      "OddStep.eleven_descent",
+      "OddStep.six_equivalences",
+      "OddStep.ten",
+      "OddStep.rigid",
+      "OddStep.one_edge",
+      "OddStep.missing_value",
+      "OddStep.lower_all",
+      "BaerMoore.arbitrary",
+      "BaerMoore.aligned",
+      "BaerMoore.loss376",
+      "BaerMoore.loss472",
+      "BaerUniform.cut",
+      "BaerUniform.absolute_bound",
+      "BaerUniform.arbitrary",
+      "BaerUniform.aligned",
+      "OddStep.thirteen_contract",
+      "OddStep.thirteen_iff",
+      "OddStep.lower13",
+      "ThirteenAudit.witness",
+      "ThirteenAudit.missing",
+      "ThirteenAudit.deleted13",
+      "ThirteenAudit.rigid13",
+      "ThirteenAudit.noExtraMate",
+      "ThirteenAudit.forMate",
+      "ThirteenAudit.oriented",
+      "ThirteenAudit.many13"
+    ],
+    "export_size": 224777352,
+    "export_sha256": "12df922db81f083d16bd9c6344c6a133872acbfe2236ee86892239c8b09b0215",
+    "source_sha256": "ea02661ce57e4a0eb371f1625a01d400749e2a7d37159f1310dfff7646d86eaa",
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "count": 32840,
+    "result": "Checked 32840 declarations with no errors",
+    "status": 0
+  }
+}
