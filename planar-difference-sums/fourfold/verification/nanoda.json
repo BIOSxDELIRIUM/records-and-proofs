@@ -1,0 +1,18 @@
+{
+  "export_file_path": "fourfold.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "num_threads": 1,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "FourfoldFinal.fourfoldPuncturedPerfectDifferenceSet"
+  ],
+  "pp_to_stdout": true
+}

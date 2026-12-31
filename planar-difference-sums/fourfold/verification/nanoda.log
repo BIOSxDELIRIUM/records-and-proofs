@@ -1,0 +1,32 @@
+# Independent Rust kernel replay via nanoda_bin
+# Export NDJSON SHA-256: e77da6e77fb382cd497187fbefffa75f01ac11e64720a52aec3c825488a0fbb6
+# Command: nanoda_bin nanoda.json
+# Exit code: 0 (13.45s)
+
+theorem FourfoldFinal.fourfoldPuncturedPerfectDifferenceSet (k : Nat)
+  (D : List (Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))))
+  (p : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) (hk : LE.le (OfNat.ofNat 5) k)
+  (hp : Membership.mem D p) (dn : List.Nodup D) (ds : Eq (List.length D) (HAdd.hAdd k (OfNat.ofNat 1)))
+  (hu :
+    FourfoldStructural.DifferenceUnique
+      (fun (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) => Membership.mem D x))
+  (cover :
+    (forall (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))),
+    Ne x (OfNat.ofNat 0) → Exists
+      (fun (b : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) =>
+      Exists
+        (fun (e : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) =>
+        And (Membership.mem D b) (And (Membership.mem D e) (Eq x (HSub.hSub b e))))))) :
+  forall (t : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))),
+  FourfoldBridge.FourSum
+    (FourfoldStructural.Deleted
+      (fun (x : Fin (HAdd.hAdd (HAdd.hAdd (HMul.hMul k k) k) (OfNat.ofNat 1))) => Membership.mem D x) p) t :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 7082 declarations with no errors

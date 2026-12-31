@@ -1,0 +1,24 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 BIOS × Delirium Research Lab
+
+The manuscript text and documentation in this package
+(fourfold_planar_difference_sets.tex, fourfold_planar_difference_sets.pdf,
+README.md, and associated documentation) are licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0).
+
+To view a copy of this license, visit:
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor
+    endorses you or your use.
+  - No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing anything
+    the license permits.
+
+Note: The Lean 4 formalization (FourfoldCompleteKernel.lean) and verification
+scripts (verification/verify_lean.py) are licensed separately under the MIT
+License (see LICENSE-CODE).

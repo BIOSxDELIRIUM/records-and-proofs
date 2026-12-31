@@ -1,0 +1,1997 @@
+# Lean version: Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+# Command: lean -M2048 -j1 -o FourfoldCompleteKernel.olean FourfoldCompleteKernel.lean
+# Exit code: 0 (236.79s)
+# Source SHA-256: 61dd5fabc1b4f27e2f72748b7df54cc971c2b208782c8445749484f11552dfb5
+# OLean SHA-256: 36c90855c90a31496a7fb5288058c2041e51513972de14dc4cfc4cde154d21f4
+
+'HallFirstMoment.keySum_nil' depends on axioms: [propext]
+'HallFirstMoment.keySum_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFirstMoment.tallyAbsent' depends on axioms: [propext]
+'HallFirstMoment.tallyOnce' depends on axioms: [propext]
+'HallFirstMoment.firstMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFirstMoment.productLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFirstMoment.overlapFirstMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:92:15: warning: This simp argument is unused:
+  Nat.succ_eq_add_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h1, h2, Nat.add_mul, Nat.mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:105:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:116:40: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:119:31: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:148:47: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:150:29: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:150:39: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:156:36: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:169:64: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:169:74: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'_private.FourfoldCompleteKernel.0.HallMoment.factStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourfoldCompleteKernel.0.HallMoment.momentNil' depends on axioms: [propext]
+'_private.FourfoldCompleteKernel.0.HallMoment.momentAbsent' depends on axioms: [propext]
+'_private.FourfoldCompleteKernel.0.HallMoment.momentPresent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallMoment.secondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallMoment.orderedTwice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallMoment.orderedSecondMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourfoldCompleteKernel.0.HallMoment.rectRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallMoment.squareCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallMoment.momentMap' depends on axioms: [propext]
+'HallMoment.freqTally' depends on axioms: [propext, Quot.sound]
+'HallOverlap.overlapKeyIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOverlap.overlapDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOverlap.overlapDifferenceNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOverlap.overlapDifferenceInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOverlap.overlapDifferenceSurjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallArithmetic.kPlusOneMod' depends on axioms: [propext]
+'HallArithmetic.lastDifferenceSumMod' depends on axioms: [propext]
+'HallArithmetic.prefixPowMod' depends on axioms: [propext]
+'HallArithmetic.lastDifferencePowMod' depends on axioms: [propext]
+'HallPairs.lengthOrderedPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.FourfoldCompleteKernel.0.HallPairs.nodupMap' depends on axioms: [propext, Quot.sound]
+'_private.FourfoldCompleteKernel.0.HallPairs.nodupJoin' depends on axioms: [propext]
+'HallPairs.memOrderedPairs' depends on axioms: [propext, Quot.sound]
+'HallPairs.nodupOrderedPairs' depends on axioms: [propext, Quot.sound]
+FourfoldCompleteKernel.lean:481:34: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:481:20: warning: This simp argument is unused:
+  Bool.true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hpd, if_true, ih hL]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:493:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+FourfoldCompleteKernel.lean:498:36: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:498:22: warning: This simp argument is unused:
+  Bool.true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hpd, if_true, List.length_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallCount.pull' depends on axioms: [propext]
+'HallCount.permFromNodupMem' depends on axioms: [propext]
+'HallCount.nodupMapOfInjOn' depends on axioms: [propext, Quot.sound]
+'HallCount.lengthOfBijection' depends on axioms: [propext, Quot.sound]
+'HallCount.filterNeAll' depends on axioms: [propext]
+'HallCount.lengthFilterNe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCount.finRangeNonzeroLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFinite.memProduct' depends on axioms: [propext, Quot.sound]
+'HallFinite.nodupProduct' depends on axioms: [propext, Quot.sound]
+'HallFinite.sameKeyMem' depends on axioms: [propext, Quot.sound]
+'HallFinite.nodupSameKey' depends on axioms: [propext, Quot.sound]
+'HallFinite.forwardCount' depends on axioms: [propext, Quot.sound]
+'HallFinite.reverseCount' depends on axioms: [propext, Quot.sound]
+'HallFinite.sameKeyLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFinite.nonzeroNodup' depends on axioms: [propext, Quot.sound]
+'HallFinite.nonzeroMem' depends on axioms: [propext, Quot.sound]
+'HallFinite.nonzeroLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFinite.overlapFactorialCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFinite.overlapFirstConcrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldHall.totalZeroAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldHall.totalSquareExpand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldHall.sqTotalLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldHall.squareEqualityTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldHall.filterZeroOfTotalZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldHall.filterNonzeroSingletonOfSquareEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldHall.overlapConcentration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFull.totalEqSum' depends on axioms: [propext]
+'HallFull.sumBMap' depends on axioms: [propext]
+'HallFull.factBMap' depends on axioms: [propext, Quot.sound]
+'HallFull.excessMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFull.fullOverlapValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFull.keyFilterLength' depends on axioms: [propext]
+'HallFull.subsetLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFull.equalLengthCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFull.fullTallyTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFull.multiplierFromPositive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFull.positiveOfMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:978:23: warning: This simp argument is unused:
+  Nat.add_succ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [iter, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallPeriod.iterAdd' depends on axioms: [propext]
+'HallPeriod.iterMul' depends on axioms: [propext]
+'HallPeriod.boundedMin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallPeriod.periodDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallPeriod.primeNoShort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallPeriod.orbitInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallPrefixes.extendLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallPrefixes.prefixesLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallPrefixes.appendNodup' depends on axioms: [propext]
+'HallPrefixes.consMapNodup' depends on axioms: [propext, Quot.sound]
+'HallPrefixes.extendNodup' depends on axioms: [propext, Quot.sound]
+'HallPrefixes.prefixesNodup' depends on axioms: [propext, Quot.sound]
+'HallPrefixes.memPrefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallPrefixes.mappedPrefixCountMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallPrefixes.tallyKeyAppendAux' depends on axioms: [propext]
+'HallPrefixes.tallyKeyFlatMap' depends on axioms: [propext, Quot.sound]
+'HallPrefixes.lastPrefixTallyMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOrbitCount.iterClosed' does not depend on any axioms
+'HallOrbitCount.orbitMem' depends on axioms: [propext, Quot.sound]
+'HallOrbitCount.orbitLength' depends on axioms: [propext]
+'HallOrbitCount.orbitNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOrbitCount.orbitPredecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOrbitCount.nonfixedCountDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:1299:27: warning: This simp argument is unused:
+  Nat.add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [rotate]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallRotation.rotateAppend' depends on axioms: [propext]
+'HallRotation.rotatePeriod' depends on axioms: [propext]
+'HallRotation.rotateLength' depends on axioms: [propext]
+'HallRotation.rotateMem' depends on axioms: [propext]
+'HallRotation.commutesWithHead' does not depend on any axioms
+'HallRotation.fixedRotateConstant' depends on axioms: [propext]
+'HallRotation.rotateConstant' depends on axioms: [propext]
+FourfoldCompleteKernel.lean:1341:0: warning: automatically included section variable(s) unused in theorem `HallTuple.sumAppend`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:1356:0: warning: automatically included section variable(s) unused in theorem `HallTuple.iterRotPair`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:1367:39: warning: This simp argument is unused:
+  decide_eq_true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [diffFiber, List.mem_filter, HallFinite.memProduct, diffKey]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:1413:0: warning: automatically included section variable(s) unused in theorem `HallTuple.tupleMem`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:1420:0: warning: automatically included section variable(s) unused in theorem `HallTuple.tupleListNodup`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:1482:0: warning: automatically included section variable(s) unused in theorem `HallTuple.constMapInj`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:1550:0: warning: automatically included section variable(s) unused in theorem `HallTuple.preTupleInj`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallTuple.sumAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.sumRotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.iterRotPair' depends on axioms: [propext]
+'HallTuple.keyRotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.diffFiberMem' depends on axioms: [propext, Quot.sound]
+'HallTuple.zeroDiffCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.nonzeroDiffCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.tupleMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.tupleFiberMem' depends on axioms: [propext]
+'HallTuple.tupleListNodup' depends on axioms: [propext, Quot.sound]
+'HallTuple.tupleFiberNodup' depends on axioms: [propext, Quot.sound]
+'HallTuple.tupleRotateClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.tuplePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.filterSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.lenFiberSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.fixedDoesNotFollowMoved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.movedCountDvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.constMapInj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.constImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.constantFiberLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.preTupleInj' depends on axioms: [propext]
+'HallTuple.mappedProduct' depends on axioms: [propext]
+'HallTuple.preTupleImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.prefixFiberEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.prefixContribution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.tupleCountCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallTuple.scaledOverlapCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:1678:0: warning: automatically included section variable(s) unused in theorem `HallScale.mulInjective`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:1697:0: warning: automatically included section variable(s) unused in theorem `HallScale.scaleDiffCover`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallScale.mulInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallScale.scaledNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallScale.scaleDiffUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallScale.scaleDiffCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallScale.repeatSumFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallScale.scaleInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallScale.productMapLeft' depends on axioms: [propext]
+'HallScale.tallyKeyMap' depends on axioms: [propext, Quot.sound]
+'HallScale.scaledTallyFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallScale.primeMultiplierFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.sumPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.sumScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.sumTranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.translatedNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.translatedMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.sumCenteredTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.centeredPrimeClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.primeDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.allDivisorsClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCentered.centeredKClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.tallyPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.finiteCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.unorderedUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.sumDeletedExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.nonfixedDeletionImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.lineWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.lineAtMostTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:2183:46: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [List.filter, hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:2258:24: warning: Variable name `wn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _wn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FourfoldLineCounting.atMostTwoMembers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldLineCounting.filterPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldLineCounting.capacityTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldLineCounting.ceilCapacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldLineCounting.greaterThanThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldLineCounting.lineIncidenceBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:2479:0: warning: automatically included section variable(s) unused in theorem `FourfoldBridge.outsideTripleExists`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'FourfoldBridge.orbitPairUnless' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldBridge.holeDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldBridge.badSource' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldBridge.translateIntersectionUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldBridge.atMostThreeOfExceptions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldBridge.holeMustBeMember' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldBridge.retainedHallTriple' does not depend on any axioms
+'FourfoldBridge.outsideTripleExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldBridge.holeMemberEqDeleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldBridge.holeAlignsAtDeleted' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:2659:34: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:2650:0: warning: automatically included section variable(s) unused in theorem `FourfoldFixedness.filterDeleteAbsent`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:2659:20: warning: This simp argument is unused:
+  Bool.true_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hpd, if_true, ih ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:2673:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'FourfoldFixedness.fixedTripleZero' does not depend on any axioms
+'FourfoldStructural.tallyEqFilterLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.tallyEqNodupLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.pairSumsLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.memPairSums' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.mapAddNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.nodupAppendAux' depends on axioms: [propext]
+'FourfoldFixedness.pairSumsNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.filterDeleteAbsent' depends on axioms: [propext]
+'FourfoldFixedness.filterDeleteLength' depends on axioms: [propext, Quot.sound]
+'FourfoldFixedness.deleteListBridge' depends on axioms: [propext, Quot.sound]
+'FourfoldFixedness.reflectedMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.reflectedNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.alignedHoleFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.skewCardFromLists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.holeAlignedAndFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.hallPolyFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.hallCubeFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.hallCycleFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFixedness.hallZeroFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.holeAlignedAndFixedFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedTripleZeroFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedValAlternatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedZeroWhenNotThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedThirdsWhenThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.modulusNotThreeOfKZeroOrTwo' depends on axioms: [propext]
+'FourfoldOrbits.cycleInjective' does not depend on any axioms
+'FourfoldOrbits.nonfixedDistinct' does not depend on any axioms
+'FourfoldOrbits.orbitExhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.repNotFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.repNextNotRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.repNext2NotRep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.repNextNotFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.repNext2NotFixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.repNextDisjointNext2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.nodupMapInjective'' depends on axioms: [propext, Quot.sound]
+'FourfoldOrbits.memFixedList' depends on axioms: [propext]
+'FourfoldOrbits.memRepList' depends on axioms: [propext]
+'FourfoldOrbits.orbitListMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.orbitListNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.orbitCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.listTotalPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.listTotalAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.tripleTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.fixedTotalEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedCountModFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedFilterLengthLeOneFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedFilterZeroOfKTwoFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedFilterOneOfKZeroFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fourfoldCoverageOfKTwoFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fixedListThirdsBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.modulusThreeOfKOne' depends on axioms: [propext]
+'FourfoldConcrete.fixedFilterTwoOfKOneFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.distinctZeroSumThirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.lengthTwoList' depends on axioms: [propext]
+'FourfoldConcrete.fixedPairThirdsOfKOneCentered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.holeClassificationCenteredFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.totalMapAffine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.totalMapMulSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrbits.totalMapSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.affineInjective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.affineMapPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.centerInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.centerSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.centerShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.centerUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.translateDifferenceUnique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.translateCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.translateListNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.translateListLength' depends on axioms: [propext]
+'FourfoldCentering.translateListMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.translateHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldCentering.translateClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.centerFromTranslateFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.holeClassificationTranslateFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldConcrete.fourfoldCoverageOfKTwoTranslateFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldStructural.tallyOne' depends on axioms: [propext]
+'FourfoldStructural.tallyTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldIntegrated.totalsEq' depends on axioms: [propext]
+'FourfoldIntegrated.centeredClosedFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldIntegrated.centerSumZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldIntegrated.holeClassificationFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldIntegrated.fourfoldKTwoFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.allCIff' depends on axioms: [propext, Quot.sound]
+'HallK5.anyCIff' depends on axioms: [propext, Quot.sound]
+'HallK5.validPairTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.four01' depends on axioms: [propext]
+'HallK5.four02' depends on axioms: [propext]
+'HallK5.four03' depends on axioms: [propext]
+'HallK5.four04' depends on axioms: [propext]
+'HallK5.four05' depends on axioms: [propext]
+'HallK5.four06' depends on axioms: [propext]
+'HallK5.four07' depends on axioms: [propext]
+'HallK5.four08' depends on axioms: [propext]
+'HallK5.four09' depends on axioms: [propext]
+'HallK5.four10' depends on axioms: [propext]
+'HallK5.validFour' depends on axioms: [propext]
+'HallK5.repCheck' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.pairSumsMem' depends on axioms: [propext, Quot.sound]
+'HallK5.fourWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.diffBTrue' depends on axioms: [propext, Quot.sound]
+'HallK5.sortedPairFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.pairSolve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.centeredFromRepList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.centeredK5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallK5.uncenteredK5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.tallyAppend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.tallyMap' depends on axioms: [propext]
+'FourfoldSums.pairTallyRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.orderedDiag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.usumsLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.usumsSound' depends on axioms: [propext, Quot.sound]
+'FourfoldSums.appendNodup' depends on axioms: [propext]
+'FourfoldSums.translateListNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.usumsNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.usumsComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.tallyNodupEq' depends on axioms: [propext]
+'FourfoldSums.negListMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.negListNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.skewPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.skewCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.totalZero' depends on axioms: [propext]
+'HallFrob.totalAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.totalCongr' depends on axioms: [propext]
+'HallFrob.totalSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.T12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.T23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.Tcons1' depends on axioms: [propext]
+'HallFrob.Tcons2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.Tcons3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.Texpand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.frobeniusCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.keyAbsent' depends on axioms: [propext]
+'HallFrob.keyOne' depends on axioms: [propext]
+'HallFrob.weightedReindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.fullCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:4679:0: warning: automatically included section variable(s) unused in theorem `HallFrob.assocRight`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:4695:0: warning: automatically included section variable(s) unused in theorem `HallFrob.convModCongr`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:4721:0: warning: automatically included section variable(s) unused in theorem `HallFrob.convAddLeft`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:4724:0: warning: automatically included section variable(s) unused in theorem `HallFrob.convAddRight`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:4727:0: warning: automatically included section variable(s) unused in theorem `HallFrob.reindexBij`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:4768:0: warning: automatically included section variable(s) unused in theorem `HallFrob.onesRight`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallFrob.totalMulRight' depends on axioms: [propext]
+'HallFrob.totalMulLeft' depends on axioms: [propext]
+'HallFrob.convDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.convComm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.assocLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.assocRight' depends on axioms: [propext]
+'HallFrob.convAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.totalMod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.convModCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.augConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.convAddLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.convAddRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.reindexBij' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.pushConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.deltaLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.onesRight' depends on axioms: [propext, Quot.sound]
+'HallFrob.totalOnes' depends on axioms: [propext]
+'HallFrob.onesSquare' depends on axioms: [propext, Quot.sound]
+'HallFrob.k0Complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:4862:0: warning: automatically included section variable(s) unused in theorem `HallFrob.coeffWeighted`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:4935:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:4936:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:4926:0: warning: automatically included section variable(s) unused in theorem `HallFrob.coeffIndicator`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:4945:0: warning: automatically included section variable(s) unused in theorem `HallFrob.tripleMulInverse`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallFrob.coeffWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.tripleCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.sumPred12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.sumPred23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.cubeDiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.cubePush3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.coeffIndicator' depends on axioms: [propext]
+'HallFrob.cubeStable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.tripleMulInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.coeffAug' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.coeffLeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.inverseThreeFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCharThree.shiftedIdem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCharThree.pullIdem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCharThree.complementIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCharThree.unwrapBinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallCharThree.augmentationExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:5079:33: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FourfoldOdd.signStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOdd.signImage' depends on axioms: [propext]
+'FourfoldOdd.iterateWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOdd.weightSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOdd.negFixedZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOdd.oddProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldTriangleCount.sumZero' depends on axioms: [propext]
+'FourfoldTriangleCount.sumAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldTriangleCount.sumConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldTriangleCount.sumCongr' depends on axioms: [propext]
+'FourfoldTriangleCount.sumSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldTriangleCount.sumLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldTriangleCount.eachOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldTriangleCount.lambdaFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:5245:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:5257:28: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:5272:0: warning: automatically included section variable(s) unused in theorem `FourfoldSums.symmetricXNodup`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:5285:0: warning: automatically included section variable(s) unused in theorem `FourfoldSums.symmetricXLength`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:5288:0: warning: automatically included section variable(s) unused in theorem `FourfoldSums.symmetricXMem`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:5323:24: warning: This simp argument is unused:
+  decide_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, h', decide_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:5359:22: warning: This simp argument is unused:
+  decide_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hm, h, decide_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:5372:22: warning: This simp argument is unused:
+  decide_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [h, he, decide_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FourfoldSums.eraseZeroMem' depends on axioms: [propext, Quot.sound]
+'FourfoldSums.eraseZeroNodup' depends on axioms: [propext]
+'FourfoldSums.eraseZeroAbsent' depends on axioms: [propext]
+'FourfoldSums.eraseZeroLength' depends on axioms: [propext, Quot.sound]
+'FourfoldSums.eraseZeroNegDisjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.symmetricXNodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.symmetricXLength' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.symmetricXMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.symmetricXNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.tallyCongrMembers' depends on axioms: [propext]
+'FourfoldSums.tallyAllTrue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.diffRow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.diffCoeffZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.diffCoeffOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.diffWithZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:5407:0: warning: automatically included section variable(s) unused in theorem `HallFrob.doubleMulInverse`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:5412:0: warning: automatically included section variable(s) unused in theorem `HallFrob.mulInverseSub`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:5418:0: warning: automatically included section variable(s) unused in theorem `HallFrob.coeffMapPush`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:5458:0: warning: automatically included section variable(s) unused in theorem `HallFrob.k0CardExit`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallFrob.doubleMulInverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.mulInverseSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.totalMap' depends on axioms: [propext]
+'HallFrob.coeffMapPush' depends on axioms: [propext]
+'HallFrob.deltaAug' depends on axioms: [propext]
+'HallFrob.complementCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.k0CardExit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.inverseTwoFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.hallOdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.hallCharThree' depends on axioms: [propext]
+'HallFrob.tripleStableX' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:5562:0: warning: automatically included section variable(s) unused in theorem `FourfoldSums.coeffTally`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'FourfoldSums.coeffTally' depends on axioms: [propext]
+'FourfoldSums.tallyCoeffShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.convPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.pairAppendLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.pairAppendRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.pairNilRight' depends on axioms: [propext]
+'FourfoldSums.pairTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.pairMapLeft' depends on axioms: [propext]
+'FourfoldSums.pairMapRight' depends on axioms: [propext]
+'FourfoldSums.coeffNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.sumZeroLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.sumTranspose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.sumZeroRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.sumNegNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.sumNegRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.sumNegLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.sumExpansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldSums.doubledCoeff' depends on axioms: [propext]
+'FourfoldSums.doubledSymmetricCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKZero.centeredNoHoleZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKZero.fourfoldKZeroFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:5910:0: warning: automatically included section variable(s) unused in theorem `Quotient3.proj_add`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:5940:0: warning: automatically included section variable(s) unused in theorem `Quotient3.proj_p`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Quotient3.proj_zero' depends on axioms: [propext]
+'Quotient3.proj_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.neg_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.two_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_p' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.p_ne_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_inj_on_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_nonzero_on_C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.step_fixed_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_neg_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:6044:0: warning: automatically included section variable(s) unused in theorem `Quotient3.proj_lift0`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6047:0: warning: automatically included section variable(s) unused in theorem `Quotient3.proj_lift1`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6052:0: warning: automatically included section variable(s) unused in theorem `Quotient3.proj_lift2`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6057:0: warning: automatically included section variable(s) unused in theorem `Quotient3.lift01`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6062:0: warning: automatically included section variable(s) unused in theorem `Quotient3.lift02`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6067:0: warning: automatically included section variable(s) unused in theorem `Quotient3.lift12`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Quotient3.proj_lift0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_lift1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_lift2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.lift01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.lift02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.lift12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.proj_eq_iff_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.tally_add3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.pairTally_add3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.fiberBit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.allPairsFiberThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.tally_consQ' does not depend on any axioms
+'Quotient3.tally_mapQ' depends on axioms: [propext]
+'Quotient3.pairTally_mapQ' depends on axioms: [propext]
+'Quotient3.pairTally_cons_rightQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.tally_coeffQ' depends on axioms: [propext]
+'Quotient3.zeroSubEqIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.quotientSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.quotientCoeffNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOne.kOneQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOne.thirdOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOne.setupFromHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:6437:0: warning: automatically included section variable(s) unused in theorem `HallFrob.projWeighted`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+  [Lean.Grind.CommRing S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] [Lean.Grind.CommRing S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6482:0: warning: automatically included section variable(s) unused in theorem `HallFrob.projAdd`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+  [Lean.Grind.CommRing S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] [Lean.Grind.CommRing S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6487:0: warning: automatically included section variable(s) unused in theorem `HallFrob.projScale`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+  [Lean.Grind.CommRing S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] [Lean.Grind.CommRing S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6506:0: warning: automatically included section variable(s) unused in theorem `HallFrob.projOnes`:
+  [Lean.Grind.CommRing R]
+  [DecidableEq R]
+  [Lean.Grind.CommRing S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] [DecidableEq R] [Lean.Grind.CommRing S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6509:0: warning: automatically included section variable(s) unused in theorem `HallFrob.projPush`:
+  [Lean.Grind.CommRing S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6531:0: warning: automatically included section variable(s) unused in theorem `HallFrob.convScaleLeft`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:6536:0: warning: automatically included section variable(s) unused in theorem `HallFrob.convScaleRight`:
+  [DecidableEq R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallFrob.projWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.projConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.projAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.projScale' depends on axioms: [propext]
+'HallFrob.projDelta' depends on axioms: [propext]
+'HallFrob.projOnes' does not depend on any axioms
+'HallFrob.projPush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.convScaleLeft' depends on axioms: [propext]
+'HallFrob.convScaleRight' depends on axioms: [propext]
+'HallFrob.projectedExpand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.projectedK1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.derive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.fin3Cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.weightedThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.pairWeighted' depends on axioms: [propext]
+'FourfoldKOneCases.quotientCoeffCases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.concreteQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.weightedUnit' depends on axioms: [propext]
+'FourfoldColorCounts.colorCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.scalarSurvivors' does not depend on any axioms
+'FourfoldKOneCases.quotientFromList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneExact.puncturedIdentityFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.castPerfectToThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:6896:37: warning: This simp argument is unused:
+  h'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:6911:37: warning: This simp argument is unused:
+  h'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FourfoldColorCounts.pairColorDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.pairColorSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:6920:0: warning: automatically included section variable(s) unused in theorem `HallFrob.projCoeff`:
+  [Lean.Grind.CommRing S]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing S] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallFrob.projCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLiftActual.positiveOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLiftActual.noMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLiftActual.signedLiftLabels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallThreeDescent.quadraticDivStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallThreeDescent.quadraticAllPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallThreeDescent.quadraticZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallThreeDescent.cubeMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallRegular.regularFromStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallRegular.regularModThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallRegular.regularFromDiscriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.normMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pairNoZeroDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIMap' depends on axioms: [propext]
+'HallNormalizedConv.totalICongr' depends on axioms: [propext]
+'HallNormalizedConv.totalIAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalISub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIMulLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIReindex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normZero' depends on axioms: [propext]
+'HallNormalizedConv.normIdem' depends on axioms: [propext, Quot.sound]
+'HallNormalizedConv.normAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.convNormPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:7296:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.convIAdd`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.totalIZero' depends on axioms: [propext]
+'HallNormalizedConv.totalISwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIMulRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalITranslate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.convIAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.convIComm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.convIAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIAbsent' depends on axioms: [propext]
+'HallNormalizedConv.totalIOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.convIDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normConvLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normConvRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_self' depends on axioms: [propext, Quot.sound]
+'HallNormalizedConv.mulN_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.oneN_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.addN_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mulN_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.powThreeGt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.intThreeSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.coefficientsSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.coefficientCancelThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:7411:0: warning: automatically included section variable(s) unused in theorem `HallLiftCRT.colorAdd`:
+  [NeZero w]
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:7416:0: warning: automatically included section variable(s) unused in theorem `HallLiftCRT.colorZero`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:7423:0: warning: automatically included section variable(s) unused in theorem `HallLiftCRT.colorOnto`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallLiftCRT.colorAdd' depends on axioms: [propext]
+'HallLiftCRT.colorZero' depends on axioms: [propext]
+'HallLiftCRT.colorNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLiftCRT.colorOnto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLiftCRT.jointZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLiftCRT.triangleLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:7481:12: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:7481:21: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:7482:12: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:7482:21: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'FourfoldColorCounts.colorTotal' depends on axioms: [propext]
+'FourfoldColorCounts.colorFiberEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.actualColorFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:7509:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.convIModCongr`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.totalIMod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.convIModCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normIModCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalICastNat' does not depend on any axioms
+'HallNormalizedConv.convICastNat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quotient3.totalFiberThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:7569:0: warning: automatically included section variable(s) unused in theorem `HallFrob.coeffPermQ`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:7602:28: warning: This simp argument is unused:
+  Ne.symm hnz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hz, hnz, Ne.symm hz]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallFrob.coeffPermQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.projSupportQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.projectExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:7651:47: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitNat, liftP, majP, minP, hs, ← he, hf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:7653:47: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [bitNat, liftP, majP, minP, hs, ← he, hf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallIncidence.rowAdd3Mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.pairAdd3Mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.fixedEdgePartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:7678:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.convIScale`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:7697:52: warning: This simp argument is unused:
+  zeroN
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [scaleN, scalarN]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallNormalizedConv.scalarN_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalCommRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:7786:0: warning: automatically included section variable(s) unused in theorem `HallFrob.coeffAppendCopies`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:7793:0: warning: automatically included section variable(s) unused in theorem `HallFrob.coeffReplicateCopies`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallFrob.coeffAppendCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.coeffReplicateCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.coeffCopiesTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.coeffCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.intCubePush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalizedCubePush' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.inverseThreeFinTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.inverseThreeFinNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalRadNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalRad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.threeScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalCancelThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.pow3Scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:8004:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.convIAuto`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.convIAuto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.autoN_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.autoN_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.autoN_int' depends on axioms: [propext, Quot.sound]
+FourfoldCompleteKernel.lean:8045:0: warning: automatically included section variable(s) unused in theorem `FourfoldKOneCases.eraseZeroPerm`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'FourfoldKOneCases.translateProjectPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.eraseZeroPerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.tripleCycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.tripleAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.totalCongrMemN' depends on axioms: [propext]
+'HallIncidence.globalCycleBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piEvenScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piSeparated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piCancelUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalThreeTF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalRegularPell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.scalarN_addI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.scalarN_mulI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalRegularPellInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.tallyAsTotal' depends on axioms: [propext]
+'HallIncidence.pairAsTotal' depends on axioms: [propext]
+'HallIncidence.tripleRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:8242:0: warning: automatically included section variable(s) unused in theorem `FourfoldKOneCases.castThirdInKernel`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:8254:0: warning: automatically included section variable(s) unused in theorem `FourfoldKOneCases.projectActualCast`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'FourfoldKOneCases.castThirdInKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.projectActualCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:8309:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.projIWeighted`:
+  [NeZero w]
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:8332:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:8333:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+FourfoldCompleteKernel.lean:8349:31: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:8349:41: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:8350:56: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:8350:66: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'HallNormalizedConv.projIWeighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.convIDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projIConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projINorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.quotientGeometryFromHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piProductCommute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.piEvenCommute' depends on axioms: [propext]
+'HallQuadraticPair.piRegularUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.diffAsConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.quotientDDbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_auto' depends on axioms: [propext, Quot.sound]
+'HallNormalizedConv.normalBetaProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallSecant.secantIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallSecant.iterFixed' does not depend on any axioms
+'HallSecant.secantFirstFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallSecant.periodicRegularUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalPeriodicUnitPell' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:8635:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.finiteOrbitPeriod`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.finiteOrbitPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.iterMulFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.finiteMulPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:8675:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.modProj_add`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:8681:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.modProj_onto`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:8698:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:8698:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:8699:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:8699:17: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'HallNormalizedConv.modProj_add' depends on axioms: [propext]
+'HallNormalizedConv.modProj_zero' depends on axioms: [propext]
+'HallNormalizedConv.modProj_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.fiberConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pairSumMulMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.secantMinusRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.secantPlusRegular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.modThreeUnitCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:8771:59: warning: This simp argument is unused:
+  hca
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [majorTriple, minorTriple, hs, hs1, hs2, hab, hbc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:8774:51: warning: This simp argument is unused:
+  hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [majorTriple, minorTriple, hs, hs1, hs2, hbc, hca, Ne.symm hab, Ne.symm hca]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:8774:63: warning: This simp argument is unused:
+  Ne.symm hab
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [majorTriple, minorTriple, hs, hs1, hs2, hab, hbc, hca, Ne.symm hca]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:8779:55: warning: This simp argument is unused:
+  hbc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [majorTriple, minorTriple, hs, hs1, hs2, hab, hca, Ne.symm hbc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:8779:63: warning: This simp argument is unused:
+  Ne.symm hbc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [majorTriple, minorTriple, hs, hs1, hs2, hab, hbc, hca]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallIncidence.distinctColorZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.allColorZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.actualCyclicBalance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.totalSumOver' depends on axioms: [propext]
+'HallIncidence.actualLambdaFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_scaleI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalURecurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalBetaX' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.autoIterVal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.secantPeriodFromAuto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.projectExactW' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.conv3zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallFrob.conv3one' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9030:29: warning: This simp argument is unused:
+  HallLiftCRT.colorZero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons] at e
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FourfoldColorCounts.projDActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.projXActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.colorXProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9079:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:9080:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:9083:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:9084:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:9093:11: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'HallOdd.refl3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.symm3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.trans3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.add3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.neg3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.mul3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.cancelUnit3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.negFixed3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.oddSign3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.oddAntiZero3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.oddDerivative3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallOdd.supportFull3' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9194:118: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:9194:118: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show -(0 : Fin 3) = 0 from by decide, show -(1 : Fin 3) = 2 from by decide,
+    show -(2 : Fin 3) = 1 from by decide, delta, Nat.mul_one, Nat.mul_zero] at eD0 eD1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:9194:129: warning: This simp argument is unused:
+  Nat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show -(0 : Fin 3) = 0 from by decide, show -(1 : Fin 3) = 2 from by decide,
+    show -(2 : Fin 3) = 1 from by decide, delta, if_pos rfl, Nat.mul_zero] at eD0 eD1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:9194:141: warning: This simp argument is unused:
+  Nat.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show -(0 : Fin 3) = 0 from by decide, show -(1 : Fin 3) = 2 from by decide,
+    show -(2 : Fin 3) = 1 from by decide, delta, if_pos rfl, Nat.mul_one] at eD0 eD1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FourfoldColorCounts.colorPellActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.colorPellCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.colorPellFromHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.scalarN_negI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.scalarN_2k2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalUnitFromGeometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.unitQuotientGeometryFromHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldColorCounts.pellWFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9387:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.projIAdd`:
+  [NeZero w]
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:9403:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.projIScale`:
+  [NeZero w]
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:9418:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.projIAuto`:
+  [NeZero w]
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.projIAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projIDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projIScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projIAuto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_auto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_iter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_modUnitPeriodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9541:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:9544:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:9551:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:9551:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:9556:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:9556:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:9593:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:9601:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'HallQuadraticPair.pSumAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pSumNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pSumSub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pSumMul3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pIterMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.rIterCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.negDouble3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pSecantMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.rSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.rWeightSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pSecantSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pairAssoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pairComm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pairOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pDiffSquares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pSecantIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pFixedFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pSwappedFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pSubZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pOddFixedEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pEvenSwapEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalizedEq3Raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.normalizedAugLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.fullSupportRaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.fullSupportCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9729:41: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FourfoldCompleteKernel.lean:9768:11: warning: Variable name `hW` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hW
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'FourfoldOrderSplit.bezoutFactors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrderSplit.splitWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrderSplit.pellSplitImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9804:0: warning: automatically included section variable(s) unused in theorem `HallActualLift.signedUMem`:
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallActualLift.signedUMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.actualFiberOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.labelAntisym' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.actualZeroTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9883:0: warning: automatically included section variable(s) unused in theorem `HallLiftCRT.colorMul`:
+  [NeZero w]
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallLiftCRT.colorMul' depends on axioms: [propext]
+'HallLiftCRT.colorHall' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:9911:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:9912:21: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+FourfoldCompleteKernel.lean:9903:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.weightedConvPairs`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:9927:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.weightedDoubleProj`:
+  [NeZero n]
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.weightedConvPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIModCongr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.weightedDoubleProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_eq3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLiftActual.signedOrbitPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.pairTwoOrbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.liftRowsTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.majEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.cubeMinusReduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.oddLayersEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.unit3Congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.unit3Mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.unit3Factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.iterZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.rIterOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.periodicMinusOneUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.evenLayersEqual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.alphaPlusResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.alphaMinusResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.oddAlphaLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.evenAlphaLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.scalarIterMod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.projectedPeriodicUnitMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerCardDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:10373:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.modProj_mul`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.leastDoublePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.evenLeastDoubleSplit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.oddLeastDoubleIfSplitDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.modProj_iterDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.modProj_mul' depends on axioms: [propext]
+'HallNormalizedConv.modProj_one' depends on axioms: [propext]
+'HallNormalizedConv.modProj_halfNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:10427:15: warning: This simp argument is unused:
+  ← hcf
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [← hcoeff, HallFrob.push] at he
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallNormalizedConv.supportPushFromLambda' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.finishSupportCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldOrderSplit.impossibleCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:10513:118: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:10513:118: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show -(0 : Fin 3) = 0 from by decide, show -(1 : Fin 3) = 2 from by decide,
+    show -(2 : Fin 3) = 1 from by decide, delta, Nat.mul_one, Nat.mul_zero] at eD0 eD1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:10513:129: warning: This simp argument is unused:
+  Nat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show -(0 : Fin 3) = 0 from by decide, show -(1 : Fin 3) = 2 from by decide,
+    show -(2 : Fin 3) = 1 from by decide, delta, if_pos rfl, Nat.mul_zero] at eD0 eD1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:10513:141: warning: This simp argument is unused:
+  Nat.mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [show -(0 : Fin 3) = 0 from by decide, show -(1 : Fin 3) = 2 from by decide,
+    show -(2 : Fin 3) = 1 from by decide, delta, if_pos rfl, Nat.mul_one] at eD0 eD1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'FourfoldColorCounts.colorPellActualCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.actualLiftGeometryCast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.actualQuotientFromHole' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:10684:23: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:10706:25: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+'HallNormalizedConv.pairAtConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIPairAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.totalIPairScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.intMulResidue' depends on axioms: [propext]
+'HallNormalizedConv.intSquareResidue' depends on axioms: [propext]
+'HallNormalizedConv.weightedFirstConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.weightedSecondConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.weightedPairConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.totalModCongrN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.majResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.majorTwoFullMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.actualLambdaBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:10865:0: warning: automatically included section variable(s) unused in theorem `HallActualLift.sigmaSignedClosed`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:10884:0: warning: automatically included section variable(s) unused in theorem `HallActualLift.hallFixesThird`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallActualLift.nonkernelInU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.signedFacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.sigmaSignedClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.hallFixesThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.kernelThird' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.hallFixedIffKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.actualOrbitTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.kernelColorProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11048:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11050:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11065:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11058:16: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:11062:16: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp, e]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:11074:16: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hnone x hx]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallNormalizedConv.fiberEvalI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projICoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.fiberZeroLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.kernelMembersByCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.actualMomentProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11110:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11112:18: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:11113:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11115:18: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+FourfoldCompleteKernel.lean:11141:30: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11146:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11145:126: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e, hc, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:11151:34: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:11151:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+FourfoldCompleteKernel.lean:11151:34: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:11151:42: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+'HallNormalizedConv.colMaskConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerNConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerNAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerNScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerNConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerNDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerNRhs' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11164:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.rawFFbar`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.rawFFbar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.rawXAddDelta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.rawXSquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.weightedActualRecurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.rIAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.rIDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.augConvI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.mkN_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerAutoI' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerNAuto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerSymI' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11324:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.projICompose`:
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.projICompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectN_layerN' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11387:0: warning: automatically included section variable(s) unused in theorem `HallQuadraticPair.pMapIterShift`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:11399:10: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11399:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11401:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11401:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11402:0: warning: automatically included section variable(s) unused in theorem `HallQuadraticPair.pMapIterCoords`:
+  [Lean.Grind.CommRing R]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Lean.Grind.CommRing R] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallQuadraticPair.evalPlusConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.evalMinusConv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.layerStepPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.layerStepMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pStepMap' depends on axioms: [propext]
+'HallQuadraticPair.pStepMapIter' depends on axioms: [propext]
+'HallQuadraticPair.pMapIterShift' does not depend on any axioms
+'HallQuadraticPair.pIterTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pMapIterCoords' does not depend on any axioms
+'HallActualLift.actualLiftRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallIncidence.actualLambdaFiveFromLifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11492:0: warning: automatically included section variable(s) unused in theorem `HallActualLift.castHallPoly`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallActualLift.castHallPoly' does not depend on any axioms
+'HallActualLift.hallPolyActual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallActualLift.hallActualActions' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11532:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.colorLiftOne`:
+  [NeZero w]
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+FourfoldCompleteKernel.lean:11536:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.colorLiftTwo`:
+  [NeZero w]
+  [NeZero (3 * w)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] [NeZero (3 * w)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.colorLiftOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.colorLiftTwo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.jointFiberOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11580:102: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11581:102: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11582:102: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11598:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11599:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11600:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'HallNormalizedConv.actualLayerNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.actualFFbarLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.actualXLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11620:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.projICastNat`:
+  [NeZero n]
+  [NeZero q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero n] [NeZero q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.layerNSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projICastNat' depends on axioms: [propext]
+'HallNormalizedConv.actualXSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11670:143: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11673:143: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11676:143: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'HallNormalizedConv.threeXRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11771:16: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11771:39: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11774:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+FourfoldCompleteKernel.lean:11775:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'HallNormalizedConv.iterInverseCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.inversePeriodFromDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.inverseHalfFromDouble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.itNEqIter' depends on axioms: [propext]
+'HallNormalizedConv.autoOddPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.itNAutoHalfNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerReflectN' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.pairHalfPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11840:21: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+FourfoldCompleteKernel.lean:11851:19: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+'HallNormalizedConv.fiberRawMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.momentRecurrences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.augAntiResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.augMomDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:11941:43: warning: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+FourfoldCompleteKernel.lean:11968:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+FourfoldCompleteKernel.lean:11972:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+'FourfoldKOneCases.actualRawToNatMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.closeActualKOneConditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.layerIAugCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.actualLayerCardDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallQuadraticPair.pIterScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallLayerBridge.layersEqualFromHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:12061:60: warning: Variable name `hX` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hX
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'HallNormalizedConv.rawOddMoments' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:12217:32: warning: This simp argument is unused:
+  aa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hJadd, hJmul, hF, hJ0, bb, cc, hJs] at eCross eBar eProd
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:12217:35: warning: This simp argument is unused:
+  bb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hJadd, hJmul, hF, hJ0, aa, cc, hJs] at eCross eBar eProd
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:12217:38: warning: This simp argument is unused:
+  cc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hJadd, hJmul, hF, hJ0, aa, bb, hJs] at eCross eBar eProd
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:12222:35: warning: This simp argument is unused:
+  aa
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hJsub, hJadd, hF, hX, hJ1, bb, cc] at ex0 ex1 ex2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:12222:38: warning: This simp argument is unused:
+  bb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hJsub, hJadd, hF, hX, hJ1, aa, cc] at ex0 ex1 ex2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FourfoldCompleteKernel.lean:12222:41: warning: This simp argument is unused:
+  cc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hJsub, hJadd, hF, hX, hJ1, aa, bb] at ex0 ex1 ex2
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'HallNormalizedConv.projectedActualLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+FourfoldCompleteKernel.lean:12257:0: warning: automatically included section variable(s) unused in theorem `HallNormalizedConv.coeffSymmetricXNeg`:
+  [NeZero w]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero w] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'HallNormalizedConv.composedJointFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.coeffSymmetricXNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectedActualXRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.scalarKmod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.scalarCmod3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.projectedCloseLayers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.actualHalfLayerEq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HallNormalizedConv.actualProjectedTDiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.actualOddPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldKOneCases.fourfoldKOneFin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourfoldFinal.fourfoldPuncturedPerfectDifferenceSet' depends on axioms: [propext, Classical.choice, Quot.sound]

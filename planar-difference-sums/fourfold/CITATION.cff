@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this preprint or the accompanying Lean 4 verification artifact, please cite it as below."
+title: "Fourfold Sums of Punctured Cyclic Planar Difference Sets"
+abstract: "Let D be a cyclic planar difference set of order k in Z/(k^2+k+1)Z. We prove unconditionally—without assuming that k is a prime power or that the associated projective plane is Desarguesian—that for every k >= 5 and every p in D, every residue in Z/(k^2+k+1)Z is a sum of four elements of D \\ {p}, repetitions permitted. The threshold k >= 5 is sharp: counterexamples occur for k in {2, 3, 4}. The entire proof, including Hall's numerical multiplier step, is formally verified in Lean 4 without Mathlib or custom axioms and replayed through leanchecker, leanchecker-paranoid, and the independent Rust kernel nanoda."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - planar difference sets
+  - cyclic projective planes
+  - sumsets
+  - Hall multiplier theorem
+  - formal verification
+  - Lean 4

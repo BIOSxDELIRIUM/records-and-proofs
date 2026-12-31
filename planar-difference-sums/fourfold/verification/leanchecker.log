@@ -1,0 +1,6 @@
+# Lean version: Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+# Export NDJSON SHA-256: e77da6e77fb382cd497187fbefffa75f01ac11e64720a52aec3c825488a0fbb6 (54465039 bytes)
+# Command 1: leanchecker --silent --from-export fourfold.ndjson
+# Exit code: 0 (22.79s)
+# Command 2: leanchecker-paranoid --silent --from-export fourfold.ndjson
+# Exit code: 0 (27.18s)
