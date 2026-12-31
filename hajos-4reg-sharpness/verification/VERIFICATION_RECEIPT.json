@@ -1,0 +1,63 @@
+{
+  "slug": "hajos-4reg-sharpness-4061286",
+  "all_gates_passed": true,
+  "lean_version": "4.36.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "files": [
+    {
+      "file": "Hajos4Reg.lean",
+      "sha256": "38b25ee760f83c65a4a7341d7577c5d25d397de53c6b4beb4e44c4c1c3b08493",
+      "target_declarations": [
+        "Hajos4Reg.no_one_cycle_four_reg",
+        "Hajos4Reg.k5_sharp",
+        "Hajos4Reg.t6_sharp",
+        "Hajos4Reg.two_reg_cycle_decomp",
+        "Hajos4Reg.hamiltonian_four_reg_strict_hajos",
+        "Hajos4Reg.two_edge_cut_c_ge_three",
+        "Hajos4Reg.n10_witness_exact_c3",
+        "Hajos4Reg.all_four_reg_7_decomp2",
+        "Hajos4Reg.all_four_reg_8_decomp2",
+        "Hajos4Reg.extremal_family_exact"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 0,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 36.77
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 2.84,
+        "ndjson_bytes": 29800986
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 7.66,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 7.02,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 3.2,
+        "status": "PASS",
+        "declarations_checked": 3677
+      }
+    }
+  ]
+}

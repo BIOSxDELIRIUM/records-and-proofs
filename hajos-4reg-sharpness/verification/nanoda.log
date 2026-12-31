@@ -1,0 +1,108 @@
+=== Hajos4Reg.lean ===
+theorem Hajos4Reg.no_one_cycle_four_reg :
+  forall {n : Nat},
+  GE.ge n (OfNat.ofNat 1) → (forall (G : Hajos4Reg.SimpleGraph n) (h4 : Hajos4Reg.IsFourReg G)
+    (D : List (List (Fin n))),
+  Hajos4Reg.IsCyclePartition G D → GE.ge (List.length D) (OfNat.ofNat 2)) :=
+  _
+
+theorem Hajos4Reg.k5_sharp :
+  And (Hajos4Reg.IsFourReg Hajos4Reg.K5)
+    (And (Hajos4Reg.IsConnected Hajos4Reg.K5)
+      (And
+        (Exists
+          (fun (D : List (List (Fin (OfNat.ofNat 5)))) =>
+          And (Hajos4Reg.IsCyclePartition Hajos4Reg.K5 D)
+            (Eq (List.length D) (HDiv.hDiv (HSub.hSub (OfNat.ofNat 5) (OfNat.ofNat 1)) (OfNat.ofNat 2)))))
+        (forall (D : List (List (Fin (OfNat.ofNat 5)))),
+        Hajos4Reg.IsCyclePartition Hajos4Reg.K5 D → GE.ge (List.length D)
+          (HDiv.hDiv (HSub.hSub (OfNat.ofNat 5) (OfNat.ofNat 1)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem Hajos4Reg.t6_sharp :
+  And (Hajos4Reg.IsFourReg Hajos4Reg.T6)
+    (And (Hajos4Reg.IsConnected Hajos4Reg.T6)
+      (And
+        (Exists
+          (fun (D : List (List (Fin (OfNat.ofNat 6)))) =>
+          And (Hajos4Reg.IsCyclePartition Hajos4Reg.T6 D)
+            (Eq (List.length D) (HDiv.hDiv (HSub.hSub (OfNat.ofNat 6) (OfNat.ofNat 1)) (OfNat.ofNat 2)))))
+        (forall (D : List (List (Fin (OfNat.ofNat 6)))),
+        Hajos4Reg.IsCyclePartition Hajos4Reg.T6 D → GE.ge (List.length D)
+          (HDiv.hDiv (HSub.hSub (OfNat.ofNat 6) (OfNat.ofNat 1)) (OfNat.ofNat 2))))) :=
+  _
+
+theorem Hajos4Reg.two_reg_cycle_decomp :
+  forall {n : Nat} (R : Hajos4Reg.SimpleGraph n),
+  Hajos4Reg.IsTwoReg R → Exists
+    (fun (D : List (List (Fin n))) =>
+    And (Hajos4Reg.IsCyclePartition R D) (LE.le (HMul.hMul (OfNat.ofNat 3) (List.length D)) n)) :=
+  _
+
+theorem Hajos4Reg.hamiltonian_four_reg_strict_hajos :
+  forall {n : Nat} (hn : Or (Eq n (OfNat.ofNat 11)) (GE.ge n (OfNat.ofNat 13))) (G : Hajos4Reg.SimpleGraph n),
+  Hajos4Reg.IsFourReg G → (forall (H : List (Fin n)),
+  Hajos4Reg.IsSimpleCycle G H → Eq (List.length H) n → Exists
+    (fun (D : List (List (Fin n))) =>
+    And (Hajos4Reg.IsCyclePartition G D)
+      (LE.le (List.length D) (HSub.hSub (HDiv.hDiv (HSub.hSub n (OfNat.ofNat 1)) (OfNat.ofNat 2)) (OfNat.ofNat 1))))) :=
+  _
+
+theorem Hajos4Reg.two_edge_cut_c_ge_three :
+  forall {n : Nat} (G : Hajos4Reg.SimpleGraph n) (h4 : Hajos4Reg.IsFourReg G) (S : Fin n → Bool) {a b : Fin n},
+  Eq (S a) Bool.true → Eq (S b) Bool.false → (forall {u1 v1 u2 v2 : Fin n}
+    (hcut :
+      (forall (u v : Fin n),
+      Eq (Hajos4Reg.SimpleGraph.adj G u v) Bool.true → Eq (S u) Bool.true → Eq (S v) Bool.false → Or
+        (And (Eq u u1) (Eq v v1)) (And (Eq u u2) (Eq v v2)))) (D : List (List (Fin n))),
+  Hajos4Reg.IsCyclePartition G D → GE.ge (List.length D) (OfNat.ofNat 3)) :=
+  _
+
+theorem Hajos4Reg.n10_witness_exact_c3 :
+  And (Hajos4Reg.IsFourReg Hajos4Reg.G10_K5eRing)
+    (And
+      (Exists
+        (fun (D : List (List (Fin (OfNat.ofNat 10)))) =>
+        And (Hajos4Reg.IsCyclePartition Hajos4Reg.G10_K5eRing D) (Eq (List.length D) (OfNat.ofNat 3))))
+      (forall (D : List (List (Fin (OfNat.ofNat 10)))),
+      Hajos4Reg.IsCyclePartition Hajos4Reg.G10_K5eRing D → GE.ge (List.length D) (OfNat.ofNat 3))) :=
+  _
+
+theorem Hajos4Reg.all_four_reg_7_decomp2 (G : Hajos4Reg.SimpleGraph (OfNat.ofNat 7)) (h4 : Hajos4Reg.IsFourReg G) :
+  Exists
+    (fun (D : List (List (Fin (OfNat.ofNat 7)))) =>
+    And (Hajos4Reg.IsCyclePartition G D) (Eq (List.length D) (OfNat.ofNat 2))) :=
+  _
+
+theorem Hajos4Reg.all_four_reg_8_decomp2 (G : Hajos4Reg.SimpleGraph (OfNat.ofNat 8)) (h4 : Hajos4Reg.IsFourReg G) :
+  Exists
+    (fun (D : List (List (Fin (OfNat.ofNat 8)))) =>
+    And (Hajos4Reg.IsCyclePartition G D) (Eq (List.length D) (OfNat.ofNat 2))) :=
+  _
+
+theorem Hajos4Reg.extremal_family_exact (p : Nat) :
+  let n : Nat := HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) p) (OfNat.ofNat 11);
+  let G : Hajos4Reg.SimpleGraph (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) p) (OfNat.ofNat 11)) := Hajos4Reg.extremalGraph p;
+  And (Hajos4Reg.IsFourReg G)
+    (And (Hajos4Reg.IsConnected G)
+      (And
+        (Exists
+          (fun (D : List (List (Fin (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) p) (OfNat.ofNat 11))))) =>
+          And (Hajos4Reg.IsCyclePartition G D)
+            (Eq (List.length D) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) p) (OfNat.ofNat 4)))))
+        (And
+          (forall (D : List (List (Fin (HAdd.hAdd (HMul.hMul (OfNat.ofNat 9) p) (OfNat.ofNat 11))))),
+          Hajos4Reg.IsCyclePartition G D → GE.ge (List.length D)
+            (HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) p) (OfNat.ofNat 4)))
+          (Eq (HMul.hMul (OfNat.ofNat 9) (HAdd.hAdd (HMul.hMul (OfNat.ofNat 4) p) (OfNat.ofNat 4)))
+            (HSub.hSub (HMul.hMul (OfNat.ofNat 4) n) (OfNat.ofNat 8)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 3677 declarations with no errors
+
