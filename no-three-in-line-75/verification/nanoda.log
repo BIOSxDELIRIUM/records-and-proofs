@@ -1,0 +1,20 @@
+theorem N75.exact_value :
+  And (Exists (fun (L : List Grid.P) => And (Grid.Fits (OfNat.ofNat 75) L) (Eq (List.length L) (OfNat.ofNat 150))))
+    (forall (L : List Grid.P), Grid.Fits (OfNat.ofNat 75) L → LE.le (List.length L) (OfNat.ofNat 150)) :=
+  _
+
+theorem Grid.upper (n : Nat) (L : List Grid.P) (fit : Grid.Fits n L) :
+  LE.le (List.length L) (HMul.hMul (OfNat.ofNat 2) n) :=
+  _
+
+theorem Grid.row_capacity (L : List Grid.P) (t : Nat) (short : List.Nodup L) (h : Grid.Free L) :
+  LE.le (List.countP (fun (p : Grid.P) => BEq.beq (Prod.fst p) t) L) (OfNat.ofNat 2) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2696 declarations with no errors

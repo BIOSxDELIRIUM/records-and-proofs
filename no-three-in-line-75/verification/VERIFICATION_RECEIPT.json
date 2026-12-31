@@ -1,0 +1,42 @@
+{
+  "slug": "no3line75_lean",
+  "all_gates_passed": true,
+  "lean_version": "4.36.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "target_declarations": [
+    "N75.exact_value",
+    "Grid.upper",
+    "Grid.row_capacity"
+  ],
+  "compile": {
+    "exit_code": 0,
+    "geometry_s": 1.94,
+    "grid75_s": 41.12
+  },
+  "leanexport": {
+    "exit_code": 0,
+    "seconds": 2.82,
+    "ndjson_bytes": 6665462
+  },
+  "leanchecker": {
+    "exit_code": 0,
+    "seconds": 51.51,
+    "status": "PASS"
+  },
+  "leanchecker_paranoid": {
+    "exit_code": 0,
+    "seconds": 107.1,
+    "status": "PASS"
+  },
+  "nanoda_bin": {
+    "exit_code": 0,
+    "seconds": 45.66,
+    "status": "PASS",
+    "declarations_checked": 2696
+  }
+}
