@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or verification artifact, please cite it as below."
+title: "Erdos Problem #65(ii): Stationary-Coboundary Order Lower Bounds (n >= 82,805) and D = 9 Sharpness (Lean 4.36.0)"
+abstract: "Conditional minimum-counterexample order lower bounds for Erdos Problem #65(ii) (which remains open on erdosproblems.com/65 as of 2026-12-31): n >= 82,805 (general), n >= 82,824 (nonbipartite), |V(4-core)| >= 84,068, and exact D = 9 chord-cover sharpness family, with 7 zero-Mathlib Lean 4.36.0 theorems verified via leanchecker, leanchecker-paranoid, and nanoda_bin alongside an exact Python Fraction infinite-orthant partition audit."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - Erdos problem 65
+  - reciprocal cycle lengths
+  - stationary coboundary
+  - graph theory
+  - Lean 4
+  - formal verification

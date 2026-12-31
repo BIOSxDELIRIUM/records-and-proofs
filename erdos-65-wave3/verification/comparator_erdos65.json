@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "open_namespace": "Erdos65Wave3",
+  "theorem_names": [
+    "erdos65_light_and_bootstrap",
+    "erdos65_monotonicity_universal",
+    "erdos65_order_82805",
+    "erdos65_nonbipartite_82824",
+    "erdos65_nonbipartite_4core_84068",
+    "erdos65_gap_d9_universal_family",
+    "erdos65_gap_d9_concrete_c52"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

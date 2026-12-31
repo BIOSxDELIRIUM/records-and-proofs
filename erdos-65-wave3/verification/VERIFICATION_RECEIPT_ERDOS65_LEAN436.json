@@ -1,0 +1,57 @@
+{
+  "reward": 1.0,
+  "all_gates_passed": true,
+  "theorem_count": 7,
+  "gates": {
+    "lake_build": {
+      "rc": 0,
+      "ok": true
+    },
+    "axioms": {
+      "rc": 0,
+      "ok": true,
+      "bad_axioms": []
+    },
+    "soundness_gate": {
+      "rc": 0,
+      "ok": true,
+      "verdict": "PASS",
+      "findings_total": 0,
+      "theorems_analyzed": 17,
+      "receipt_sha256": "5f38dc682e735abd964451b367cb64aeb5d3d1ea4217aa0c423ef3e24a9dd46f"
+    },
+    "leanchecker": {
+      "rc": 0,
+      "ok": true
+    },
+    "leanchecker-paranoid": {
+      "rc": 0,
+      "ok": true
+    },
+    "nanoda_bin": {
+      "rc": 0,
+      "ok": true,
+      "export_lines": 215006,
+      "export_sha256": "136e38692182da7eedafac67b0620dbe36c99a0f82842eff882f9f96cdc7952e"
+    },
+    "challenge_solution_parity": {
+      "rc": 0,
+      "ok": true,
+      "theorems_checked": 7
+    },
+    "negative_controls": {
+      "PoisonedNonbip82825.lean": {
+        "rc": 1,
+        "rejected": true
+      },
+      "PoisonedOrder82806.lean": {
+        "rc": 1,
+        "rejected": true
+      },
+      "PoisonedSorry.lean": {
+        "rc": 2,
+        "rejected": true
+      }
+    }
+  }
+}

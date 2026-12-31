@@ -1,0 +1,178 @@
+theorem erdos65_light_and_bootstrap :
+  let t0 : Erdos65Wave3.RatQ := Erdos65Wave3.RatQ.mkPos (OfNat.ofNat 18) (OfNat.ofNat 5) _;
+  let light_min : Erdos65Wave3.RatQ :=
+    Erdos65Wave3.RatQ.add
+      (Erdos65Wave3.RatQ.divNat
+        (Erdos65Wave3.RatQ.mul t0
+          (Erdos65Wave3.RatQ.sub (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 58108))
+            (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 51800)))) (OfNat.ofNat 23) _) (Erdos65Wave3.shortQ t0);
+  And (Erdos65Wave3.RatQ.equiv light_min (Erdos65Wave3.RatQ.mkPos (OfNat.ofNat 2999232) (OfNat.ofNat 2875) _))
+    (And (Erdos65Wave3.RatQ.lt (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 1043)) light_min)
+      (And
+        (Eq
+          (HSub.hSub (HMul.hMul (OfNat.ofNat 2) (OfNat.ofNat 1043))
+            (HDiv.hDiv (HMul.hMul (OfNat.ofNat 1043) (OfNat.ofNat 9)) (OfNat.ofNat 5))) (OfNat.ofNat 209))
+        (And
+          (GT.gt (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 23) (OfNat.ofNat 2)) (OfNat.ofNat 32)) (OfNat.ofNat 32))
+            (OfNat.ofNat 46620))
+          (And
+            (GT.gt
+              (HMul.hMul
+                (HMul.hMul
+                  (HMul.hMul
+                    (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (OfNat.ofNat 3)) (OfNat.ofNat 3)) (OfNat.ofNat 3))
+                    (OfNat.ofNat 3)) (OfNat.ofNat 26)) (OfNat.ofNat 26)) (OfNat.ofNat 94500))
+            (And
+              (GT.gt
+                (HMul.hMul
+                  (HMul.hMul
+                    (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 8) (OfNat.ofNat 3)) (OfNat.ofNat 3)) (OfNat.ofNat 3))
+                    (OfNat.ofNat 26)) (OfNat.ofNat 26)) (OfNat.ofNat 102900))
+              (And
+                (Erdos65Wave3.RatQ.lt (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 1043))
+                  (Erdos65Wave3.T_rowA (OfNat.ofNat 728) _ (OfNat.ofNat 0) (OfNat.ofNat 0)))
+                (And
+                  (Erdos65Wave3.RatQ.lt (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 81400))
+                    (Erdos65Wave3.T_rowA (OfNat.ofNat 728) _ (OfNat.ofNat 209) (OfNat.ofNat 0)))
+                  (Erdos65Wave3.RatQ.lt (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 82799))
+                    (Erdos65Wave3.T_rowA (OfNat.ofNat 81400) _ (OfNat.ofNat 209) (OfNat.ofNat 0)))))))))) :=
+  _
+
+theorem erdos65_monotonicity_universal :
+  And
+    (forall (d1 d2 : Int),
+    LE.le (OfNat.ofNat 209) d1 → LE.le d1 d2 → LE.le d2 (OfNat.ofNat 300) → LE.le
+      (HSub.hSub (HMul.hMul Erdos65Wave3.C_H d1)
+        (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Erdos65Wave3.tau_H) d1) (HSub.hSub d1 (OfNat.ofNat 18))))
+      (HSub.hSub (HMul.hMul Erdos65Wave3.C_H d2)
+        (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Erdos65Wave3.tau_H) d2) (HSub.hSub d2 (OfNat.ofNat 18)))))
+    (And
+      (forall (v delta : Int),
+      LE.le (OfNat.ofNat 1) v → LE.le v (OfNat.ofNat 82823) → LE.le delta (OfNat.ofNat 300) → And
+        (LT.lt (HMul.hMul (HMul.hMul (OfNat.ofNat 5) (OfNat.ofNat 3000)) v)
+          (HMul.hMul (OfNat.ofNat 2)
+            (HSub.hSub
+              (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (OfNat.ofNat 13750)) (OfNat.ofNat 3000))
+                Erdos65Wave3.B_H) (HMul.hMul (HMul.hMul (OfNat.ofNat 12) Erdos65Wave3.tau_H) delta))))
+        (LT.lt (HMul.hMul (HMul.hMul (OfNat.ofNat 5) (OfNat.ofNat 3)) v)
+          (HMul.hMul (OfNat.ofNat 2)
+            (HAdd.hAdd (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (OfNat.ofNat 13750)) (OfNat.ofNat 3)) Erdos65Wave3.B_A))))
+      (And
+        (LT.lt
+          (HAdd.hAdd (HMul.hMul (HMul.hMul (Neg.neg (OfNat.ofNat 18)) (OfNat.ofNat 13750)) (OfNat.ofNat 1000))
+            (HSub.hSub
+              (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 3)) Erdos65Wave3.B_H)
+                (HMul.hMul Erdos65Wave3.C_H (OfNat.ofNat 209)))
+              (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) Erdos65Wave3.tau_H) (OfNat.ofNat 209))
+                (HSub.hSub (OfNat.ofNat 209) (OfNat.ofNat 18))))) (OfNat.ofNat 0))
+        (And
+          (LT.lt
+            (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 18)) (OfNat.ofNat 13750))
+              (HAdd.hAdd (HMul.hMul (Neg.neg (OfNat.ofNat 3)) Erdos65Wave3.B_A)
+                (HMul.hMul Erdos65Wave3.C_A (OfNat.ofNat 300)))) (OfNat.ofNat 0))
+          (forall (t1 t2 D : Int),
+          LT.lt (OfNat.ofNat 0) D → LE.le t1 t2 → LE.le
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) t1)
+              (HAdd.hAdd (HMul.hMul D D) (HMul.hMul (HSub.hSub t1 D) (HSub.hSub t1 D))))
+            (HMul.hMul (HMul.hMul (OfNat.ofNat 2) t2)
+              (HAdd.hAdd (HMul.hMul D D) (HMul.hMul (HSub.hSub t2 D) (HSub.hSub t2 D)))))))) :=
+  _
+
+theorem erdos65_order_82805 :
+  And
+    (Erdos65Wave3.RatQ.equiv Erdos65Wave3.T_H_82800
+      (Erdos65Wave3.RatQ.mkPos (OfNat.ofNat 36269402681488831) (OfNat.ofNat 438012000000) _))
+    (And (Erdos65Wave3.RatQ.lt (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 82804)) Erdos65Wave3.T_H_82800)
+      (And
+        (Erdos65Wave3.RatQ.lt (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 82804))
+          (Erdos65Wave3.T_rowA (OfNat.ofNat 82800) _ (OfNat.ofNat 300) (OfNat.ofNat 0)))
+        (LT.lt (OfNat.ofNat 82803) Erdos65Wave3.NEW_ORDER))) :=
+  _
+
+theorem erdos65_nonbipartite_82824 :
+  And
+    (Erdos65Wave3.RatQ.lt
+      (Erdos65Wave3.RatQ.mul
+        (Erdos65Wave3.RatQ.mul (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 4))
+          (Erdos65Wave3.RatQ.mul (Erdos65Wave3.RatQ.mkPos (OfNat.ofNat 49) (OfNat.ofNat 100) _)
+            (Erdos65Wave3.RatQ.mkPos (OfNat.ofNat 51) (OfNat.ofNat 100) _)))
+        (Erdos65Wave3.RatQ.ofInt (OfNat.ofNat 82823))) Erdos65Wave3.T_H_82800)
+    (And (Eq (Erdos65Wave3.irregularMooreCheck (OfNat.ofNat 16) (OfNat.ofNat 1) _) Bool.true)
+      (And (Eq (Erdos65Wave3.irregularMooreCheck (OfNat.ofNat 17) (OfNat.ofNat 2) _) Bool.true)
+        (And (Eq (Erdos65Wave3.irregularMooreCheck (OfNat.ofNat 18) (OfNat.ofNat 2) _) Bool.true)
+          (And (Eq Erdos65Wave3.outsideCount (OfNat.ofNat 171))
+            (And (Eq Erdos65Wave3.checkAllOutsideCases Bool.true)
+              (LT.lt (OfNat.ofNat 82821) Erdos65Wave3.NEW_NONBIP)))))) :=
+  _
+
+theorem erdos65_nonbipartite_4core_84068 :
+  And (Erdos65Wave3.RatQ.equiv Erdos65Wave3.oddBase (Erdos65Wave3.RatQ.mkPos (OfNat.ofNat 949) (OfNat.ofNat 7920) _))
+    (And (Eq (Erdos65Wave3.checkOddGirth (OfNat.ofNat 25)) Bool.true)
+      (And (Eq (Erdos65Wave3.checkOddGirth (OfNat.ofNat 27)) Bool.true)
+        (And (Eq (Erdos65Wave3.checkOddGirth (OfNat.ofNat 29)) Bool.true)
+          (And (Eq (Erdos65Wave3.checkOddGirth (OfNat.ofNat 31)) Bool.true)
+            (And (Eq (Erdos65Wave3.checkOddGirth (OfNat.ofNat 33)) Bool.true)
+              (And (Eq Erdos65Wave3.checkOddGirthGe35 Bool.true)
+                (LT.lt (OfNat.ofNat 84065) Erdos65Wave3.NEW_NONBIP_CORE))))))) :=
+  _
+
+theorem erdos65_gap_d9_universal_family (M : Nat) (hM : LE.le (OfNat.ofNat 13) M) :
+  let B : Nat := HAdd.hAdd M (OfNat.ofNat 9);
+  And (Eq (Erdos65Wave3.canonCycleLen M Erdos65Wave3.CanonCycle.cycLeft) (HSub.hSub M (OfNat.ofNat 1)))
+    (And (Eq (Erdos65Wave3.canonCycleLen M Erdos65Wave3.CanonCycle.cycRight) (HSub.hSub M (OfNat.ofNat 1)))
+      (And (Eq (Erdos65Wave3.canonCycleLen M Erdos65Wave3.CanonCycle.cycShort) (OfNat.ofNat 12))
+        (And (Eq (Erdos65Wave3.canonCycleLen M Erdos65Wave3.CanonCycle.cycMidL) B)
+          (And (Eq (Erdos65Wave3.canonCycleLen M Erdos65Wave3.CanonCycle.cycMidR) B)
+            (And
+              (Eq (Erdos65Wave3.canonCycleLen M Erdos65Wave3.CanonCycle.cycOuter)
+                (HSub.hSub (HAdd.hAdd M B) (OfNat.ofNat 3)))
+              (And (forall (c : Erdos65Wave3.CanonCycle), LE.le (OfNat.ofNat 12) (Erdos65Wave3.canonCycleLen M c))
+                (And
+                  (And (LE.le (OfNat.ofNat 12) (HSub.hSub M (OfNat.ofNat 1)))
+                    (And (LT.lt (HSub.hSub M (OfNat.ofNat 1)) M)
+                      (And (LT.lt M B) (LT.lt B (HSub.hSub (HAdd.hAdd M B) (OfNat.ofNat 3))))))
+                  (forall (e : Erdos65Wave3.EdgeClass),
+                  Exists
+                    (fun (c : Erdos65Wave3.CanonCycle) =>
+                    And (Eq (List.contains (Erdos65Wave3.canonCycleEdges c) e) Bool.true)
+                      (LE.le (Erdos65Wave3.canonCycleLen M c) (HSub.hSub M (OfNat.ofNat 1)))))))))))) :=
+  _
+
+theorem erdos65_gap_d9_concrete_c52 :
+  And (Eq (List.length Erdos65Wave3.g52Edges) (OfNat.ofNat 54))
+    (And
+      (Eq (List.filter (fun (v : Nat) => BEq.beq (Erdos65Wave3.g52Deg v) (OfNat.ofNat 3)) (List.range (OfNat.ofNat 52)))
+        (List.cons (OfNat.ofNat 0)
+          (List.cons (OfNat.ofNat 21) (List.cons (OfNat.ofNat 30) (List.cons (OfNat.ofNat 51) List.nil)))))
+      (And
+        (Eq
+          (List.length
+            (List.filter (fun (v : Nat) => BEq.beq (Erdos65Wave3.g52Deg v) (OfNat.ofNat 2))
+              (List.range (OfNat.ofNat 52)))) (OfNat.ofNat 48))
+        (And (Eq (List.all Erdos65Wave3.g52AllSixCycles Erdos65Wave3.isValidSimpleCycleG52) Bool.true)
+          (And
+            (Eq (List.map List.length Erdos65Wave3.g52AllSixCycles)
+              (List.cons (OfNat.ofNat 12)
+                (List.cons (OfNat.ofNat 22)
+                  (List.cons (OfNat.ofNat 22)
+                    (List.cons (OfNat.ofNat 32) (List.cons (OfNat.ofNat 32) (List.cons (OfNat.ofNat 52) List.nil)))))))
+            (And
+              (Eq
+                (List.all Erdos65Wave3.g52Edges
+                  (fun (e : Prod Nat Nat) =>
+                  List.any Erdos65Wave3.g52ShortCycles
+                    (fun (c : List Nat) => List.contains (Erdos65Wave3.cycleEdgeList c) e))) Bool.true)
+              (Eq
+                (List.map Erdos65Wave3.subsetFromBits
+                  (List.filter (fun (bits : Nat) => Erdos65Wave3.isSimpleCycleSubset (Erdos65Wave3.subsetFromBits bits))
+                    (List.range (OfNat.ofNat 64))))
+                (List.map Erdos65Wave3.canonCycleEdges Erdos65Wave3.allCanonCycles))))))) :=
+  _
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 3030 declarations with no errors

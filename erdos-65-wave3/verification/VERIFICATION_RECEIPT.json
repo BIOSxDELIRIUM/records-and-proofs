@@ -1,0 +1,41 @@
+{
+  "slug": "erdos65_wave3",
+  "all_gates_passed": true,
+  "lean_version": "4.36.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "target_declarations": [
+    "erdos65_light_and_bootstrap",
+    "erdos65_monotonicity_universal",
+    "erdos65_order_82805",
+    "erdos65_nonbipartite_82824",
+    "erdos65_nonbipartite_4core_84068",
+    "erdos65_gap_d9_universal_family",
+    "erdos65_gap_d9_concrete_c52"
+  ],
+  "leanexport": {
+    "exit_code": 0,
+    "seconds": 1.33,
+    "ndjson_bytes": 11139040
+  },
+  "leanchecker": {
+    "exit_code": 0,
+    "seconds": 8.12,
+    "status": "PASS"
+  },
+  "leanchecker_paranoid": {
+    "exit_code": 0,
+    "seconds": 10.7,
+    "status": "PASS"
+  },
+  "nanoda_bin": {
+    "exit_code": 0,
+    "seconds": 6.33,
+    "status": "PASS",
+    "declarations_checked": 3030
+  }
+}

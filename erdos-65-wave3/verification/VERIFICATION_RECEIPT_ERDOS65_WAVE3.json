@@ -1,0 +1,65 @@
+{
+  "ok": true,
+  "elapsed_sec": 14.83,
+  "heavy_json_path": "heavy.json",
+  "heavy_json_sha256": "3f1254bc6526c71a55a413b470ee781cf431af08f0de5836a485db3c8dedafd9",
+  "light_and_rowA": {
+    "light_min_order": "2999232/2875",
+    "delta_lb": 209,
+    "light_dp_states": 10927,
+    "rowA_dp_states": 4695
+  },
+  "stationary_orthants": {
+    "boxes": 585874,
+    "points": 187958,
+    "rays": 107027,
+    "equality": 1,
+    "max_endpoint": 25,
+    "min_positive_gap": "1193/17500"
+  },
+  "negative_control_b0_plus_5000": {
+    "rejected": true,
+    "witness_violation": [
+      6,
+      5,
+      5,
+      6,
+      6,
+      8
+    ],
+    "deficit": "251/3750"
+  },
+  "upgraded_bounds": {
+    "T_heavy_82800_209_exact": "36269402681488831/438012000000",
+    "T_heavy_82800_209_float": 82804.586818,
+    "T_rowA_82800_300_float": 82805.690871,
+    "new_order_lb": 82805,
+    "prior_order_lb": 82803,
+    "outside_min_loss": "7833273/414025",
+    "outside_exact_lb_float": 82823.506625,
+    "outside_cases": 171,
+    "new_nonbipartite_lb": 82824,
+    "prior_nonbipartite_lb": 82821,
+    "odd_min_gain_g": 25,
+    "odd_min_gain_exact": "564639940/447147",
+    "odd_min_gain_float": 1262.761329,
+    "odd_core_exact_lb_float": 84067.348147,
+    "new_nonbipartite_core_lb": 84068,
+    "prior_nonbipartite_core_lb": 84065
+  },
+  "gap_d9_sharpness_witness": {
+    "graph": "C_52 + chords (0, 21) and (30, 51)",
+    "M": 23,
+    "B": 32,
+    "D": 9,
+    "F_M_B": 52,
+    "total_simple_cycles": 6,
+    "exact_cycle_spectrum": [
+      12,
+      22,
+      32,
+      52
+    ],
+    "all_edges_covered_le_22": true
+  }
+}
