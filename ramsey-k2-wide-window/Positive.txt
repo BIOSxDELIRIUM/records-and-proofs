@@ -1,0 +1,42 @@
+import Critical
+open BiRamsey BiRamsey.Adaptive BiRamsey.Ordinary
+set_option maxRecDepth 8192
+example : checkRow 2 5 = true := by decide +kernel
+example : checkRow 17 5 = true := by decide +kernel
+example : checkRow 38 17 = true := by decide +kernel
+example : narrow 38 17 (early 38 17) := by unfold narrow;decide +kernel
+example : fits 30 13 5 8 12 := by decide +kernel
+example : LM 13 21 5 13 := by decide
+example : ∀ d : Fin 36, ¬ LM d.val (35-d.val) 5 13 := by decide
+example : 4*55+5 = 15*15 := by decide
+example : Forced 306 18 179 := formerlySquare
+example : Forced 3755 6 3486 :=
+  square_plus_one 5 3485 132 3755 (by decide) (by decide) (by decide) (by decide)
+example : ¬ Forced 29 6 11 := fun h => (show ¬30≤29 by decide) ((exact30 29).mp h)
+example : Forced 30 6 11 := (exact30 30).mpr (by decide)
+example : ¬Forced 34 6 14 := fun h => (show ¬35≤34 by decide) ((exact35 34).mp h)
+example : Forced 35 6 14 := (exact35 35).mpr (by decide)
+example : Caps Zarco29.graph (List.range 29) 5 10 := Zarco29.certified
+open BiRamsey.SumColour
+example : Caps (graph 29 seed29) (List.range 29) 5 10 := firstGraph
+example : Caps (graph 34 seed34) (List.range 34) 5 13 := secondGraph
+example : overlap 34 seed34 17 = 2 := by decide +kernel
+example : overlap 34 seed34 1 = 5 := by decide +kernel
+example : (∀ n, Forced n 6 11 ↔ 30≤n) := exact30Sum
+
+open BiRamsey.Completion
+example : (circle 34 (by decide)).Pattern (fun _ _ => 0) :=
+  fun _ _ _ _ => rfl
+example : ¬(circle 34 (by decide)).Pattern (graph 34 seed34).a :=
+  (circle 34 (by decide)).noPattern (r:=5) (b:=13) (m:=8) (by decide) (by decide)
+    (by decide) (by decide) secondGraph
+example : ∀ i ∈ List.range 34, S (List.range 34)
+    (defect (inc 34 seed34) (List.range 34) 5 i) = 9 :=
+  fun _ hi => (fromMask design34).defectTotal (r:=5) (b:=13) (m:=8) (by decide) (by decide) hi
+example : 10%2=1 ∨ 17%2=1 := Table.oddChoice (m:=13) (by decide)
+example : Forced 35 6 14 := (packed35 35).mpr (by decide)
+example : (graph 34 seed34).a 0 1 ≠ (graph 34 seed34).a 1 2 := by decide +kernel
+example : LM 12 22 5 13 := by decide
+example : LM 14 20 5 13 := by decide
+example : (LM 14 20 5 13 ↔ 5+8≤14+1 ∧ 14≤5+8+1) :=
+  exactScalarWindow (m:=8) (by decide) (by decide) (by decide) (by decide)

@@ -1,0 +1,59 @@
+Reused Bounds
+Reused Moments
+Reused Parameters
+Reused Reduction
+Reused Core
+Reused Classes
+Reused Components
+Reused Signs
+Reused PackStats
+Reused Quotient
+Reused Interface
+Reused Transport
+Reused Coupled
+Reused Links
+Reused Twins
+Reused Radius
+Reused Tight
+Reused Budget
+Reused Arithmetic
+Reused EvenRow
+Reused IntTrace
+Reused Kernel
+Reused Wave
+Reused Basis
+Reused Rank
+Reused PathRow
+Reused FinalTrace
+Reused Comparison
+Reused Embedding
+Reused Upper
+Reused Linear
+Reused Early
+Reused Sweep
+Reused Product
+Reused Paint
+Reused Shift
+Reused Lower29
+Reused Exact
+Reused Cyclic
+Reused Seeds
+Reused Results
+Reused Completion
+Reused Latin
+Reused Circulant
+Lean and leanchecker accepted ScalarBand
+Lean and leanchecker accepted Critical
+'BiRamsey.squarePlusCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Ordinary.square_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Ordinary.exact30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Ordinary.exact35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Completion.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.exactScalarWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Ordinary.circulantBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Positive 29
+Negative 20
+Compact LeanExport source SHA256 035adf2b1d88f3bea710b354f109f4fc2bb00b42942c4e174398d05a0158580f
+Export SHA256 ecf5ca6a5d7a9051c2934c2d65931e46c53b447cb38c52c67091f5b0e0e5d4b3
+Checked 5492 declarations with no errors
+VERIFIED 455 named theorems in 46 modules

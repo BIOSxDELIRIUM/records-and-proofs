@@ -1,0 +1,12 @@
+Order 29 mask 143892097 edges 168 distinct pairs 406
+Red degrees [(11, 12), (12, 17)]
+Overlaps for shifts 1 through floor(n/2) [5, 5, 5, 5, 5, 5, 5, 4, 5, 4, 5, 5, 5, 3]
+Maximum red and blue codegrees 5 10
+Single-edge flips violating a cap 406 of 406
+One-residue substitutions failing the sufficient test 204 of 204
+Order 34 mask 9314770983 edges 216 distinct pairs 561
+Red degrees [(12, 10), (13, 24)]
+Overlaps for shifts 1 through floor(n/2) [5, 5, 5, 5, 5, 5, 5, 5, 5, 3, 5, 5, 4, 5, 5, 5, 2]
+Maximum red and blue codegrees 5 13
+Single-edge flips violating a cap 561 of 561
+One-residue substitutions failing the sufficient test 273 of 273

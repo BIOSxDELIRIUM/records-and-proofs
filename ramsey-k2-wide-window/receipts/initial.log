@@ -1,0 +1,57 @@
+Lean and leanchecker accepted Bounds
+Lean and leanchecker accepted Moments
+Lean and leanchecker accepted Parameters
+Lean and leanchecker accepted Reduction
+Lean and leanchecker accepted Core
+Lean and leanchecker accepted Classes
+Lean and leanchecker accepted Components
+Lean and leanchecker accepted Signs
+Lean and leanchecker accepted PackStats
+Lean and leanchecker accepted Quotient
+Lean and leanchecker accepted Interface
+Lean and leanchecker accepted Transport
+Lean and leanchecker accepted Coupled
+Lean and leanchecker accepted Links
+Lean and leanchecker accepted Twins
+Lean and leanchecker accepted Radius
+Lean and leanchecker accepted Tight
+Lean and leanchecker accepted Budget
+Lean and leanchecker accepted Arithmetic
+Lean and leanchecker accepted EvenRow
+Lean and leanchecker accepted IntTrace
+Lean and leanchecker accepted Kernel
+Lean and leanchecker accepted Wave
+Lean and leanchecker accepted Basis
+Lean and leanchecker accepted Rank
+Lean and leanchecker accepted PathRow
+Lean and leanchecker accepted FinalTrace
+Lean and leanchecker accepted Comparison
+Lean and leanchecker accepted Embedding
+Lean and leanchecker accepted Upper
+Lean and leanchecker accepted Linear
+Lean and leanchecker accepted Early
+Lean and leanchecker accepted Sweep
+Lean and leanchecker accepted Product
+Lean and leanchecker accepted Paint
+Lean and leanchecker accepted Shift
+Lean and leanchecker accepted Lower29
+Lean and leanchecker accepted Exact
+Lean and leanchecker accepted Cyclic
+Lean and leanchecker accepted Seeds
+Lean and leanchecker accepted Results
+Lean and leanchecker accepted Completion
+Lean and leanchecker accepted Latin
+Lean and leanchecker accepted Circulant
+Lean and leanchecker accepted Critical
+'BiRamsey.squarePlusCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Ordinary.square_plus_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Ordinary.exact30' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Ordinary.exact35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Completion.existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BiRamsey.Ordinary.circulantBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Positive 26
+Negative 18
+Compact LeanExport source SHA256 035adf2b1d88f3bea710b354f109f4fc2bb00b42942c4e174398d05a0158580f
+Export SHA256 4a8a6af9ca390464aa31a3cbfe6e3257f0ada62b0c8131a15e6a8ebf201c1935
+Pause for wired memory 700456
+

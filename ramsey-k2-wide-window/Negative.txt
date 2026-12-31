@@ -1,0 +1,25 @@
+import Critical
+open BiRamsey BiRamsey.Adaptive
+set_option maxRecDepth 8192
+example : checkRow 2 5 = false := by decide
+example : checkRow 17 5 = false := by decide
+example : checkRow 38 17 = false := by decide
+example : narrow 2 5 (early 2 5) := by unfold narrow;decide
+example : fits 30 13 5 8 11 := by decide
+example : ¬LM 13 21 5 13 := by decide
+example : LM 13 22 5 13 := by decide
+example : between (225:Int) 14 := by decide
+example : between (225:Int) 15 := by decide
+example : (5:Nat)*3485=131^2+1 := by decide
+example : 17+178+2*55+1=305 := by decide
+open BiRamsey.SumColour
+example : overlap 34 seed34 17 = 5 := by decide
+example : overlap 34 seed34 1 ≤ 4 := by decide
+example : Design 34 (seed34+7) 13 5 := by decide
+example : Design 29 (seed29+1) 12 5 := by decide
+
+example : (graph 34 seed34).a 0 1 = (graph 34 seed34).a 1 2 := by decide
+example : (graph 29 seed29).a 0 12 = (graph 29 seed29).a 1 13 := by decide
+example : 5*33-13*12=8 := by decide
+example : LM 11 23 5 13 := by decide
+example : LM 15 19 5 13 := by decide

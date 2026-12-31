@@ -1,0 +1,62 @@
+Negative.lean:4:37: error: Tactic `decide` proved that the proposition
+  checkRow 2 5 = false
+is false
+Negative.lean:5:38: error: Tactic `decide` proved that the proposition
+  checkRow 17 5 = false
+is false
+Negative.lean:6:39: error: Tactic `decide` proved that the proposition
+  checkRow 38 17 = false
+is false
+Negative.lean:7:53: error: Tactic `decide` proved that the proposition
+  link (early 2 5) ≤ 2 * (5 + 2) ∧ reach (early 2 5) + 4 ≤ 5 + 2 ∨
+    5 * link (early 2 5) ≤ (5 + 2 + 1) * (2 - 2) ∧
+      5 * ((early 2 5).cutA + (early 2 5).neg) ≤ (5 + 2) * (2 - 2) ∧ 5 * reach (early 2 5) < (2 - 1) * (2 - 2)
+is false
+Negative.lean:8:34: error: Tactic `decide` proved that the proposition
+  fits 30 13 5 8 11
+is false
+Negative.lean:9:31: error: Tactic `decide` proved that the proposition
+  ¬LM 13 21 5 13
+is false
+Negative.lean:10:30: error: Tactic `decide` proved that the proposition
+  LM 13 22 5 13
+is false
+Negative.lean:11:37: error: Tactic `decide` proved that the proposition
+  between 225 14
+is false
+Negative.lean:12:37: error: Tactic `decide` proved that the proposition
+  between 225 15
+is false
+Negative.lean:13:37: error: Tactic `decide` proved that the proposition
+  5 * 3485 = 131 ^ 2 + 1
+is false
+Negative.lean:14:34: error: Tactic `decide` proved that the proposition
+  17 + 178 + 2 * 55 + 1 = 305
+is false
+Negative.lean:16:41: error: Tactic `decide` proved that the proposition
+  overlap 34 seed34 17 = 5
+is false
+Negative.lean:17:40: error: Tactic `decide` proved that the proposition
+  overlap 34 seed34 1 ≤ 4
+is false
+Negative.lean:18:42: error: Tactic `decide` proved that the proposition
+  Design 34 (seed34 + 7) 13 5
+is false
+Negative.lean:19:42: error: Tactic `decide` proved that the proposition
+  Design 29 (seed29 + 1) 12 5
+is false
+Negative.lean:21:66: error: Tactic `decide` proved that the proposition
+  (graph 34 seed34).a 0 1 = (graph 34 seed34).a 1 2
+is false
+Negative.lean:22:68: error: Tactic `decide` proved that the proposition
+  (graph 29 seed29).a 0 12 = (graph 29 seed29).a 1 13
+is false
+Negative.lean:23:29: error: Tactic `decide` proved that the proposition
+  5 * 33 - 13 * 12 = 8
+is false
+Negative.lean:24:30: error: Tactic `decide` proved that the proposition
+  LM 11 23 5 13
+is false
+Negative.lean:25:30: error: Tactic `decide` proved that the proposition
+  LM 15 19 5 13
+is false

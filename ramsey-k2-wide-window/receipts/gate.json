@@ -1,0 +1,8029 @@
+{
+  "comparator_nanoda_readiness": {
+    "all_theorems_print_axioms_verified": true,
+    "comparator_ready": true,
+    "free_of_compiler_trust": true,
+    "fresh_recompile_required": false,
+    "kernel_only_axioms": true,
+    "nanoda_v0_4_13_ready": true,
+    "permitted_standard_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "print_axioms_verified": true,
+    "toolchain_4_36_0_or_newer": true
+  },
+  "exit_code": 0,
+  "findings": [],
+  "per_theorem_axioms": {
+    "BiRamsey.Adaptive.Block.geTwo": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 196,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.hfirst": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 23,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.hlast": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 24,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.hleft": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 25,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.hright": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 26,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.lengthId": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 189,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.nsize": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 22,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.repBody": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 182,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.signalFirst": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 124,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.signalLast": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 126,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.Block.signalOutside": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 132,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.activeCost": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Coupled.lean",
+      "line": 6,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.balance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 98,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.bodyNodes": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 133,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.bodyUniform": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 141,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.colorCount": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 256,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.constant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 79,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.costNonneg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 127,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.cycleRule": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 32,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.decomp": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PackStats.lean",
+      "line": 28,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.diagParity": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 123,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.distinct": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 113,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.endpointsPay": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 73,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.entry": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 12,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.exit": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 22,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.externalSum": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 18,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.first": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 110,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.flat": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 62,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.harmonic": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 22,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.initial": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 59,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.interior": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 43,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.internalSum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 13,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.kind": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 215,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.last": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 111,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.nodeSign": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 229,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.parity": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 111,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.pathDiagonal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PathRow.lean",
+      "line": 163,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.pathEnds": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 118,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.pathPattern": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PathRow.lean",
+      "line": 141,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.rep": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 210,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.shortPath": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "EvenRow.lean",
+      "line": 15,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.slope": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 43,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.spent": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 102,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.tintBody": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 207,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Good.weightBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 245,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Kernel.localValue": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Kernel.lean",
+      "line": 79,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Kernel.neighbourZero": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Kernel.lean",
+      "line": 48,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Kernel.neighbours": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Kernel.lean",
+      "line": 43,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Kernel.resquare": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Kernel.lean",
+      "line": 67,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Kernel.stable": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Kernel.lean",
+      "line": 56,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Kernel.sum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Kernel.lean",
+      "line": 35,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.actionSquare": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 54,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.activeEq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Coupled.lean",
+      "line": 21,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.activeLower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 130,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.activeND": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 53,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.activePerm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 60,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.activeSub": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 56,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.allEven": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "EvenRow.lean",
+      "line": 29,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.allShort": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Tight.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.balance": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PackStats.lean",
+      "line": 52,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.coreWalk": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 142,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.costNonneg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 211,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.countClass": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PackStats.lean",
+      "line": 44,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.coupled": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 129,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.coupledNeg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 145,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.coupledPos": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 137,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.crossRed": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 105,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.cycleTrace": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 104,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.cyclesOnly": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 63,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.dotBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Radius.lean",
+      "line": 42,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.even": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Budget.lean",
+      "line": 94,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.evenOrder": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Budget.lean",
+      "line": 104,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.expansion": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 185,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.halfCannotEqualGap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 196,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.impossible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 229,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.impossibleKernel": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 173,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.impossibleShort": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 211,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.localExpansion": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 158,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.longTrace": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 92,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.lowerTwo": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Coupled.lean",
+      "line": 51,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.minimum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PackStats.lean",
+      "line": 58,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.noPath": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Twins.lean",
+      "line": 63,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.norm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 205,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.outConst": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 90,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.outDegree": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 81,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.outSign": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 76,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.outerPair": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 80,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.outerRadius": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Radius.lean",
+      "line": 58,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.ownValue": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 127,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.parity": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 156,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.pathTwo": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "EvenRow.lean",
+      "line": 74,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.pathTwoTrace": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 71,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.product": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 167,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.qsum": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Quotient.lean",
+      "line": 162,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.radiusLower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Radius.lean",
+      "line": 72,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.residueTwo": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "EvenRow.lean",
+      "line": 32,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.rootInside": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 124,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.shiftedTrace": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Rank.lean",
+      "line": 50,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.sizeActive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Coupled.lean",
+      "line": 28,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.sizeNoNeg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Coupled.lean",
+      "line": 32,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.total": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PackStats.lean",
+      "line": 39,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.traceWeight": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 140,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.twinCap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Twins.lean",
+      "line": 31,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.twins": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Twins.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.vecKer": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 103,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.viaTwo": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 112,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.Pack.weightedLarge": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Budget.lean",
+      "line": 64,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.adjacent": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 51,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.chain_append": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Components.lean",
+      "line": 86,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.World.chain_closed": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 94,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.chain_exit": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 121,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.chain_split": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Signs.lean",
+      "line": 99,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.World.clsND": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 47,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.clsSub": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 52,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.comm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 74,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.decompose": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 286,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.edgeComm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 13,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.edgeFun": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 7,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.edgeLoop": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 33,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.edgeRight": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 46,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.edgeState": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 25,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.endpointSlack": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 60,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.entire": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Components.lean",
+      "line": 73,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.World.entryBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Radius.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.equalSign": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 78,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.farSame": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PathRow.lean",
+      "line": 60,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.firstPattern": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PathRow.lean",
+      "line": 100,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.firstStep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PathRow.lean",
+      "line": 34,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.good_of_chain": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 113,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.hd": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 62,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.hoff": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 63,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.hs": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 61,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.htotal": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 69,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.impossible": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "FinalTrace.lean",
+      "line": 240,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.memCls": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 49,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.nd": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Classes.lean",
+      "line": 46,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.World.negBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 159,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.negCompare": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 94,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.negDeg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 85,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.negRow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 143,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.neighbour": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 144,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.pd": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 66,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.peel": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 200,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.pn": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 64,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.posBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 153,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.posCompare": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 108,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.posDeg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 88,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.posRow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 149,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.propagate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PathRow.lean",
+      "line": 5,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.ps": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 60,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.ptotal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 67,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.readChain": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 61,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.rowBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 122,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.secondStep": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PathRow.lean",
+      "line": 48,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.slackNN": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 47,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.slackSum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 33,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.spread": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Radius.lean",
+      "line": 30,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.sq": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 71,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.srange": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 54,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.start": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 163,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.uniform": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Signs.lean",
+      "line": 77,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.World.writeChain": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 88,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.absoluteSquare": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 15,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.actMul": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Kernel.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.activeMem": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 36,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.activeSublist": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.activeWitness": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 41,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.adjacentSquares": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 71,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.atCentre": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Comparison.lean",
+      "line": 26,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.auxiliaryHigh": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Comparison.lean",
+      "line": 18,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.auxiliaryLow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Comparison.lean",
+      "line": 8,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.base_pair": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 135,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.base_sum": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 131,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.betweenSquares": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 43,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.budgetFails": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Budget.lean",
+      "line": 5,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.commute": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 279,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.comparison": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Comparison.lean",
+      "line": 129,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.costAt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Transport.lean",
+      "line": 9,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.cutoffBound": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Linear.lean",
+      "line": 42,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.degreeWindow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 193,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.diagH": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 87,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.energyGap": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 130,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.everyFour": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Basis.lean",
+      "line": 60,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.expandElim": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 111,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.eye": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 61,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.familyHost": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 24,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.familyND": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 19,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.feasibleInside": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 128,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.flat_length": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PackStats.lean",
+      "line": 6,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.forbidNeg": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Parameters.lean",
+      "line": 219,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.forbidPos": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Parameters.lean",
+      "line": 216,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.gapBound": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Parameters.lean",
+      "line": 222,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.h_product": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 149,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.h_sum": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 185,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.highIdentity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 160,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.ieq": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 44,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.incidence": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 99,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.indicator_le": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 47,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.ine": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 45,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.innerWalks": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Links.lean",
+      "line": 8,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.isActive": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 25,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.krange": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 201,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.largeR": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 133,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.lastAppend": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Components.lean",
+      "line": 38,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.lastMem": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 33,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.linearPass": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Linear.lean",
+      "line": 109,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.lowIdentity": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 146,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.marksMem": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 32,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.marksND": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 42,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.memOther": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 70,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.moderate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Linear.lean",
+      "line": 75,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.move2": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 72,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.move4": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 68,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.mul_assoc": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 265,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.mul_sum": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 246,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.napp": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 61,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.nextHigh": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Comparison.lean",
+      "line": 90,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.nextLow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Comparison.lean",
+      "line": 65,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.nfilter_one": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PackStats.lean",
+      "line": 18,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.nflat": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "PackStats.lean",
+      "line": 12,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.noNext": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Comparison.lean",
+      "line": 114,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.nonsquareAlternative": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 83,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.nperm": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 64,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.oddAbs": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Budget.lean",
+      "line": 43,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.offH": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 98,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.offShape": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Interface.lean",
+      "line": 27,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.p_nonneg": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 206,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.p_sum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 257,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.pairTotal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 110,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.pivot": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 168,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.productExpansion": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 107,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.pulse": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 64,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.quotientTrace": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Rank.lean",
+      "line": 8,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.ratioBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Linear.lean",
+      "line": 45,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.readAll": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 16,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.rejectSubset": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Classes.lean",
+      "line": 6,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.remProduct": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 126,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.rootMem": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 55,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.same_neg": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 236,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.same_pos": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 220,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.scaleLimit": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Linear.lean",
+      "line": 63,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.scaleNonsquare": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 9,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.separate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 73,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.sharpBound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 59,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.signalKer": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 80,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.smallPass": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Sweep.lean",
+      "line": 103,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.smallRows": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Sweep.lean",
+      "line": 75,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.somePos": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Components.lean",
+      "line": 55,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.splitCap": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 112,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.splitCentre": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 115,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.splitEnergy": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 119,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.splitOrder": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 109,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.sqGe": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Budget.lean",
+      "line": 34,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.square": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 166,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.squareElim": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 131,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.squareGap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 122,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.squareOrder": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 22,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.strictSquareRoot": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 26,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.strip0": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 18,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip10": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 22,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip100": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 58,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip110": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 62,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip120": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 66,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip20": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 26,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip30": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 30,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip40": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 34,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip50": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 38,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip60": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 42,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip70": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 46,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip80": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 50,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.strip90": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Sweep.lean",
+      "line": 54,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.sumEven": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Budget.lean",
+      "line": 25,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.symH": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 93,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.symP": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 103,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.tangentFails": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Linear.lean",
+      "line": 12,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.targetSign": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "EvenRow.lean",
+      "line": 9,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.traceElim": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 155,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.twoFactor": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Budget.lean",
+      "line": 47,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.unbalanced": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Linear.lean",
+      "line": 91,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.unpack": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Sweep.lean",
+      "line": 68,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.waveFirst": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 14,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.waveLast": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 17,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.waveLinear": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 38,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.wavePair": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 54,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.waveSelf": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 50,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.waveZero": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Wave.lean",
+      "line": 28,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.window": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Parameters.lean",
+      "line": 174,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zAxis": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Kernel.lean",
+      "line": 15,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zadd": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 14,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zapp": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 36,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zcast": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 52,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zcongr": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 39,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zcons": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 11,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zconst": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 32,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zeroBoth": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Basis.lean",
+      "line": 94,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zeroTrace": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "IntTrace.lean",
+      "line": 184,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zfilter": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 51,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zflat": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 42,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zlower": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 6,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zmap": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 39,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.znil": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Reduction.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.Adaptive.zperm": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 28,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zrestrict": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 91,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zright": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 57,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zscale": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 26,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zsub": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 20,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zswap": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Reduction.lean",
+      "line": 46,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.ztight": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 14,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Adaptive.zzeros": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Core.lean",
+      "line": 48,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Caps.crossing": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 89,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Caps.flip": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 50,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Caps.lm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 172,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Caps.pairBudget": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 102,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Caps.redCross": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 70,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Caps.redInside": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 79,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Caps.restrict": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 15,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Caps.three": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 141,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Packing.defectTotal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 132,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Packing.restore": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 101,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.closed": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Latin.lean",
+      "line": 36,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.completed": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 63,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.convolution": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Latin.lean",
+      "line": 51,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.impossibleOdd": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Latin.lean",
+      "line": 82,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.invert": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 51,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.mapTotal": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Latin.lean",
+      "line": 40,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.noPattern": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 97,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.oddChoice": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 79,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.oddColour": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 72,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.overlapParity": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Latin.lean",
+      "line": 61,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.regular": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 43,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.Table.totalDiagonal": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Latin.lean",
+      "line": 69,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.completion_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 69,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.existence": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 118,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.noCirculant": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 121,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.padBinary": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 24,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.padPair": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 41,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.padRow": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 37,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.padSym": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 31,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.pairEquivalence": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Completion.lean",
+      "line": 56,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.reflection": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Latin.lean",
+      "line": 21,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.regularBand": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 27,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Completion.regularCeiling": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Circulant.lean",
+      "line": 7,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.circulantBound": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Critical.lean",
+      "line": 32,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.differentProfiles": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Results.lean",
+      "line": 27,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.exact30": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 116,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.exact30Sum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Results.lean",
+      "line": 18,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.exact35": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Results.lean",
+      "line": 23,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.fixedFive": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Results.lean",
+      "line": 43,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.formerlySquare": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Results.lean",
+      "line": 39,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.fromMask": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Critical.lean",
+      "line": 20,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.lift_distinct": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 58,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.lower": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 89,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.lowerFirst": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 111,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.packed35": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Critical.lean",
+      "line": 27,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.read_copy": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Paint.lean",
+      "line": 33,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.sharpPacking": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Critical.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.sharpSum": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Results.lean",
+      "line": 9,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.square_plus_one": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Paint.lean",
+      "line": 60,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.transfer": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 73,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Ordinary.upper": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Paint.lean",
+      "line": 48,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.bitValue": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 74,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.design29": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Seeds.lean",
+      "line": 12,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.SumColour.design34": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Seeds.lean",
+      "line": 13,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.SumColour.dualCap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 95,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.firstGraph": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Seeds.lean",
+      "line": 15,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.incSym": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Cyclic.lean",
+      "line": 76,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.SumColour.injective": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 16,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.noDup": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 20,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.offset": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 50,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.overlapCap": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 83,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.permutation": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 34,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.rowTotal": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 80,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.secondGraph": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Seeds.lean",
+      "line": 18,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.shiftBound": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 13,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.shiftSym": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Cyclic.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.SumColour.sumGraph": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 133,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.SumColour.translated": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Cyclic.lean",
+      "line": 60,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.ThreeCounts.lm": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 151,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.action": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 60,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.baseRow": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 63,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.certified": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 96,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.everyRow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 75,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.limits": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 92,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.partitions": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 41,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.perm": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 58,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.row_0": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 69,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.row_14": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 71,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.row_21": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 72,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.row_28": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 73,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.row_7": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 70,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.Zarco29.symmetric": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 33,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.add": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 13,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.atMost29": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 30,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.avoid_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Embedding.lean",
+      "line": 51,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.blueAt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 261,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.caps_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Embedding.lean",
+      "line": 61,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.certificateAndCounts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Upper.lean",
+      "line": 24,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.common_length": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Embedding.lean",
+      "line": 16,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.congr": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 38,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.cons": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.const": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 25,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.counts": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 168,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.different": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Embedding.lean",
+      "line": 25,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.edgeval": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 113,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.exactScalarWindow": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "ScalarBand.lean",
+      "line": 53,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.factors": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Product.lean",
+      "line": 8,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.fall_count": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 53,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.fall_identity": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Moments.lean",
+      "line": 14,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.fall_mono": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Moments.lean",
+      "line": 19,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.hasK2_iff": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Embedding.lean",
+      "line": 31,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.lmThree": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "ScalarBand.lean",
+      "line": 6,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.lone": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 85,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.lower": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 154,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.lower29": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Lower29.lean",
+      "line": 103,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.measure": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 196,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.memX": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 207,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.memY": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 217,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.minusPair": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "ScalarBand.lean",
+      "line": 19,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.mono": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 30,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.nil": {
+      "axioms": [],
+      "depends_on_no_axioms": true,
+      "file": "Bounds.lean",
+      "line": 9,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": []
+    },
+    "BiRamsey.noSmallDivisor": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Product.lean",
+      "line": 43,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.noneHere": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 285,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.ordinary_26_211": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 42,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.outside": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 226,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.pair_diag": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 124,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.pair_take": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 8,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.partition": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 234,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.plane": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 304,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.plusPair": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "ScalarBand.lean",
+      "line": 28,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.redAt": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 254,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.redDegree": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 270,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.rowSum": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 279,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.selected": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 63,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.sidePass": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "ScalarBand.lean",
+      "line": 46,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.sizes": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 250,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.squarePlusCounts": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Product.lean",
+      "line": 66,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.squarePlusOne": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Product.lean",
+      "line": 83,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.squares": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 130,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.stepRow": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Shift.lean",
+      "line": 14,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.sum_degree": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 117,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.swap": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 57,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.tangent": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 295,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.tight": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 42,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.times": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 19,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.unique": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 70,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "BiRamsey.universalCertificate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Product.lean",
+      "line": 58,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.upper": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 160,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.upper30": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Exact.lean",
+      "line": 25,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.upperByCertificate": {
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Upper.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "BiRamsey.zeroAt": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Bounds.lean",
+      "line": 309,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RationalMiddle.cons": {
+      "axioms": [
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Arithmetic.lean",
+      "line": 7,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "propext"
+      ]
+    },
+    "RationalMiddle.diag_residue": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Arithmetic.lean",
+      "line": 40,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RationalMiddle.odd_square": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Arithmetic.lean",
+      "line": 33,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RationalMiddle.product_parity": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Arithmetic.lean",
+      "line": 10,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "RationalMiddle.row_parity": {
+      "axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "depends_on_no_axioms": false,
+      "file": "Arithmetic.lean",
+      "line": 22,
+      "non_standard_axioms": [],
+      "reported_by_print_axioms": true,
+      "sound": true,
+      "source_issues": [],
+      "standard_axioms": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "receipt_sha256": "c094547589cc575425dea5a743bb1c34361971c189298a367135e997563b214f",
+  "recommended_verification_commands": [
+    "elan toolchain install leanprover/lean4:v4.36.0 && lake clean && lake +leanprover/lean4:v4.36.0 build --no-cache",
+    "lake +leanprover/lean4:v4.36.0 env lean --run scripts/print_all_axioms.lean",
+    "lake +leanprover/lean4:v4.36.0 exe lean4export <TargetModule> > export.lean4export",
+    "nanoda --version  # require nanoda >= v0.4.13 && nanoda export.lean4export",
+    "lake +leanprover/lean4:v4.36.0 exe comparator --config ./comparator.json"
+  ],
+  "schema_version": "lean4-soundness-gate.v1",
+  "strict_escalated": false,
+  "strict_mode": true,
+  "summary": {
+    "axioms_logs": [
+      "receipts/lean.log"
+    ],
+    "files_scanned": 46,
+    "findings_by_severity": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "INFO": 0,
+      "LOW": 0,
+      "MEDIUM": 0
+    },
+    "findings_total": 0,
+    "lean_files": [
+      "Arithmetic.lean",
+      "Basis.lean",
+      "Bounds.lean",
+      "Budget.lean",
+      "Circulant.lean",
+      "Classes.lean",
+      "Comparison.lean",
+      "Completion.lean",
+      "Components.lean",
+      "Core.lean",
+      "Coupled.lean",
+      "Critical.lean",
+      "Cyclic.lean",
+      "Early.lean",
+      "Embedding.lean",
+      "EvenRow.lean",
+      "Exact.lean",
+      "FinalTrace.lean",
+      "IntTrace.lean",
+      "Interface.lean",
+      "Kernel.lean",
+      "Latin.lean",
+      "Linear.lean",
+      "Links.lean",
+      "Lower29.lean",
+      "Moments.lean",
+      "PackStats.lean",
+      "Paint.lean",
+      "Parameters.lean",
+      "PathRow.lean",
+      "Product.lean",
+      "Quotient.lean",
+      "Radius.lean",
+      "Rank.lean",
+      "Reduction.lean",
+      "Results.lean",
+      "ScalarBand.lean",
+      "Seeds.lean",
+      "Shift.lean",
+      "Signs.lean",
+      "Sweep.lean",
+      "Tight.lean",
+      "Transport.lean",
+      "Twins.lean",
+      "Upper.lean",
+      "Wave.lean"
+    ],
+    "non_standard_axioms_used": [],
+    "standard_axioms_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "theorems_analyzed": 455
+  },
+  "toolchain": {
+    "classification": "current_2026_11_standard",
+    "path": "lean-toolchain",
+    "prerelease": null,
+    "raw": "leanprover/lean4:v4.36.0",
+    "trail_of_bits_4_33_1_vulnerable": false,
+    "version": "4.36.0"
+  },
+  "verdict": "PASS"
+}

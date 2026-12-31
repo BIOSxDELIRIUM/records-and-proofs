@@ -1,0 +1,21 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 BIOS × Delirium Research Lab
+
+The prose documentation in this package (README.md, PROOF.md, SUMS.md, MATRICES.md, ATTRIBUTION.md, RUN_NOTES.md, PROVENANCE.md) is licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+To view a copy of this license, visit:
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+Under the following terms:
+  - Attribution — You must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor
+    endorses you or your use.
+  - No additional restrictions — You may not apply legal terms or
+    technological measures that legally restrict others from doing anything
+    the license permits.
+
+Note: The Lean 4 formalizations and verification scripts (all *.lean files and *.py scripts) are
+licensed separately under the MIT License (see LICENSE-CODE).
