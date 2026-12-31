@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work or formalization, please cite it as below."
+title: "Integral Cokernel Structure of Primitive-Root Circulant Matrices, Congruence Criterion Separating Torsion from Minus Class Groups, and 40-Theorem Lean 4.36.0 + nanoda Certification up to p <= 10^7"
+abstract: "Integral Z[G]-equivariant cokernel decomposition of Takemura's primitive-root circulant matrix T_p (arXiv:2601.10757), odd-prime comparison with Cl^-(Q(zeta_p)), general mod-d non-isomorphism criterion (Theorem 3), exhaustive pure-integer census of 1,630 certified witnesses up to p <= 10,000,000 across ell in {3,5,7,11,13,17,19} (including the three minimal rank-3 witnesses), and 40 zero-Mathlib Lean 4.36.0 theorems replayed through leanchecker, leanchecker-paranoid, and Rust nanoda_bin. Explicitly credits Zixuan He (doi:10.5281/zenodo.25258373) for prior p = 23 and h_p^- = 1 priority."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - Smith normal form
+  - primitive-root circulant matrix
+  - Stickelberger ideal
+  - cyclotomic class groups
+  - Lean 4
+  - nanoda

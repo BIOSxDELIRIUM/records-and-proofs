@@ -1,0 +1,66 @@
+{
+  "schema": "bios.multi_kernel_replay.v1",
+  "package": "takemura_track_c_v2",
+  "lean_version": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "theorems_verified": 40,
+  "target_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "lake_build": {
+    "exit_code": 0,
+    "seconds": 42.5
+  },
+  "leanexport": {
+    "exit_code": 0,
+    "seconds": 0.62,
+    "export_lines": 288884,
+    "export_sha256": "63246c53f32a9608d9a1d931ba694f0570b8fe4a64a1e4968e784b4ba0ef3e9f"
+  },
+  "leanchecker": {
+    "exit_code": 0,
+    "seconds": 31.21,
+    "status": "PASS"
+  },
+  "leanchecker_paranoid": {
+    "exit_code": 0,
+    "seconds": 52.23,
+    "status": "PASS"
+  },
+  "nanoda_bin": {
+    "exit_code": 0,
+    "seconds": 23.69,
+    "declarations": 3387,
+    "status": "PASS",
+    "summary": "Checked 3387 declarations with no errors"
+  },
+  "negative_controls": {
+    "neg_poisoned1022639badform.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_poisoned1078919badform.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_poisoned3299badform.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_poisoned4027.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_poisonedrank3dup.lean": {
+      "rc": 1,
+      "rejected": true
+    },
+    "neg_poisonedsorry.lean": {
+      "rc": 1,
+      "flag": "-DwarningAsError=true",
+      "rejected": true
+    }
+  },
+  "all_gates_passed": true
+}

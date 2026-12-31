@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\geometry{left=22mm,right=22mm,top=24mm,bottom=24mm}
+\emergencystretch=3em
+\newcommand{\code}[1]{\nolinkurl{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\SNF}{\operatorname{SNF}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{Integral Cokernel Structure of Primitive-Root Circulant Matrices,\\
+a Congruence Criterion Separating Torsion from Minus Class Groups,\\
+and Dual-Kernel Machine-Verified Witnesses up to $p \le 10^7$}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{December 30, 2026 \quad (v3 draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kenichi Takemura (\texttt{arXiv:2601.10757v1}, Section~7) defined the $(p-1)\times(p-1)$ integer row-circulant matrix $T_p = \operatorname{circ}(a_0,\dots,a_{p-2})$ from the least positive residues $a_j \equiv g^j \pmod p$ of a primitive root $g$ modulo an odd prime $p$, and asked from $p = 5, 7, 11$ whether $\SNF(T_p) = \operatorname{diag}(1, p^{(p-1)/2}, 0^{(p-3)/2})$. Prior to this manuscript, Zixuan He (\texttt{doi:10.5281/zenodo.25258373}, December~15, 2026) already publicly disclosed in a surviving DataCite abstract the primitive-root independence, the torsion order $p^{(p-1)/2} h_p^-$, the classification $p \le 19$ versus $p \ge 23$ via Masley--Montgomery, and the counterexample $\SNF(T_{23}) = \operatorname{diag}(1, 23^{10}, 69, 0^{10})$ via the mod-$3$ rank drop $11 < 12$.
+
+We make no priority claim for those results. Instead, we establish two structural extensions and connect Takemura's matrix to earlier cyclotomic class-group obstructions of Schoof~(1998, p.~1226), Queme~(2007), and Taniguchi~(2008, Proposition~3.4). First (Theorem~\ref{thm:main}), we give a self-contained integral $\Z[G]$-equivariant decomposition of the cokernel $\Z^{p-1}/T_p\Z^{p-1}$ into its free part $\Z^{(p-3)/2}$, an exact $G$-invariant summand $\Z/p\Z$ split integrally via $1 \mapsto \frac{p+1}{2} N_G \bmod \Theta R$, explicit $p$-primary Bernoulli eigenspaces $\Z/p^{1+v_p(B_{1,\chi^{-1}})}\Z$ ($\chi \neq \omega$ odd), and the prime-to-$p$ Stickelberger quotient $(R^-/S^-)_{(p')}$. Second (Theorem~\ref{thm:mod-d}), for any prime $p > 3$ with $p \equiv 3 \pmod 4$, $m = (p-1)/2$, and any prime $\ell \nmid 2pm$, putting $d = \gcd_{q \mid m\ \text{prime}} \ord_q(\ell)$, we prove that if $d > 1$ and $\Cl(\Q(\sqrt{-p}))[\ell^\infty]$ is noncyclic, then $\Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty]$ and $\Cl^-(\Q(\zeta_p))[\ell^\infty]$ are \emph{not isomorphic even as abstract abelian groups}---without computing $h_p^-$.
+
+In this v3 update we extend our exact pure-integer search to all $332{,}397$ primes $p \equiv 3 \pmod 4$ with $p \le 10{,}000{,}000$ across $\ell \in \{3, 5, 7, 11, 13, 17, 19, 23\}$ ($921{,}166$ eligible pairs with $\ell \nmid 2pm$ and $d > 1$, $287{,}180$ distinct discriminants enumerated, $24{,}435$ candidates with $\ell^2 \mid h(-p)$), uncovering exactly $1{,}630$ certified Theorem~\ref{thm:mod-d} witnesses ($1{,}328$ at $\ell = 3$, $240$ at $\ell = 5$, $41$ at $\ell = 7$, $14$ at $\ell = 11$, $4$ at $\ell = 13$, $2$ at $\ell = 17$, $1$ at $\ell = 19$, $0$ at $\ell = 23$) with $267/267$ exact parity below $1.5\times 10^6$ for $\ell \le 17$. This push uncovers four first-ever structural landmarks: (i)~the first three $\ell$-rank-$3$ Theorem~\ref{thm:mod-d} witnesses, led by the minimal safe prime $p = 4{,}019{,}207$ ($\Cl[3^\infty] \cong \Z/3 \times \Z/3 \times \Z/9$, odd $d = 1{,}004{,}801$), $p = 8{,}124{,}503$ ($\Z/3 \times \Z/3 \times \Z/9$, safe prime, odd $d = 406{,}225$), and the elementary rank-$3$ witness $p = 9{,}487{,}991$ ($(\Z/3\Z)^3$, $d = 2$); (ii)~the first $\ell = 19$ witness $p = 1{,}078{,}919$ ($h = 1083 = 3 \cdot 19^2$, $(\Z/19\Z)^2$, $d = 2$); (iii)~the first two $\ell = 17$ witnesses $p = 3{,}112{,}639$ ($h = 1445 = 5 \cdot 17^2$) and $p = 5{,}633{,}347$ (pure $17$-group $\Cl = (\Z/17\Z)^2$); and (iv)~the first pure $7^4$ safe-prime witness $p = 4{,}603{,}007$ ($\Cl = \Z/7 \times \Z/343$, $d = 2{,}301{,}502$). Moreover, we eliminate all bounded-fuel and unproved-algorithm gaps from v2 by formalizing $40$ headline theorems---$7$ universal algebraic/soundness theorems (including depth-$11$ balanced binary-tree primality sound to $16\times 10^6$, exact $\mathrm{SL}_2(\Z)$ discriminant invariance, automatic primitivity for prime discriminants, and cyclic and rank-$\le 2$ torsion obstructions), $30$ zero-loop 2D Dirichlet + $\mathrm{SL}_2(\Z)$ rank-$2$ witness certificates spanning $\ell \in \{3, 5, 7, 11, 13, 17, 19\}$, and $3$ 3D rank-$3$ cube certificates ($27$ distinct reduced forms each)---in zero-Mathlib Lean~4.36.0 (\code{takemura_thm3_lean436}), independently verified by \code{leanchecker}, \code{leanchecker-paranoid}, the Rust kernel \code{nanoda_bin} ($288{,}884$ export lines, $0$ errors), strict soundness auditing ($82$ theorems, $0$ findings), $40/40$ \code{isDefEq} parity, and $6/6$ poisoned negative controls.
+\end{abstract}
+
+\section{Introduction and Prior Work}
+
+In \cite{Takemura2026}, Kenichi Takemura defined for an odd prime $p$ and a primitive root $g \bmod p$ the canonical least positive residues $a_j \in \{1,\dots,p-1\}$ with $a_j \equiv g^j \pmod p$ ($0 \le j \le p-2$), and the $(p-1)\times(p-1)$ row-circulant integer matrix
+\[
+T_p = \operatorname{circ}(a_0, a_1, \dots, a_{p-2}), \qquad (T_p)_{i,j} = a_{(j-i)\bmod(p-1)}.
+\]
+Takemura asked in Section~7 of \cite{Takemura2026} (formalized as \texttt{smithNormalFormConjecture} in \texttt{google-deepmind/formal-papers-2026}) whether $\SNF(T_p) = \operatorname{diag}(1, p^{(p-1)/2}, 0^{(p-3)/2})$ for every odd prime $p$.
+
+\begin{remark}[Explicit attribution and priority disclosure]\label{rem:priority}
+Four prior works directly constrain any novelty claim here:
+\begin{enumerate}
+\item \textbf{Zixuan He (December~15, 2026)} \cite{He2026}: DataCite Concept DOI \texttt{10.5281/zenodo.25258373} retains a public abstract already stating primitive-root independence, the torsion order $p^m h_p^-$, the classification $p \le 19$ vs.\ $p \ge 23$ via Masley--Montgomery, and $\SNF(T_{23}) = \operatorname{diag}(1, 23^{10}, 69, 0^{10})$. We make \textbf{no priority claim} for the $p = 23$ counterexample or the $h_p^- = 1$ classification.
+\item \textbf{Ren\'e Schoof (1998)} \cite{Schoof1998}: Proves cyclicity of $\Cl(\Q(\zeta_p))/\operatorname{im}\Cl(\Q(\zeta_p)^+)$ over $\Z[G]/(1+j)$ for all odd $p \le 509$ and discusses $p = 3299$ ($\Cl(\Q(\sqrt{-3299})) \cong \Z/3 \times \Z/9$) on p.~1226.
+\item \textbf{R.~Queme (2007)} \cite{Queme2007} and \textbf{Tetsuya Taniguchi (2008)} \cite[Prop.~3.4]{Taniguchi2008}: Formulated and proved the rank obstruction at $(3299, 3)$.
+\end{enumerate}
+Our claimed contributions are strictly: (a)~the self-contained integral $\Z[G]$-equivariant torsion decomposition (Theorem~\ref{thm:main}), (b)~the odd-prime comparison with $\Cl^-(\Q(\zeta_p))$ resolving the $\ell = 2$ subtlety (Theorem~\ref{thm:cl-comparison}), (c)~the general $\bmod\, d$ congruence criterion (Theorem~\ref{thm:mod-d}) together with the exhaustive $1{,}630$-witness census up to $p \le 10{,}000{,}000$ spanning $\ell \in \{3, 5, 7, 11, 13, 17, 19\}$ and the first three $\ell$-rank-$3$ witnesses (Tables~\ref{tab:census}--\ref{tab:landmarks}), and (d)~the dual-kernel Lean~4.36.0 + Rust \texttt{nanoda\_bin} formalizations of both the $p = 23$ disproof and the $40$-theorem Theorem~\ref{thm:mod-d} soundness and witness package (including $3$ 3D rank-$3$ cube witnesses).
+\end{remark}
+
+\section{Main Theorems}
+
+Let $p$ be an odd prime, $m = (p-1)/2$, $G = (\Z/p\Z)^\times$, $R = \Z[G]$, $j = [-1] \in G$, $N_G = \sum_{x\in G}[x]$, $I_G = \ker(\varepsilon : R \to \Z)$, $R^- = (1-j)R$, $\Theta = \sum_{x \in G} r(x)[x^{-1}]$, $\theta = \frac{1}{p}\Theta$, $S^- = R^- \cap \theta R$, $L = \Q(\zeta_p)$, $L^+ = \Q(\zeta_p)^+$, and $h_p^- = |\Cl(L)|/|\Cl(L^+)|$.
+
+\begin{theorem}[Integral {$\Z[G]$}-equivariant cokernel decomposition]\label{thm:main}
+For every odd prime $p$ and primitive root $g \bmod p$:
+\begin{enumerate}
+\item $\SNF(T_p)$ is independent of $g$, and $\Z^{p-1}/T_p\Z^{p-1} \cong R/\Theta R \cong \Z^{m-1} \oplus \Tor(R/\Theta R)$, with exact integral $\Z[G]$-module splitting $\Tor(R/\Theta R) \cong (\Z/p\Z) \oplus (R^-/\Theta I_G)$ via $1 \mapsto \frac{p+1}{2} N_G \bmod \Theta R$.
+\item $p S^- = \Theta I_G \cap p R^-$ with $[\Theta I_G : p S^-] = p$, so $|\Tor(\Z^{p-1}/T_p\Z^{p-1})| = p^m h_p^-$.
+\item As a $\Z[G]$-module,
+\[
+\Tor(\Z^{p-1}/T_p\Z^{p-1}) \;\cong\; (\Z/p\Z) \;\oplus\;
+\bigoplus_{\substack{\chi : G \to \Z_p^\times\ \mathrm{odd}\\ \chi \neq \omega}} \bigl(\Z / p^{1 + v_p(B_{1,\chi^{-1}})}\Z\bigr)
+\;\oplus\; (R^-/S^-)_{(p')}.
+\]
+\item (Cf.\ \cite{He2026}.) $\SNF(T_p) = \operatorname{diag}(1, p^m, 0^{m-1})$ if and only if $h_p^- = 1$, i.e., $p \in \{3,5,7,11,13,17,19\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Comparison with $\Cl^-(\Q(\zeta_p))$ at odd primes $\ell \neq p$]\label{thm:cl-comparison}
+For every odd prime $p$ and prime $\ell \nmid 2p$, $\Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty] \cong (R^-/S^-)[\ell^\infty]$ as $\Z_\ell[G]$-modules. For $p \le 509$ this is isomorphic to $\Cl^-(\Q(\zeta_p))[\ell^\infty]$ (via Schoof~\cite[Thm.~II]{Schoof1998}); at $(p,\ell) = (3299, 3)$ (building on \cite{Schoof1998,Taniguchi2008}), $\Tor(\Z^{3298}/T_{3299}\Z^{3298})[3^\infty] \cong \Z/27\Z \not\cong \Z/3\Z \times \Z/9\Z \cong \Cl^-(\Q(\zeta_{3299}))[3^\infty]$.
+\end{theorem}
+
+\begin{theorem}[General $\bmod\, d$ non-isomorphism criterion]\label{thm:mod-d}
+Let $p > 3$ be a prime with $p \equiv 3 \pmod 4$, $m := (p-1)/2$, $K := \Q(\sqrt{-p}) \subset L := \Q(\zeta_p)$, and $\ell \nmid 2pm$ a prime. Put $d := \gcd_{q \mid m\ \text{prime}} \ord_q(\ell)$. If $d > 1$ and $\Cl(K)[\ell^\infty]$ is noncyclic, then
+\[
+\Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty] \;\not\cong\; \Cl^-(\Q(\zeta_p))[\ell^\infty]
+\]
+even as abstract abelian groups.
+\end{theorem}
+
+The complete proofs of Theorems~\ref{thm:main}--\ref{thm:mod-d} are identical to v2 (\code{paper_takemura_snf_v2.tex}, Sections~4--5): for Theorem~\ref{thm:mod-d}, writing $H = \Gal(L/K)$ of order $m$ coprime to $\ell$ and $a = v_\ell(h_K) \ge 2$, the $H$-fixed parts satisfy $M_1^H \cong \Z/\ell^a\Z$ and $M_2^H \cong \Cl(K)[\ell^\infty]$ (noncyclic of order $\ell^a$), while every nontrivial irreducible $\F_\ell[H]$-module has dimension divisible by $d$; hence $\dim_{\F_\ell}(\ell^{a-1} M_1 / \ell^a M_1) \equiv 1 \not\equiv 0 \equiv \dim_{\F_\ell}(\ell^{a-1} M_2 / \ell^a M_2) \pmod d$.
+
+\section{Exhaustive Census up to $p \le 10{,}000{,}000$ Across $\ell \in \{3, 5, 7, 11, 13, 17, 19, 23\}$}
+
+Using a two-stage pure-integer pipeline---a compiled C smallest-prime-factor and reduced-form sieve (\code{takemura_fast_scan.c}, $14\,\mathrm{s}$) followed by exact $128$-bit Dirichlet binary quadratic form composition and Sylow $\ell$-subgroup structure computation (\code{takemura_rank_c.c}, $31\,\mathrm{s}$, $0$ Sylow-order mismatches)---we scanned all $332{,}397$ primes $p > 3$ with $p \equiv 3 \pmod 4$ and $p \le 10{,}000{,}000$ across $\ell \in \{3, 5, 7, 11, 13, 17, 19, 23\}$ ($921{,}166$ eligible pairs with $\ell \nmid 2pm$ and $d > 1$; $287{,}180$ distinct discriminants $-p$ enumerated; $24{,}435$ candidates with $\ell^2 \mid h(-p)$). Below $1{,}500{,}000$, the census reproduces all $267/267$ hits of \code{scan_extended_1500k.py} ($\ell \le 17$) with exact parity (plus the newly discovered $\ell = 19$ witness $p = 1{,}078{,}919$). All $28$ structural landmark hits (all $\ell$-rank-$3$ witnesses, all $\ell \in \{11, 13, 17, 19\}$ witnesses, and all non-elementary $\ell = 7$ witnesses) were independently cross-verified in pure Python (\code{build_takemura_10m_receipt.py}, $2.21\,\mathrm{s}$) via both Dirichlet form composition and ideal-lattice HNF reduction in $\mathcal{O}_K$ ($0$ discrepancies), producing \code{theorem3_extended_10m_receipt.json}. Table~\ref{tab:census} summarizes all $1{,}630$ certified Theorem~\ref{thm:mod-d} witnesses.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}rrrrrll@{}}
+\toprule
+$\ell$ & Total hits & Smallest $p$ & Non-elem. & Safe primes & Notable landmarks / max $d$ \\
+\midrule
+$3$  & $1{,}328$ & $3{,}299$     & $540$ & $504$ & $3$ rank-$3$ hits (min $4{,}019{,}207$); max $d=4{,}989{,}640$ ($p=9{,}979{,}283$) \\
+$5$  & $240$     & $38{,}047$    & $47$  & $62$  & $(258563, 5)$ ($\Z/5 \times \Z/25$); max $d=4{,}776{,}112$ ($p=9{,}552{,}227$) \\
+$7$  & $41$      & $149{,}519$   & $4$   & $13$  & $(480059, 7)$ ($\Z/7 \times \Z/49$); $(4603007, 7)$ ($\Cl=\Z/7\times\Z/343$); max $d=4{,}109{,}542$ \\
+$11$ & $14$      & $593{,}183$   & $0$   & $5$   & $(593183, 11)$ ($d=296{,}590$); max $d=2{,}251{,}450$ ($p=4{,}502{,}903$) \\
+$13$ & $4$       & $1{,}022{,}639$ & $0$ & $0$   & $(1022639, 13)$, $(2676383, 13)$, $(6448271, 13)$, $(7918403, 13)$ ($d=2$) \\
+$17$ & $2$       & $3{,}112{,}639$ & $0$ & $0$   & $(3112639, 17)$ ($h=5\cdot 17^2$); $(5633347, 17)$ (pure $\Cl=(\Z/17\Z)^2$) \\
+$19$ & $1$       & $1{,}078{,}919$ & $0$ & $0$   & $(1078919, 19)$ (first-ever $\ell=19$ witness, $h=3\cdot 19^2$, $d=2$) \\
+$23$ & $0$       & ---           & $0$   & $0$   & None below $10{,}000{,}000$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact census of all $1{,}630$ certified Theorem~\ref{thm:mod-d} witnesses across $p \le 10{,}000{,}000$, $p \equiv 3 \pmod 4$, $\ell \in \{3, 5, 7, 11, 13, 17, 19, 23\}$ (\code{theorem3_extended_10m_receipt.json}). All hits at $\ell \ge 5$ have $\ell$-rank $2$; $\ell = 3$ splits into $1{,}325$ rank-$2$ and $3$ rank-$3$ witnesses.}
+\label{tab:census}
+\end{table}
+
+Table~\ref{tab:landmarks} records key structural landmarks across the $10^7$ census. Five highlights stand out:
+\begin{itemize}
+\item \textbf{First three $\ell$-rank-$3$ Theorem~\ref{thm:mod-d} witnesses:} Earlier prime imaginary quadratic fields with $3$-rank $3$ (such as $p = 3{,}321{,}607$) fail the coprimality hypothesis $\ell \nmid m$. The minimal $\ell$-rank-$3$ witness in existence is the safe prime $p = 4{,}019{,}207$ ($m = 2{,}009{,}603$ prime, odd $d = 1{,}004{,}801$, $h = 1863 = 3^4 \cdot 23$, $\Cl[3^\infty] \cong \Z/3 \times \Z/3 \times \Z/9$), followed by the safe prime $p = 8{,}124{,}503$ ($m = 4{,}062{,}251$ prime, odd $d = 406{,}225$, $h = 2349 = 3^4 \cdot 29$, $\Cl[3^\infty] \cong \Z/3 \times \Z/3 \times \Z/9$) and the elementary rank-$3$ witness $p = 9{,}487{,}991$ ($m = 5 \cdot 948{,}799$, $d = 2$, $h = 3429 = 3^3 \cdot 127$, $\Cl[3^\infty] \cong (\Z/3\Z)^3$).
+\item \textbf{First $\ell = 19$ witness ($p = 1{,}078{,}919, \ell = 19$):} Surprisingly appearing well before the smallest $\ell = 17$ witness, $h(-1078919) = 1083 = 3 \cdot 19^2$, $\Cl[19^\infty] \cong (\Z/19\Z)^2$, $m = 539{,}459 = 139 \cdot 3881$, $d = 2$.
+\item \textbf{First two $\ell = 17$ witnesses:} $p = 3{,}112{,}639$ ($h = 1445 = 5 \cdot 17^2$, $\Cl[17^\infty] \cong (\Z/17\Z)^2$, $d = 2$) and the pure $17$-group witness $p = 5{,}633{,}347$ ($h = 289 = 17^2$, so the \emph{entire} class group is $(\Z/17\Z)^2$, $d = 2$).
+\item \textbf{Pure prime-power $\ell = 7$ safe-prime and odd-$d$ landmarks:} $p = 480{,}059$ ($\Cl = \Z/7 \times \Z/49$, odd $d = 23$) and the safe prime $p = 4{,}603{,}007$ ($h = 2401 = 7^4$, $\Cl = \Z/7 \times \Z/343$, $m = 2{,}301{,}503$ prime, primitive-root modulus $d = 2{,}301{,}502$).
+\item \textbf{Five safe-prime $\ell = 11$ witnesses:} Led by $p = 593{,}183$ ($d = 296{,}590$), $p = 767{,}147$ ($d = 3{,}914$), $p = 2{,}946{,}299$ ($d = 1{,}473{,}148$), $p = 3{,}894{,}239$ ($d = 1{,}947{,}118$), and $p = 4{,}502{,}903$ ($d = 2{,}251{,}450$), plus $4$ witnesses at $\ell = 13$ ($p = 1{,}022{,}639$, $2{,}676{,}383$, $6{,}448{,}271$, $7{,}918{,}403$).
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{@{}rrrrlll@{}}
+\toprule
+$p$ & $\ell$ & $h(-p)$ & $\Cl(K)[\ell^\infty]$ & Factorization of $m = (p-1)/2$ & $d$ & Witness forms generating $(\Z/\ell\Z)^r$ \\
+\midrule
+$38{,}047$     & $5$  & $75$   & $\Z/5 \times \Z/5$             & $3 \cdot 17 \cdot 373$          & $2$           & $(8,-1,1189),\; (23,-15,416)$ \textsuperscript{$\star$} \\
+$149{,}519$    & $7$  & $637$  & $\Z/7 \times \Z/7$             & $74759$ (prime)                 & $37{,}379$    & $(6,-1,6230),\; (10,-9,3740)$ \textsuperscript{$\star$} \\
+$258{,}563$    & $5$  & $125$  & $\Z/5 \times \Z/25$            & $129281$ (prime)                & $32{,}320$    & $(11,-5,5877),\; (61,-57,1073)$ \textsuperscript{$\star$} \\
+$480{,}059$    & $7$  & $343$  & $\Z/7 \times \Z/49$            & $47 \cdot 5107$                 & $23$          & $(11,-5,10911),\; (35,-29,3435)$ \textsuperscript{$\star$} \\
+$593{,}183$    & $11$ & $847$  & $\Z/11 \times \Z/11$           & $296591$ (prime)                & $296{,}590$   & $(14,-5,10593),\; (18,-13,8241)$ \textsuperscript{$\star$} \\
+$767{,}147$    & $11$ & $363$  & $\Z/11 \times \Z/11$           & $383573$ (prime)                & $3{,}914$     & $(13,-3,14753),\; (21,-5,9133)$ \textsuperscript{$\star$} \\
+$1{,}022{,}639$& $13$ & $1183$ & $\Z/13 \times \Z/13$           & $109 \cdot 4691$                & $2$           & $(12,-1,21305),\; (30,-19,8525)$ \textsuperscript{$\star$} \\
+$1{,}078{,}919$& $19$ & $1083$ & $\Z/19 \times \Z/19$           & $139 \cdot 3881$                & $2$           & $(6,-5,44956),\; (8,-5,33717)$ \textsuperscript{$\star$} \\
+$2{,}676{,}383$& $13$ & $1521$ & $\Z/13 \times \Z/13$           & $67 \cdot 19973$                & $2$           & $(8,-1,83637),\; (37,-7,18084)$ \\
+$3{,}112{,}639$& $17$ & $1445$ & $\Z/17 \times \Z/17$           & $3 \cdot 41 \cdot 12653$        & $2$           & $(5,-1,155632),\; (13,-9,59860)$ \textsuperscript{$\star$} \\
+$4{,}019{,}207$& $3$  & $1863$ & $\Z/3 \times \Z/3 \times \Z/9$ & $2009603$ (prime)               & $1{,}004{,}801$ & $(102,-67,9862),\; (104,-69,9673),\; (158,-47,6363)$ \textsuperscript{$\dagger$} \\
+$4{,}502{,}903$& $11$ & $1573$ & $\Z/11 \times \Z/11$           & $2251451$ (prime)               & $2{,}251{,}450$ & $(24,-19,46909),\; (42,-1,26803)$ \\
+$4{,}603{,}007$& $7$  & $2401$ & $\Z/7 \times \Z/343$           & $2301503$ (prime)               & $2{,}301{,}502$ & $(11,-3,104614),\; (106,-87,10874)$ \textsuperscript{$\star$} \\
+$5{,}633{,}347$& $17$ & $289$  & $\Z/17 \times \Z/17$           & $3 \cdot 787 \cdot 1193$        & $2$           & $(7,-1,201191),\; (19,-1,74123)$ \textsuperscript{$\star$} \\
+$8{,}124{,}503$& $3$  & $2349$ & $\Z/3 \times \Z/3 \times \Z/9$ & $4062251$ (prime)               & $406{,}225$   & $(132,-19,15388),\; (176,-173,11583),\; (206,-175,9897)$ \textsuperscript{$\dagger$} \\
+$9{,}487{,}991$& $3$  & $3429$ & $(\Z/3\Z)^3$                   & $5 \cdot 948799$                & $2$           & $(150,-97,15829),\; (561,-299,4268),\; (633,-149,3756)$ \textsuperscript{$\dagger$} \\
+\bottomrule
+\end{tabular}
+\caption{Selected structural landmark Theorem~\ref{thm:mod-d} witnesses up to $p \le 10{,}000{,}000$ (\code{theorem3_extended_10m_receipt.json}). Entries marked \textsuperscript{$\star$} (2D rank-$2$ grids) and \textsuperscript{$\dagger$} (3D rank-$3$ $27$-form cubes) are machine-verified in zero-Mathlib Lean~4.36.0 + Rust \texttt{nanoda\_bin} alongside all $13$ witnesses at $\ell = 3$ with $p \le 100{,}000$ and all remaining $\ell \in \{5, 7\}$ hits below $350{,}000$ ($33$ certified witness theorems total).}
+\label{tab:landmarks}
+\end{table}
+
+\section{Dual-Kernel Machine Verification Scope (v3 Wave 5 Upgrade)}
+
+We replace the v2 bounded-fuel script \texttt{Takemura3299.lean} with a zero-Mathlib, zero-\code{set_option}, zero-\code{sorry}, zero-\code{native_decide} Lean~4.36.0 package (\code{takemura_thm3_lean436}, \code{warningAsError = true}, $40$ headline theorems) independently verified across all $7$ dual-kernel gates (\code{VERIFICATION_RECEIPT_THM3_WAVE5.json}):
+\begin{itemize}
+\item \textbf{7 Universal Algebraic \& Soundness Theorems:} (1)~\code{thm3_congruence_obstruction} ($1 + k_1 d \neq k_2 d$ for $d > 1$); (2)~\code{thm3_cyclic_torsion_bound} ($\ell$-torsion of $\Z/\ell^a\Z$ has size $\le \ell < \ell^2$); (3)~\code{thm3_rank2_torsion_bound} ($\ell$-torsion of any rank-$\le 2$ finite abelian $\ell$-group has size $\le \ell^2 < \ell^3$, certifying strict $\ell$-rank $\ge 3$ from $27$ distinct $3$-torsion forms); (4)~\code{thm3_sl2_preserves_disc} (exact polynomial proof that $\mathrm{SL}_2(\Z)$ preserves $b^2 - 4ac$); (5)~\code{thm3_prime_disc_primitive} (automatic primitivity for any form with $0 < a < p$ and prime discriminant $-p$); (6)~\code{thm3_primality_soundness} (depth-$11$ balanced binary-tree primality proved sound for all $n \le 16{,}000{,}000$); and (7)~\code{thm3_powmod_soundness} (structural $32$-bit binary modular exponentiation proved equal to $b^e \bmod m$).
+\item \textbf{30 Rank-$2$ + 3 Rank-$3$ Zero-Loop Dirichlet + $\mathrm{SL}_2(\Z)$ Certified Witnesses:} Every one of the $14$ witnesses with $p \le 100{,}000$, all $8$ witnesses with $\ell \in \{5, 7\}$ in $(100{,}000, 350{,}000]$, plus $(480059, 7)$, $(593183, 11)$, $(767147, 11)$, $(1022639, 13)$, $(1078919, 19)$ ($19\times 19 = 361$ distinct reduced forms!), $(3112639, 17)$, $(5633347, 17)$ ($17\times 17 = 289$ forms each!), $(4603007, 7)$ ($\Cl = \Z/7\times\Z/343$), and all three 3D rank-$3$ cube witnesses $(4019207, 3)$, $(8124503, 3)$, and $(9487991, 3)$ ($3\times 3\times 3 = 27$ distinct reduced forms each verified via \code{allDistinctCube} and \code{checkCubeCerts}) is certified via exact B\'ezout concordance equations, the three Dirichlet congruences, and unimodular $\mathrm{SL}_2(\Z)$ reduction matrices---with zero \code{set_option}.
+\item \textbf{Cryptographic Receipts:} \code{lean4_soundness_gate.py --strict} PASS ($82$ theorems analyzed, $0$ findings, \code{receipt_sha256}: \code{e3c8a35bb0c2a07ed84a344b02c53f4aa1e45993db6d51befc9cd59073b5ccfb}); \code{leanchecker} and \code{leanchecker-paranoid} PASS; independent Rust kernel \code{nanoda_bin} PASS ($288{,}884$ export lines, $0$ typechecker errors, \code{export_sha256}: \code{63246c53f32a9608d9a1d931ba694f0570b8fe4a64a1e4968e784b4ba0ef3e9f}); \code{Meta.isDefEq} $40/40$ parity; and $6/6$ poisoned negative controls rejected (\code{Poisoned4027}, \code{Poisoned3299BadForm}, \code{Poisoned1022639BadForm}, \code{Poisoned1078919BadForm}, \code{PoisonedRank3Dup}, \code{PoisonedSorry}).
+\item \textbf{Boundary of formalization:} As in v2, the $p = 23$ refutation of DeepMind's exact conjecture is separately verified in \code{SmithNormalFormDisproof.lean} and \code{TakemuraStandalone.lean}. The cyclotomic representation-theoretic bridges in Theorems~\ref{thm:main}--\ref{thm:mod-d} (Maschke semisimplicity, Iwasawa's index formula, Dirichlet's class number formula, and Gauss--Dirichlet identification of reduced-form equivalence classes with $\Cl(\Q(\sqrt{-p}))$) remain proved on paper above; every prime, order, gcd, primitivity, discriminant, Dirichlet-concordance, $\mathrm{SL}_2(\Z)$-equivalence, and 2D/3D subgroup-distinctness claim is machine-checked end-to-end by two independent kernels.
+\end{itemize}
+
+\begin{thebibliography}{10}
+\bibitem{Takemura2026}
+K.~Takemura, \emph{Rank Duality of Circulant Matrices from Primitive Roots}, \texttt{arXiv:2601.10757v1} (2026).
+
+\bibitem{He2026}
+Z.~He, \emph{When a primitive-root circulant has the predicted Smith form}, Zenodo Concept DOI \texttt{10.5281/zenodo.25258373} (December~15, 2026; child removed December~18, 2026; abstract retained in DataCite metadata).
+
+\bibitem{Iwasawa1962}
+K.~Iwasawa, \emph{A class number formula for cyclotomic fields}, Ann.\ of Math.\ (2) \textbf{76} (1962), 171--179.
+
+\bibitem{MasleyMontgomery1976}
+J.~M.~Masley and H.~L.~Montgomery, \emph{Cyclotomic fields with unique factorization}, J.\ Reine Angew.\ Math.\ \textbf{286/287} (1976), 248--256.
+
+\bibitem{Queme2007}
+R.~Queme, $\ell$-rank vs.\ Stickelberger polynomial $\gcd$ question (2007), recorded in \cite[Section~1]{Taniguchi2008}.
+
+\bibitem{Schoof1998}
+R.~Schoof, \emph{Minus class groups of the fields of the $l$-th roots of unity}, Math.\ Comp.\ \textbf{67} (1998), no.~223, 1225--1245.
+
+\bibitem{Taniguchi2008}
+T.~Taniguchi, \emph{Prime factors of class number of cyclotomic fields}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{20} (2008), no.~2, 525--530.
+
+\bibitem{Washington1997}
+L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Graduate Texts in Mathematics, vol.~83, Springer, 1997.
+\end{thebibliography}
+
+\end{document}

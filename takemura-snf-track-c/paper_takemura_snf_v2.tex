@@ -1,0 +1,388 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\geometry{left=23mm,right=23mm,top=26mm,bottom=26mm}
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\SNF}{\operatorname{SNF}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+
+\title{Integral Cokernel Structure of Primitive-Root Circulant Matrices\\
+and a Congruence Criterion Separating Torsion from Minus Class Groups}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{December 29, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Kenichi Takemura (\texttt{arXiv:2601.10757v1}, Section~7) defined the $(p-1)\times(p-1)$ integer row-circulant matrix $T_p = \operatorname{circ}(a_0,\dots,a_{p-2})$ from the least positive residues $a_j \equiv g^j \pmod p$ of a primitive root $g$ modulo an odd prime $p$, and asked from $p = 5, 7, 11$ whether $\SNF(T_p) = \operatorname{diag}(1, p^{(p-1)/2}, 0^{(p-3)/2})$. Prior to this manuscript, Zixuan He (\texttt{doi:10.5281/zenodo.25258373}, December~15, 2026) already publicly disclosed in a surviving DataCite abstract the primitive-root independence, the torsion order $p^{(p-1)/2} h_p^-$, the classification $p \le 19$ versus $p \ge 23$ via Masley--Montgomery, and the counterexample $\SNF(T_{23}) = \operatorname{diag}(1, 23^{10}, 69, 0^{10})$ via the mod-$3$ rank drop $11 < 12$.
+
+We make no priority claim for those results. Instead, we establish two structural extensions and connect Takemura's matrix to earlier cyclotomic class-group obstructions of Schoof~(1998, p.~1226), Queme~(2007), and Taniguchi~(2008, Proposition~3.4). First (Theorem~\ref{thm:main}), we give a self-contained integral $\Z[G]$-equivariant decomposition of the cokernel $\Z^{p-1}/T_p\Z^{p-1}$ ($G = (\Z/p\Z)^\times$, $R = \Z[G]$, $R^- = (1-[-1])R$, $S^- = R^- \cap \theta R$ the minus Stickelberger ideal) into its free part $\Z^{(p-3)/2}$, an exact $G$-invariant summand $\Z/p\Z$ split integrally via $1 \mapsto \frac{p+1}{2} N_G \bmod \Theta R$, explicit $p$-primary Bernoulli eigenspaces $\Z/p^{1+v_p(B_{1,\chi^{-1}})}\Z$ ($\chi \neq \omega$ odd), and the prime-to-$p$ Stickelberger quotient $(R^-/S^-)_{(p')}$. Second (Theorem~\ref{thm:mod-d}), for any prime $p > 3$ with $p \equiv 3 \pmod 4$, $m = (p-1)/2$, and any prime $\ell \nmid 2pm$, putting $d = \gcd_{q \mid m\ \text{prime}} \ord_q(\ell)$, we prove that if $d > 1$ and the $\ell$-Sylow subgroup $\Cl(\Q(\sqrt{-p}))[\ell^\infty]$ is noncyclic, then $\Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty]$ and $\Cl^-(\Q(\zeta_p))[\ell^\infty]$ are \emph{not isomorphic even as abstract abelian groups}---without computing $h_p^-$. We tabulate all $14$ certified pairs $(p,\ell)$ with $p \le 100{,}000$ and $\ell \in \{3,5,7,11,13\}$ (including $p = 3299$ with $\ell = 3, d = 16$, where we identify $\Z/27\Z \not\cong \Z/3\Z \times \Z/9\Z$; the safe prime $m = 14699$ at $p = 29399, \ell = 3, d = 7349$; and the first $\ell = 5$ example at $p = 38047, d = 2$). We also record the exact scope of our Lean~4.36.0 and \texttt{nanoda} formalization of the $p=23$ refutation and bounded $p=3299$ arithmetic checks.
+\end{abstract}
+
+\section{Introduction and Prior Work}
+
+In \cite{Takemura2026}, Kenichi Takemura defined for an odd prime $p$ and a primitive root $g \bmod p$ the canonical least positive residues $a_j \in \{1,\dots,p-1\}$ with $a_j \equiv g^j \pmod p$ ($0 \le j \le p-2$), and the $(p-1)\times(p-1)$ row-circulant integer matrix
+\[
+T_p = \operatorname{circ}(a_0, a_1, \dots, a_{p-2}), \qquad (T_p)_{i,j} = a_{(j-i)\bmod(p-1)}.
+\]
+Takemura proved $\operatorname{rank}_{\mathbb{R}}(T_p) = (p+1)/2$ and $\operatorname{rank}_{\F_p}(T_p) = 1$, and based on $p = 5, 7, 11$ asked in Section~7 of \cite{Takemura2026} (formalized as \texttt{smithNormalFormConjecture} in \texttt{google-deepmind/formal-papers-2026}) whether
+\[
+\SNF(T_p) = \operatorname{diag}\bigl(1,\;\underbrace{p,\dots,p}_{(p-1)/2},\;\underbrace{0,\dots,0}_{(p-3)/2}\bigr)
+\]
+for every odd prime $p$.
+
+\begin{remark}[Explicit attribution and priority disclosure]\label{rem:priority}
+Four prior works directly constrain any novelty claim here:
+\begin{enumerate}
+\item \textbf{Zixuan He (December~15, 2026)} \cite{He2026}: DataCite Concept DOI \texttt{10.5281/zenodo.25258373} (whose child version \texttt{10.5281/zenodo.25258374} was removed on December~18, 2026 by Zenodo moderation as spam) retains a public abstract that \emph{already states} primitive-root independence, the invariant-factor product $p^m h_p^-$, the classification holding for $p \le 19$ and failing for all $p \ge 23$ by Masley--Montgomery, the exact witness $\SNF(T_{23}) = \operatorname{diag}(1, 23^{10}, 69, 0^{10})$ at $g = 5$, and the mod-$3$ rank obstruction $11$ vs.\ $12$. The full manuscript and any accompanying code of the deleted version are unavailable to us. We make \textbf{no priority claim} for the $p = 23$ counterexample or the $h_p^- = 1$ classification.
+\item \textbf{Ren\'e Schoof (1998)} \cite{Schoof1998}: Proves (Theorem~II) that the quotient minus class group $\Cl(\Q(\zeta_p))/\operatorname{im}\Cl(\Q(\zeta_p)^+)$ has a single defining relation over $\Z[G]/(1+j)$ for all odd primes $p \le 509$, and explicitly discusses on page~1226 the prime $p = 3299$ and its noncyclic quadratic class group $\Cl(\Q(\sqrt{-3299})) \cong \Z/3\Z \times \Z/9\Z$ as an obstruction to cyclicity over $\Z[G]/(1+j)$.
+\item \textbf{R.~Queme (2007)} \cite{Queme2007} (as recorded in \cite[Section~1]{Taniguchi2008}): Formulated the question comparing the $\ell$-rank of $\Cl(\Q(\zeta_p))$ with the degree of $\gcd_{\F_\ell}(X^{(p-1)/2}+1, f(X))$ for a Stickelberger polynomial $f$.
+\item \textbf{Tetsuya Taniguchi (2008)} \cite[Proposition~3.4]{Taniguchi2008}: Already proved the rank obstruction at $(p, \ell) = (3299, 3)$ (with $\gcd = X + 1$, extension degree $1649 = 17 \cdot 97$ coprime to $3$, and class-group $3$-rank $\ge 2$) answering Queme's question.
+\end{enumerate}
+Accordingly, the contributions claimed in this paper are strictly: (a)~the self-contained integral $\Z[G]$-equivariant torsion decomposition of $T_p$ (Theorem~\ref{thm:main}; comparison with classical Demjanenko-matrix literature remains a future bibliographic check before making any global priority claim on the structural formula), (b)~the odd-prime comparison with $\Cl^-(\Q(\zeta_p))$ resolving the $2$-primary subtlety (Theorem~\ref{thm:cl-comparison}), (c)~the general congruence criterion proving abstract non-isomorphism across an infinite-style family of pairs $(p,\ell)$ without computing $h_p^-$ (Theorem~\ref{thm:mod-d}), and $14$ doubly verified examples up to $p \le 100{,}000$ (Table~\ref{tab:thm3}), and (d)~the Lean~4.36.0 / \texttt{nanoda} formalization of the $p = 23$ refutation and bounded arithmetic checks for $p = 3299$.
+\end{remark}
+
+\section{Main Results}
+
+Throughout, let $p$ be an odd prime, $m = (p-1)/2$, $G = (\Z/p\Z)^\times$, $R = \Z[G]$, $j = [-1] \in G$, $N_G = \sum_{x\in G}[x]$, $I_G = \ker(\varepsilon : R \to \Z)$ the augmentation ideal, and $R^- = (1-j)R = \ker(1+j : R \to R)$. Let $r(x) \in \{1,\dots,p-1\}$ denote the canonical least positive residue of $x \in G$, and define
+\[
+\Theta := \sum_{x \in G} r(x)[x^{-1}] \in R,
+\qquad
+\theta := \frac{1}{p}\Theta \in \Q[G],
+\qquad
+S^- := R^- \cap \theta R,
+\]
+so $S^-$ is the minus Stickelberger ideal of $L := \Q(\zeta_p)$. Let $L^+ := \Q(\zeta_p)^+$ be its maximal real subfield and $h_p^- := |\Cl(L)|/|\Cl(L^+)|$ its relative class number.
+
+\begin{theorem}[Integral $\Z[G]$-equivariant cokernel decomposition]\label{thm:main}
+Let $p$ be an odd prime and $g$ any primitive root modulo $p$. Then:
+\begin{enumerate}
+\item The Smith normal form of $T_p$ is independent of the choice of primitive root $g$.
+\item Identifying $\Z^{p-1} \cong R$ via $e_k \mapsto [g^k]$ yields $\Z^{p-1}/T_p\Z^{p-1} \cong R/\Theta R$ as $\Z[G]$-modules. As an abelian group,
+\[
+\Z^{p-1}/T_p\Z^{p-1} \;\cong\; \Z^{m-1} \;\oplus\; \Tor(R/\Theta R),
+\]
+and as a $\Z[G]$-module (with trivial $G$-action on $\Z/p\Z$),
+\begin{equation}\label{eq:integral-split}
+\Tor(R/\Theta R) \;\cong\; (\Z/p\Z) \;\oplus\; (R^- / \Theta I_G).
+\end{equation}
+\item One has $p S^- = \Theta I_G \cap p R^-$ and $[\Theta I_G : p S^-] = p$. Consequently,
+\[
+\bigl|\Tor(\Z^{p-1}/T_p\Z^{p-1})\bigr| = p^m h_p^-.
+\]
+\item Decomposing into $p$-primary and prime-to-$p$ parts as a $\Z[G]$-module gives
+\begin{equation}\label{eq:full-structure}
+\Tor(\Z^{p-1}/T_p\Z^{p-1})
+\;\cong\;
+(\Z/p\Z) \;\oplus\;
+\bigoplus_{\substack{\chi : G \to \Z_p^\times\ \mathrm{odd}\\ \chi \neq \omega}}
+\bigl(\Z / p^{1 + v_p(B_{1,\chi^{-1}})}\Z\bigr)
+\;\oplus\;
+(R^-/S^-)_{(p')},
+\end{equation}
+where $\omega : G \to \Z_p^\times$ is the Teichm\"uller character ($\omega(x) \equiv x \pmod p$), $G$ acts on each $\chi$-summand via $\chi$, and $B_{1,\chi} = \frac{1}{p}\sum_{a=1}^{p-1} a\chi(a) \in \Q_p$ is the first generalized Bernoulli number.
+\item (Cf.\ \cite{He2026}.) $\SNF(T_p) = \operatorname{diag}(1, p^m, 0^{m-1})$ if and only if $h_p^- = 1$, i.e., if and only if $p \in \{3, 5, 7, 11, 13, 17, 19\}$.
+\end{enumerate}
+\end{theorem}
+
+Next, write $\Cl^-(L) := \ker\bigl(N_{L/L^+} : \Cl(L) \to \Cl(L^+)\bigr)$. For every \emph{odd} prime $\ell$, the $\ell$-primary parts of $\ker N_{L/L^+}$, $(1-j)\Cl(L)$, and the quotient $\Cl(L)/\operatorname{im}\Cl(L^+)$ coincide canonically, because $N_{L/L^+} \circ \iota_{L^+/L} = 2$ and $\iota_{L^+/L} \circ N_{L/L^+} = 1 + j$ invert $2$ on $\ell$-primary components.
+
+\begin{theorem}[Comparison with $\Cl^-(\Q(\zeta_p))$ at odd primes $\ell \neq p$]\label{thm:cl-comparison}
+Let $p$ be an odd prime and let $\ell \nmid 2p$ be a prime. Then $\Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty] \cong (R^-/S^-)[\ell^\infty]$ as $\Z_\ell[G]$-modules.
+\begin{enumerate}
+\item For every odd prime $p \le 509$ and every prime $\ell \nmid 2p$, one has a $\Z_\ell[G]$-module (hence abelian-group) isomorphism
+\[
+\Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty] \;\cong\; \Cl^-(\Q(\zeta_p))[\ell^\infty].
+\]
+\item This isomorphism fails in general even as abstract abelian groups. Specifically, at $p = 3299$ and $\ell = 3$ (building on \cite{Schoof1998,Taniguchi2008}),
+\[
+\Tor(\Z^{3298}/T_{3299}\Z^{3298})[3^\infty] \;\cong\; \Z/27\Z
+\;\not\cong\;
+\Z/3\Z \times \Z/9\Z \;\cong\; \Cl^-(\Q(\zeta_{3299}))[3^\infty].
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[The $\ell = 2$ subtlety]\label{rem:ell-2}
+We deliberately restrict Theorem~\ref{thm:cl-comparison}(1) to primes $\ell \nmid 2p$. Two genuine obstructions arise at $\ell = 2$: first, Schoof~\cite{Schoof1998} defines the minus class group as the quotient $\Cl(L)/\operatorname{im}\Cl(L^+)$, which can differ from $\ker N_{L/L^+}$ on the $2$-primary part (see also Cornacchia~\cite{Cornacchia2001}); second, under the isomorphism $\Z[G]/(1+j) \xrightarrow{\sim} R^-$ sending $a \mapsto (1-j)a$, Stickelberger annihilation by $S^-$ yields annihilation by $2$ times its preimage on a minus module (where $j = -1$), so cancelling $2$ requires an independent $2$-primary argument. For odd primes $\ell \nmid 2p$, both obstructions vanish identically.
+\end{remark}
+
+The following congruence criterion shows that the abstract-group discrepancy at $(3299, 3)$ is not an isolated accident and can be proved \emph{without computing $h_p^-$ or any high-degree B\'ezout identity}.
+
+\begin{theorem}[General $\bmod d$ non-isomorphism criterion]\label{thm:mod-d}
+Let $p > 3$ be a prime with $p \equiv 3 \pmod 4$, set $m := (p-1)/2$, $K := \Q(\sqrt{-p}) \subset L := \Q(\zeta_p)$, and let $\ell \nmid 2pm$ be a prime. Define
+\[
+d := \gcd_{\substack{q \mid m\\ q\ \mathrm{prime}}} \ord_q(\ell),
+\]
+where $\ord_q(\ell)$ is the multiplicative order of $\ell$ in $\F_q^\times$. If $d > 1$ and the $\ell$-Sylow subgroup $\Cl(K)[\ell^\infty]$ is noncyclic, then
+\[
+\Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty] \;\not\cong\; \Cl^-(\Q(\zeta_p))[\ell^\infty]
+\]
+even as abstract abelian groups.
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Identify $\Z^{p-1}$ with $R = \Z[G]$ via $e_k \mapsto [g^k]$ ($0 \le k \le p-2$). For $v = \sum_{k=0}^{p-2} v_k [g^k] \in R$,
+\[
+(T_p v)_i = \sum_{k=0}^{p-2} r(g^{k-i})\, v_k = \sum_{x \in G} r(x)\, v_{i + \log_g(x)},
+\]
+which equals the coefficient of $[g^i]$ in $\Theta v = \bigl(\sum_{x \in G} r(x)[x^{-1}]\bigr)v$. Thus $\Z^{p-1}/T_p\Z^{p-1} \cong R/\Theta R$ as $\Z[G]$-modules. Replacing $g$ by $g^t$ ($\gcd(t, p-1) = 1$) conjugates $T_p$ by the permutation matrix of $k \mapsto t k \bmod(p-1)$, proving~(1).
+
+\subsection{Exact Integral $G$-Equivariant Splitting}
+
+Since $r(-x) = p - r(x)$ for every $x \in G$, complex conjugation $j = [-1]$ satisfies
+\begin{equation}\label{eq:1plusj-theta}
+(1+j)\Theta = \sum_{x \in G} \bigl(r(x) + r(-x)\bigr)[x^{-1}] = p N_G.
+\end{equation}
+Evaluate $\chi(\Theta) = \sum_{x \in G} r(x)\chi^{-1}(x)$ across all Dirichlet characters $\chi : G \to \C^\times$:
+\begin{itemize}
+\item For the trivial character $\chi_0$, $\chi_0(\Theta) = \sum_{a=1}^{p-1} a = p(p-1)/2 \neq 0$.
+\item For every nontrivial even character $\chi$, $r(-x) = p - r(x)$ gives $\chi(\Theta) = p \sum_{x \in G} \chi^{-1}(x) - \chi(\Theta) = -\chi(\Theta)$, so $\chi(\Theta) = 0$.
+\item For every odd character $\chi$, $\chi(\Theta) = p B_{1,\chi^{-1}} \neq 0$ by Dirichlet's class number formula (since $L(1, \chi^{-1}) \neq 0$, e.g.\ \cite[Theorem~4.9]{Washington1997}; we do \emph{not} rely on the closed-form Gauss-sum expression in \cite[Lemma~1(2)]{Takemura2026}, which fails already at $p = 5$ as noted in \texttt{formal-papers-2026}).
+\end{itemize}
+Hence $\Q\cdot \Theta R = \Q N_G \oplus \Q[G]^-$ has $\Q$-dimension $1 + m = (p+1)/2$. Let $L_{\mathrm{sat}} := (\Q\cdot \Theta R) \cap R$ be the saturation of $\Theta R$ in $R$. Then $R/L_{\mathrm{sat}}$ is torsion-free of rank $(p-1) - (m+1) = m - 1 = (p-3)/2$, so $R/\Theta R \cong \Z^{m-1} \oplus (L_{\mathrm{sat}}/\Theta R)$ and $\Tor(R/\Theta R) = L_{\mathrm{sat}}/\Theta R$.
+
+An element $u = \sum_{x \in G} c_x [x] \in R$ lies in $L_{\mathrm{sat}}$ if and only if $(1+j)u \in \Q N_G$, i.e., the sum $s(u) := c_x + c_{-x} \in \Z$ is independent of $x \in G$. The map $s : L_{\mathrm{sat}} \to \Z$ is $G$-invariant with $\ker(s) = \{u \in R : c_x + c_{-x} = 0\} = R^-$. By \eqref{eq:1plusj-theta},
+\[
+(1+j)(\Theta u) = p N_G u = p\,\varepsilon(u) N_G,
+\]
+so $s(\Theta u) = p\,\varepsilon(u)$ for every $u \in R$. In particular:
+\begin{itemize}
+\item $\Theta R \cap R^- = \Theta I_G$ (since $\Theta u \in \ker(s) \iff \varepsilon(u) = 0$).
+\item $s$ induces a well-defined $G$-equivariant homomorphism $\bar{s} : L_{\mathrm{sat}}/\Theta R \to \Z/p\Z$ (with trivial $G$-action on $\Z/p\Z$) whose kernel is $(R^- + \Theta R)/\Theta R \cong R^-/(\Theta R \cap R^-) = R^-/\Theta I_G$.
+\item $\bar{s}$ is surjective: choosing any transversal $H_0$ of $G/\{\pm 1\}$, the element $E := \sum_{x\in H_0} [x] \in L_{\mathrm{sat}}$ satisfies $s(E) = 1$.
+\end{itemize}
+Thus we have a short exact sequence of $\Z[G]$-modules
+\[
+0 \longrightarrow R^-/\Theta I_G \longrightarrow L_{\mathrm{sat}}/\Theta R \xrightarrow{\;\bar{s}\;} \Z/p\Z \longrightarrow 0.
+\]
+Since $p$ is odd, let $k := (p+1)/2 \in \Z$, so $2k \equiv 1 \pmod p$. Notice that $N_G \in L_{\mathrm{sat}}$ is $G$-invariant, $s(N_G) = 2$, and by \eqref{eq:1plusj-theta},
+\[
+p \cdot (k N_G) = k(p N_G) = k(1+j)\Theta \in \Theta R.
+\]
+Therefore $1 \mapsto k N_G \bmod \Theta R$ defines a genuine \emph{integral} $\Z[G]$-equivariant section $\Z/p\Z \to L_{\mathrm{sat}}/\Theta R$ with $\bar{s}(k N_G \bmod \Theta R) = 2k \equiv 1 \pmod p$. This establishes \eqref{eq:integral-split} directly as a $\Z[G]$-module direct sum without inverting $2$ or passing to $p$-adics.
+
+\subsection{Stickelberger Index, Localizations, and Classification}
+
+\begin{lemma}\label{lem:stickelberger}
+$p S^- = \Theta I_G \cap p R^-$ and $[\Theta I_G : p S^-] = p$.
+\end{lemma}
+
+\begin{proof}
+If $w = \Theta u \in \Theta I_G \cap p R^-$ ($u \in I_G$), then $w/p = \theta u \in R^- \cap \theta R = S^-$, so $w \in p S^-$. Conversely, if $v = \theta u \in S^-$ ($u \in R$), then $0 = (1+j)v = \varepsilon(u) N_G$, forcing $u \in I_G$ and $pv = \Theta u \in \Theta I_G \cap p R^-$.
+
+For the index, consider reduction $\Theta I_G \to R^-/pR^-$, whose kernel is $\Theta I_G \cap p R^- = p S^-$. Modulo $p$, $\Theta \equiv \sum_{x \in G} x[x^{-1}]$, so $[a]\Theta \equiv a\Theta \pmod p$ for all $a \in G$. Hence for any $u = \sum c_a [a] \in I_G$,
+\[
+\Theta u \equiv \Bigl(\sum_{a \in G} c_a a\Bigr)\Theta \pmod p.
+\]
+Moreover, $\Theta \bmod p \in R^-/pR^-$ is nonzero (its $[1]$-coefficient is $1$), and $u_0 = [2] - [1] \in I_G$ maps to $\Theta \bmod p$ (as $2 - 1 = 1$). Thus the image is the $1$-dimensional $\F_p$-line $\F_p \cdot (\Theta \bmod p)$, giving $[\Theta I_G : p S^-] = p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(3)--(5)]
+By Iwasawa's index formula \cite{Iwasawa1962,Washington1997}, $[R^- : S^-] = h_p^-$. Since $p S^- \subset p R^- \subset R^-$ and $p S^- \subset \Theta I_G \subset R^-$ with $[R^- : pR^-] = p^m$ and $[pR^- : pS^-] = [R^- : S^-] = h_p^-$, Lemma~\ref{lem:stickelberger} yields
+\[
+[R^- : \Theta I_G] = \frac{[R^- : pR^-]\,[pR^- : pS^-]}{[\Theta I_G : pS^-]} = \frac{p^m h_p^-}{p} = p^{m-1} h_p^-.
+\]
+By \eqref{eq:integral-split}, $|\Tor(R/\Theta R)| = p \cdot p^{m-1} h_p^- = p^m h_p^-$, proving~(3).
+
+For~(4), tensoring with $\Z[1/p]$ kills $\Z/p\Z$ and turns the index-$p$ inclusion $p S^- \subset \Theta I_G$ into equality $S^- \otimes \Z[1/p] = pS^- \otimes \Z[1/p] = \Theta I_G \otimes \Z[1/p]$, giving the $\Z[G]$-module isomorphism $\Tor(R/\Theta R)_{(p')} \cong (R^-/S^-)_{(p')}$. At the prime $p$, since $p \nmid |G| = p - 1$ and Hensel's lemma gives $\mu_{p-1} \subset \Z_p^\times$, all odd characters $\chi$ of $G$ take values in $\Z_p^\times$ and $R^- \otimes \Z_p = \bigoplus_{\chi\ \mathrm{odd}} \Z_p e_\chi$. For each odd $\chi$, $\chi(g)$ is a nontrivial root of unity of order dividing $p-1$, so $\chi([g]-[1]) = \chi(g) - 1 \in \Z_p^\times$; hence $I_G \otimes \Z_p$ surjects onto $\Z_p e_\chi$ and
+\[
+(R^-/\Theta I_G)[p^\infty] \;\cong\; \bigoplus_{\chi\ \mathrm{odd}} \Z_p / \bigl(\chi(\Theta)\Z_p\bigr).
+\]
+For $\chi = \omega$, $\omega(\Theta) = \sum_{a=1}^{p-1} a\,\omega(a)^{-1} \equiv p - 1 \equiv -1 \pmod p$, so $\omega(\Theta) \in \Z_p^\times$ and the $\omega$-summand vanishes. For odd $\chi \neq \omega$, $\omega\chi^{-1}$ is nontrivial on $\F_p^\times$, so $\chi(\Theta) \equiv \sum_{a=1}^{p-1} (\omega\chi^{-1})(a) = 0 \pmod p$, showing $B_{1,\chi^{-1}} = \chi(\Theta)/p \in \Z_p$ and $v_p(\chi(\Theta)) = 1 + v_p(B_{1,\chi^{-1}}) \ge 1$. Combining with $\Z/p\Z$ proves \eqref{eq:full-structure}.
+
+For~(5), let $d_1 \mid d_2 \mid \cdots \mid d_{m+1}$ be the nonzero invariant factors of $T_p$. Since $a_0 = 1$ appears in $T_p$, $d_1 = 1$. Since $\operatorname{rank}_{\F_p}(T_p) = 1$ \cite{Takemura2026}, $p \mid d_i$ for all $2 \le i \le m+1$. Thus $p^m \mid \prod_{i=1}^{m+1} d_i = p^m h_p^-$, with $d_2 = \cdots = d_{m+1} = p$ if and only if $h_p^- = 1$. By Uchida~\cite{Uchida1971} and Masley--Montgomery~\cite{MasleyMontgomery1976}, for odd primes $p$ we have $h_p^- = 1 \iff p \in \{3, 5, 7, 11, 13, 17, 19\}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:cl-comparison} and Theorem~\ref{thm:mod-d}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cl-comparison}]
+Let $\ell \nmid 2p$ be prime. By Theorem~\ref{thm:main}(4), $\Tor(R/\Theta R)[\ell^\infty] \cong (R^-/S^-)[\ell^\infty]$ as $\Z_\ell[G]$-modules. Because $\ell \neq 2$, the map $\Z_\ell[G]/(1+j) \to R^- \otimes \Z_\ell$, $a \mapsto (1-j)a$, is a $\Z_\ell[G]$-module isomorphism (with inverse $\frac{1}{2}$ times projection), and the canonical map $\Cl^-(L)[\ell^\infty] = (\ker N_{L/L^+})[\ell^\infty] \to (\Cl(L)/\operatorname{im}\Cl(L^+))[\ell^\infty]$ is a $\Z_\ell[G]$-module isomorphism.
+
+For~(1), let $p \le 509$. Stickelberger's theorem \cite[Theorem~6.10]{Washington1997} states that $S^-$ annihilates $\Cl(L)$; because $2 \in \Z_\ell^\times$, the image of $S^-$ in $\Z_\ell[G]/(1+j)$ annihilates $\Cl^-(L)[\ell^\infty]$ as well. Moreover, $R^- \otimes \Z_\ell$ is free of rank~$1$ over $\Z_\ell[G]/(1+j)$, so $(R^-/S^-)[\ell^\infty]$ is a cyclic $\Z_\ell[G]/(1+j)$-module of order $|\Cl^-(L)[\ell^\infty]| = \ell^{v_\ell(h_p^-)}$ (by Iwasawa's index formula). By Schoof~\cite[Theorem~II]{Schoof1998}, for every odd prime $p \le 509$ the quotient $\Cl(L)/\operatorname{im}\Cl(L^+)$ is cyclic over $\Z[G]/(1+j)$ (via the modified Stickelberger ideal, which coincides with $S^-$ after inverting $2$). Hence there is a $\Z_\ell[G]$-module surjection $(R^-/S^-)[\ell^\infty] \twoheadrightarrow \Cl^-(L)[\ell^\infty]$ between finite modules of equal order, which must be an isomorphism.
+
+For~(2), take $p = 3299$ ($p \equiv 3 \pmod 4$, primitive root $g = 2$, $m = 1649 = 17 \cdot 97$, $\ell = 3 \nmid 2pm$). First, for any odd prime $\ell \nmid p$ and any $u \in I_G$,
+\begin{equation}\label{eq:2theta}
+2\Theta u = \Theta(1+j)u + \Theta(1-j)u = p\,\varepsilon(u)N_G + \Theta(1-j)u = \Theta(1-j)u \in \Theta R^-,
+\end{equation}
+while $R^- \subset I_G$; since $2, p \in \Z_\ell^\times$, we obtain $S^- \otimes \Z_\ell = \Theta I_G \otimes \Z_\ell = \Theta R^- \otimes \Z_\ell$. Under $R^- \cong \Z[X]/(X^{1649}+1)$ sending $(1-j)[g^k] \mapsto X^k$, the action of $\Theta = \sum_{j=0}^{1648}(a_j[g^{-j}] + (p-a_j)[-g^{-j}])$ on $R^-$ is multiplication by
+\[
+\widetilde{F}(X) := (2a_0 - p) - \sum_{j=1}^{1648} (2a_j - p) X^{1649-j} \in \Z[X],
+\qquad a_j = 2^j \bmod 3299 \in \{1,\dots,3298\}.
+\]
+Since $3 \nmid 1649$, the Chinese remainder theorem gives $\Z_3[X]/(X^{1649}+1) \cong \Z_3[X]/(X+1) \times \Z_3[X]/(\Phi^*(X))$, where $\Phi^*(X) = (X^{1649}+1)/(X+1)$.
+\begin{itemize}
+\item At $X = -1$, $\widetilde{F}(-1) = \sum_{j=0}^{1648}(2a_j - 3299)(-1)^j = \sum_{x=1}^{3298} x(\frac{x}{3299}) = -3299\, h(-3299) = -89073 = -27 \cdot 3299$, so $v_3(\widetilde{F}(-1)) = 3$ and the $(X+1)$-factor is $\Z/27\Z$.
+\item Modulo $3$, $\gcd_{\F_3}(\widetilde{F}, \Phi^*) = 1$ (verified by explicit degree-$\le 1647$ B\'ezout polynomials $U\widetilde{F} + V\Phi^* \equiv 1 \pmod 3$ in our certificate script). By Nakayama's lemma, $\widetilde{F}$ is a unit in $\Z_3[X]/(\Phi^*(X))$, so the complementary factor vanishes.
+\end{itemize}
+Thus $\Tor(\Z^{3298}/T_{3299}\Z^{3298})[3^\infty] \cong \Z/27\Z$, and Iwasawa's index formula gives $|\Cl^-(L)[3^\infty]| = 27$. Meanwhile, $K = \Q(\sqrt{-3299}) \subset L$ has degree $[L:K] = 1649$ coprime to $3$. Exact enumeration of all primitive positive-definite reduced binary quadratic forms of discriminant $-3299$ gives $h(-3299) = 27$ with order distribution $1$ (order~$1$), $8$ (order~$3$), $18$ (order~$9$), and $0$ (order~$27$), so $\Cl(K) \cong \Z/3\Z \times \Z/9\Z$. By the extension--norm isomorphism proved in Theorem~\ref{thm:mod-d} below, $\iota_* : \Cl(K)[3^\infty] \hookrightarrow \Cl^-(L)[3^\infty]$ is an injection between groups of order $27$, hence an isomorphism. Therefore $\Cl^-(L)[3^\infty] \cong \Z/3\Z \times \Z/9\Z \not\cong \Z/27\Z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mod-d}]
+Write $M_1 := \Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty]$ and $M_2 := \Cl^-(L)[\ell^\infty]$, and let $H := \Gal(L/K) \subset G$ be the unique subgroup of index $2$ and order $m = (p-1)/2$ (consisting of the quadratic residues modulo $p$). Since $p \equiv 3 \pmod 4$, we have $j = [-1] \notin H$ and $G = H \times \{1, j\}$. Because $\ell \nmid m = |H|$, the idempotent $e_H := \frac{1}{m}\sum_{h\in H}[h]$ lies in $\Z_\ell[H]$ and splits any finite $\Z_\ell[H]$-module $M$ canonically as a direct sum
+\[
+M = M^H \oplus N, \qquad M^H = e_H M, \qquad N = (1 - e_H)M.
+\]
+Put $a := v_\ell(h_K)$, where $h_K = |\Cl(K)|$. Since $\Cl(K)[\ell^\infty]$ is noncyclic, we necessarily have $a \ge 2$.
+
+\medskip
+\noindent\emph{Step 1: $H$-invariants of $M_1$.}
+Since $\ell \nmid 2p$, Theorem~\ref{thm:main}(4) and \eqref{eq:2theta} give $M_1 \cong (R^- \otimes \Z_\ell) / (\Theta R^- \otimes \Z_\ell)$ as $\Z_\ell[G]$-modules. Because $e_H$ commutes with $\Theta$, we have $M_1^H = e_H M_1 \cong (e_H R^-_\ell) / (\Theta \cdot e_H R^-_\ell)$. Now $e_H R^-_\ell$ is a free rank-$1$ $\Z_\ell$-module generated by $e_H(1-j)$. For $x \in H$, $e_H[x^{-1}] = e_H$, while for $x \in G \setminus H$, $e_H[x^{-1}](1-j) = e_H j(1-j) = -e_H(1-j)$. Thus $\Theta$ acts on $e_H(1-j)$ by multiplication by
+\[
+\sum_{x \in G} r(x)\Bigl(\frac{x}{p}\Bigr) = -p\, h_K,
+\]
+using Dirichlet's class number formula for $K = \Q(\sqrt{-p})$ (since $p > 3$ and $p \equiv 3 \pmod 4$, $-p$ is a fundamental discriminant with unit-group order $w(-p) = 2$). Since $\ell \nmid p$, we have $v_\ell(-p h_K) = a$, so $M_1^H \cong \Z/\ell^a\Z$.
+
+\medskip
+\noindent\emph{Step 2: $H$-invariants of $M_2$.}
+Because $G$ is abelian, $H$ acts on $M_2 = \ker(N_{L/L^+})[\ell^\infty]$. Consider the extension map $\iota_* : \Cl(K)[\ell^\infty] \to \Cl(L)[\ell^\infty]$. Every extended class $\iota_*(c)$ is fixed by $H = \Gal(L/K)$. Since $j$ induces the nontrivial automorphism of $K/\Q$ and $\Cl(\Q) = 1$, we have $c \cdot j(c) = 1$ in $\Cl(K)$, hence $\iota_*(c)\cdot j(\iota_*(c)) = 1$ in $\Cl(L)$. Applying $N_{L/L^+}$ (and using $N_{L/L^+} \circ j = N_{L/L^+}$) yields $N_{L/L^+}(\iota_*(c))^2 = 1$; since $\ell$ is odd, $N_{L/L^+}(\iota_*(c)) = 1$, so $\iota_*(\Cl(K)[\ell^\infty]) \subset M_2^H$. Now:
+\begin{itemize}
+\item $N_{L/K} \circ \iota_*$ is raising to the $m$-th power on $\Cl(K)[\ell^\infty]$; since $\gcd(m, \ell) = 1$, $\iota_*$ is injective.
+\item For any $x \in M_2^H$, $\iota_*(N_{L/K}(x)) = \prod_{h \in H} h(x) = x^m$; since $\gcd(m, \ell) = 1$, $\iota_*$ is surjective.
+\end{itemize}
+Hence $M_2^H \cong \Cl(K)[\ell^\infty]$ as abelian groups.
+
+\medskip
+\noindent\emph{Step 3: Comparing the layer $\ell^{a-1} M / \ell^a M$ modulo $d$.}
+For any finite $\Z_\ell[H]$-module $M = M^H \oplus N$ (with $N = (1 - e_H)M$), multiplication by $\ell^k$ preserves both direct summands, so
+\[
+\ell^{a-1} M / \ell^a M \;\cong\; (\ell^{a-1} M^H / \ell^a M^H) \;\oplus\; V,
+\qquad V := \ell^{a-1} N / \ell^a N.
+\]
+Here $V$ is a finite $\F_\ell[H]$-module satisfying $V^H = e_H V = 0$. Since $H \cong C_m$ is cyclic and $\ell \nmid m$, $\F_\ell[H] \cong \F_\ell[X]/(X^m - 1) \cong \prod_{r \mid m} \F_\ell[X]/\Phi_r(X)$ is semisimple (Maschke's theorem). Every nontrivial irreducible $\F_\ell[H]$-module occurs as a direct summand of $\F_\ell[X]/\Phi_r(X)$ for some divisor $r \mid m$ with $r > 1$, and therefore has $\F_\ell$-dimension $\ord_r(\ell)$. Picking any prime divisor $q \mid r$ (hence $q \mid m$), $\zeta_q \in \F_\ell(\zeta_r)$ implies $\ord_q(\ell) \mid \ord_r(\ell)$, so $d = \gcd_{q \mid m\ \text{prime}} \ord_q(\ell)$ divides $\ord_r(\ell)$. Consequently, $d \mid \dim_{\F_\ell}(V)$ for both $M = M_1$ and $M = M_2$.
+
+Now compare the $H$-invariant summands:
+\begin{itemize}
+\item For $M_1$, $M_1^H \cong \Z/\ell^a\Z$ gives $\ell^{a-1} M_1^H / \ell^a M_1^H \cong \Z/\ell\Z$, of $\F_\ell$-dimension $1$. Hence $\dim_{\F_\ell}(\ell^{a-1} M_1 / \ell^a M_1) \equiv 1 \pmod d$.
+\item For $M_2$, $M_2^H \cong \Cl(K)[\ell^\infty]$ is a \emph{noncyclic} abelian group of order $\ell^a$, so no element has order $\ell^a$; every element has order dividing $\ell^{a-1}$. Thus $\ell^{a-1} M_2^H = 0$, giving $\dim_{\F_\ell}(\ell^{a-1} M_2 / \ell^a M_2) \equiv 0 \pmod d$.
+\end{itemize}
+Since $d > 1$, $1 \not\equiv 0 \pmod d$. Because $\dim_{\F_\ell}(\ell^{a-1} M / \ell^a M)$ is an isomorphism invariant of the abstract abelian group $M$, it follows that $M_1 \not\cong M_2$.
+\end{proof}
+
+\begin{remark}
+Notice that at $(p,\ell) = (3299, 3)$, we have $d = \gcd(\ord_{17}(3), \ord_{97}(3)) = \gcd(16, 48) = 16$, $a = 3$, and $|\Cl^-(L)[3^\infty]| = 27$ (from the B\'ezout certificate and Iwasawa's formula), so both $\dim_{\F_3}(9M_i / 27M_i)$ are at most $3$ and the congruence $1 \not\equiv 0 \pmod{16}$ pins them down uniquely to $1$ and $0$. Theorem~\ref{thm:mod-d} itself needs \emph{no} B\'ezout certificate and applies even when $h_p^-$ is far beyond direct computation. Conversely, at $p = 4027$ ($\Cl(\Q(\sqrt{-4027})) \cong (\Z/3\Z)^2$), $m = 2013 = 3 \cdot 11 \cdot 61$ is divisible by $\ell = 3$, violating $\ell \nmid m$.
+\end{remark}
+
+\section{Small Primes and All Certified Theorem~\ref{thm:mod-d} Examples up to $p \le 100{,}000$}
+
+Table~\ref{tab:snf} summarizes the exact Smith normal forms of $T_p$ for odd primes $p \le 47$ (matching \cite{He2026} at $p \le 23$). Note also an elementary proof of $\operatorname{rank}_{\F_3}(T_{23}) \le 11$: for $g = 5$, $a_j + a_{j+11} = 23$ implies $C_j + C_{j+11} = 23\mathbf{1}$, and the alternating residue sum is $\sum_{j=0}^{21}(-1)^j a_j = -69 \equiv 0 \pmod 3$, placing all columns in the span of the first $11$ modulo $3$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}rrrll@{}}
+\toprule
+$p$ & $g$ & $h_p^-$ & Nonzero invariant factors of $T_p$ & Prime-to-$p$ torsion \\
+\midrule
+$3 \dots 19$ & min & $1$ & $1,\, p^{(p-1)/2}$ & $0$ \\
+$23$ & $5$ & $3$ & $1,\, 23^{10},\, 69$ & $\Z/3\Z$ \\
+$29$ & $2$ & $8$ & $1,\, 29^{11},\, 58^3$ & $(\Z/2\Z)^3$ \\
+$31$ & $3$ & $9$ & $1,\, 31^{14},\, 279$ & $\Z/9\Z$ \\
+$37$ & $2$ & $37$ & $1,\, 37^{17},\, 1369$ & $0$ (irregular: $37^2 = 1369$) \\
+$41$ & $6$ & $121$ & $1,\, 41^{18},\, 451^2$ & $(\Z/11\Z)^2$ \\
+$43$ & $3$ & $211$ & $1,\, 43^{20},\, 9073$ & $\Z/211\Z$ \\
+$47$ & $5$ & $695$ & $1,\, 47^{22},\, 32665$ & $\Z/695\Z$ \\
+\bottomrule
+\end{tabular}
+\caption{Exact Smith normal forms of $T_p$ for odd primes $p \le 47$ (with $(p-3)/2$ additional zero diagonal entries).}
+\label{tab:snf}
+\end{table}
+
+Using our pure-integer script \texttt{scan\_theorem3\_examples.py}, we scanned all $4{,}807$ primes $p > 3$ with $p \equiv 3 \pmod 4$ and $p \le 100{,}000$ across $\ell \in \{3, 5, 7, 11, 13\}$ ($24{,}035$ pairs checked; $8{,}543$ pairs satisfy $\ell \nmid 2pm$ and $d > 1$; $3{,}439$ distinct discriminants $-p$ enumerated). We found exactly $14$ hits ($13$ at $\ell = 3$, $1$ at $\ell = 5$, and $0$ at $\ell \in \{7, 11, 13\}$), listed in Table~\ref{tab:thm3}. Every hit was independently certified in exact integer arithmetic by: (i)~two distinct composition algorithms (Dirichlet composition and ideal-lattice HNF reduction in $\mathcal{O}_K$), (ii)~exhibiting explicit reduced binary quadratic forms $g_1, g_2$ of order $\ell$ generating $\ell^2$ distinct forms under both algorithms, and (iii)~checking $\widetilde{F}(-1) = -p\,h(-p)$ for a verified primitive root modulo $p$.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{@{}rrrrlll@{}}
+\toprule
+$p$ & $\ell$ & $h(-p)$ & $\Cl(K)[\ell^\infty]$ & Factorization of $m = (p-1)/2$ & $d$ & Witness forms $g_1,\, g_2$ generating $(\Z/\ell\Z)^2$ \\
+\midrule
+$3299$  & $3$ & $27$  & $\Z/3 \times \Z/9$  & $17 \cdot 97$             & $16$    & $(11,-1,75),\; (15,-11,57)$ \\
+$28031$ & $3$ & $225$ & $\Z/3 \times \Z/3$  & $5 \cdot 2803$            & $2$     & $(20,-17,354),\; (32,-1,219)$ \\
+$29399$ & $3$ & $243$ & $\Z/3 \times \Z/81$ & $14699$ (prime)           & $7349$  & $(20,-11,369),\; (72,-29,105)$ \\
+$38047$ & $5$ & $75$  & $\Z/5 \times \Z/5$  & $3 \cdot 17 \cdot 373$    & $2$     & $(8,-1,1189),\; (23,-15,416)$ \\
+$45131$ & $3$ & $81$  & $\Z/3 \times \Z/27$ & $5 \cdot 4513$            & $4$     & $(69,-31,167),\; (87,-43,135)$ \\
+$45887$ & $3$ & $207$ & $\Z/3 \times \Z/3$  & $22943$ (prime)           & $11471$ & $(24,-1,478),\; (44,-15,262)$ \\
+$54251$ & $3$ & $99$  & $\Z/3 \times \Z/3$  & $5^3 \cdot 7 \cdot 31$    & $2$     & $(45,-17,303),\; (51,-25,269)$ \\
+$61379$ & $3$ & $135$ & $\Z/3 \times \Z/9$  & $30689$ (prime)           & $30688$ & $(33,-23,469),\; (51,-29,305)$ \\
+$71411$ & $3$ & $81$  & $\Z/3 \times \Z/27$ & $5 \cdot 37 \cdot 193$    & $2$     & $(55,-23,327),\; (61,-9,293)$ \\
+$76667$ & $3$ & $81$  & $\Z/3 \times \Z/27$ & $38333$ (prime)           & $38332$ & $(33,-5,581),\; (63,-47,313)$ \\
+$85199$ & $3$ & $333$ & $\Z/3 \times \Z/3$  & $41 \cdot 1039$           & $2$     & $(30,-29,717),\; (80,-39,271)$ \\
+$88223$ & $3$ & $135$ & $\Z/3 \times \Z/9$  & $44111$ (prime)           & $4411$  & $(32,-15,691),\; (108,-65,214)$ \\
+$96827$ & $3$ & $99$  & $\Z/3 \times \Z/3$  & $48413$ (prime)           & $48412$ & $(29,-27,841),\; (61,-23,399)$ \\
+$99707$ & $3$ & $117$ & $\Z/3 \times \Z/3$  & $49853$ (prime)           & $4532$  & $(83,-15,301),\; (103,-93,263)$ \\
+\bottomrule
+\end{tabular}
+\caption{All $14$ primes $p > 3$, $p \equiv 3 \pmod 4$, $p \le 100{,}000$, and primes $\ell \in \{3,5,7,11,13\}$ satisfying Theorem~\ref{thm:mod-d}. For each entry, $\Tor(\Z^{p-1}/T_p\Z^{p-1})[\ell^\infty] \not\cong \Cl^-(\Q(\zeta_p))[\ell^\infty]$ as abstract abelian groups.}
+\label{tab:thm3}
+\end{table}
+
+Two highlights deserve mention. At $(p,\ell) = (29399, 3)$, $m = 14699$ is prime (a Sophie Germain pair), $\ord_{14699}(3) = 7349$, and $\Cl(\Q(\sqrt{-29399}))[3^\infty] \cong \Z/3\Z \times \Z/81\Z$ ($a = 5$), proving abstract non-isomorphism for the $29{,}398\times 29{,}398$ integer matrix $T_{29399}$ via the congruence $1 \not\equiv 0 \pmod{7349}$ without touching $h_{29399}^-$. At $(p,\ell) = (38047, 5)$, $\Cl(\Q(\sqrt{-38047}))[5^\infty] \cong \Z/5\Z \times \Z/5\Z$ and $d = 2$ give the first example at a prime $\ell > 3$. (Negative controls confirmed exclusion of $(4027, 3)$ because $3 \mid 2013$, exclusion of $(3299, 5)$, and rejection of cyclic $\ell^2 \mid h(-p)$ primes such as $(479, 5)$ and $(491, 3)$.)
+
+\section{Scope of Machine Verification}
+
+We separate strictly what is formally proved in Lean~4.36.0 from what is proved mathematically on paper or checked in Python:
+\begin{itemize}
+\item \textbf{Formal disproof of DeepMind's exact conjecture (\texttt{SmithNormalFormDisproof.lean}, Lean~4.36.0):} Proves $\neg\,\texttt{smithNormalFormConjecture}$ (\texttt{neg\_smithNormalFormConjecture}) via an explicit $22\times 11$ by $11\times 22$ factorization over $\F_3$ (giving $\operatorname{rank}_{\F_3}(T_{23}) \le 11$ vs.\ rank $12$ for the conjectured diagonal), exhibits explicit unimodular integer matrices $U, U^{-1}, V, V^{-1}$ realizing $\operatorname{diag}(1, 23^{10}, 69, 0^{10})$ (\texttt{smithNormalForm\_witness\_twentythree\_five}, which also supplies the lower bound $\operatorname{rank}_{\F_3}(T_{23}) = 11$), and confirms $\operatorname{rank}_{\mathbb{R}}(T_{23}) = 12$ (\texttt{rank\_primRootCirculantReal\_twentythree\_five}). All five public theorems and seven private helper lemmas depend strictly on standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{set\_option}, zero \texttt{sorry}, zero \texttt{native\_decide}, and independent Rust kernel verification by \texttt{nanoda\_bin} ($64{,}442$ declarations, $0$ typechecker errors, $1$ benign pretty-printer error \texttt{"Unable to print axioms"}).
+\item \textbf{Standalone zero-import \texttt{TakemuraStandalone.lean}:} Re-proves the $p = 23$ refutation and SNF witness with zero external imports ($1{,}893$ declarations in \texttt{nanoda\_bin}, $0$ typechecker errors).
+\item \textbf{Bounded arithmetic checks (\texttt{Takemura3299.lean}):} Verifies only concrete bounded computational predicates for $p = 3299$---primality via trial division, primitive root $g = 2$ via bounded \texttt{powMod} ($\text{fuel}=20$), $\widetilde{F}(-1) = -89073 = -27 \cdot 3299$, enumeration of $27$ reduced forms for $1 \le a \le 33$, and order counts $1/8/18$ under a bounded HNF composition routine ($\text{fuel}=60$). It does \emph{not} formalize polynomial coprimality $U\widetilde{F} + V\Phi^* \equiv 1 \pmod 3$, algorithm termination or correctness bridges, or any identification with Mathlib's \texttt{ClassGroup}. Those links rest on the mathematical proofs above and our independent Python certificates (\texttt{verify\_takemura\_math.py}, \texttt{scan\_theorem3\_examples.py}).
+\item \textbf{Not yet formalized in Lean:} Theorems~\ref{thm:main}, \ref{thm:cl-comparison}, and~\ref{thm:mod-d} in full generality, and Table~\ref{tab:thm3} beyond the bounded $p = 3299$ checks, remain pen-and-paper plus Python-verified.
+\end{itemize}
+
+\begin{thebibliography}{10}
+\bibitem{Takemura2026}
+K.~Takemura, \emph{Rank Duality of Circulant Matrices from Primitive Roots}, \texttt{arXiv:2601.10757v1} (2026).
+
+\bibitem{He2026}
+Z.~He, \emph{When a primitive-root circulant has the predicted Smith form}, Zenodo Concept DOI \texttt{10.5281/zenodo.25258373} (issued December~15, 2026; child version \texttt{10.5281/zenodo.25258374} removed December~18, 2026 by moderation; abstract retained in DataCite metadata).
+
+\bibitem{Cornacchia2001}
+P.~Cornacchia, \emph{The $2$-part of the minus class group of a cyclotomic field}, \texttt{doi:10.1017/S0027763000007777} (2001).
+
+\bibitem{Iwasawa1962}
+K.~Iwasawa, \emph{A class number formula for cyclotomic fields}, Ann.\ of Math.\ (2) \textbf{76} (1962), 171--179.
+
+\bibitem{MasleyMontgomery1976}
+J.~M.~Masley and H.~L.~Montgomery, \emph{Cyclotomic fields with unique factorization}, J.\ Reine Angew.\ Math.\ \textbf{286/287} (1976), 248--256.
+
+\bibitem{Queme2007}
+R.~Queme, work formulating the $\ell$-rank versus polynomial-gcd question for cyclotomic class groups (2007), as recorded in \cite[Section~1]{Taniguchi2008}.
+
+\bibitem{Schoof1998}
+R.~Schoof, \emph{Minus class groups of the fields of the $l$-th roots of unity}, Math.\ Comp.\ \textbf{67} (1998), no.~223, 1225--1245.
+
+\bibitem{Taniguchi2008}
+T.~Taniguchi, \emph{Prime factors of class number of cyclotomic fields}, J.\ Th\'eor.\ Nombres Bordeaux \textbf{20} (2008), no.~2, 525--530.
+
+\bibitem{Uchida1971}
+K.~Uchida, \emph{Class numbers of imaginary abelian number fields, III}, T\^ohoku Math.\ J.\ (2) \textbf{23} (1971), 573--580.
+
+\bibitem{Washington1997}
+L.~C.~Washington, \emph{Introduction to Cyclotomic Fields}, 2nd ed., Graduate Texts in Mathematics, vol.~83, Springer, 1997.
+\end{thebibliography}
+
+\end{document}

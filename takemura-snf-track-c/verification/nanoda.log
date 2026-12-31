@@ -1,0 +1,137 @@
+# nanoda_bin (23.69s, 288884 export lines, sha256=63246c53f32a9608d9a1d931ba694f0570b8fe4a64a1e4968e784b4ba0ef3e9f): rc=0
+theorem thm3_congruence_obstruction (d k1 k2 : Nat) (hd : LT.lt (OfNat.ofNat 1) d) :
+  Ne (HAdd.hAdd (OfNat.ofNat 1) (HMul.hMul k1 d)) (HMul.hMul k2 d) :=
+  _
+
+theorem thm3_cyclic_torsion_bound (ell a x : Nat) (hell : LE.le (OfNat.ofNat 2) ell) (ha : LE.le (OfNat.ofNat 1) a)
+  (hx : LT.lt x (HPow.hPow ell a)) (htor : Dvd.dvd (HPow.hPow ell a) (HMul.hMul ell x)) :
+  And (Exists (fun (q : Nat) => And (LT.lt q ell) (Eq x (HMul.hMul q (HPow.hPow ell (HSub.hSub a (OfNat.ofNat 1)))))))
+    (LT.lt ell (HMul.hMul ell ell)) :=
+  _
+
+theorem thm3_rank2_torsion_bound (ell a b x y : Nat) (hell : LE.le (OfNat.ofNat 2) ell) (ha : LE.le (OfNat.ofNat 1) a)
+  (hb : LE.le (OfNat.ofNat 1) b) (hx : LT.lt x (HPow.hPow ell a)) (hy : LT.lt y (HPow.hPow ell b))
+  (htx : Dvd.dvd (HPow.hPow ell a) (HMul.hMul ell x)) (hty : Dvd.dvd (HPow.hPow ell b) (HMul.hMul ell y)) :
+  And
+    (Exists
+      (fun (q1 : Nat) =>
+      Exists
+        (fun (q2 : Nat) =>
+        And (LT.lt q1 ell)
+          (And (LT.lt q2 ell)
+            (And (Eq x (HMul.hMul q1 (HPow.hPow ell (HSub.hSub a (OfNat.ofNat 1)))))
+              (Eq y (HMul.hMul q2 (HPow.hPow ell (HSub.hSub b (OfNat.ofNat 1))))))))))
+    (LT.lt (HMul.hMul ell ell) (HMul.hMul (HMul.hMul ell ell) ell)) :=
+  _
+
+theorem thm3_sl2_preserves_disc (a b c al be ga de : Int)
+  (hdet : Eq (HSub.hSub (HMul.hMul al de) (HMul.hMul be ga)) (OfNat.ofNat 1)) :
+  let a' : Int :=
+    HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul a al) al) (HMul.hMul (HMul.hMul b al) ga))
+      (HMul.hMul (HMul.hMul c ga) ga);
+  let b' : Int :=
+    HAdd.hAdd
+      (HAdd.hAdd (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) a) al) be)
+        (HMul.hMul b (HAdd.hAdd (HMul.hMul al de) (HMul.hMul be ga))))
+      (HMul.hMul (HMul.hMul (HMul.hMul (OfNat.ofNat 2) c) ga) de);
+  let c' : Int :=
+    HAdd.hAdd (HAdd.hAdd (HMul.hMul (HMul.hMul a be) be) (HMul.hMul (HMul.hMul b be) de))
+      (HMul.hMul (HMul.hMul c de) de);
+  Eq (HSub.hSub (HMul.hMul b' b') (HMul.hMul (HMul.hMul (OfNat.ofNat 4) a') c'))
+    (HSub.hSub (HMul.hMul b b) (HMul.hMul (HMul.hMul (OfNat.ofNat 4) a) c)) :=
+  _
+
+theorem thm3_prime_disc_primitive (p : Nat)
+  (hp :
+    And (LE.le (OfNat.ofNat 2) p)
+      (forall (k : Nat), LE.le (OfNat.ofNat 2) k → LE.le (HMul.hMul k k) p → Ne (HMod.hMod p k) (OfNat.ofNat 0)))
+  (a b c : Int) (ha_pos : LT.lt (OfNat.ofNat 0) a) (ha_lt : LT.lt a (Nat.cast p))
+  (hdisc : Eq (HSub.hSub (HMul.hMul b b) (HMul.hMul (HMul.hMul (OfNat.ofNat 4) a) c)) (Neg.neg (Nat.cast p))) (g : Nat)
+  (hg_pos : LT.lt (OfNat.ofNat 0) g) (hda : Dvd.dvd (Nat.cast g) a) (hdb : Dvd.dvd (Nat.cast g) b)
+  (hdc : Dvd.dvd (Nat.cast g) c) :
+  Eq g (OfNat.ofNat 1) :=
+  _
+
+theorem thm3_primality_soundness (n : Nat) (h : Eq (TakemuraThm3.isPrimeBool n) Bool.true) :
+  And (LE.le (OfNat.ofNat 2) n)
+    (forall (k : Nat), LE.le (OfNat.ofNat 2) k → LE.le (HMul.hMul k k) n → Ne (HMod.hMod n k) (OfNat.ofNat 0)) :=
+  _
+
+theorem thm3_powmod_soundness (b e m : Nat) (hm : LT.lt (OfNat.ofNat 0) m)
+  (he : LT.lt e (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 32))) :
+  Eq (TakemuraThm3.powMod b e m) (HMod.hMod (HPow.hPow b e) m) :=
+  _
+
+theorem thm3_witness_p3299_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p3299_l3 := _
+
+theorem thm3_witness_p28031_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p28031_l3 := _
+
+theorem thm3_witness_p29399_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p29399_l3 := _
+
+theorem thm3_witness_p38047_l5 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p38047_l5 := _
+
+theorem thm3_witness_p45131_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p45131_l3 := _
+
+theorem thm3_witness_p45887_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p45887_l3 := _
+
+theorem thm3_witness_p54251_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p54251_l3 := _
+
+theorem thm3_witness_p61379_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p61379_l3 := _
+
+theorem thm3_witness_p71411_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p71411_l3 := _
+
+theorem thm3_witness_p76667_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p76667_l3 := _
+
+theorem thm3_witness_p85199_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p85199_l3 := _
+
+theorem thm3_witness_p88223_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p88223_l3 := _
+
+theorem thm3_witness_p96827_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p96827_l3 := _
+
+theorem thm3_witness_p99707_l3 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p99707_l3 := _
+
+theorem thm3_witness_p112643_l5 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p112643_l5 := _
+
+theorem thm3_witness_p127103_l5 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p127103_l5 := _
+
+theorem thm3_witness_p149519_l7 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p149519_l7 := _
+
+theorem thm3_witness_p185723_l7 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p185723_l7 := _
+
+theorem thm3_witness_p226691_l7 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p226691_l7 := _
+
+theorem thm3_witness_p240347_l7 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p240347_l7 := _
+
+theorem thm3_witness_p258563_l5 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p258563_l5 := _
+
+theorem thm3_witness_p260879_l5 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p260879_l5 := _
+
+theorem thm3_witness_p480059_l7 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p480059_l7 := _
+
+theorem thm3_witness_p593183_l11 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p593183_l11 := _
+
+theorem thm3_witness_p767147_l11 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p767147_l11 := _
+
+theorem thm3_witness_p1022639_l13 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p1022639_l13 := _
+
+theorem thm3_witness_p1078919_l19 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p1078919_l19 := _
+
+theorem thm3_witness_p3112639_l17 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p3112639_l17 := _
+
+theorem thm3_witness_p4603007_l7 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p4603007_l7 := _
+
+theorem thm3_witness_p5633347_l17 : TakemuraThm3.Thm3WitnessValid TakemuraThm3.spec_p5633347_l17 := _
+
+theorem thm3_rank3_witness_p4019207_l3 : TakemuraThm3.Thm3Rank3WitnessValid TakemuraThm3.spec_rank3_p4019207_l3 := _
+
+theorem thm3_rank3_witness_p8124503_l3 : TakemuraThm3.Thm3Rank3WitnessValid TakemuraThm3.spec_rank3_p8124503_l3 := _
+
+theorem thm3_rank3_witness_p9487991_l3 : TakemuraThm3.Thm3Rank3WitnessValid TakemuraThm3.spec_rank3_p9487991_l3 := _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 3387 declarations with no errors

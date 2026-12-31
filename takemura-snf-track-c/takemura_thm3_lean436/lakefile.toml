@@ -1,0 +1,12 @@
+name = "takemura_thm3_lean436"
+version = "0.1.0"
+defaultTargets = ["TakemuraThm3", "Solution"]
+
+[leanOptions]
+warningAsError = true
+
+[[lean_lib]]
+name = "TakemuraThm3"
+
+[[lean_lib]]
+name = "Solution"
