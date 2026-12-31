@@ -1,0 +1,12 @@
+=== Baginski2225453.lean ===
+'Baginski2225453.case_2_2_4_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.case_2_2_5_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.case_3_2_4_saturated_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.case_3_2_4_min12_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.case_2_3_5_extremal_disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.lower_bound_K4_not_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.lower_bound_K7_not_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.lower_bound_K6_3_not_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.neg_control_K44_not_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Baginski2225453.neg_control_K73_minus_K53_not_arrows' depends on axioms: [propext, Classical.choice, Quot.sound]
+

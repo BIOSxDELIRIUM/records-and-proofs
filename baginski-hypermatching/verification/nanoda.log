@@ -1,0 +1,123 @@
+=== Baginski2225453.lean ===
+theorem Baginski2225453.case_2_2_4_disproof :
+  And (Baginski2225453.IsHypergraph (OfNat.ofNat 5) (OfNat.ofNat 2) Baginski2225453.W_C5)
+    (And (Baginski2225453.IsHypergraph (OfNat.ofNat 5) (OfNat.ofNat 2) Baginski2225453.W_K221)
+      (And (Baginski2225453.CliqueFree (OfNat.ofNat 5) (OfNat.ofNat 2) (OfNat.ofNat 4) Baginski2225453.W_C5)
+        (And (Baginski2225453.CliqueFree (OfNat.ofNat 5) (OfNat.ofNat 2) (OfNat.ofNat 4) Baginski2225453.W_K221)
+          (And (Baginski2225453.CliqueSaturated (OfNat.ofNat 5) (OfNat.ofNat 2) (OfNat.ofNat 4) Baginski2225453.W_K221)
+            (And (Baginski2225453.Arrows2_2 Baginski2225453.W_C5)
+              (And (Baginski2225453.ArrowsZ2_2 Baginski2225453.W_C5)
+                (And (Baginski2225453.Arrows2_2 Baginski2225453.W_K221)
+                  (And (Baginski2225453.ArrowsZ2_2 Baginski2225453.W_K221)
+                    (Not
+                      (Baginski2225453.Isomorphic (OfNat.ofNat 5) Baginski2225453.W_C5
+                        Baginski2225453.W_K221)))))))))) :=
+  _
+
+theorem Baginski2225453.case_2_2_5_disproof :
+  And (Baginski2225453.IsHypergraph (OfNat.ofNat 5) (OfNat.ofNat 2) Baginski2225453.W_C5)
+    (And (Baginski2225453.IsHypergraph (OfNat.ofNat 5) (OfNat.ofNat 2) Baginski2225453.W_K5e)
+      (And (Baginski2225453.CliqueFree (OfNat.ofNat 5) (OfNat.ofNat 2) (OfNat.ofNat 5) Baginski2225453.W_C5)
+        (And (Baginski2225453.CliqueFree (OfNat.ofNat 5) (OfNat.ofNat 2) (OfNat.ofNat 5) Baginski2225453.W_K5e)
+          (And (Baginski2225453.CliqueSaturated (OfNat.ofNat 5) (OfNat.ofNat 2) (OfNat.ofNat 5) Baginski2225453.W_K5e)
+            (And (Baginski2225453.Arrows2_2 Baginski2225453.W_C5)
+              (And (Baginski2225453.ArrowsZ2_2 Baginski2225453.W_C5)
+                (And (Baginski2225453.Arrows2_2 Baginski2225453.W_K5e)
+                  (And (Baginski2225453.ArrowsZ2_2 Baginski2225453.W_K5e)
+                    (Not
+                      (Baginski2225453.Isomorphic (OfNat.ofNat 5) Baginski2225453.W_C5
+                        Baginski2225453.W_K5e)))))))))) :=
+  _
+
+theorem Baginski2225453.case_3_2_4_saturated_disproof :
+  And (Baginski2225453.IsHypergraph (OfNat.ofNat 8) (OfNat.ofNat 2) Baginski2225453.G_T83)
+    (And (Baginski2225453.IsHypergraph (OfNat.ofNat 8) (OfNat.ofNat 2) Baginski2225453.G_C5K3bar)
+      (And (Baginski2225453.CliqueFree (OfNat.ofNat 8) (OfNat.ofNat 2) (OfNat.ofNat 4) Baginski2225453.G_T83)
+        (And (Baginski2225453.CliqueFree (OfNat.ofNat 8) (OfNat.ofNat 2) (OfNat.ofNat 4) Baginski2225453.G_C5K3bar)
+          (And (Baginski2225453.CliqueSaturated (OfNat.ofNat 8) (OfNat.ofNat 2) (OfNat.ofNat 4) Baginski2225453.G_T83)
+            (And
+              (Baginski2225453.CliqueSaturated (OfNat.ofNat 8) (OfNat.ofNat 2) (OfNat.ofNat 4)
+                Baginski2225453.G_C5K3bar)
+              (And (Baginski2225453.ArrowsZ3_3 Baginski2225453.G_T83)
+                (And (Baginski2225453.Arrows2_3 Baginski2225453.G_T83)
+                  (And (Baginski2225453.ArrowsZ3_3 Baginski2225453.G_C5K3bar)
+                    (And (Baginski2225453.Arrows2_3 Baginski2225453.G_C5K3bar)
+                      (Not
+                        (Baginski2225453.Isomorphic (OfNat.ofNat 8) Baginski2225453.G_T83
+                          Baginski2225453.G_C5K3bar))))))))))) :=
+  _
+
+theorem Baginski2225453.case_3_2_4_min12_disproof :
+  And (Baginski2225453.IsHypergraph (OfNat.ofNat 8) (OfNat.ofNat 2) Baginski2225453.G_min12A)
+    (And (Baginski2225453.IsHypergraph (OfNat.ofNat 8) (OfNat.ofNat 2) Baginski2225453.G_min12B)
+      (And (Eq (List.length Baginski2225453.G_min12A) (OfNat.ofNat 12))
+        (And (Eq (List.length Baginski2225453.G_min12B) (OfNat.ofNat 12))
+          (And (Baginski2225453.CliqueFree (OfNat.ofNat 8) (OfNat.ofNat 2) (OfNat.ofNat 4) Baginski2225453.G_min12A)
+            (And (Baginski2225453.CliqueFree (OfNat.ofNat 8) (OfNat.ofNat 2) (OfNat.ofNat 3) Baginski2225453.G_min12B)
+              (And (Baginski2225453.CliqueFree (OfNat.ofNat 8) (OfNat.ofNat 2) (OfNat.ofNat 4) Baginski2225453.G_min12B)
+                (And (Baginski2225453.ArrowsZ3_3 Baginski2225453.G_min12A)
+                  (And (Baginski2225453.Arrows2_3 Baginski2225453.G_min12A)
+                    (And (Baginski2225453.ArrowsZ3_3 Baginski2225453.G_min12B)
+                      (And (Baginski2225453.Arrows2_3 Baginski2225453.G_min12B)
+                        (Not
+                          (Baginski2225453.Isomorphic (OfNat.ofNat 8) Baginski2225453.G_min12A
+                            Baginski2225453.G_min12B)))))))))))) :=
+  _
+
+theorem Baginski2225453.case_2_3_5_extremal_disproof :
+  And (Baginski2225453.IsHypergraph (OfNat.ofNat 7) (OfNat.ofNat 3) Baginski2225453.H_235_1)
+    (And (Baginski2225453.IsHypergraph (OfNat.ofNat 7) (OfNat.ofNat 3) Baginski2225453.H_235_4)
+      (And (Eq (List.length Baginski2225453.H_235_1) (OfNat.ofNat 30))
+        (And (Eq (List.length Baginski2225453.H_235_4) (OfNat.ofNat 30))
+          (And (Baginski2225453.CliqueFree (OfNat.ofNat 7) (OfNat.ofNat 3) (OfNat.ofNat 5) Baginski2225453.H_235_1)
+            (And (Baginski2225453.CliqueFree (OfNat.ofNat 7) (OfNat.ofNat 3) (OfNat.ofNat 5) Baginski2225453.H_235_4)
+              (And
+                (Baginski2225453.CliqueSaturated (OfNat.ofNat 7) (OfNat.ofNat 3) (OfNat.ofNat 5)
+                  Baginski2225453.H_235_1)
+                (And
+                  (Baginski2225453.CliqueSaturated (OfNat.ofNat 7) (OfNat.ofNat 3) (OfNat.ofNat 5)
+                    Baginski2225453.H_235_4)
+                  (And (Baginski2225453.Arrows2_2 Baginski2225453.H_235_1)
+                    (And (Baginski2225453.ArrowsZ2_2 Baginski2225453.H_235_1)
+                      (And (Baginski2225453.Arrows2_2 Baginski2225453.H_235_4)
+                        (And (Baginski2225453.ArrowsZ2_2 Baginski2225453.H_235_4)
+                          (And
+                            (Not
+                              (Baginski2225453.Isomorphic (OfNat.ofNat 7) Baginski2225453.H_235_1
+                                Baginski2225453.H_235_4))
+                            (And
+                              (Baginski2225453.CliqueFree (OfNat.ofNat 7) (OfNat.ofNat 3) (OfNat.ofNat 5)
+                                Baginski2225453.H_235_2)
+                              (And
+                                (Baginski2225453.CliqueSaturated (OfNat.ofNat 7) (OfNat.ofNat 3) (OfNat.ofNat 5)
+                                  Baginski2225453.H_235_2)
+                                (And (Baginski2225453.ArrowsZ2_2 Baginski2225453.H_235_2)
+                                  (And
+                                    (Baginski2225453.CliqueFree (OfNat.ofNat 7) (OfNat.ofNat 3) (OfNat.ofNat 5)
+                                      Baginski2225453.H_235_3)
+                                    (And
+                                      (Baginski2225453.CliqueSaturated (OfNat.ofNat 7) (OfNat.ofNat 3) (OfNat.ofNat 5)
+                                        Baginski2225453.H_235_3)
+                                      (Baginski2225453.ArrowsZ2_2 Baginski2225453.H_235_3)))))))))))))))))) :=
+  _
+
+theorem Baginski2225453.lower_bound_K4_not_arrows :
+  And (Not (Baginski2225453.Arrows2_2 Baginski2225453.K4)) (Not (Baginski2225453.ArrowsZ2_2 Baginski2225453.K4)) :=
+  _
+
+theorem Baginski2225453.lower_bound_K7_not_arrows :
+  And (Not (Baginski2225453.Arrows2_3 Baginski2225453.K7)) (Not (Baginski2225453.ArrowsZ3_3 Baginski2225453.K7)) :=
+  _
+
+theorem Baginski2225453.lower_bound_K6_3_not_arrows :
+  And (Not (Baginski2225453.Arrows2_2 Baginski2225453.K6_3)) (Not (Baginski2225453.ArrowsZ2_2 Baginski2225453.K6_3)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2900 declarations with no errors
+

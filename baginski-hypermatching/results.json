@@ -1,0 +1,1450 @@
+{
+  "case_2_2_4": {
+    "params": {
+      "n": 2,
+      "r": 2,
+      "l": 4,
+      "N": 5
+    },
+    "total_noniso_graphs": 34,
+    "clique_free_noniso": 29,
+    "num_witnesses": 5,
+    "num_saturated_witnesses": 1,
+    "num_edge_minimal_witnesses": 1,
+    "ex_value_among_witnesses": 8,
+    "num_max_edge_witnesses": 1,
+    "min_edges_witness": 5,
+    "num_min_edge_witnesses": 1,
+    "witnesses": [
+      {
+        "mask": 220,
+        "num_edges": 5,
+        "deg_seq": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": true
+      },
+      {
+        "mask": 221,
+        "num_edges": 6,
+        "deg_seq": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": false
+      },
+      {
+        "mask": 223,
+        "num_edges": 7,
+        "deg_seq": [
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": false
+      },
+      {
+        "mask": 254,
+        "num_edges": 7,
+        "deg_seq": [
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": false
+      },
+      {
+        "mask": 495,
+        "num_edges": 8,
+        "deg_seq": [
+          3,
+          3,
+          3,
+          3,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "saturated": true,
+        "edge_minimal": false
+      }
+    ]
+  },
+  "case_2_2_5": {
+    "params": {
+      "n": 2,
+      "r": 2,
+      "l": 5,
+      "N": 5
+    },
+    "total_noniso_graphs": 34,
+    "clique_free_noniso": 33,
+    "num_witnesses": 7,
+    "num_saturated_witnesses": 1,
+    "num_edge_minimal_witnesses": 1,
+    "ex_value_among_witnesses": 9,
+    "num_max_edge_witnesses": 1,
+    "min_edges_witness": 5,
+    "num_min_edge_witnesses": 1,
+    "witnesses": [
+      {
+        "mask": 220,
+        "num_edges": 5,
+        "deg_seq": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "edges": [
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": true
+      },
+      {
+        "mask": 221,
+        "num_edges": 6,
+        "deg_seq": [
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": false
+      },
+      {
+        "mask": 223,
+        "num_edges": 7,
+        "deg_seq": [
+          2,
+          2,
+          3,
+          3,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": false
+      },
+      {
+        "mask": 254,
+        "num_edges": 7,
+        "deg_seq": [
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        "edges": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": false
+      },
+      {
+        "mask": 255,
+        "num_edges": 8,
+        "deg_seq": [
+          2,
+          3,
+          3,
+          4,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": false
+      },
+      {
+        "mask": 495,
+        "num_edges": 8,
+        "deg_seq": [
+          3,
+          3,
+          3,
+          3,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "saturated": false,
+        "edge_minimal": false
+      },
+      {
+        "mask": 511,
+        "num_edges": 9,
+        "deg_seq": [
+          3,
+          3,
+          4,
+          4,
+          4
+        ],
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "saturated": true,
+        "edge_minimal": false
+      }
+    ]
+  },
+  "case_3_2_4_saturated": {
+    "params": {
+      "n": 3,
+      "r": 2,
+      "l": 4,
+      "N": 8
+    },
+    "mode": "CEGAR over K_4-saturated 8v graphs with |E| >= 19",
+    "exhaustive_for_witnesses": false,
+    "iterations": 300,
+    "cegar_cuts": 2,
+    "time_s": 16.422,
+    "noniso_sat_candidates_checked": 5,
+    "num_sat_witnesses_2": 3,
+    "num_sat_witnesses_Z3": 3,
+    "witnesses_2": [
+      {
+        "mask": 133921951,
+        "num_edges": 21,
+        "deg_seq": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6
+        ],
+        "arrows_2": true,
+        "arrows_Z3": true,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "avoid_Z3_coloring": null
+      },
+      {
+        "mask": 133413663,
+        "num_edges": 20,
+        "deg_seq": [
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "arrows_2": true,
+        "arrows_Z3": true,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            7
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "avoid_Z3_coloring": null
+      },
+      {
+        "mask": 200387935,
+        "num_edges": 19,
+        "deg_seq": [
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          6,
+          6
+        ],
+        "arrows_2": true,
+        "arrows_Z3": true,
+        "edges": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            0,
+            7
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            5
+          ],
+          [
+            1,
+            6
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            3,
+            6
+          ],
+          [
+            3,
+            7
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "avoid_Z3_coloring": null
+      }
+    ],
+    "witnesses_Z3_count": 3,
+    "has_sep_2_not_Z3": false
+  },
+  "case_3_2_4_edge_minimal": {
+    "t83_2": {
+      "num_edges": 13,
+      "deg_seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ],
+      "edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "mask": 87095920
+    },
+    "t83_Zn": {
+      "num_edges": 13,
+      "deg_seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ],
+      "edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          7
+        ]
+      ],
+      "mask": 87095920
+    },
+    "c5k3bar_2": {
+      "num_edges": 13,
+      "deg_seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ],
+      "edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "mask": 23812464
+    },
+    "c5k3bar_Zn": {
+      "num_edges": 13,
+      "deg_seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        5
+      ],
+      "edges": [
+        [
+          0,
+          5
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          6
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          2,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "mask": 23812464
+    }
+  },
+  "case_2_3_5_extremal": {
+    "params": {
+      "n": 2,
+      "r": 3,
+      "l": 5,
+      "N": 7
+    },
+    "proven_ex_7_K5_3": 30,
+    "min_transversal_lb_unsat": "unsat (<=4 edges)",
+    "raw_deg_sorted_transversals": 4,
+    "enum_time_s": 1.377,
+    "num_noniso_extremal_K5_3_free": 4,
+    "num_extremal_witnesses": 4,
+    "extremal_graphs": [
+      {
+        "comp_mask": 17179901987,
+        "comp_deg_seq": [
+          1,
+          1,
+          1,
+          3,
+          3,
+          3,
+          3
+        ],
+        "deleted_edges": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5,
+            6
+          ]
+        ],
+        "num_edges": 30,
+        "saturated": true,
+        "arrows_2_and_Z2": true,
+        "avoiding_coloring": null
+      },
+      {
+        "comp_mask": 1074266633,
+        "comp_deg_seq": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "deleted_edges": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            2,
+            5,
+            6
+          ]
+        ],
+        "num_edges": 30,
+        "saturated": true,
+        "arrows_2_and_Z2": true,
+        "avoiding_coloring": null
+      },
+      {
+        "comp_mask": 1074274344,
+        "comp_deg_seq": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3
+        ],
+        "deleted_edges": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            1,
+            3,
+            4
+          ],
+          [
+            2,
+            5,
+            6
+          ]
+        ],
+        "num_edges": 30,
+        "saturated": true,
+        "arrows_2_and_Z2": true,
+        "avoiding_coloring": null
+      },
+      {
+        "comp_mask": 4295106600,
+        "comp_deg_seq": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          3
+        ],
+        "deleted_edges": [
+          [
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            2,
+            3
+          ],
+          [
+            0,
+            4,
+            6
+          ],
+          [
+            1,
+            2,
+            5
+          ],
+          [
+            3,
+            4,
+            6
+          ]
+        ],
+        "num_edges": 30,
+        "saturated": true,
+        "arrows_2_and_Z2": true,
+        "avoiding_coloring": null
+      }
+    ]
+  },
+  "case_2_3_5_edge_minimal": {
+    "m1": {
+      "num_edges": 7,
+      "deg_seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "edges": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          3,
+          6
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          1,
+          2,
+          5
+        ],
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          5
+        ]
+      ]
+    },
+    "m2": {
+      "num_edges": 7,
+      "deg_seq": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "edges": [
+        [
+          0,
+          3,
+          5
+        ],
+        [
+          0,
+          4,
+          5
+        ],
+        [
+          0,
+          4,
+          6
+        ],
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          1,
+          4,
+          6
+        ],
+        [
+          2,
+          3,
+          5
+        ]
+      ]
+    },
+    "m1_m2_isomorphic": true
+  },
+  "negative_controls": [
+    {
+      "graph": "K_{2,3} (5v, K4-free)",
+      "arrows": false,
+      "coloring_found": true
+    },
+    {
+      "graph": "K_{4,4} (8v, K4-free)",
+      "arrows": false,
+      "coloring_found": true
+    },
+    {
+      "graph": "K_7^3 - K_5^3 (7v, K5^3-free)",
+      "arrows": false,
+      "coloring_found": true
+    }
+  ],
+  "total_time_s": 49.704
+}

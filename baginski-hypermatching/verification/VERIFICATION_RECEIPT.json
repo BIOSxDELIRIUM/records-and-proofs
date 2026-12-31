@@ -1,0 +1,61 @@
+{
+  "slug": "baginski-hypermatching-2225453",
+  "all_gates_passed": true,
+  "lean_version": "4.36.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "files": [
+    {
+      "file": "Baginski2225453.lean",
+      "sha256": "3129513b646212c3728a3a409f44050f3206d5e3c1ced9715857dad315765a92",
+      "target_declarations": [
+        "Baginski2225453.case_2_2_4_disproof",
+        "Baginski2225453.case_2_2_5_disproof",
+        "Baginski2225453.case_3_2_4_saturated_disproof",
+        "Baginski2225453.case_3_2_4_min12_disproof",
+        "Baginski2225453.case_2_3_5_extremal_disproof",
+        "Baginski2225453.lower_bound_K4_not_arrows",
+        "Baginski2225453.lower_bound_K7_not_arrows",
+        "Baginski2225453.lower_bound_K6_3_not_arrows"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 10,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 15.79
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 3.9,
+        "ndjson_bytes": 12879016
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 5.01,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 4.98,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 2.16,
+        "status": "PASS",
+        "declarations_checked": 2900
+      }
+    }
+  ]
+}
