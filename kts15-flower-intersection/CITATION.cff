@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this formalization or verification artifact, please cite it as below."
+title: "KTS(15) Flower Intersection Problem (r = 7): IR*[7] = J[7] \ {22} (Lean 4.36.0 + Certificates)"
+abstract: "Resolution of the Chang and Lo Faro (2003) flower intersection problem for Kirkman triple systems of order 15 (r = 7), establishing IR*[7] = {0..21, 24, 28} = J[7] \ {22}: zero-import Lean 4.36.0 proofs of universal Steiner trade volume exclusion (k not in {23, 25, 26, 27}), all 24 achievable KTS(15) flower-intersection witnesses and 21 resolution-compatible witnesses, soundness of the k = 22 refutation-tree certificate checker, and 38 kernel-checked T0 refutation certificates, complemented by 1,792 T1 refutation certificates across 17 Lean files and independent Rust/Python verifiers."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - Kirkman triple systems
+  - KTS(15)
+  - flower intersection problem
+  - Steiner trades
+  - Lean 4
+  - formal verification

@@ -1,0 +1,270 @@
+{
+  "slug": "kts15-flower-intersection-1895860",
+  "all_gates_passed": true,
+  "lean_version": "4.36.0",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "files": [
+    {
+      "file": "Kts15TradeBounds.lean",
+      "sha256": "01bffdfeae382a61b7c109fc1e1e54c3b8795910b13f06aa9aee315fecde0e29",
+      "target_declarations": [
+        "Kts15TradeBounds.trade_volume_forbidden",
+        "Kts15TradeBounds.kts15_forbidden_standard"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 2,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 18.19
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 1.98,
+        "ndjson_bytes": 16341118
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 2.81,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 3.58,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 1.53,
+        "status": "PASS",
+        "declarations_checked": 1971
+      }
+    },
+    {
+      "file": "Kts15Witnesses.lean",
+      "sha256": "d2ae3493a0bfefca9ffc845a6dffcc49ccf4ab26e541949d1a33a48c9b6c34a5",
+      "target_declarations": [
+        "Kts15Flower.ktsClass0_valid",
+        "Kts15Flower.ktsClass1_valid",
+        "Kts15Flower.ktsClass2_valid",
+        "Kts15Flower.ktsClass3_valid",
+        "Kts15Flower.ktsClass4_valid",
+        "Kts15Flower.ktsClass5_valid",
+        "Kts15Flower.ktsClass6_valid",
+        "Kts15Flower.wit0_valid",
+        "Kts15Flower.wit1_valid",
+        "Kts15Flower.wit2_valid",
+        "Kts15Flower.wit3_valid",
+        "Kts15Flower.wit4_valid",
+        "Kts15Flower.wit5_valid",
+        "Kts15Flower.wit6_valid",
+        "Kts15Flower.wit7_valid",
+        "Kts15Flower.wit8_valid",
+        "Kts15Flower.wit9_valid",
+        "Kts15Flower.wit10_valid",
+        "Kts15Flower.wit11_valid",
+        "Kts15Flower.wit12_valid",
+        "Kts15Flower.wit13_valid",
+        "Kts15Flower.wit14_valid",
+        "Kts15Flower.wit15_valid",
+        "Kts15Flower.wit16_valid",
+        "Kts15Flower.wit17_valid",
+        "Kts15Flower.wit18_valid",
+        "Kts15Flower.wit19_valid",
+        "Kts15Flower.wit20_valid",
+        "Kts15Flower.wit21_valid",
+        "Kts15Flower.wit24_valid",
+        "Kts15Flower.wit28_valid",
+        "Kts15Flower.cwit0_valid",
+        "Kts15Flower.cwit1_valid",
+        "Kts15Flower.cwit2_valid",
+        "Kts15Flower.cwit3_valid",
+        "Kts15Flower.cwit4_valid",
+        "Kts15Flower.cwit5_valid",
+        "Kts15Flower.cwit6_valid",
+        "Kts15Flower.cwit7_valid",
+        "Kts15Flower.cwit8_valid",
+        "Kts15Flower.cwit9_valid",
+        "Kts15Flower.cwit10_valid",
+        "Kts15Flower.cwit11_valid",
+        "Kts15Flower.cwit12_valid",
+        "Kts15Flower.cwit13_valid",
+        "Kts15Flower.cwit14_valid",
+        "Kts15Flower.cwit15_valid",
+        "Kts15Flower.cwit16_valid",
+        "Kts15Flower.cwit17_valid",
+        "Kts15Flower.cwit18_valid",
+        "Kts15Flower.cwit19_valid",
+        "Kts15Flower.cwit28_valid",
+        "Kts15Flower.neg_bad_triple_rejected",
+        "Kts15Flower.neg_bad_flower_rejected",
+        "Kts15Flower.neg_wrong_count_rejected",
+        "Kts15Flower.neg_res_compat_k24_rejected"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 6,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 17.93
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 0.85,
+        "ndjson_bytes": 1199882
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 7.04,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 8.76,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 2.81,
+        "status": "PASS",
+        "declarations_checked": 677
+      }
+    },
+    {
+      "file": "Kts15K22Sound.lean",
+      "sha256": "0bf0110b9cb5778ae52f649213061c9cb280c711bb92a1c41dfa08996553be59",
+      "target_declarations": [
+        "Kts15K22Sound.checkCert_sound"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 1,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 13.29
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 3.36,
+        "ndjson_bytes": 16159664
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 3.46,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 4.03,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 2.31,
+        "status": "PASS",
+        "declarations_checked": 2895
+      }
+    },
+    {
+      "file": "Kts15K22T0.lean",
+      "sha256": "ff8feff4456ce1dca001aace5249a9ccee9b6036a15af39fe49630e1f02be174",
+      "target_declarations": [
+        "Kts15K22T0.t0_cfg0_unsat",
+        "Kts15K22T0.t0_cfg1_unsat",
+        "Kts15K22T0.t0_cfg2_unsat",
+        "Kts15K22T0.t0_cfg3_unsat",
+        "Kts15K22T0.t0_cfg4_unsat",
+        "Kts15K22T0.t0_cfg5_unsat",
+        "Kts15K22T0.t0_cfg6_unsat",
+        "Kts15K22T0.t0_cfg7_unsat",
+        "Kts15K22T0.t0_cfg8_unsat",
+        "Kts15K22T0.t0_cfg9_unsat",
+        "Kts15K22T0.t0_cfg10_unsat",
+        "Kts15K22T0.t0_cfg11_unsat",
+        "Kts15K22T0.t0_cfg12_unsat",
+        "Kts15K22T0.t0_cfg13_unsat",
+        "Kts15K22T0.t0_cfg14_unsat",
+        "Kts15K22T0.t0_cfg15_unsat",
+        "Kts15K22T0.t0_cfg16_unsat",
+        "Kts15K22T0.t0_cfg17_unsat",
+        "Kts15K22T0.t0_cfg18_unsat",
+        "Kts15K22T0.t0_cfg19_unsat",
+        "Kts15K22T0.t0_cfg20_unsat",
+        "Kts15K22T0.t0_cfg21_unsat",
+        "Kts15K22T0.t0_cfg22_unsat",
+        "Kts15K22T0.t0_cfg23_unsat",
+        "Kts15K22T0.t0_cfg24_unsat",
+        "Kts15K22T0.t0_cfg25_unsat",
+        "Kts15K22T0.t0_cfg26_unsat",
+        "Kts15K22T0.t0_cfg27_unsat",
+        "Kts15K22T0.t0_cfg28_unsat",
+        "Kts15K22T0.t0_cfg29_unsat",
+        "Kts15K22T0.t0_cfg30_unsat",
+        "Kts15K22T0.t0_cfg31_unsat",
+        "Kts15K22T0.t0_cfg32_unsat",
+        "Kts15K22T0.t0_cfg33_unsat",
+        "Kts15K22T0.t0_cfg34_unsat",
+        "Kts15K22T0.t0_cfg35_unsat",
+        "Kts15K22T0.t0_cfg36_unsat",
+        "Kts15K22T0.t0_cfg37_unsat"
+      ],
+      "ok": true,
+      "lean_version": "4.36.0",
+      "banned_primitives_count": 0,
+      "axiom_reports_printed": 1,
+      "permitted_axioms_enforced": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "compile": {
+        "exit_code": 0,
+        "seconds": 172.06
+      },
+      "leanexport": {
+        "exit_code": 0,
+        "seconds": 2.77,
+        "ndjson_bytes": 2156386
+      },
+      "leanchecker": {
+        "exit_code": 0,
+        "seconds": 48.53,
+        "status": "PASS"
+      },
+      "leanchecker_paranoid": {
+        "exit_code": 0,
+        "seconds": 70.63,
+        "status": "PASS"
+      },
+      "nanoda_bin": {
+        "exit_code": 0,
+        "seconds": 43.59,
+        "status": "PASS",
+        "declarations_checked": 648
+      }
+    }
+  ]
+}

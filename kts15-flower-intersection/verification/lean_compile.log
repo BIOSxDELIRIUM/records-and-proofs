@@ -1,0 +1,20 @@
+=== Kts15TradeBounds.lean ===
+'Kts15TradeBounds.trade_volume_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Kts15TradeBounds.kts15_forbidden_standard' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+=== Kts15Witnesses.lean ===
+'Kts15Flower.wit0_valid' depends on axioms: [propext]
+'Kts15Flower.wit21_valid' depends on axioms: [propext]
+'Kts15Flower.wit24_valid' depends on axioms: [propext]
+'Kts15Flower.wit28_valid' depends on axioms: [propext]
+'Kts15Flower.cwit19_valid' depends on axioms: [propext]
+'Kts15Flower.neg_bad_triple_rejected' depends on axioms: [propext]
+
+=== Kts15K22Sound.lean ===
+'Kts15K22Sound.checkCert_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+
+=== Kts15K22T0.lean ===
+'Kts15K22T0.t0_cfg0_unsat' depends on axioms: [propext]
+

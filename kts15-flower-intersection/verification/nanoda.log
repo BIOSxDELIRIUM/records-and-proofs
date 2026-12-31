@@ -1,0 +1,1187 @@
+=== Kts15TradeBounds.lean ===
+theorem Kts15TradeBounds.trade_volume_forbidden (tr : Kts15TradeBounds.SteinerTrade)
+  (hne : Ne (Kts15TradeBounds.SteinerTrade.T1 tr) List.nil) :
+  And (Ne (List.length (Kts15TradeBounds.SteinerTrade.T2 tr)) (OfNat.ofNat 1))
+    (And (Ne (List.length (Kts15TradeBounds.SteinerTrade.T2 tr)) (OfNat.ofNat 2))
+      (And (Ne (List.length (Kts15TradeBounds.SteinerTrade.T2 tr)) (OfNat.ofNat 3))
+        (Ne (List.length (Kts15TradeBounds.SteinerTrade.T2 tr)) (OfNat.ofNat 5)))) :=
+  _
+
+theorem Kts15TradeBounds.kts15_forbidden_standard (tr : Kts15TradeBounds.SteinerTrade) (k : Nat)
+  (h1 : Eq (List.length (Kts15TradeBounds.SteinerTrade.T1 tr)) (HSub.hSub (OfNat.ofNat 28) k))
+  (h2 : Eq (List.length (Kts15TradeBounds.SteinerTrade.T2 tr)) (HSub.hSub (OfNat.ofNat 28) k))
+  (hk : LT.lt k (OfNat.ofNat 28)) :
+  And (Ne k (OfNat.ofNat 23)) (And (Ne k (OfNat.ofNat 25)) (And (Ne k (OfNat.ofNat 26)) (Ne k (OfNat.ofNat 27)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 1971 declarations with no errors
+
+
+=== Kts15Witnesses.lean ===
+theorem Kts15Flower.ktsClass0_valid : Eq (Kts15Flower.ktsValid Kts15Flower.ktsClass0) Bool.true := _
+
+theorem Kts15Flower.ktsClass1_valid : Eq (Kts15Flower.ktsValid Kts15Flower.ktsClass1) Bool.true := _
+
+theorem Kts15Flower.ktsClass2_valid : Eq (Kts15Flower.ktsValid Kts15Flower.ktsClass2) Bool.true := _
+
+theorem Kts15Flower.ktsClass3_valid : Eq (Kts15Flower.ktsValid Kts15Flower.ktsClass3) Bool.true := _
+
+theorem Kts15Flower.ktsClass4_valid : Eq (Kts15Flower.ktsValid Kts15Flower.ktsClass4) Bool.true := _
+
+theorem Kts15Flower.ktsClass5_valid : Eq (Kts15Flower.ktsValid Kts15Flower.ktsClass5) Bool.true := _
+
+theorem Kts15Flower.ktsClass6_valid : Eq (Kts15Flower.ktsValid Kts15Flower.ktsClass6) Bool.true := _
+
+theorem Kts15Flower.wit0_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit0A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit0B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit0A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit0B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit0A Kts15Flower.wit0B) (OfNat.ofNat 7))))) :=
+  _
+
+theorem Kts15Flower.wit1_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit1A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit1B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit1A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit1B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit1A Kts15Flower.wit1B) (OfNat.ofNat 8))))) :=
+  _
+
+theorem Kts15Flower.wit2_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit2A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit2B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit2A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit2B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit2A Kts15Flower.wit2B) (OfNat.ofNat 9))))) :=
+  _
+
+theorem Kts15Flower.wit3_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit3A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit3B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit3A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit3B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit3A Kts15Flower.wit3B) (OfNat.ofNat 10))))) :=
+  _
+
+theorem Kts15Flower.wit4_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit4A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit4B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit4A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit4B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit4A Kts15Flower.wit4B) (OfNat.ofNat 11))))) :=
+  _
+
+theorem Kts15Flower.wit5_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit5A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit5B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit5A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit5B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit5A Kts15Flower.wit5B) (OfNat.ofNat 12))))) :=
+  _
+
+theorem Kts15Flower.wit6_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit6A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit6B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit6A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit6B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit6A Kts15Flower.wit6B) (OfNat.ofNat 13))))) :=
+  _
+
+theorem Kts15Flower.wit7_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit7A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit7B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit7A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit7B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit7A Kts15Flower.wit7B) (OfNat.ofNat 14))))) :=
+  _
+
+theorem Kts15Flower.wit8_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit8A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit8B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit8A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit8B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit8A Kts15Flower.wit8B) (OfNat.ofNat 15))))) :=
+  _
+
+theorem Kts15Flower.wit9_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit9A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit9B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit9A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit9B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit9A Kts15Flower.wit9B) (OfNat.ofNat 16))))) :=
+  _
+
+theorem Kts15Flower.wit10_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit10A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit10B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit10A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit10B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit10A Kts15Flower.wit10B) (OfNat.ofNat 17))))) :=
+  _
+
+theorem Kts15Flower.wit11_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit11A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit11B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit11A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit11B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit11A Kts15Flower.wit11B) (OfNat.ofNat 18))))) :=
+  _
+
+theorem Kts15Flower.wit12_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit12A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit12B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit12A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit12B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit12A Kts15Flower.wit12B) (OfNat.ofNat 19))))) :=
+  _
+
+theorem Kts15Flower.wit13_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit13A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit13B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit13A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit13B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit13A Kts15Flower.wit13B) (OfNat.ofNat 20))))) :=
+  _
+
+theorem Kts15Flower.wit14_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit14A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit14B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit14A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit14B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit14A Kts15Flower.wit14B) (OfNat.ofNat 21))))) :=
+  _
+
+theorem Kts15Flower.wit15_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit15A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit15B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit15A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit15B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit15A Kts15Flower.wit15B) (OfNat.ofNat 22))))) :=
+  _
+
+theorem Kts15Flower.wit16_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit16A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit16B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit16A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit16B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit16A Kts15Flower.wit16B) (OfNat.ofNat 23))))) :=
+  _
+
+theorem Kts15Flower.wit17_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit17A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit17B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit17A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit17B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit17A Kts15Flower.wit17B) (OfNat.ofNat 24))))) :=
+  _
+
+theorem Kts15Flower.wit18_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit18A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit18B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit18A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit18B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit18A Kts15Flower.wit18B) (OfNat.ofNat 25))))) :=
+  _
+
+theorem Kts15Flower.wit19_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit19A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit19B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit19A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit19B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit19A Kts15Flower.wit19B) (OfNat.ofNat 26))))) :=
+  _
+
+theorem Kts15Flower.wit20_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit20A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit20B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit20A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit20B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit20A Kts15Flower.wit20B) (OfNat.ofNat 27))))) :=
+  _
+
+theorem Kts15Flower.wit21_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit21A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit21B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit21A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit21B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit21A Kts15Flower.wit21B) (OfNat.ofNat 28))))) :=
+  _
+
+theorem Kts15Flower.wit24_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit24A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit24B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit24A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit24B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit24A Kts15Flower.wit24B) (OfNat.ofNat 31))))) :=
+  _
+
+theorem Kts15Flower.wit28_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.wit28A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.wit28B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit28A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.wit28B) Bool.true)
+          (Eq (Kts15Flower.commonCount Kts15Flower.wit28A Kts15Flower.wit28B) (OfNat.ofNat 35))))) :=
+  _
+
+theorem Kts15Flower.cwit0_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit0A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit0B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit0A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit0B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit0A Kts15Flower.cwit0B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit0A Kts15Flower.cwit0B) (OfNat.ofNat 7)))))) :=
+  _
+
+theorem Kts15Flower.cwit1_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit1A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit1B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit1A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit1B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit1A Kts15Flower.cwit1B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit1A Kts15Flower.cwit1B) (OfNat.ofNat 8)))))) :=
+  _
+
+theorem Kts15Flower.cwit2_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit2A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit2B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit2A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit2B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit2A Kts15Flower.cwit2B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit2A Kts15Flower.cwit2B) (OfNat.ofNat 9)))))) :=
+  _
+
+theorem Kts15Flower.cwit3_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit3A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit3B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit3A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit3B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit3A Kts15Flower.cwit3B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit3A Kts15Flower.cwit3B) (OfNat.ofNat 10)))))) :=
+  _
+
+theorem Kts15Flower.cwit4_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit4A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit4B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit4A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit4B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit4A Kts15Flower.cwit4B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit4A Kts15Flower.cwit4B) (OfNat.ofNat 11)))))) :=
+  _
+
+theorem Kts15Flower.cwit5_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit5A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit5B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit5A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit5B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit5A Kts15Flower.cwit5B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit5A Kts15Flower.cwit5B) (OfNat.ofNat 12)))))) :=
+  _
+
+theorem Kts15Flower.cwit6_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit6A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit6B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit6A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit6B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit6A Kts15Flower.cwit6B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit6A Kts15Flower.cwit6B) (OfNat.ofNat 13)))))) :=
+  _
+
+theorem Kts15Flower.cwit7_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit7A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit7B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit7A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit7B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit7A Kts15Flower.cwit7B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit7A Kts15Flower.cwit7B) (OfNat.ofNat 14)))))) :=
+  _
+
+theorem Kts15Flower.cwit8_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit8A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit8B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit8A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit8B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit8A Kts15Flower.cwit8B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit8A Kts15Flower.cwit8B) (OfNat.ofNat 15)))))) :=
+  _
+
+theorem Kts15Flower.cwit9_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit9A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit9B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit9A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit9B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit9A Kts15Flower.cwit9B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit9A Kts15Flower.cwit9B) (OfNat.ofNat 16)))))) :=
+  _
+
+theorem Kts15Flower.cwit10_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit10A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit10B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit10A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit10B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit10A Kts15Flower.cwit10B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit10A Kts15Flower.cwit10B) (OfNat.ofNat 17)))))) :=
+  _
+
+theorem Kts15Flower.cwit11_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit11A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit11B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit11A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit11B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit11A Kts15Flower.cwit11B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit11A Kts15Flower.cwit11B) (OfNat.ofNat 18)))))) :=
+  _
+
+theorem Kts15Flower.cwit12_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit12A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit12B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit12A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit12B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit12A Kts15Flower.cwit12B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit12A Kts15Flower.cwit12B) (OfNat.ofNat 19)))))) :=
+  _
+
+theorem Kts15Flower.cwit13_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit13A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit13B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit13A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit13B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit13A Kts15Flower.cwit13B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit13A Kts15Flower.cwit13B) (OfNat.ofNat 20)))))) :=
+  _
+
+theorem Kts15Flower.cwit14_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit14A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit14B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit14A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit14B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit14A Kts15Flower.cwit14B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit14A Kts15Flower.cwit14B) (OfNat.ofNat 21)))))) :=
+  _
+
+theorem Kts15Flower.cwit15_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit15A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit15B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit15A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit15B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit15A Kts15Flower.cwit15B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit15A Kts15Flower.cwit15B) (OfNat.ofNat 22)))))) :=
+  _
+
+theorem Kts15Flower.cwit16_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit16A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit16B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit16A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit16B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit16A Kts15Flower.cwit16B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit16A Kts15Flower.cwit16B) (OfNat.ofNat 23)))))) :=
+  _
+
+theorem Kts15Flower.cwit17_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit17A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit17B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit17A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit17B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit17A Kts15Flower.cwit17B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit17A Kts15Flower.cwit17B) (OfNat.ofNat 24)))))) :=
+  _
+
+theorem Kts15Flower.cwit18_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit18A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit18B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit18A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit18B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit18A Kts15Flower.cwit18B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit18A Kts15Flower.cwit18B) (OfNat.ofNat 25)))))) :=
+  _
+
+theorem Kts15Flower.cwit19_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit19A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit19B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit19A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit19B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit19A Kts15Flower.cwit19B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit19A Kts15Flower.cwit19B) (OfNat.ofNat 26)))))) :=
+  _
+
+theorem Kts15Flower.cwit28_valid :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit28A) Bool.true)
+    (And (Eq (Kts15Flower.ktsValid Kts15Flower.cwit28B) Bool.true)
+      (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit28A) Bool.true)
+        (And (Eq (Kts15Flower.hasFlower0 Kts15Flower.cwit28B) Bool.true)
+          (And (Eq (Kts15Flower.resCompatible Kts15Flower.cwit28A Kts15Flower.cwit28B) Bool.true)
+            (Eq (Kts15Flower.commonCount Kts15Flower.cwit28A Kts15Flower.cwit28B) (OfNat.ofNat 35)))))) :=
+  _
+
+theorem Kts15Flower.neg_bad_triple_rejected : Eq (Kts15Flower.ktsValid Kts15Flower.negBadTriple) Bool.false := _
+
+theorem Kts15Flower.neg_bad_flower_rejected :
+  And (Eq (Kts15Flower.ktsValid Kts15Flower.negBadFlower) Bool.true)
+    (Eq (Kts15Flower.hasFlower0 Kts15Flower.negBadFlower) Bool.false) :=
+  _
+
+theorem Kts15Flower.neg_wrong_count_rejected :
+  Ne (Kts15Flower.commonCount Kts15Flower.wit0A Kts15Flower.wit0B) (OfNat.ofNat 8) :=
+  _
+
+theorem Kts15Flower.neg_res_compat_k24_rejected :
+  Eq (Kts15Flower.resCompatible Kts15Flower.wit24A Kts15Flower.wit24B) Bool.false :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+Checked 677 declarations with no errors
+
+=== Kts15K22Sound.lean ===
+theorem Kts15K22Sound.checkCert_sound :
+  forall {t1 : List Kts15K22Sound.Triple} {t2List : List (List Kts15K22Sound.Triple)} (cert : Kts15K22Sound.Cert)
+    {lo hi : Nat} {days : List Nat} {blks : List Kts15K22Sound.Triple} {remDays : List (List Kts15K22Sound.Triple)},
+  Eq (Kts15K22Sound.checkCert t1 t2List lo hi days blks cert) Bool.true → Kts15K22Sound.ValidExt lo hi days blks
+      remDays →
+  (forall (t2 : List Kts15K22Sound.Triple),
+  Membership.mem t2List t2 → Not
+    (Kts15K22Sound.IsResolvable (HAppend.hAppend (HAppend.hAppend t2 blks) (List.flatten remDays)))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 2895 declarations with no errors
+
+
+=== Kts15K22T0.lean ===
+theorem Kts15K22T0.t0_cfg0_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16583)
+        (List.cons (OfNat.ofNat 16679)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17416)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20540) (List.cons (OfNat.ofNat 24682) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert0) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg1_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16555)
+        (List.cons (OfNat.ofNat 16679)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17486)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20540) (List.cons (OfNat.ofNat 24640) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert1) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg2_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16555)
+        (List.cons (OfNat.ofNat 16679)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17486)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20512) (List.cons (OfNat.ofNat 24668) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert2) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg3_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16541)
+        (List.cons (OfNat.ofNat 16679)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17486)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20512) (List.cons (OfNat.ofNat 24682) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert3) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg4_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16513)
+        (List.cons (OfNat.ofNat 16679)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17486)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20540) (List.cons (OfNat.ofNat 24682) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert4) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg5_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16555)
+        (List.cons (OfNat.ofNat 16679)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17416)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20582) (List.cons (OfNat.ofNat 24668) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert5) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg6_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16541)
+        (List.cons (OfNat.ofNat 16679)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17416)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20582) (List.cons (OfNat.ofNat 24682) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert6) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg7_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16513)
+        (List.cons (OfNat.ofNat 16715)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17453)
+              (List.cons (OfNat.ofNat 18518)
+                (List.cons (OfNat.ofNat 20540) (List.cons (OfNat.ofNat 24682) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert7) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg8_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16513)
+        (List.cons (OfNat.ofNat 16715)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17453)
+              (List.cons (OfNat.ofNat 18490)
+                (List.cons (OfNat.ofNat 20582) (List.cons (OfNat.ofNat 24668) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert8) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg9_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16555)
+        (List.cons (OfNat.ofNat 16670)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17453)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20582) (List.cons (OfNat.ofNat 24640) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert9) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg10_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16555)
+        (List.cons (OfNat.ofNat 16642)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17453)
+              (List.cons (OfNat.ofNat 18521)
+                (List.cons (OfNat.ofNat 20582) (List.cons (OfNat.ofNat 24668) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert10) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg11_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16555)
+        (List.cons (OfNat.ofNat 16670)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17453)
+              (List.cons (OfNat.ofNat 18518)
+                (List.cons (OfNat.ofNat 20585) (List.cons (OfNat.ofNat 24640) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert11) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg12_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 602268165988479) (OfNat.ofNat 3696627898425416)
+      (List.cons (OfNat.ofNat 16555)
+        (List.cons (OfNat.ofNat 16642)
+          (List.cons (OfNat.ofNat 16919)
+            (List.cons (OfNat.ofNat 17453)
+              (List.cons (OfNat.ofNat 18518)
+                (List.cons (OfNat.ofNat 20585) (List.cons (OfNat.ofNat 24668) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 5) (Prod.mk (OfNat.ofNat 12) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert12) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg13_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16583)
+          (List.cons (OfNat.ofNat 16679)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17416)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28700) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert13) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg14_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16555)
+          (List.cons (OfNat.ofNat 16679)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28672) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert14) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg15_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16555)
+          (List.cons (OfNat.ofNat 16679)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18496) (List.cons (OfNat.ofNat 28700) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert15) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg16_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16513)
+          (List.cons (OfNat.ofNat 16679)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28700) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert16) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg17_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16555)
+          (List.cons (OfNat.ofNat 16679)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17416)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28742) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert17) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg18_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16502)
+        (List.cons (OfNat.ofNat 16555)
+          (List.cons (OfNat.ofNat 16679)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17416)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28745) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert18) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg19_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16432)
+        (List.cons (OfNat.ofNat 16555)
+          (List.cons (OfNat.ofNat 16679)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28745) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert19) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg20_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16583)
+          (List.cons (OfNat.ofNat 16670)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28672) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert20) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg21_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16583)
+          (List.cons (OfNat.ofNat 16642)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28700) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert21) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg22_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16583)
+          (List.cons (OfNat.ofNat 16670)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18496) (List.cons (OfNat.ofNat 28714) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert22) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg23_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16583)
+          (List.cons (OfNat.ofNat 16642)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28714) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert23) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg24_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16555)
+          (List.cons (OfNat.ofNat 16670)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18496) (List.cons (OfNat.ofNat 28742) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert24) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg25_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16555)
+          (List.cons (OfNat.ofNat 16642)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28742) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert25) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg26_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16513)
+          (List.cons (OfNat.ofNat 16670)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28742) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert26) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg27_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16502)
+        (List.cons (OfNat.ofNat 16513)
+          (List.cons (OfNat.ofNat 16715)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28700) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert27) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg28_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16502)
+        (List.cons (OfNat.ofNat 16513)
+          (List.cons (OfNat.ofNat 16715)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28714) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert28) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg29_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16432)
+        (List.cons (OfNat.ofNat 16583)
+          (List.cons (OfNat.ofNat 16715)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28700) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert29) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg30_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16432)
+        (List.cons (OfNat.ofNat 16583)
+          (List.cons (OfNat.ofNat 16715)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28714) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert30) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg31_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16432)
+        (List.cons (OfNat.ofNat 16555)
+          (List.cons (OfNat.ofNat 16715)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17453)
+                (List.cons (OfNat.ofNat 18524) (List.cons (OfNat.ofNat 28742) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert31) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg32_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16583)
+          (List.cons (OfNat.ofNat 16670)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17416)
+                (List.cons (OfNat.ofNat 18533) (List.cons (OfNat.ofNat 28714) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert32) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg33_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16541)
+          (List.cons (OfNat.ofNat 16642)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18533) (List.cons (OfNat.ofNat 28714) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert33) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg34_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16513)
+          (List.cons (OfNat.ofNat 16670)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18533) (List.cons (OfNat.ofNat 28714) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert34) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg35_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16432)
+        (List.cons (OfNat.ofNat 16541)
+          (List.cons (OfNat.ofNat 16715)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18533) (List.cons (OfNat.ofNat 28714) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert35) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg36_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16505)
+        (List.cons (OfNat.ofNat 16541)
+          (List.cons (OfNat.ofNat 16642)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28709) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert36) Bool.true :=
+  _
+
+theorem Kts15K22T0.t0_cfg37_unsat :
+  Eq
+    (Kts15K22T0.checkCert Kts15K22T0.t0_1 Kts15K22T0.t0_2 (OfNat.ofNat 1728168072831103) (OfNat.ofNat 4259577848692800)
+      (List.cons (OfNat.ofNat 16432)
+        (List.cons (OfNat.ofNat 16541)
+          (List.cons (OfNat.ofNat 16715)
+            (List.cons (OfNat.ofNat 16919)
+              (List.cons (OfNat.ofNat 17486)
+                (List.cons (OfNat.ofNat 18538) (List.cons (OfNat.ofNat 28709) List.nil)))))))
+      (List.cons (Prod.mk (OfNat.ofNat 4) (Prod.mk (OfNat.ofNat 5) (OfNat.ofNat 14)))
+        (List.cons (Prod.mk (OfNat.ofNat 0) (Prod.mk (OfNat.ofNat 7) (OfNat.ofNat 14)))
+          (List.cons (Prod.mk (OfNat.ofNat 1) (Prod.mk (OfNat.ofNat 8) (OfNat.ofNat 14)))
+            (List.cons (Prod.mk (OfNat.ofNat 2) (Prod.mk (OfNat.ofNat 9) (OfNat.ofNat 14)))
+              (List.cons (Prod.mk (OfNat.ofNat 3) (Prod.mk (OfNat.ofNat 10) (OfNat.ofNat 14)))
+                (List.cons (Prod.mk (OfNat.ofNat 6) (Prod.mk (OfNat.ofNat 11) (OfNat.ofNat 14)))
+                  (List.cons (Prod.mk (OfNat.ofNat 12) (Prod.mk (OfNat.ofNat 13) (OfNat.ofNat 14))) List.nil)))))))
+      Kts15K22T0.cert37) Bool.true :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+Checked 648 declarations with no errors
+
