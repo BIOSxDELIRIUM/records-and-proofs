@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note, its table or its programs, please cite it as below."
+title: "More properties never give more SETs: a proof of Kaplan's conjecture on lines in ternary space"
+abstract: "Kaplan conjectured in 2012 that the largest number of lines among n points of a d-dimensional space over the field with three elements does not depend on d, as long as the space has at least n points. Luna, Ganesh and Stevens proved this for n up to 27 in December 2026. We prove it for all n and show that every set with the largest number of lines lies in an affine subspace of the smallest possible dimension. The proof is elementary and has been verified in Lean 4. The largest number of SETs among n cards of the usual deck of 81 cards is listed for every n, with explicit sets of cards."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - SET card game
+  - lines in ternary affine space
+  - three-term arithmetic progressions
+  - extremal combinatorics
+  - Kaplan's conjecture
+  - Lean 4
