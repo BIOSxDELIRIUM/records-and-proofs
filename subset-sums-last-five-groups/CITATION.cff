@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "The last five groups: sets whose subset sums do not cover a finite abelian group"
+abstract: "Let G be a finite abelian group of odd order n with smallest prime divisor p, and let n/p be composite. We complete the description of the sets A with n/p+p-2 elements whose subset sums do not give all of G. Gao, Hamidoune, Llado and Serra (2003) and Bajnok (2018) treated all groups except those of order 45 and 125 (Problems E.110 and E.112 of Bajnok's book Additive Combinatorics: A Menu of Research Problems). In these five groups A consists of a subgroup of index p and p-2 elements of two opposite cosets, as in the general case. The only exception is the cyclic group of order 27, for which we list all further sets."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the programs; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - additive combinatorics
+  - subset sums
+  - critical number
+  - finite abelian groups
+  - inverse problem
