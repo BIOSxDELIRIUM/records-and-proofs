@@ -37,7 +37,7 @@ The packet proves Conjectures F.5 and F.22 of Bajnok's book Additive Combinatori
 | `CITATION.cff` | `1219` | `07a8cb5e1b23e050d0fd03952dc03220a0183ac9e646d8884709c4b25c26a001` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `506` | `d9c85e6d78dad32d78aea5646e7996a6524b7b79a80f003f21018384bbed1f83` |
-| `One-in-h.pdf` | `259302` | `fbdb8af15b7ace41cdfb31d0606696e672b9d6ff56547c3debc4f5564d8aa05f` |
+| `One-in-h.pdf` | `259292` | `ef3a86d3765d5b99f46416cc3c8b0bb48c57ed0aba9f5a961a85cf18fc6d8027` |
 | `README.md` | `3557` | `0c64bd581a205da07f9cb369ffbcf2528a451bac539232002a5fc32ee8f77638` |
 | `RU.md` | `4457` | `12b09fefa412224c3af80236536d592137fecdc65aa03217003eeb1439f43e49` |
 | `check/exceptions.py` | `8088` | `b8da9d4a06974bab7a62702c78ae152440f5b13bc3c8f47d55bc3a9c73af2b27` |
