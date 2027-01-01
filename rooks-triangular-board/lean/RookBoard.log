@@ -1,0 +1,6 @@
+'Rooks.prefixP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rooks.star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rooks.reflected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rooks.corS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rooks.structure_bound_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rooks.board_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

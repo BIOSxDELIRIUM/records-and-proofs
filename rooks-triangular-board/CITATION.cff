@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "Three rooks on a triangle"
+abstract: "Let gamma(n) be the smallest number of rooks that attack or occupy every cell of a triangular board with n+1 hexagonal cells on each side, where rooks move along the rows in three directions. This is the domination number of the simplicial rook graph SR(3,n). We show that 3(n+1)/7 <= gamma(n) <= 11n/24 + 2 for all n, and gamma(n) >= cn - 3/7 with c = (10+sqrt(10))/30 = 0.4387... A conjecture of Ahadi, Mollahajiaghaei and Dehghan, which says that gamma(n) is n/2 rounded down plus one, is false for every even n >= 6 and every odd n >= 19 by earlier results of Wagon and Pratt (2013)."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - rooks
+  - triangular board
+  - simplicial rook graph
+  - domination number
+  - counterexample

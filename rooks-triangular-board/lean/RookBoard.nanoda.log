@@ -1,0 +1,15 @@
+theorem Rooks.board_bound :
+  forall {n : Nat} {D : Finset (Prod Nat (Prod Nat Nat))},
+  Rooks.Holds n D → LE.le
+    (HSub.hSub
+      (HMul.hMul (HDiv.hDiv (HAdd.hAdd (OfNat.ofNat 10) (Real.sqrt (OfNat.ofNat 10))) (OfNat.ofNat 30)) (Nat.cast n))
+      (HDiv.hDiv (OfNat.ofNat 3) (OfNat.ofNat 7))) (Nat.cast (Finset.card D)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 14104 declarations with no errors
