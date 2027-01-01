@@ -30,4 +30,4 @@ Whether the largest packings can exist when 4 does not divide m. For 3-dimension
 
 The construction is checked by the kernel of Lean and by nanoda, a second kernel. The rest of the paper was read by a language model of another family, which asked for three corrections of wording; they are made. No person has refereed it yet. If you find an error, please open an issue.
 
-BIOS × Delirium Research Lab, 1 January 2027
+Ernest Fadeev, BIOS × Delirium Research Lab, 1 January 2027
