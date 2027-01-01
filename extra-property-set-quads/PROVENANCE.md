@@ -34,7 +34,7 @@ The packet proves that n points in more than the smallest possible dimension hav
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `An-Extra-Property-Costs-a-Card.pdf` | `205333` | `1a7ced9124ee74bd9827123c886daaddd0ed9f42338c29d941f7079a50d34ff4` |
+| `An-Extra-Property-Costs-a-Card.pdf` | `205323` | `83ceddf55bffb3cbc2098198588ae6cd17f53b7c74908d92932bb67bf403e34a` |
 | `CITATION.cff` | `1121` | `72f3ff89598217629bd518d7844ce50a2fa6f0b58f7fec620230627e8d671218` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `566` | `e4be73cfefbabeb96b1bdc39e357e97ebd43326903cf36a408b7a9e9d9ac619b` |
