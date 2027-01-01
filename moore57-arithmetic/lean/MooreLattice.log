@@ -1,0 +1,8 @@
+lean/MooreLattice.lean:325:15: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+'moore_lattice_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Piece.posdef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'standard_lattice_gives_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean -j2 -M6000   13.83s user 8.33s system 18% cpu 2:00.81 total

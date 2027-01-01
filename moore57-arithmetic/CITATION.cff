@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "Arithmetic does not obstruct the missing Moore graph"
+abstract: "A positive definite unimodular lattice of rank 3250 satisfies all algebraic identities of a Moore graph of degree 57, and the graph exists exactly when such a lattice is the standard one. Every simple graph on m <= 1517 vertices that satisfies two semidefinite inequalities is realised on an orthogonal summand Z^m of such a lattice. An explicit graph on 1346 vertices is realised in this way although no Moore graph of degree 57 contains it. A linear programming test for partial Moore graphs singles out the Hoffman-Singleton configuration on four branches for degree 7 and rejects the example on 17 branches for degree 57. Existence of the Moore graph remains open."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - Moore graph of degree 57
+  - unimodular lattice
+  - characteristic vector
+  - strongly regular graph
+  - Hasse-Minkowski theorem
+  - Lean 4

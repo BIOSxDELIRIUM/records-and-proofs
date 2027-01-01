@@ -1,0 +1,3 @@
+nanoda 0.4.17 (independent kernel for Lean 4), permitted axioms: propext, Classical.choice, Quot.sound
+declarations: moore_lattice_exists, Piece.posdef, standard_lattice_gives_graph
+Checked 6171 declarations with no errors
