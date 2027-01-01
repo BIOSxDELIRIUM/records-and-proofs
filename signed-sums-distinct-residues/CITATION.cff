@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "Four out of fourteen: signed sums of distinct residues"
+abstract: "Every set of fourteen residues modulo 17 contains four residues whose sixteen subset sums are different. This refutes Conjecture F.190 of Bajnok's book Additive Combinatorics: A Menu of Research Problems. For the moduli 2^k+1 and 2^k+3 we find the exact size from which every set of residues contains k residues with different subset sums, using a theorem of Cambie, Gao, Kim and Liu; the conjecture fails for all k >= 4. We also solve Problem F.158 (the largest set of residues modulo a prime without a zero signed sum of three different elements) and Problem F.161 (the same for h different elements modulo an even number n, h odd, n/2-1 <= h <= n-1)."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the programs; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - additive combinatorics
+  - distinct subset sums
+  - dissociated sets
+  - signed sumsets
+  - counterexample
