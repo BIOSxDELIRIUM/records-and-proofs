@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "Greedy and slow: a conjecture of Cowen on two-colourings of graphs"
+abstract: "Starting from a two-colouring of the vertices of a graph, the greedy algorithm recolours a vertex with the largest excess of neighbours of its own colour as long as this excess is positive. Cowen conjectured that it takes O(n) steps on graphs with n vertices. We point out that this is false by a theorem of Papp and Wattenhofer (2019) on minority processes, which gives a lower bound of order n^(2-epsilon), and we give a simple explicit example: for every odd k >= 1 a graph with n = 18k^2-4 vertices and a colouring from which every run takes exactly 2k^3+4k^2-2 steps."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the programs; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - local max-cut
+  - greedy algorithm
+  - unfriendly partitions
+  - minority process
+  - counterexample
