@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "The exact reach of arithmetic conditions for strongly regular graphs"
+abstract: "Replace the lattice Z^v on which the adjacency matrix of a strongly regular graph acts by an arbitrary positive definite unimodular lattice and keep all identities and parities. For parameters with integral eigenvalues r > s and multiplicities at least 6 and v at least 17 we prove that such a lattice exists if and only if -1 is not a square modulo r - s or one explicit congruence modulo 4 holds. The necessity was known (Obata, Djematene, Koval, Plummer); the converse is new to our knowledge. In Brouwer's table up to 1300 vertices the congruence fails for 77 complementary pairs, all known to be nonexistent, and every one of the 1221 open pairs with integral eigenvalues has such a lattice. So determinants, discriminant forms and Hasse invariants cannot exclude any further open parameter set of the table."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the program; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - strongly regular graph
+  - integral lattice
+  - Hasse invariant
+  - local-global principle
+  - Moore graph

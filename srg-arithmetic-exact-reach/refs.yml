@@ -1,0 +1,56 @@
+dj:
+  type: Article
+  title: A 2-adic nonexistence condition for strongly regular graphs
+  author: Djematene, Dilan
+  date: 2026-10
+  serial-number: {doi: 10.5281/zenodo.23305123}
+  note: Zenodo
+koval:
+  type: Article
+  title: "The Bannai–Munemasa–Venkov lattice method for strongly regular graphs: a uniform discriminant-form condition and new nonexistence results"
+  author: Kovaľ, Anton
+  date: 2026-11
+  serial-number: {doi: 10.5281/zenodo.24449397}
+  note: Zenodo, version 1.2
+plummer:
+  type: Article
+  title: Characteristic vectors and strongly regular graphs at Krein equality
+  author: Plummer, Dylan
+  date: 2026-11
+  serial-number: {doi: 10.5281/zenodo.24747905}
+  note: Zenodo
+obata:
+  type: Article
+  title: "srg-eigenlattice-obstruction v0.1.1: 37 parameter sets ruled out"
+  author: Obata, Daijiro
+  date: 2026-09
+  serial-number: {doi: 10.5281/zenodo.22682072}
+  note: software, Zenodo
+bagchi:
+  type: Article
+  title: Parametric restrictions on quasi-symmetric designs
+  author: Bagchi, Bhaskar
+  date: 2022
+  serial-number: {arxiv: 2102.05576}
+  parent:
+    type: Periodical
+    title: European Journal of Combinatorics
+    volume: 99
+btab:
+  type: Web
+  title: Parameters of strongly regular graphs
+  author: Brouwer, Andries E.
+  date: 2027-01-01
+  url: https://aeb.win.tue.nl/graphs/srg/srgtab.html
+moore:
+  type: Article
+  title: Arithmetic does not obstruct the missing Moore graph
+  author: BIOS × Delirium Research Lab
+  date: 2027-01-01
+  url: https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/moore57-arithmetic
+serre:
+  type: Book
+  title: A Course in Arithmetic
+  author: Serre, Jean-Pierre
+  date: 1973
+  publisher: Springer
