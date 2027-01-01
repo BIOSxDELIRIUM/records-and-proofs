@@ -1,0 +1,13 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026-2027 BIOS × Delirium Research Lab
+
+The papers (paper.tex, paper.pdf), the documentation (README.md, PROVENANCE.md,
+CITATION.cff) and the wording of the pages (page/index.html) in this folder are
+licensed under the Creative Commons Attribution 4.0 International License.
+
+To view a copy of this license, visit:
+  https://creativecommons.org/licenses/by/4.0/legalcode
+
+The programs (check.py and the scripts inside page/index.html) are licensed
+separately under the MIT License (see LICENSE-CODE).

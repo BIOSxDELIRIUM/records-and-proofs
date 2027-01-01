@@ -29,6 +29,8 @@ jobs:
         run: bash tools/nanoda.sh OrthoplexPackings.Golay Orthoplex.packing_golay Orthoplex.optimal_golay
       - name: second kernel, half-dimensional subspaces
         run: bash tools/nanoda.sh OrthoplexPackings.Half Orthoplex.packing_half Orthoplex.optimal_half Orthoplex.packing_half_even Orthoplex.packing_half_hadamard Orthoplex.packing_R6 Orthoplex.optimal_R6
+      - name: second kernel, Hadamard matrices of every order
+        run: bash tools/nanoda.sh OrthoplexPackings.Hadamard Orthoplex.packing_hadamard Orthoplex.basis_hadamard Orthoplex.offdiag_basis Orthoplex.packing_12 Orthoplex.four_dvd_of_hadamard
       - name: second kernel, R^9
         run: bash tools/nanoda.sh OrthoplexPackings.R9 Orthoplex.packing_R9 Orthoplex.optimal_R9
       - name: second kernel, R^11

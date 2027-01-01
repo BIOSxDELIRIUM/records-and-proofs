@@ -1,0 +1,620 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.0in,textheight=8.8in,centering]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}{Question}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sym}{\mathrm{Sym}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\title{Every Hadamard matrix gives an optimal Grassmannian packing}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{1 January 2027}
+
+\begin{document}
+
+\begin{abstract}
+By the orthoplex bound of Conway, Hardin and Sloane, at most $(m-1)(m+2)$ subspaces of dimension $m/2$
+of $\R^m$ can have pairwise squared chordal distance at least $m/4$. A packing of this size is the same
+as an orthogonal basis of the space of real symmetric $m\times m$ matrices that consists of the identity and of
+symmetric orthogonal matrices. Such packings were known when $m$ is a power of two (Shor and Sloane) and
+when there is a Hadamard matrix of order $m/2$ (Koc\'ak and Niepel; Speyer). We show that a Hadamard
+matrix of order $m$ suffices: the diagonal matrices formed by the rows of any normalized Hadamard matrix
+extend to such a basis. This gives optimal packings in every dimension $m\equiv 4\pmod 8$ below $3452$, for
+instance $154$ subspaces of dimension $6$ in $\R^{12}$. Conversely, a basis of this kind that contains $m$
+commuting matrices exists if and only if a Hadamard matrix of order $m$ exists, although for $m=4$ there are also
+bases in which no two traceless members commute. If $4\nmid m$ and $m>2$, no two non-identity members of such a
+basis commute and no such basis consists of signed permutation matrices; in every even dimension, $2D-1$ subspaces on the bound
+force $2D$, where $D=(m-1)(m+2)/2$. The construction in Theorem~1, for every $m$, and the case $m=12$
+are formally proved in Lean~4 and checked again by an independent kernel. Whether $40$ subspaces of dimension $3$ in $\R^6$ meet the
+bound, a question of Conway, Hardin and Sloane from 1996, remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+For subspaces $U,V$ of dimension $n$ of $\R^m$ with orthogonal projections $P_U,P_V$, the squared chordal
+distance is $d^2(U,V)=n-\tr(P_UP_V)$. Conway, Hardin and Sloane \cite{CHS} mapped $U$ to $P_U-\tfrac nm I$,
+a point on a sphere in the space of traceless symmetric matrices, whose dimension is
+\[
+D=D_m=\tfrac12(m-1)(m+2),
+\]
+and obtained from Rankin's bounds for spherical codes \cite{Ra} the simplex and orthoplex bounds for packings
+in the Grassmannian. The orthoplex bound says that among more than $D+1$ subspaces two have
+$d^2\le n(m-n)/m$. This value can be attained by at most $2D$ subspaces, and by $2D$ subspaces only if
+$n=m/2$ (Bodmann and Haas \cite[Cor.~2.7]{BH}, who call such packings maximal orthoplectic fusion frames).
+So the largest packings that meet the orthoplex bound are described by the following question.
+
+\begin{question}\label{q:main}
+For which even $m$ are there $(m-1)(m+2)$ subspaces of dimension $m/2$ of $\R^m$ whose pairwise squared
+chordal distances are all at least $m/4$?
+\end{question}
+
+By Lemma~\ref{lem:bound} below this is the same as asking for an orthogonal basis of the space $\Sym_m$ of real
+symmetric $m\times m$ matrices, with the inner product $\langle X,Y\rangle=\tr(XY)$, that consists of the
+identity $I$ and of $D$ symmetric orthogonal matrices; the subspaces are the eigenspaces of these matrices.
+According to its review in zbMATH, Koc\'ak and Niepel \cite{KN} use this correspondence under the name
+matrix orthoplex. Whether $\Sym_m$ has an orthogonal basis of orthogonal matrices at all, with or without $I$,
+was asked by Serre on MathOverflow \cite{Se}.
+
+\subsection*{What was known}
+Conway, Hardin and Sloane found $70$ subspaces of dimension $4$ in $\R^8$ meeting the bound; in $\R^6$ they
+reached squared distance $3/2$ with $34$ subspaces, and reported that in spite of much effort they could not find
+$40$ \cite[p.~24]{CHS}. Shor and Sloane \cite{SS} answered Question~\ref{q:main} positively for every power of
+two, see also \cite{CHRSS}. Zauner \cite{Za} gave complex analogues in prime power dimensions. Bodmann and
+Haas \cite{BH}, and Casazza, Haas, Stueck and Tran \cite{CHST1,CHST2}, built maximal orthoplectic fusion frames
+from mutually unbiased bases and block designs, in the real case for $m$ a power of four. Koc\'ak and Niepel
+\cite{KN} constructed $(8l)^2+8l-2$ subspaces of dimension $4l$ in $\R^{8l}$ from a Hadamard matrix of order
+$4l$. On MathOverflow Goodwillie gave a basis for powers of two and Speyer one whenever there is a Hadamard
+matrix of order $m/2$ \cite{Se}. A Hadamard matrix of order $m/2>2$ exists only if $8\mid m$, so all these results
+concern $m\equiv0\pmod 8$ and $m\le 4$.
+
+\subsection*{Results}
+
+\begin{theorem}\label{thm:main}
+Let $m\ge4$ and let $H$ be a Hadamard matrix of order $m$ whose first row consists of ones. Then $\Sym_m$ has
+an orthogonal basis that consists of the $m$ diagonal matrices whose diagonals are the rows of $H$, one of
+which is $I$, and of $m(m-1)/2$ symmetric orthogonal matrices with zero diagonal. Consequently there are
+$(m-1)(m+2)$ subspaces of dimension $m/2$ of $\R^m$ with pairwise squared chordal distances at least $m/4$,
+the largest number for which this is possible.
+\end{theorem}
+
+Every Hadamard matrix can be normalized by changing the signs of columns, so every Hadamard matrix of order
+$m$ gives an optimal packing in $G(m,m/2)$. Hadamard matrices are known for all orders divisible by $4$ below
+$3452$ (Egan, Kotsireas, London and \'O Cath\'ain \cite[Sec.~1]{EKLO}).
+
+\begin{corollary}\label{cor:new}
+Question~\ref{q:main} has a positive answer for every $m\equiv0\pmod4$ with $m<3452$. For $m\equiv4\pmod8$,
+$m\ge12$, this is new as far as we know; the first cases are $154$, $418$ and $810$ subspaces in $\R^{12}$,
+$\R^{20}$ and $\R^{28}$.
+\end{corollary}
+
+The Hadamard matrix is used only for the diagonal. The zero-diagonal part exists for every $m\equiv0\pmod4$
+(Proposition~\ref{prop:offdiag}): where Speyer's basis needs a Hadamard matrix of order $m/2$ on each of the
+$m-1$ perfect matchings of the coordinates, we group the coordinates into planes and use Fourier matrices,
+realized by rotations of the planes, which exist in every order. Roots of unity on the edges of the perfect matchings
+of a $1$-factorization also give orthogonal bases of unitary matrices for the complex symmetric matrices of every even
+order (Girard et al.\ \cite[Thm.~19 and proof of Thm.~21]{Gi}). The construction came out of a family of $m^2$
+subspaces in every even dimension, and both were posted in the lab's repository \cite{RP} in December 2026; we
+recall the family in Section~\ref{sec:six}.
+
+For the converse, the diagonal part is exactly a Hadamard matrix.
+
+\begin{theorem}\label{thm:commuting}
+For $m\ge1$ the following are equivalent.
+\begin{enumerate}
+\item[(i)] There is a Hadamard matrix of order $m$.
+\item[(ii)] $\Sym_m$ has an orthogonal basis of symmetric orthogonal matrices, $m$ of which commute pairwise.
+\item[(iii)] For even $m$: there are $(m-1)(m+2)$ subspaces of dimension $m/2$ of $\R^m$ with pairwise
+squared chordal distances at least $m/4$, among them $2(m-1)$ coordinate subspaces, that is, subspaces
+spanned by vectors of the standard basis.
+\end{enumerate}
+\end{theorem}
+
+For $m=4$ there are also bases in which no two traceless members commute (Example~\ref{ex:four}), so (ii) is a
+restriction. When $4\nmid m$, a basis as in Question~\ref{q:main} has to avoid every structure used in the known
+constructions.
+
+\begin{theorem}\label{thm:notfour}
+Let $m\ge3$ with $4\nmid m$, and let $\mathcal B$ be an orthogonal basis of $\Sym_m$ consisting of symmetric
+orthogonal matrices.
+\begin{enumerate}
+\item[(a)] If $I\in\mathcal B$, then $m\equiv2\pmod4$ and no two members of $\mathcal B\setminus\{I\}$ commute.
+\item[(b)] Not all members of $\mathcal B$ are signed permutation matrices.
+\end{enumerate}
+\end{theorem}
+
+Part (b) holds without $I\in\mathcal B$; in particular it excludes bases of Goodwillie's and Speyer's kind. We also
+show that bases in which any two members commute or anticommute exist exactly when $m$ is a power of two
+(Proposition~\ref{prop:pauli}), and that one subspace less than the maximum forces the maximum:
+
+\begin{proposition}\label{prop:near}
+Let $m$ be even. If $2D-1$ subspaces of dimension $m/2$ of $\R^m$ have pairwise squared chordal distances at
+least $m/4$, then $\Sym_m$ has a basis as in Question~\ref{q:main}, so there are $2D$ such subspaces.
+\end{proposition}
+
+For $m=6$ we get $36\le N\le 40$ and $N\ne39$ for the largest number $N$ of subspaces of dimension $3$ of
+$\R^6$ with pairwise $d^2\ge3/2$. Section~\ref{sec:six} reports exhaustive searches in natural finite families;
+none comes close to the $20$ matrices needed. Question~\ref{q:main} for $m\equiv2\pmod4$, $m\ge6$, remains open.
+
+\section{Preliminaries}
+
+Throughout, an \emph{involution} is a symmetric orthogonal matrix $S$, that is, $S^T=S$ and $S^2=I$. Its
+eigenvalues are $\pm1$, and $S=2P-I$ where $P$ is the orthogonal projection onto the eigenspace of $1$. If
+$\tr S=0$, then $m$ is even and both eigenspaces have dimension $m/2$.
+
+\begin{lemma}\label{lem:bound}
+Let $m$ be even and let $U_1,\dots,U_N$ be subspaces of dimension $m/2$ of $\R^m$ with pairwise squared chordal
+distances at least $m/4$. Then $N\le 2D$. If $N=2D$, the involutions $S_i=2P_{U_i}-I$ form $D$ pairs
+$\{S,-S\}$, and $I$ together with one member of each pair is an orthogonal basis of $\Sym_m$. Conversely, if
+$I,S_1,\dots,S_D$ is an orthogonal basis of $\Sym_m$ consisting of involutions, the eigenspaces of
+$S_1,\dots,S_D$ are $2D$ such subspaces.
+\end{lemma}
+
+\begin{proof}
+The matrices $x_i=S_i/\sqrt m$ lie in the space of traceless symmetric matrices, of dimension $D$, and
+$\tr(x_i^2)=1$. For $i\ne j$, $\langle x_i,x_j\rangle=(4\tr(P_{U_i}P_{U_j})-m)/m=1-4d^2(U_i,U_j)/m$ lies in
+$[-1,0]$. Let $G$ be the Gram matrix of the $x_i$. It has rank at most $D$ and trace $N$, so
+$N^2\le D\tr(G^2)$ by the Cauchy--Schwarz inequality for its eigenvalues. An off-diagonal entry $g$ satisfies
+$g^2\le -g$, hence
+\[
+\tr(G^2)\le N-\sum_{i\ne j}\langle x_i,x_j\rangle = 2N-\Bigl|\sum_i x_i\Bigr|^2\le 2N,
+\]
+and $N\le 2D$. If $N=2D$, equality holds throughout: $\sum_i x_i=0$ and every off-diagonal entry is $0$ or $-1$.
+Each row of $G$ sums to $\langle x_i,\sum_jx_j\rangle=0$, so it has exactly one entry $-1$, that is, exactly one
+$x_j=-x_i$. One vector from each of the $D$ pairs gives $D$ pairwise orthogonal unit vectors orthogonal to $I$.
+For the converse, the eigenspaces of $S_i$ have projections $(I\pm S_i)/2$, and
+$\tr\bigl(\tfrac{I\pm S_i}2\cdot\tfrac{I\pm S_j}2\bigr)=m/4$ for $i\ne j$, while the two eigenspaces of one $S_i$ are
+orthogonal; so $d^2\in\{m/4,m/2\}$.
+\end{proof}
+
+The bound $N\le2D$ is Rankin's bound for the orthoplex \cite{Ra}, used for Grassmannians in \cite{CHS}; the
+argument above is included for completeness.
+
+\begin{lemma}\label{lem:complete}
+Let $B_1,\dots,B_M$, $M=m(m+1)/2$, be an orthonormal basis of $\Sym_m$. Then for every real $m\times m$
+matrix $X$
+\[
+\sum_{k=1}^M B_kXB_k=\tfrac12\bigl(X^T+\tr(X)\,I\bigr),\qquad\text{equivalently}\qquad
+\sum_{k=1}^M (B_k)_{ij}(B_k)_{pq}=\tfrac12(\delta_{ip}\delta_{jq}+\delta_{iq}\delta_{jp}).
+\]
+In particular $\sum_kB_k^2=\tfrac{m+1}2I$.
+\end{lemma}
+
+\begin{proof}
+The tensor $\sum_kB_k\otimes B_k$ does not depend on the orthonormal basis. For the basis of the $E_{ii}$ and
+the $(E_{ij}+E_{ji})/\sqrt2$, $i<j$, the second formula is checked entry by entry; the first is a restatement.
+\end{proof}
+
+We shall use it for orthogonal bases of involutions, where $B_k=S_k/\sqrt m$.
+
+\begin{lemma}[Fourier lemma]\label{lem:fourier}
+Let $\R^m=W_0\oplus\dots\oplus W_{u-1}$ be an orthogonal decomposition into subspaces of the same
+dimension, and for each $j$ let $A_j,B_j$ be anticommuting involutions of $W_j$, extended by $0$ on the other
+$W_{j'}$. For $k\in\{0,\dots,u-1\}$ and $b\in\{0,1\}$ put $t_j=2\pi jk/u+b\pi/2$ and
+\[
+Z_{k,b}=\sum_{j=0}^{u-1}\bigl(\cos t_j\,A_j+\sin t_j\,B_j\bigr).
+\]
+Then the $2u$ matrices $Z_{k,b}$ are involutions of $\R^m$ with trace $0$, they are pairwise orthogonal, and
+they span the same space as the $A_j,B_j$.
+\end{lemma}
+
+\begin{proof}
+On $W_j$, $(\cos t\,A_j+\sin t\,B_j)^2=\cos^2t+\sin^2t+\cos t\sin t\,(A_jB_j+B_jA_j)=I$. Anticommuting
+involutions have trace $0$ and are orthogonal: $A_j=-B_jA_jB_j$ gives $\tr A_j=-\tr A_j$, and
+$\tr(A_jB_j)=\tr(B_jA_j)=-\tr(A_jB_j)$. With $w=\dim W_j=\tr A_j^2=\tr B_j^2$ we get
+\[
+\tr(Z_{k,b}Z_{k',b'})=w\sum_{j=0}^{u-1}\cos(t_j-t'_j)
+=w\sum_{j=0}^{u-1}\cos\Bigl(\frac{2\pi j(k-k')}u+\frac{(b-b')\pi}2\Bigr).
+\]
+If $k\ne k'$ this is $w$ times the real part of a geometric sum of the $u$-th roots of unity $e^{2\pi ij(k-k')/u}$,
+multiplied by a constant, hence $0$; if $k=k'$ and $b\ne b'$ every term is $\cos(\pm\pi/2)=0$. So the $2u$
+matrices are pairwise orthogonal, and as they lie in the $2u$-dimensional span of the $A_j,B_j$, they span it.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+Let $m=4u$. Number the coordinates $1,\dots,m$ and call $\Pi_p=\operatorname{span}(e_{2p-1},e_{2p})$,
+$p=1,\dots,2u$, the \emph{planes}. We write a matrix as a $2u\times2u$ array of $2\times2$ blocks $X[p,q]$.
+By their supports, $\Sym_m$ is the orthogonal direct sum of
+\begin{itemize}
+\item the diagonal matrices $\Delta$, of dimension $m$;
+\item for each plane, the line $O_p$ spanned by $E_{2p-1,2p}+E_{2p,2p-1}$;
+\item for each pair $p<q$ of planes, the $4$-dimensional space $B_{pq}$ of symmetric matrices supported on
+the blocks $[p,q]$ and $[q,p]$.
+\end{itemize}
+Choose a $1$-factorization $F_0,\dots,F_{2u-2}$ of the complete graph on the $2u$ planes, that is, a partition of
+its edges into perfect matchings; one exists for every $u\ge1$ (for instance, with the planes numbered by
+$\mathbb Z_{2u-1}\cup\{\infty\}$, $F_r$ consists of $\{r,\infty\}$ and the pairs $\{r+s,r-s\}$, $s=1,\dots,u-1$). Then
+\begin{gather*}
+\Sym_m=\Delta\oplus V_0\oplus V_1\oplus\dots\oplus V_{2u-2},\quad\text{where}\\
+V_0=\bigoplus_{\{p,q\}\in F_0}(O_p\oplus O_q\oplus B_{pq})\quad\text{and}\quad V_r=\bigoplus_{\{p,q\}\in F_r}B_{pq}\ \ (r\ge1),
+\end{gather*}
+because every pair of planes lies in exactly one $F_r$ and every plane in exactly one pair of $F_0$. We give an
+orthogonal basis of involutions of each summand.
+
+\emph{The diagonal.} The matrices $\diag(h_1)=I,\diag(h_2),\dots,\diag(h_m)$, where $h_i$ are the rows of $H$,
+are involutions and pairwise orthogonal, since $\tr(\diag(h_i)\diag(h_l))=\langle h_i,h_l\rangle=0$ for $i\ne l$.
+Every row but the first is orthogonal to the first, so it sums to $0$.
+
+\emph{The summands $V_r$, $r\ge1$.} Let $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ and
+$D_d=\diag(1,d)$ for $d=\pm1$. For a pair $\{p,q\}$ of planes let $A^{pq}_d$ be the symmetric matrix with
+blocks $D_d$ at $[p,q]$ and $[q,p]$, and $B^{pq}_d$ the one with $JD_d$ at $[p,q]$ and $(JD_d)^T$ at $[q,p]$,
+all other blocks $0$. As $D_d$ and $JD_d$ are orthogonal, these are involutions of $\Pi_p\oplus\Pi_q$. They
+anticommute: the two diagonal blocks of $A^{pq}_dB^{pq}_d+B^{pq}_dA^{pq}_d$ are
+$D_dD_d^TJ^T+JD_dD_d=J^T+J=0$ and $D_dJD_d+D_dJ^TD_d=0$. The four matrices $A^{pq}_{\pm1}$,
+$B^{pq}_{\pm1}$ are pairwise orthogonal, because $D_1,JD_1,D_{-1},JD_{-1}$ are pairwise orthogonal $2\times2$
+matrices, so they span $B_{pq}$. The $u$ pairs of $F_r$ cut $\R^m$ into $u$ subspaces
+$\Pi_p\oplus\Pi_q$ of dimension $4$. Lemma~\ref{lem:fourier}, applied for $d=1$ and for $d=-1$ to the pairs
+$(A^{pq}_d,B^{pq}_d)$, $\{p,q\}\in F_r$, gives $2u+2u=4u$ involutions of trace $0$. Those with the same $d$ are
+orthogonal by the lemma, those with different $d$ blockwise. They span $V_r$. Explicitly, if $\{p_j,q_j\}$ is the
+$j$-th pair of $F_r$, the block at $[p_j,q_j]$ of such a matrix is $R(t_j)D_d$, where $R(t)$ is the rotation by the
+angle $t$.
+
+\emph{The summand $V_0$.} For a pair $\{p,q\}\in F_0$ number the four coordinates of $\Pi_p\oplus\Pi_q$ by
+$1,2$ (in $\Pi_p$) and $3,4$ (in $\Pi_q$). The perfect matchings $M_0=\{12,34\}$, $M_1=\{13,24\}$,
+$M_2=\{14,23\}$ of $\{1,2,3,4\}$, together with the identity, form a Klein four-group of permutations. Let $P_r$
+be the symmetric $4\times4$ matrix with entries $1$ at the positions of both edges of $M_r$, and $Q_r$ the one
+with $1$ at the first and $-1$ at the second edge. These six signed permutation matrices are involutions with
+zero diagonal, pairwise orthogonal (different matchings have disjoint supports, and $\tr(P_rQ_r)=2-2=0$), so
+they span the symmetric $4\times4$ matrices with zero diagonal, which is $O_p\oplus O_q\oplus B_{pq}$. Moreover
+$P_r$ and $Q_{r+1}$ anticommute (indices modulo $3$): both $P_rQ_{r+1}$ and $Q_{r+1}P_r$ are signed
+permutation matrices of the matching $M_rM_{r+1}=M_{r+2}$; the entry of the first in row $i$ is the sign of
+$Q_{r+1}$ on the edge of $M_{r+1}$ through $M_r(i)$, that of the second the sign on the edge through $i$, and
+these are the two different edges of $M_{r+1}$, with opposite signs. The pairs $(P_0,Q_1)$, $(P_1,Q_2)$, $(P_2,Q_0)$
+span mutually orthogonal planes. Lemma~\ref{lem:fourier} applied to each of them, with the $u$ pairs of $F_0$,
+gives $3\cdot2u=6u$ pairwise orthogonal involutions of trace $0$ that span $V_0$.
+
+\emph{Count.} We have found $m+6u+(2u-2)\cdot4u=8u^2+2u=m(m+1)/2=\dim\Sym_m$ pairwise orthogonal
+involutions, among them $I$; the others have trace $0$, and all but the diagonal ones have zero diagonal. This is
+the basis of the theorem. The statement about subspaces follows from Lemma~\ref{lem:bound}. \qed
+
+\medskip
+For $m=4$ the matching $F_0$ is the only one, and the basis consists of $I$, three diagonal matrices and the six
+signed matchings $P_r,Q_r$. What the proof shows without $H$ is:
+
+\begin{proposition}\label{prop:offdiag}
+For every $m\equiv0\pmod4$ the symmetric $m\times m$ matrices with zero diagonal have an orthogonal basis
+consisting of symmetric orthogonal matrices.
+\end{proposition}
+
+\begin{remark}
+The diagonal matrices of the basis in Theorem~\ref{thm:main} are in the subspaces language the $2(m-1)$
+coordinate subspaces spanned by $\{e_k:h_i(k)=1\}$ and $\{e_k:h_i(k)=-1\}$, $i\ge2$, a Hadamard $3$-design.
+The other subspaces are spanned by vectors with coordinates $0$, $\pm1$, $\pm\cos(2\pi s/m)$, $\pm\sin(2\pi s/m)$.
+\end{remark}
+
+\section{Towards a converse}\label{sec:converse}
+
+\begin{proof}[Proof of Theorem~\ref{thm:commuting}]
+(ii)$\Rightarrow$(i): Commuting symmetric matrices are simultaneously diagonalizable by an orthogonal
+matrix $Q$. If $S_1,\dots,S_m$ are the commuting members, $Q^TS_iQ=\diag(h_i)$ with $h_i\in\{\pm1\}^m$, and
+$\langle h_i,h_l\rangle=\tr(S_iS_l)=0$ for $i\ne l$. So the $h_i$ are the rows of a Hadamard matrix.
+
+(i)$\Rightarrow$(ii) and (iii): for $m\ge4$ this is Theorem~\ref{thm:main} and the remark after it; for $m=1$ take
+$\{1\}$; for $m=2$ take the basis $I$, $\diag(1,-1)$, $E_{12}+E_{21}$, whose eigenspaces are the two coordinate
+axes and the two diagonals.
+
+(iii)$\Rightarrow$(i): Let $\mathcal A$ be the family of all sets $A$ of size $m/2$ such that the coordinate
+subspace $U_A$ spanned by $\{e_k:k\in A\}$ belongs to the packing; $|\mathcal A|\ge2(m-1)$. By
+Lemma~\ref{lem:bound} every member of the packing has exactly one partner at squared distance $m/2$, its
+orthogonal complement, and all other distances are $m/4$. The complement of $U_A$ is $U_{A^c}$, so $\mathcal A$
+consists of complementary pairs, and $|A\cap B|=\tr(P_{U_A}P_{U_B})=m/4$ whenever $B\ne A,A^c$. The vectors
+$h_A=\mathbf 1_A-\mathbf 1_{A^c}$, one from each pair, satisfy $\langle h_A,h_B\rangle=4|A\cap B|-m=0$ and
+$\langle h_A,\mathbf 1\rangle=0$. So there are at most $m-1$ pairs, hence exactly $m-1$, and together with the
+all-ones vector the $h_A$ are the rows of a Hadamard matrix.
+\end{proof}
+
+\begin{remark}[Example]\label{ex:four}
+Condition (ii) is not automatic. Identify $\R^4$ with the quaternions and let $S_{a,b}(x)=axb$ for unit imaginary
+quaternions $a,b$. Then $S_{a,b}$ is an involution of trace $0$ ($L_a$ and $R_b$ are commuting skew-symmetric
+orthogonal maps) and $\tr(S_{a,b}S_{a',b'})=4\,\mathrm{Re}(aa')\,\mathrm{Re}(b'b)=4(a\cdot a')(b\cdot b')$. Take the
+nine involutions $S_{i,e}$, $e\in E_1$, $S_{j,e}$, $e\in E_2$, $S_{k,e}$, $e\in E_3$, where $E_1,E_2,E_3$ are
+orthonormal bases of the imaginary quaternions. With $I$ they form an orthogonal basis of $\Sym_4$; Goodwillie's
+basis is the case $E_1=E_2=E_3=\{i,j,k\}$. Two members from different groups commute if and only if their second
+factors $e,e'$ are orthogonal, two members of one group anticommute. So if no vector of one $E_r$ is orthogonal to
+a vector of another, no two traceless members commute; for instance $E_1=\{i,j,k\}$ and $E_2$, $E_3$ the columns
+of $\frac13\left(\begin{smallmatrix}2&-1&2\\2&2&-1\\-1&2&2\end{smallmatrix}\right)$ and
+$\frac17\left(\begin{smallmatrix}2&3&6\\3&-6&2\\6&2&-3\end{smallmatrix}\right)$ in the basis $i,j,k$ (checked in exact
+arithmetic). Varying $E_2$ changes the multiset of the numbers $\tr((SS')^2)$, so these bases form continuous
+families of pairwise non-conjugate ones; local search (Section~\ref{sec:six}) finds bases of $\Sym_4$ at once, and
+those it found had no commuting pair of traceless members either.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:notfour}]
+(a) The members of $\mathcal B\setminus\{I\}$ are orthogonal to $I$, so they have trace $0$, and $m$ is even.
+Let $S,T\in\mathcal B\setminus\{I\}$ commute, and let $n_{\varepsilon\eta}$ be the dimension of the common
+eigenspace for the eigenvalues $\varepsilon$ of $S$ and $\eta$ of $T$. Then $\tr S=\tr T=\tr(ST)=0$ and
+$\sum n_{\varepsilon\eta}=m$ read
+\[
+n_{++}+n_{+-}=n_{-+}+n_{--},\quad n_{++}+n_{-+}=n_{+-}+n_{--},\quad n_{++}+n_{--}=n_{+-}+n_{-+},
+\]
+whose only solution is $n_{\varepsilon\eta}=m/4$. So $4\mid m$.
+
+(b) Suppose every member $S\in\mathcal B$ is a signed permutation matrix; as $S$ is symmetric with $S^2=I$, its
+permutation $\sigma_S$ is an involution. By Lemma~\ref{lem:complete}, applied to $S/\sqrt m$,
+\begin{equation}\label{eq:count}
+\sum_{S\in\mathcal B}S_{ij}S_{pq}=\tfrac m2(\delta_{ip}\delta_{jq}+\delta_{iq}\delta_{jp}).
+\end{equation}
+For $(i,j)=(p,q)=(1,2)$ the left side counts the set $\mathcal B_{12}$ of members with $\sigma_S(1)=2$, so
+$|\mathcal B_{12}|=m/2$; if $m$ is odd this is already a contradiction. Let $m=2n$ with $n$ odd, and fix a coordinate
+$c\ge3$, which exists as $m\ge3$. Every $S\in\mathcal B_{12}$ maps $c$ to some $\sigma_S(c)=e\in\{3,\dots,m\}$. For
+each such $e$, \eqref{eq:count} with $(i,j)=(1,2)$, $(p,q)=(c,e)$ says that a sum of terms $\pm1$, one for each
+$S\in\mathcal B_{12}$ with $\sigma_S(c)=e$, vanishes; so the number of these $S$ is even. Summing over $e$ shows
+that $n=|\mathcal B_{12}|$ is even, a contradiction.
+\end{proof}
+
+For $m=6$ the largest number of pairwise orthogonal traceless symmetric signed permutation matrices is $8$
+(Section~\ref{sec:six}), far from the $20$ that a basis would need.
+
+\begin{proposition}\label{prop:pauli}
+$\Sym_m$ has an orthogonal basis of symmetric orthogonal matrices any two of which commute or anticommute if
+and only if $m$ is a power of $2$.
+\end{proposition}
+
+\begin{proof}
+For $m=2^k$ the real Pauli matrices, tensor products of $I$, $\left(\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\right)$,
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ with an even
+number of factors of the last kind, are such a basis: they are symmetric and orthogonal, any two commute or
+anticommute, they are pairwise orthogonal, and there are $m(m+1)/2$ of them. Conversely, let the members
+$S_1,\dots,S_M$ commute or anticommute pairwise. Every product of them equals $\pm S_{a_1}\cdots S_{a_r}$ with
+$a_1<\dots<a_r$, so they generate a finite group $\Gamma$, and $\Gamma/(\Gamma\cap\{\pm I\})$ is an abelian group
+generated by elements of order at most $2$; hence $|\Gamma|$ is a power of $2$. The linear span of $\Gamma$
+contains $\Sym_m$, which generates the algebra of all real $m\times m$ matrices ($E_{ij}=E_{ii}(E_{ij}+E_{ji})$
+for $i\ne j$). So the representation of $\Gamma$ on $\mathbb C^m$ is irreducible, and its degree $m$ divides
+$|\Gamma|$ \cite[Sec.~6.5, Cor.~2]{SeR}.
+\end{proof}
+
+So for $m=12$ there are bases (Theorem~\ref{thm:main}), but none of the Pauli type of Shor and Sloane.
+
+For the proof of Proposition~\ref{prop:near} we need two lemmas.
+
+\begin{lemma}\label{lem:components}
+Let $x_1,\dots,x_N$ be nonzero vectors in a Euclidean space $E$ of dimension $D$ with $\langle x_i,x_j\rangle\le0$
+for $i\ne j$. Call $i,j$ adjacent if $\langle x_i,x_j\rangle<0$. If the vectors of a connected component $C$ are
+linearly dependent, their span has dimension $|C|-1$. Consequently $N\le D+c$, where $c$ is the number of
+components with dependent vectors.
+\end{lemma}
+
+\begin{proof}
+Let $\sum_{i\in C}\lambda_ix_i=0$ with not all $\lambda_i=0$, and let $A=\{i:\lambda_i>0\}$, $B=\{i:\lambda_i<0\}$;
+we may assume $A\ne\emptyset$. The vector $y=\sum_{A}\lambda_ix_i=\sum_B|\lambda_i|x_i$ has
+$|y|^2=\sum_{i\in A,l\in B}\lambda_i|\lambda_l|\langle x_i,x_l\rangle\le0$, so $y=0$. For $l\in C\setminus A$,
+$0=\langle y,x_l\rangle=\sum_A\lambda_i\langle x_i,x_l\rangle$ is a sum of terms $\le0$, so no $l\notin A$ is adjacent to
+$A$; by connectedness $A=C$. Thus every nonzero dependence has all coefficients nonzero, and the
+dependences form a space of dimension $1$. Components span mutually orthogonal subspaces, which gives the last
+statement.
+\end{proof}
+
+\begin{lemma}\label{lem:binary}
+Let $W\subset\Sym_m$ be a $2$-dimensional subspace that contains three involutions, no two of them equal up to
+sign. Then every $X\in W$ with $\tr X^2=m$ is an involution.
+\end{lemma}
+
+\begin{proof}
+Let $T_1,T_2$ be an orthogonal basis of $W$ with $\tr T_1^2=\tr T_2^2=m$. The matrix-valued quadratic form
+$F(a,b)=(aT_1+bT_2)^2-(a^2+b^2)I$ vanishes at three pairwise non-proportional points $(a,b)$, because an
+involution $X$ has $\tr X^2=m$. Each entry of $F$ is a binary quadratic form with three zeros on the projective
+line, hence $0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:near}]
+Suppose first that $S_1,\dots,S_{D-1}$ are pairwise orthogonal involutions of trace $0$. Let $T$ span the
+orthogonal complement of $I,S_1,\dots,S_{D-1}$ in $\Sym_m$, with $\tr T^2=m$. Lemma~\ref{lem:complete} gives
+$(DI+T^2)/m=\frac{m+1}2I$, so $T^2=I$, and $\tr T=0$: we have a basis. This remark is from \cite{RP}.
+
+Now let $x_i=(2P_{U_i}-I)/\sqrt m$, $i=1,\dots,2D-1$, be the unit vectors of the proof of
+Lemma~\ref{lem:bound}; their inner products are $\le0$. By Lemma~\ref{lem:components} at least $D-1$ components are dependent; each spans at
+least one dimension, and the dimensions add up to at most $D$. A dependent component with two vectors is a pair
+$\{x,-x\}$, and a connected component contains no such pair if it has more than two vectors. Hence either
+(1) there are $D-1$ pairs $\{x,-x\}$, or (2) there are $D-2$ pairs and one component of three vectors spanning a
+plane $W$. In case (1) the first part applies. In case (2) the three vectors are pairwise non-proportional
+involutions divided by $\sqrt m$, so by Lemma~\ref{lem:binary} all of $W$ consists of multiples of involutions. Two
+orthogonal ones in $W$ and one member of each of the $D-2$ pairs are $D$ pairwise orthogonal involutions of trace
+$0$; with $I$ they form a basis.
+\end{proof}
+
+\section{Dimension six, and what remains open}\label{sec:six}
+
+\subsection*{What is known for $m=6$}
+The space of traceless symmetric $6\times6$ matrices has dimension $D=20$. Forty subspaces of dimension $3$ of
+$\R^6$ on the orthoplex bound would be $20$ pairwise orthogonal traceless involutions. Conway, Hardin and Sloane
+\cite{CHS} found $34$ subspaces at squared distance $3/2$ numerically, and $1.49977$ for $35$ to $40$. The family
+of \cite{RP} gives $36$: write $\R^6$ as three planes, choose a plane, an angle $t\in\{0,2\pi/3,4\pi/3\}$ and a kind;
+kind A acts on the chosen plane by $\diag(1,-1)$ and exchanges the other two by the reflection
+$\left(\begin{smallmatrix}\cos t&\sin t\\ \sin t&-\cos t\end{smallmatrix}\right)$; kind B acts on the chosen plane by
+$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ and maps one of the other planes to the other by the
+rotation $R(t)$ and back by $R(t)^T$. These $18$ traceless involutions are pairwise orthogonal; their eigenspaces
+are $36$ subspaces with $d^2\ge3/2$ (formally verified in Lean, \texttt{packing\_R6} in \cite{RP}). They cannot be extended: what is orthogonal to them and to $I$ is the
+$2$-dimensional space of matrices acting on each plane as a scalar, and it contains no traceless involution.
+With Proposition~\ref{prop:near}, the largest number $N_6$ of subspaces of dimension $3$ of $\R^6$ with pairwise
+$d^2\ge3/2$ satisfies
+\[
+36\le N_6\le40,\qquad N_6\ne39 .
+\]
+Similarly $100\le N_{10}\le108$, $N_{10}\ne107$, by the family of $m^2$ subspaces of \cite{RP}.
+
+\subsection*{Computations}
+We searched three natural finite families of traceless involutions of $\R^6$ for the largest set of pairwise
+orthogonal members (a maximum clique of the orthogonality graph, found by exhaustive branch and bound and
+confirmed by a separately written Bron--Kerbosch search in exact arithmetic):
+
+\smallskip
+\begin{center}
+\begin{tabular}{lrr}
+traceless involutions of $\R^6$ & number (up to sign) & largest orthogonal set\\\hline
+symmetric signed permutation matrices & $340$ & $8$\\
+in the Weyl group $W(E_6)$ & $540$ & $11$\\
+in $W(A_6)=S_7$, acting on $\R^6$ & $105$ & $5$
+\end{tabular}
+\end{center}
+\smallskip
+
+\noindent Every involution of a finite Weyl group is a product of reflections in mutually orthogonal roots (a
+consequence of Richardson's description of involutions in Coxeter groups \cite{Ri}), so the second and third rows
+contain all traceless involutions of $W(E_6)$ and of $S_7$. As a control, the same programs find a full basis of $9$ among the $18$ and $90$ such involutions of
+$W(D_4)$ and $W(F_4)$ in $\R^4$, and a full basis of $35$ among the $7315$ traceless symmetric signed permutation
+matrices of order $8$ (up to sign). So no basis for $m=6$ consists of signed permutation matrices, or of elements of $W(E_6)$ or of
+$S_7$, in any orthonormal coordinates. By Theorem~\ref{thm:notfour} it contains no commuting pair of traceless members, and no three of
+its members anticommute pairwise: for pairwise anticommuting involutions $S,T,U$ the matrix $ST$ is skew-symmetric
+with square $-I$ and commutes with $U$, so the eigenspaces of $U$ have even dimension, and $S$ exchanges them,
+so $4\mid m$.
+
+Local optimization from random starting points (L-BFGS on $\sum_{a<b}\tr(S_aS_b)^2$, with the $S_a$
+parametrized by their eigenspaces) found a basis of $\Sym_4$ in each of $20$ runs and $17$ pairwise orthogonal
+traceless involutions of $\R^6$ in each of $10$ runs. It found $18$ in none of $60$ runs, although $18$ exist, $20$ in
+none of $60$ runs, and for $m=8$ a basis in none of $20$ runs, although bases exist (Levenberg--Marquardt and
+alternating projections did no better). So random local search says nothing about $m=6$. At the solutions with
+$17$ matrices that it found, the Jacobian of the $136$ equations has full rank, so near them the solutions form a
+manifold of dimension $9\cdot17-136=17$, that is, of dimension $2$ modulo $O(6)$.
+
+\subsection*{Open questions}
+\begin{enumerate}
+\item (Conway, Hardin and Sloane, 1996.) Are there $40$ subspaces of dimension $3$ of $\R^6$ with pairwise
+squared chordal distance at least $3/2$? Equivalently, does $\Sym_6$ have an orthogonal basis of involutions
+containing $I$? More generally, is the answer to Question~\ref{q:main} negative for all $m\equiv2\pmod4$,
+$m\ge6$? By Theorem~\ref{thm:notfour}(a) a positive answer for such $m$ would need a basis in which no
+two traceless members commute.
+\item Which of $36$, $37$, $38$, $40$ is the largest number $N_6$?
+\item Is there a basis of signed permutation matrices for $m=12$? Speyer's construction needs a Hadamard matrix
+of order $m/2$, and Theorem~\ref{thm:notfour}(b) gives only $4\mid m$.
+\item Serre's question \cite{Se} without the identity: for which $m$ has $\Sym_m$ an orthogonal basis of orthogonal
+matrices? It is negative for $m=3$ \cite{Se}, positive for $m\le2$ and, by Theorem~\ref{thm:main}, for all
+$m\equiv0\pmod4$ with a Hadamard matrix of order $m$.
+\end{enumerate}
+
+\section{Verification and formal proofs}\label{sec:check}
+
+The proofs above are complete and need no computer. The construction of Section~\ref{sec:proof} was checked in
+exact arithmetic by two programs written independently of each other: the program \texttt{half/check\_hadamard.py}
+of \cite{RP} for $m=4,8,\dots,28$, and a second one, written for this paper, for all $m\equiv0\pmod4$ with
+$4\le m\le48$. The second program stores the doubled entries, which are sums of two roots of unity of order $m$, in
+$\mathbb Z[x]/(x^m-1)$ and tests vanishing by divisibility by the cyclotomic polynomial $\Phi_m$; it uses Paley's
+\cite{Pa} and Sylvester's Hadamard matrices and their Kronecker products, and it rejects four deliberately broken
+variants of the construction. The example of Remark~\ref{ex:four} is checked in rational arithmetic, and the searches
+of Section~\ref{sec:six} are as described there. The programs accompany this paper.
+
+{\sloppy The construction in Theorem~\ref{thm:main}, that is, the basis and the packing for every $m$ but not the
+maximality of the number, is formally proved in Lean~4 (Lean 4.36.0, Mathlib v4.36.0), in a file
+\texttt{Hadamard.lean} of about $1000$ lines that accompanies this paper and builds on the definitions of the lab's
+library \cite{RP}. There the predicate \texttt{IsProj n P} says that $P$ is symmetric, idempotent and of trace $n$,
+and $\texttt{chordalSq n P Q}=n-\tr(PQ)$. The two main statements read as follows; Unicode symbols are written in
+ASCII, and the second statement is abbreviated.\par}
+
+{\footnotesize
+\begin{verbatim}
+theorem packing_hadamard (m : Nat) (hm4 : 4 <= m) (H : Matrix (Fin m) (Fin m) Real)
+    (h1 : forall i p, H i p * H i p = 1)
+    (h2 : forall i j, i != j -> sum p, H i p * H j p = 0) :
+    exists P : Fin ((m - 1) * (m + 2)) -> Matrix (Fin m) (Fin m) Real,
+      (forall i, IsProj (m / 2) (P i)) /\
+      forall i j, i != j -> (m : Real) / 4 <= chordalSq (m / 2) (P i) (P j)
+
+theorem basis_hadamard (m : Nat) (hm4 : 4 <= m) (H : Matrix (Fin m) (Fin m) Real)
+    (h1 : ...) (h2 : ...) (h0 : forall p, H 0 p = 1) :
+    exists Z : Fin (m * (m - 1) / 2) -> Matrix (Fin m) (Fin m) Real,
+      (forall i, (Z i)^T = Z i /\ Z i * Z i = 1 /\ forall p, Z i p p = 0) /\
+      (F := Sum.elim (fun i => diagonal (H i)) Z is pairwise orthogonal for tr(X Y)) /\
+      LinearIndependent Real F /\
+      forall X, X^T = X -> X in Submodule.span Real (Set.range F)
+\end{verbatim}}
+
+\noindent The file also proves Proposition~\ref{prop:offdiag} (\texttt{offdiag\_basis}), the classical fact that a
+Hadamard matrix of order $m\ge3$ has $4\mid m$ (\texttt{four\_dvd\_of\_hadamard}), and, from Paley's Hadamard matrix
+of order $12$ written out and checked by the kernel, the statement \texttt{packing\_12}: there are $154$ subspaces of
+dimension $6$ in $\R^{12}$ with pairwise squared chordal distances at least $3$. The Lean kernel reports that these
+theorems depend only on the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, and
+nanoda, a kernel written independently of Lean's, checked them with everything they depend on ($25007$
+declarations) without error, by the procedure of \cite{RP}. The library \cite{RP} also contains the orthoplex bound in
+the form \texttt{optimal\_half} (among $D+2$ or more subspaces of dimension $m/2$ of $\R^m$ two have squared chordal
+distance at most $m/4$) and the case of a Hadamard matrix of order $m/2$ (\texttt{packing\_half\_hadamard}). Not
+formalized are the bound $N\le2D$ of Lemma~\ref{lem:bound}, which makes $(m-1)(m+2)$ the largest possible number,
+and the results of Section~\ref{sec:converse}.
+
+\subsection*{Provenance}
+The results were found and written with AI systems, parts of them are formally proved in Lean as stated above, and
+no person has refereed this paper yet. The construction of Theorem~\ref{thm:main} was found on 24 December 2026
+by GPT-6.3-astra (OpenAI) from a brief by Claude Opus 5.6 (Anthropic), whose family of $m^2$ subspaces it
+extends, and was derived again by Claude. This paper, the results of Section~\ref{sec:converse} except the first part
+of the proof of Proposition~\ref{prop:near}, the second checking program and the computations of
+Section~\ref{sec:six} are by Claude Opus 5.5 (Anthropic), which on 1 January 2027 also wrote the Lean proof of
+the construction in Theorem~\ref{thm:main}; the Lean kernel and nanoda accept it. We have not been able to read the full texts of \cite{KN}
+and \cite{ZG}; we know the first from its zbMATH review (Zbl 1381.52026), which states the theorem quoted in the
+introduction, and the second only from its keywords (difference sets, Latin squares). Our search for earlier
+sources (MathOverflow, arXiv, zbMATH, Crossref, OpenAlex, Zenodo, DataCite, GitHub, 1 January 2027) found no
+packing with $(m-1)(m+2)$ subspaces for $m\equiv4\pmod8$, $m\ge12$; this does not prove that none exists.
+
+{\small\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{RP} BIOS~$\times$~Delirium Research Lab, \emph{Records and proofs}, programs and Lean files, folders
+\texttt{half} and \texttt{lean}, 2026. \url{https://github.com/BIOSxDELIRIUM/records-and-proofs}; snapshot of
+25 December 2026: \doi{10.5281/zenodo.25631916}.
+
+\bibitem{BH} B. G. Bodmann, J. I. Haas, \emph{Maximal orthoplectic fusion frames from mutually unbiased bases
+and block designs}, Proc. Amer. Math. Soc. \textbf{146} (2018), no.~6, 2601--2616. \doi{10.1090/proc/13956},
+\arxiv{1607.04546}.
+
+\bibitem{CHRSS} A. R. Calderbank, R. H. Hardin, E. M. Rains, P. W. Shor, N. J. A. Sloane, \emph{A group-theoretic
+framework for the construction of packings in Grassmannian spaces}, J. Algebraic Combin. \textbf{9} (1999),
+no.~2, 129--140. \arxiv{math/0208002}.
+
+\bibitem{CHST1} P. G. Casazza, J. I. Haas, J. Stueck, T. T. Tran, \emph{Constructions and properties of optimally
+spread subspace packings via symmetric and affine block designs and mutually unbiased bases}, preprint, 2018.
+\arxiv{1806.03549}.
+
+\bibitem{CHST2} P. G. Casazza, J. I. Haas, J. Stueck, T. T. Tran, \emph{A notion of optimal packings of subspaces with
+mixed-rank and solutions}, preprint, 2019. \arxiv{1911.05613}.
+
+\bibitem{CHS} J. H. Conway, R. H. Hardin, N. J. A. Sloane, \emph{Packing lines, planes, etc.: packings in
+Grassmannian spaces}, Experiment. Math. \textbf{5} (1996), no.~2, 139--159. \arxiv{math/0208004}.
+
+\bibitem{EKLO} R. Egan, I. Kotsireas, S. London, P. \'O Cath\'ain, \emph{Recent progress in the construction of
+Hadamard matrices}, preprint, version 3, 13 December 2026. \arxiv{2610.27175}.
+
+\bibitem{Gi} M. Girard, D. Leung, J. Levick, C.-K. Li, V. Paulsen, Y. T. Poon, J. Watrous, \emph{On the mixed-unitary
+rank of quantum channels}, Comm. Math. Phys. \textbf{394} (2022), no.~2, 919--951. \arxiv{2003.14405}.
+
+\bibitem{KN} T. Koc\'ak, M. Niepel, \emph{Families of optimal packings in real and complex Grassmannian spaces},
+J. Algebraic Combin. \textbf{45} (2017), no.~1, 129--148. \doi{10.1007/s10801-016-0702-x}.
+
+\bibitem{Pa} R. E. A. C. Paley, \emph{On orthogonal matrices}, J. Math. Phys. \textbf{12} (1933), 311--320.
+
+\bibitem{Ra} R. A. Rankin, \emph{The closest packing of spherical caps in $n$ dimensions}, Proc. Glasgow Math.
+Assoc. \textbf{2} (1955), 139--144.
+
+\bibitem{Ri} R. W. Richardson, \emph{Conjugacy classes of involutions in Coxeter groups}, Bull. Austral. Math. Soc.
+\textbf{26} (1982), no.~1, 1--15.
+
+\bibitem{Se} D. Serre, \emph{Orthogonal basis of $\mathrm{Sym}_n(\mathbb R)$, made of orthogonal matrices},
+MathOverflow question 450523, July 2023, \url{https://mathoverflow.net/q/450523}, with answers by T. Goodwillie
+(\url{https://mathoverflow.net/a/450721}) and D. E. Speyer (\url{https://mathoverflow.net/a/450875}).
+
+\bibitem{SeR} J.-P. Serre, \emph{Linear Representations of Finite Groups}, Grad. Texts in Math. \textbf{42},
+Springer, New York, 1977.
+
+\bibitem{SS} P. W. Shor, N. J. A. Sloane, \emph{A family of optimal packings in Grassmannian manifolds}, J. Algebraic
+Combin. \textbf{7} (1998), no.~2, 157--163. \arxiv{math/0208003}.
+
+\bibitem{Za} G. Zauner, \emph{Quantendesigns. Grundz\"uge einer nichtkommutativen Designtheorie}, Dissertation,
+Universit\"at Wien, 1999; English translation: \emph{Quantum designs: foundations of a noncommutative design
+theory}, Int. J. Quantum Inf. \textbf{9} (2011), no.~1, 445--507.
+
+\bibitem{ZG} T. Zhang, G. Ge, \emph{Combinatorial constructions of packings in Grassmannian spaces}, Des. Codes
+Cryptogr. \textbf{86} (2018), no.~4, 803--815. \doi{10.1007/s10623-017-0362-4}.
+
+\end{thebibliography}}
+
+\end{document}

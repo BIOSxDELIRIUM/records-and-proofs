@@ -16,6 +16,7 @@ jobs:
       - run: python3 orthoplex/verify.py
       - run: python3 half/check.py
       - run: python3 half/check_hadamard.py
+      - run: python3 hadamard-packings/check/check2_order_m.py && python3 hadamard-packings/check/example_m4_noncommuting.py
       - run: python3 simplex/verify.py
       - run: python3 notbound/check.py
       - run: python3 flower-intersections/verify.py

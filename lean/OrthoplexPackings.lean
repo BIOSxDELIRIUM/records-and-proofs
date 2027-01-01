@@ -4,3 +4,4 @@ import OrthoplexPackings.R9
 import OrthoplexPackings.R11
 import OrthoplexPackings.More
 import OrthoplexPackings.Golay
+import OrthoplexPackings.Hadamard

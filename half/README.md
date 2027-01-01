@@ -64,7 +64,7 @@ Hadamard matrices are reported for every order divisible by 4 below 3452 (R. Ega
 
 4. The three families use different entries: the diagonal, the entries between different blocks, and the entries off the diagonal inside the blocks. Together there are (4u-1) + 4u (2u-2) + 6u = 8u^2 + 2u - 1 = m(m+1)/2 - 1 matrices of trace 0. QED
 
-**Check.** `python3 half/check_hadamard.py` builds the matrices for m = 4, 8, ..., 28 and verifies them exactly, with entries in sums of roots of unity, in a few seconds; `python3 half/check_hadamard.py 44` does one other order. Standard library only. This theorem is not formalised in Lean yet.
+**Check.** `python3 half/check_hadamard.py` builds the matrices for m = 4, 8, ..., 28 and verifies them exactly, with entries in sums of roots of unity, in a few seconds; `python3 half/check_hadamard.py 44` does one other order. Standard library only. Formal proof in Lean 4, for every m: `packing_hadamard` in [lean](../lean). A paper with the converse results: [hadamard-packings](../hadamard-packings).
 
 **What was known.**
 

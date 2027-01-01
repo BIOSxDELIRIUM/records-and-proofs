@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this paper or its programs, please cite it as below."
+title: "Every Hadamard matrix gives an optimal Grassmannian packing"
+abstract: "By the orthoplex bound of Conway, Hardin and Sloane, at most (m-1)(m+2) subspaces of dimension m/2 of R^m can have pairwise squared chordal distance at least m/4. We show that a Hadamard matrix of order m gives a packing of this size: the diagonal matrices formed by the rows of a normalized Hadamard matrix extend to an orthogonal basis of the symmetric matrices that consists of symmetric orthogonal matrices. This was known for powers of two and when there is a Hadamard matrix of order m/2; new to our knowledge are the dimensions m congruent to 4 modulo 8, for instance 154 subspaces of dimension 6 in R^12. Conversely, a basis of this kind with m commuting members exists if and only if a Hadamard matrix of order m exists. The construction is formally proved in Lean 4."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "CC-BY-4.0"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - Grassmannian packings
+  - Hadamard matrices
+  - orthoplex bound
+  - orthogonal bases of symmetric matrices
+  - Lean 4

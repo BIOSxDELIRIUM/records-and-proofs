@@ -32,6 +32,11 @@ import OrthoplexPackings
 #check @Orthoplex.optimal_8_2
 #check @Orthoplex.packing_golay
 #check @Orthoplex.optimal_golay
+#check @Orthoplex.packing_hadamard
+#check @Orthoplex.basis_hadamard
+#check @Orthoplex.offdiag_basis
+#check @Orthoplex.packing_12
+#check @Orthoplex.four_dvd_of_hadamard
 #print axioms Orthoplex.packing_half
 #print axioms Orthoplex.optimal_half
 #print axioms Orthoplex.packing_half_even
@@ -62,3 +67,8 @@ import OrthoplexPackings
 #print axioms Orthoplex.optimal_8_2
 #print axioms Orthoplex.packing_golay
 #print axioms Orthoplex.optimal_golay
+#print axioms Orthoplex.packing_hadamard
+#print axioms Orthoplex.basis_hadamard
+#print axioms Orthoplex.offdiag_basis
+#print axioms Orthoplex.packing_12
+#print axioms Orthoplex.four_dvd_of_hadamard
