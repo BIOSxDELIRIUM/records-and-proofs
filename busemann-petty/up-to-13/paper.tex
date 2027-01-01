@@ -1,0 +1,1340 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Fk}{\mathcal F}
+\newcommand{\Kk}{\mathcal K}
+\newcommand{\Tc}{\mathcal T}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\dd}{\,d}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\bU}{\mathbf U}
+\newcommand{\bJ}{\mathbf J}
+\newcommand{\tr}{\operatorname{tr}}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\diag}{diag}
+\title[The sixth Busemann--Petty problem up to dimension thirteen]{The sixth Busemann--Petty problem\\ in dimensions up to thirteen}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+Busemann and Petty asked in 1956 whether, among origin-symmetric
+convex bodies, the ellipsoids minimize the largest volume of a cone
+whose base is a central hyperplane section and whose apex lies in the
+body, relative to the volume of the body. We give an independent,
+self-contained and computer-assisted proof that they do, with equality
+only for ellipsoids, in every dimension $3\le n\le13$. Dimension three
+is due to Fei and, independently, to Ryabogin, Tatarko, Yaskin and
+Zvavitch, and dimensions
+$4\le n\le11$ are proved in a recent preprint of Koide, which we have
+not checked; to our knowledge dimensions $12$ and $13$ are new. In
+covariance position the problem becomes a one-sided inequality between
+the radial function of the body, its Funk transform and its support
+function. We exclude every other body by exact dual certificates that
+combine spherical harmonic multipliers, the curvature of the polar
+body, one-dimensional marginal comparisons and, in dimension $13$, the
+second derivative of parallel sections. From dimension five on, a
+lower bound for the volume comes from an entropy lemma of Shao, which
+we prove in full. The $24$ certificates are rational data, checked by
+one exact verifier.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a convex body $K\subset\R^n$ containing the origin in its interior
+let $h_K(u)=\max_{x\in K}\langle x,u\rangle$ be its support function.
+When $K=-K$, the largest cone with base $K\cap u^\perp$ and apex in $K$
+has volume $h_K(u)\,|K\cap u^\perp|/n$; here $|\cdot|$ is volume in
+the dimension of the set. Problem~6 of Busemann and Petty \cite{BP}
+asks whether the largest of these cones, relative to $|K|$, is smallest
+exactly for ellipsoids. For the unit ball the product
+$h_K(u)|K\cap u^\perp|$ equals $\kappa_{n-1}$ in every direction, where
+$\kappa_j=|B^j|$, and a linear map multiplies all these cones and $K$
+by the same factor. We prove:
+
+\begin{theorem}\label{main}
+Let $3\le n\le 13$ and let $K\subset\R^n$ be an origin-symmetric convex body. Then
+\[
+ \max_{u\in\sph} h_K(u)\,|K\cap u^\perp|\ \ge\ \frac{\kappa_{n-1}}{\kappa_n}\,|K|,
+\]
+with equality if and only if $K$ is an ellipsoid.
+\end{theorem}
+
+\subsection*{What was known} In dimension three the theorem was proved
+by Fei \cite{Fei} and, independently, by Ryabogin, Tatarko, Yaskin and
+Zvavitch \cite{RTYZ}, as a consequence of the sharp inequality
+$|K|^2|(IK)^\circ|\le 64/27$ for the polar of the intersection body. For $4\le n\le 11$ it is
+proved in the preprint of A.~Koide \cite{Ko}, posted on Figshare on
+23~December 2026. By the abstract on the page of the record this preprint proves the sixth
+problem for $4\le n\le11$ with uniqueness of ellipsoids, the eighth
+problem for $4\le n\le 6$ and sharp local stability in every dimension
+$n\ge3$, by marginal comparisons, spherical harmonic estimates and
+exact rational inequalities. We could not obtain the file with our
+tools, so we have not read the proof and have not checked it. S.~Shao
+solved the fifth and the eighth problems of Busemann and Petty in all
+dimensions $n\ge 3$ \cite{Sh5,Sh8}. From dimension five on, our proof
+uses the entropy estimate of \cite[Section ``Entropy and mean-square
+support'']{Sh5} (Proposition~\ref{entropy} below). It bounds the
+isotropic constant of every origin-symmetric convex body by
+$e^{-h_0}<0.2924$, where $h_0=1.22963\ldots$ is the constant of
+Proposition~\ref{entropy}. According to the abstract on its page, Koide's preprint
+contains an entropy bound of the same kind, which gives $0.2932$ \cite{Ko}. Since \cite{Sh5} has not
+been refereed, Appendix~\ref{app:entropy} proves this estimate in full,
+so the present paper does not rest on an unrefereed source.
+
+In a companion paper \cite{HD} we prove the theorem in all sufficiently
+large dimensions; the threshold there is not explicit.
+
+\subsection*{What is new} We give an independent and self-contained
+proof for all $3\le n\le 13$, with public certificates and a
+verifier in one file. To our knowledge the cases $n=12$ and $n=13$ are
+new. The problem remains open for $14\le n$ below the large-dimensional
+threshold.
+
+\subsection*{Method} After a linear change of variables $K$ has the
+covariance of the unit ball. If the theorem fails, the radial function
+$\rho$ of $K$, the Funk transform $z$ of $\rho^{n-1}$ and the support
+function satisfy $h z\le A$ pointwise, where $A=|K|/\kappa_n\le1$
+(Section~\ref{sec:position}). We show that this forces $A=1$, that is,
+$K$ is a ball. Spherical harmonic multipliers relate the Fourier
+coefficients of $z$, of projection moments and of a second derivative
+of parallel sections to those of powers of $\rho$
+(Sections~\ref{sec:harm} and~\ref{sec:outputs}); the convexity of the
+polar body controls gradients (Lemma~\ref{curv}); one-dimensional
+marginals bound $\rho$ and the moments. A certificate is a set of
+rational matrices for which these facts imply that the spherical mean
+of a function is nonnegative while the function is negative everywhere
+(Theorem~\ref{dual}). Each certificate excludes an interval of values
+of $A$. The entropy lemma gives a lower bound for $A$ from dimension
+five on, and an elementary convexity bound suffices for $n=3,4$.
+
+\subsection*{Computer assistance and provenance} The proof is
+computer-assisted. The $24$ certificates are exact rational data in the
+file \texttt{certificates.json}. The program \texttt{verify.py} checks
+all of them in exact rational and ball arithmetic with python-flint
+\cite{Arb}, together with the two scalar inequalities of the entropy
+lemma and the coverage of every dimension; it prints one line per
+dimension and ends with \texttt{ALL PASSED} (Section~\ref{sec:check}).
+No floating-point computation or solver output enters the proof; the
+certificates were found by semidefinite programming in floating point
+and then rounded. The argument and the certificates were found with the
+help of AI systems. Two independent AI referees checked the research
+notes behind this paper line by line and wrote
+their own checkers; the file \texttt{independent\_check.py} is their
+code, adapted to the format of our data, and it accepts all
+certificates. No human has refereed the proof yet.
+
+\subsection*{Organization} Section~\ref{sec:harm} collects the
+harmonic analysis, Section~\ref{sec:position} the position and the
+bounds for $\rho$ and $A$, and Section~\ref{sec:outputs} the three
+spherical transforms and their pointwise bounds. Section~\ref{sec:dual}
+proves the dual criterion, Section~\ref{sec:families} describes the
+five families of certificates and Section~\ref{sec:check} the exact
+verification and the certificates. Appendix~\ref{app:entropy} proves
+the entropy lemma and Appendix~\ref{app:data} describes the data
+format.
+
+\section{Spherical harmonics and the polar body}\label{sec:harm}
+
+Throughout $n\ge3$ and $m=n-1$. Let $\sigma$ be the rotation invariant
+probability measure on $\sph$, write $\av f=\int f\dd\sigma$, and let
+$\|\cdot\|$ be the norm of $L^2(\sigma)$. All functions on the sphere in
+this paper are even. For $f\in L^2(\sigma)$ let $f_j$ be its component
+in the space $\mathcal H_j$ of spherical harmonics of degree $j$; only
+even $j$ occur, and $f_0=\av f$. Put $\lambda_j=j(j+n-2)$, so that the
+spherical Laplacian acts on $\mathcal H_j$ by $-\lambda_j$. For $f,g\in
+L^2(\sigma)$ we have $\av{fg}=\sum_j\av{f_jg_j}$, and for Lipschitz
+$f,g$ also $\av{\nabla f\cdot\nabla g}=\sum_j\lambda_j\av{f_jg_j}$ with
+the spherical gradient $\nabla$ \cite[Chapter~3]{Gr}.
+
+Let $\Fk f(u)$ be the average of $f$ over the great sphere $\sph\cap
+u^\perp$ with its invariant probability measure (the Funk transform).
+For an integer $k\ge1$ let
+\[
+ \Kk_k f(u)=\frac{\av{(u\cdot v)^{2k}f(v)}_v}{\av{(u\cdot v)^{2k}}_v},
+\]
+and for $-1<c<1$ let $\Tc_c f(v)$ be the average of $f$ over the
+sphere $\{u\in\sph:u\cdot v=c\}$ with its invariant probability measure.
+All three operators are bounded on $L^2(\sigma)$ and commute with
+rotations.
+
+\begin{lemma}\label{mult}
+Let $j\ge0$ be even and $Y\in\mathcal H_j$.
+\begin{enumerate}
+\item[(a)] $\Fk Y=q_jY$ with $q_0=1$ and $q_j=-\frac{j-1}{n+j-3}\,q_{j-2}$. Thus the
+signs of $q_j$ alternate and $|q_j|$ decreases strictly.
+\item[(b)] $\Kk_kY=m_jY$ with $m_0=1$ and
+$m_j=m_{j-2}\frac{2k-j+2}{n+2k+j-2}$; in particular $m_j=0$ for $j>2k$.
+\item[(c)] $\Tc_cY=p_j(c)Y$, where $p_j$ is an even polynomial with $p_j(0)=q_j$ and
+$p_j''(0)=-\lambda_jq_j$.
+\end{enumerate}
+Consequently $(\Fk f)_j=q_jf_j$, $(\Kk_kf)_j=m_jf_j$ and $(\Tc_cf)_j=p_j(c)f_j$ for $f\in L^2(\sigma)$.
+\end{lemma}
+
+\begin{proof}
+Write $Y(v)=\langle S,v^{\otimes j}\rangle$ with a symmetric tensor $S$ all of whose
+traces vanish. For a centred Gaussian vector $G$ with covariance $P$,
+Isserlis' formula writes $\E\,G^{\otimes 2r}$ as the sum over the $(2r-1)!!$
+perfect matchings of the $2r$ slots of the products of $P$ over the
+matched pairs.
+
+(a) Let $G$ be standard Gaussian in $u^\perp$, so $P=I-uu^{t}$, and
+$G=|G|\theta$ with $\theta$ uniform on $\sph\cap u^\perp$ and independent of
+$|G|$, $\E|G|^j=m(m+2)\cdots(m+j-2)$. In $\langle S,\E G^{\otimes
+j}\rangle$ every factor $I$ of $P$ contracts two slots of $S$ and
+vanishes, so each matching contributes $(-1)^{j/2}Y(u)$. Hence $\Fk Y(u)=
+(-1)^{j/2}(j-1)!!\,Y(u)/(m(m+2)\cdots(m+j-2))$, which is the recursion.
+
+(b) Let $G$ be standard Gaussian in $\R^n$. In
+$\E[(u\cdot G)^{2k}Y(G)]=\langle u^{\otimes 2k}\otimes S,\E G^{\otimes(2k+j)}\rangle$
+a matching contributes only if it pairs every slot of $S$ with a slot of $u^{\otimes 2k}$;
+there are $\frac{(2k)!}{(2k-j)!}(2k-j-1)!!$ such matchings for $j\le 2k$ and none for
+$j>2k$, and each contributes $Y(u)$. Dividing by
+$\E|G|^{2k+j}=n(n+2)\cdots(n+2k+j-2)$ and by the same expression for $Y=1$ gives
+$m_j=\frac{2k(2k-2)\cdots(2k-j+2)}{(n+2k)(n+2k+2)\cdots(n+2k+j-2)}$.
+
+(c) Write $u=cv+\sqrt{1-c^2}\,\theta$ with $\theta$ uniform on $\sph\cap v^\perp$ and
+expand $Y(u)$ binomially. By the computation in (a), with $v$ in place of $u$,
+the average of $\langle S,v^{\otimes(j-i)}\otimes\theta^{\otimes i}\rangle$ is $q_iY(v)$
+for even $i$ and $0$ for odd $i$. So $p_j(c)=\sum_{i\ \mathrm{even}}\binom ji
+c^{j-i}(1-c^2)^{i/2}q_i$. Only $i=j$ contributes at $c=0$; the coefficient of
+$c^2$ is $-\frac j2q_j+\binom j2q_{j-2}=-\frac j2(n+j-2)q_j$ by (a) for $j\ge2$, and $0$ for
+$j=0$, where $p_0=1$.
+
+Since the operators are bounded and commute with rotations, the last
+assertion follows from the density of harmonic polynomials.
+\end{proof}
+
+The support function of the polar body controls gradients. For a
+convex body $K$ with $0$ in its interior let $\rho=\rho_K$ be its radial
+function on $\sph$ and put $x=1/\rho$. Then $x=h_{K^\circ}$ on $\sph$, so $x$ is
+Lipschitz.
+
+\begin{lemma}\label{curv}
+Let $K$ be a convex body with $lB^n\subset K$, $l>0$, and $x=1/\rho_K$.
+\begin{enumerate}
+\item[(a)] For every nonnegative Lipschitz function $\varphi$ on $\sph$,
+$\av{\nabla x\cdot\nabla\varphi}\le m\av{x\varphi}$.
+\item[(b)] At almost every point, $|\nabla x|^2\le l^{-2}-x^2$.
+\item[(c)] If $F$ is Lipschitz on $\sph$ and $c\in\R$, then $\nabla F=0$ almost
+everywhere on $\{F=c\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The function $X(y)=|y|x(y/|y|)=h_{K^\circ}(y)$ is convex on $\R^n$, so
+$\int X\Delta\tilde\varphi\ge0$ for every nonnegative $\tilde\varphi\in
+C_c^\infty(\R^n\setminus\{0\})$ (mollify $X$). Take
+$\tilde\varphi(y)=\eta(|y|)\varphi(y/|y|)$ with $0\le\eta\in C_c^\infty(0,\infty)$
+and $\varphi$ smooth. Writing the Laplacian in polar coordinates and
+integrating by parts in the radius twice gives
+$\int X\Delta\tilde\varphi=c_\eta\,|\sph|\,\av{x(\Delta_S\varphi+m\varphi)}$ with
+$c_\eta=\int_0^\infty\eta(r)r^{n-2}\dd r>0$. Thus $\av{x\Delta_S\varphi}+m\av{x\varphi}\ge0$, and
+$\av{x\Delta_S\varphi}=-\av{\nabla x\cdot\nabla\varphi}$ because $x$ is Lipschitz. A
+nonnegative Lipschitz $\varphi$ is the limit, uniformly and in $W^{1,2}$, of
+its convolutions on the rotation group with a smooth nonnegative
+approximate identity.
+
+(b) At a point $u$ where $x$ is differentiable, $X$ is differentiable
+and $\nabla X(u)=x(u)u+\nabla x(u)$ is the point of $K^\circ$ at which
+$\langle\cdot,u\rangle$ is maximal. As $K^\circ\subset l^{-1}B^n$, we get
+$x^2+|\nabla x|^2\le l^{-2}$.
+
+(c) Let $u$ be a point of density of $\{F=c\}$ at which $F$ is
+differentiable (almost every point of the set, by Rademacher's theorem
+and the density theorem \cite{EG}). If the differential $\ell$ at $u$ were
+nonzero, the set would contain points $u'\to u$ in a cone of directions on
+which $|\ell(u'-u)|\ge\varepsilon_0|u'-u|$, $\varepsilon_0>0$, contradicting $F(u')-F(u)=0$.
+\end{proof}
+
+By (c) the chain rule $\nabla\phi(x)=\phi'(x)\nabla x$ holds almost everywhere
+for every continuous, piecewise $C^1$ function $\phi$ with finitely many
+break points, whatever value is given to $\phi'$ at the break points.
+
+\section{Position and scalar bounds}\label{sec:position}
+
+\subsection{Reduction}
+The cones in the problem are linearly invariant: an invertible linear
+map $L$ carries the cones with base a central section of $K$ and apex
+in $K$ bijectively onto those of $LK$, multiplying all volumes by
+$|\det L|$. So the ratio $\max_uh_K(u)|K\cap u^\perp|/|K|$ is a linear
+invariant. Let $X$ be uniformly distributed in $K$. Choosing $L$ we may
+assume that $\Cov(X)=I/(n+2)$, the covariance of the uniform
+distribution on $B^n$. Write $\rho=\rho_K$, $h=h_K$ and $x=1/\rho$. Polar
+integration gives $|K|=\kappa_n\av{\rho^n}$ and $\E XX^t=\frac{n}{n+2}\av{\rho^{n+2}uu^t}/\av{\rho^n}$, so
+\begin{equation}\label{eq:position}
+ A:=\frac{|K|}{\kappa_n}=\av{\rho^n}=\av{\rho^{n+2}},\qquad (\rho^{n+2})_2=0,
+\end{equation}
+the second identity because the trace-free part of $\av{\rho^{n+2}uu^t}$
+vanishes. By H\"older, $A=\av{\rho^n}\le\av{\rho^{n+2}}^{n/(n+2)}=A^{n/(n+2)}$, so
+$A\le1$, with equality only if $\rho$ is constant, that is, $K=B^n$.
+
+Polar integration in the section gives $|K\cap u^\perp|=\kappa_{n-1}z(u)$ with
+\[
+ z:=\Fk(\rho^{m}).
+\]
+Suppose that the maximum in Theorem~\ref{main} is at most its right
+side. Then
+\begin{equation}\label{eq:H}
+ h\,z\le A\quad\text{on }\sph,\qquad\text{hence}\qquad z\le Ax,
+\end{equation}
+because $h\ge\rho$. We call \eqref{eq:H} the hypothesis (H). If we show
+that (H) forces $A=1$, then $K$ is a ball in this position, so the
+original body is an ellipsoid and the maximum equals the right side;
+this proves Theorem~\ref{main}, including the case of equality.
+
+\subsection{Marginal bounds}
+Put $Y_n=\kappa_n/(2\kappa_{n-1})=\int_0^1(1-t^2)^{m/2}\dd t$, and for $M\in[1/n,1]$ let
+$\bar b=(nM-1)/m$ and
+\begin{equation}\label{eq:J}
+ J(M)=\frac{\bar b^3}{3}+(1-\bar b)\Big(\frac{\bar b^2}{n}+\frac{2\bar b(1-\bar b)}{n(n+1)}+\frac{2(1-\bar b)^2}{n(n+1)(n+2)}\Big),
+\end{equation}
+the second moment $\int_0^1t^2\gamma_M$ of the profile
+$\gamma_M(t)=\min(1,(1-t)/(1-\bar b))^m$, whose integral is $M$; for $M=1$ we put
+$\gamma_1=1$.
+
+\begin{lemma}\label{marg}
+Assume \eqref{eq:position} and (H). For $u\in\sph$ let
+$g_u(t)=|K\cap\{v\cdot u=th(u)\}|/|K\cap u^\perp|$ for $0\le t\le 1$. Then
+\begin{enumerate}
+\item[(a)] $g_u$ is nonincreasing, $g_u(0)=1$, and $g_u^{1/m}$ is concave;
+\item[(b)] $M_u:=\int_0^1g_u=|K|/(2h(u)|K\cap u^\perp|)\ge Y_n$;
+\item[(c)] $\int_0^1t^2g_u=M_u/((n+2)h(u)^2)$;
+\item[(d)] $\sqrt{3/(n+2)}\le\rho\le h\le\sqrt{Y_n/((n+2)J(Y_n))}$ on $\sph$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The sections $K_t=K\cap\{v\cdot u=t\}$ satisfy
+$(1-\lambda)K_{t_0}+\lambda K_{t_1}\subset K_{(1-\lambda)t_0+\lambda t_1}$, so by the
+Brunn--Minkowski inequality for compact convex sets in dimension $m$
+\cite[Theorem~7.1.1]{Sch}, $t\mapsto|K_t|^{1/m}$ is concave on $[-h(u),h(u)]$. It is
+even, hence nonincreasing on $[0,h(u)]$.
+(b) $|K|=\int|K_t|\dd t=2h(u)|K\cap u^\perp|M_u$, and (H) says $M_u\ge Y_n$.
+(c) $\E(X\cdot u)^2=\frac1{n+2}$ equals $h(u)^2\int t^2g_u/\int g_u$.
+
+(d) Since $g_u$ decreases and $t^2$ increases, $\int t^2g_u\le\frac13\int g_u$
+(Chebyshev's integral inequality), so $h\ge\sqrt{3/(n+2)}$ by (c). For
+the upper bound put $M=M_u\in[Y_n,1]$ and compare $g=g_u$ with $\gamma_M$. If
+$M=1$, then $g=1=\gamma_1$ almost everywhere, because $g\le1$. Let $M<1$. On
+$[0,\bar b]$ we have $g\le1=\gamma_M$. On $[\bar b,1]$ the function
+$g^{1/m}-(1-t)/(1-\bar b)$ is concave and nonnegative at $t=1$, so its
+nonnegative set is an interval $[t_0,1]$. Hence $g-\gamma_M\le0$ on
+$[0,t_0)$ and $\ge0$ on $[t_0,1]$, and since both integrals equal $M$,
+$\int t^2(g-\gamma_M)=\int(t^2-t_0^2)(g-\gamma_M)\ge0$. Thus
+$1/((n+2)h^2)\ge J(M)/M$. If $M<M'$ then $\gamma_{M'}/\gamma_M$ is nondecreasing in
+$t$, so $\gamma_{M'}/M'$ is larger than $\gamma_M/M$ in the likelihood ratio order
+and $J(M)/M$ is nondecreasing in $M$ (the case $M=1$ by continuity).
+Hence $h^2\le Y_n/((n+2)J(Y_n))$. Finally $\rho\le h$ since $\rho(u)u\in K$, and
+$\min\rho$ is the inradius, which equals $\min h$.
+\end{proof}
+
+All our certificates use rational bounds $l\le\sqrt{3/(n+2)}$ and
+$H\ge\sqrt{Y_n/((n+2)J(Y_n))}$, checked exactly or with Arb, so that
+$l\le\rho\le H$ under (H).
+
+\subsection{Lower bounds for the volume}
+\begin{lemma}\label{chord}
+If $0<l\le\rho\le H$ with $l<1<H$, then
+$A\ge(H^2-l^2)/\big(l^{-n}(H^2-1)+H^{-n}(1-l^2)\big)$.
+\end{lemma}
+
+\begin{proof}
+Under the probability $\rho^n\dd\sigma/A$ the mean of $\rho^2$ is $1$ by
+\eqref{eq:position} and the mean of $\rho^{-n}$ is $1/A$. The convex function
+$s\mapsto s^{-n/2}$ lies below its chord on $[l^2,H^2]$; evaluate at $s=\rho^2$
+and take the mean.
+\end{proof}
+
+\begin{proposition}[Shao {\cite{Sh5}}]\label{entropy}
+For every origin-symmetric convex body in the position \eqref{eq:position},
+\[
+ A\ge \frac{e^{h_0n}\,\Gamma(1+n/2)}{(\pi(n+2))^{n/2}},\qquad
+ h_0=\tfrac12\log(2\pi e)-0.18147-0.00783=1.22963\ldots
+\]
+\end{proposition}
+
+The proof is in Appendix~\ref{app:entropy}. It does not use (H). Our
+verification uses the rounded value $1.2296$. For $n=3,4$ we use only
+Lemma~\ref{chord}, so these dimensions do not depend on
+Proposition~\ref{entropy}.
+
+\section{Three spherical transforms}\label{sec:outputs}
+
+Assume \eqref{eq:position} and (H), and let $l\le\rho\le H$. The function
+$\rho^m=x^{-m}$ is Lipschitz, and so is $z=\Fk(\rho^m)$ (rotate the
+equator). By Lemma~\ref{mult}, $z_j=q_j(\rho^m)_j$ and $\av z=\av{\rho^m}$; by
+(H), $z\le Ax$.
+
+\subsection{Projection moments}
+For $k\ge2$ let $c_k=\prod_{i=0}^{k-1}\frac{n+2+2i}{1+2i}$ and
+$\Phi_k(u)=c_k\E(X\cdot u)^{2k}$; for the unit ball $\Phi_k=1$. Polar
+integration gives
+\begin{equation}\label{eq:phi}
+ A\Phi_k=\Kk_k(\rho^{n+2k}),\qquad\av{A\Phi_k}=\av{\rho^{n+2k}},\qquad(A\Phi_k)_j=m_j(\rho^{n+2k})_j .
+\end{equation}
+For the pointwise bound we compare the density of $|X\cdot u|$ with a
+family of model densities. For $0\le e\le1$ and $j\ge0$ put
+\[
+ I_j(e)=\int_0^1t^j(1-t+et)^m\dd t=\frac{1}{n\binom{n+j}{j}}\sum_{i=0}^m\binom{i+j}{j}e^i,
+\]
+by the binomial expansion and beta integrals. Fix a rational
+$y\in(1/n,Y_n]$. As $I_0$ increases from $I_0(0)=1/n$ to $I_0(1)=1$, there is a
+unique $e_0\in(0,1)$ with $I_0(e_0)=y$. For $0\le e\le e_0$ let
+$\bar b=(y-I_0)/(1-I_0)\in[0,1)$ and let $\gamma_e(t)=1$ for $0\le t\le \bar b$ and
+$\gamma_e(t)=(1-(1-e)\frac{t-\bar b}{1-\bar b})^m$ for $\bar b\le t\le1$. Then $\int_0^1\gamma_e=y$ and
+\[
+ J_j(e):=\int_0^1t^j\gamma_e=\frac{\bar b^{j+1}}{j+1}+(1-\bar b)\sum_{i=0}^j\binom ji \bar b^{j-i}(1-\bar b)^iI_i(e),
+ \qquad W(e)=\sqrt{\frac{y}{(n+2)J_2(e)}} .
+\]
+
+\begin{lemma}[moment majorant]\label{moment}
+Let $\Lambda$ be a finite set of pairs $(c,s)$ with $s\ge0$ such that
+\begin{equation}\label{eq:profile}
+ c_k\,W(e)^{2k}J_{2k}(e)/y\le c+s-sW(e)\qquad(0\le e\le e_0,\ (c,s)\in\Lambda).
+\end{equation}
+Then under \eqref{eq:position} and (H),
+$\Phi_k\le P_\Lambda(\rho):=\min_{(c,s)\in\Lambda}\big(c-s(\rho-1)\big)$ on $\sph$.
+\end{lemma}
+
+\begin{proof}
+Fix $u$ and write $h=h(u)$. The density of $|X\cdot u|$ is
+$f(t)=f(0)g_u(t/h)$ on $[0,h]$ with $f(0)=1/(hM_u)$, and $f^{1/m}$ is concave
+(Lemma~\ref{marg}). The model $f_e(t)=\gamma_e(t/W)/(Wy)$ on $[0,W]$, $W=W(e)$, is a
+probability density with second moment $1/(n+2)$, the second moment of
+$f$, and with $2k$-th moment $W^{2k}J_{2k}/y$. At $e=0$ the profile $\gamma_0$ is
+$\gamma_y$ of Lemma~\ref{marg}, so $W(0)^2=y/((n+2)J(y))\ge M_u/((n+2)J(M_u))\ge h^2$
+by the monotonicity of $J(M)/M$ and the proof of Lemma~\ref{marg}(d).
+
+If $h\ge W(e_0)$, choose $e^*\in[0,e_0]$ with $W(e^*)=h$ by continuity. The
+model then has the peak $1/(hy)\ge1/(hM_u)=f(0)\ge f$, so $f_{e^*}-f\ge0$ on the
+plateau $[0,\bar b\,h]$; on $[\bar b\,h,h]$ the function $f_{e^*}^{1/m}-f^{1/m}$ is convex. If
+$h<W(e_0)$, take $e^*=e_0$ (then $\bar b=0$): on $[0,h]$ the function
+$f_{e^*}^{1/m}-f^{1/m}$ is convex, and $f=0<f_{e^*}$ on $(h,W]$. In both cases the set
+where $\Delta=f_{e^*}-f$ is negative is an interval. If it is empty, then $\Delta=0$ almost
+everywhere, because $\int\Delta=0$, and nothing is to prove. Otherwise let $[\alpha,\beta]$ be its
+closure. Let $\ell$ be the affine function with $\ell(\xi)=\xi^k$ at $\xi=\alpha^2,\beta^2$. By
+convexity of $\xi^k$, the function $t^{2k}-\ell(t^2)$ is $\le0$ on $[\alpha,\beta]$
+and $\ge0$ elsewhere, so $(t^{2k}-\ell(t^2))\Delta\ge0$. As $\int\Delta=\int t^2\Delta=0$,
+\[
+ \int t^{2k}f\le\int t^{2k}f_{e^*},\qquad\text{so}\qquad
+ \Phi_k(u)\le c_kW(e^*)^{2k}J_{2k}(e^*)/y .
+\]
+In both cases $W(e^*)\ge h\ge\rho(u)$, and \eqref{eq:profile} with $s\ge0$ gives
+$\Phi_k(u)\le c+s-sW(e^*)\le c-s(\rho(u)-1)$.
+\end{proof}
+
+Condition \eqref{eq:profile} is polynomial in $e$: with $d_0=1-I_0$,
+$N_j=d_0^{j+1}J_j$ and $T_0=(n+2)N_2$ one has $W^2=yd_0^3/T_0$ and
+$c_kW^{2k}J_{2k}/y=c_ky^{k-1}d_0^{k-1}N_{2k}/T_0^k$. So \eqref{eq:profile} follows from
+the positivity of $d_0$, of $T_0$, of
+$\mathfrak g=(c+s)T_0^k-c_ky^{k-1}d_0^{k-1}N_{2k}$ and, if $s>0$, of
+$\mathfrak g^2-s^2yd_0^3T_0^{2k-1}$ on an interval $[0,e_{\rm hi}]$ with
+$I_0(e_{\rm hi})\ge y$.
+
+\subsection{The second derivative of parallel sections}
+\begin{lemma}\label{section}
+Let $n\ge7$ and let $K$ be an origin-symmetric convex body with
+$lB^n\subset K$. There is a nonnegative $D_*\in L^2(\sigma)$ with
+\[
+ (D_*)_j=\Big(1+\frac{\lambda_j}{n-3}\Big)q_j(\rho^{n-3})_j\quad\text{for all even }j .
+\]
+\end{lemma}
+
+\begin{proof}
+For $n\ge7$ the ratio of $\lambda_{j+2}|q_{j+2}|$ to $\lambda_j|q_j|$ is
+$\frac{(j+2)(j+n)(j+1)}{j(j+n-2)(j+n-1)}$, and the denominator minus the
+numerator equals $(n-6)j^2+n(n-6)j-2n>0$ for $j\ge2$. So the multipliers
+are bounded and $D_*$ is well defined in $L^2$ by its components.
+
+Let $a_u(t)=|K\cap\{v\cdot u=t\}|/\kappa_m$, so $a_u(0)=z(u)$. Fix $Y\in\mathcal H_j$ and
+$0\le t<l$. Given $v$, the number $u\cdot v$ under $\sigma(du)$ has the density
+$\frac{m\kappa_m}{n\kappa_n}(1-c^2)^{(n-3)/2}$, and conditionally on $u\cdot v=c$ the point
+$u$ is uniform on the latitude sphere, where $Y$ averages to
+$p_j(c)Y(v)$. Integrating $\int\theta(t)a_u(t)\dd t=\kappa_m^{-1}\int_K\theta(y\cdot u)\dd y$
+against test functions $\theta$ and using polar coordinates in $K$ and
+continuity in $t$ gives
+\[
+ \av{Y(u)a_u(t)}_u=m\Big\langle Y(v)\int_t^{\rho(v)}s^{n-2}k_j(t/s)\dd s\Big\rangle_v,\qquad
+ k_j(c)=(1-c^2)^{\frac{n-3}2}p_j(c).
+\]
+The function $k_j$ is even and $C^2$ on $[0,1]$, with $k_j(0)=q_j$ and
+$k_j''(0)=-(n-3+\lambda_j)q_j$ by Lemma~\ref{mult}(c). The part of $\int_0^{\rho}$ over
+$[0,t]$ is $O(t^{n-1})$, and $s^{n-2}|k_j(0)-k_j(t/s)|/t^2\le\frac12\sup|k_j''|\,s^{n-4}$. By
+dominated convergence,
+\begin{align*}
+ \Big\langle Y\,\frac{2(a_u(0)-a_u(t))}{mt^2}\Big\rangle&\longrightarrow
+ -k_j''(0)\Big\langle Y\int_0^\rho s^{n-4}\dd s\Big\rangle\qquad(t\to0)\\
+ &=\Big(1+\frac{\lambda_j}{n-3}\Big)q_j\av{Y\rho^{n-3}}=\av{YD_*}.
+\end{align*}
+The functions $2(a_u(0)-a_u(t))/(mt^2)$ are nonnegative, since $a_u$ is even
+with concave $m$-th root (Brunn's principle). Their total masses
+converge ($Y=1$), so they converge weakly to a nonnegative measure whose
+integrals against all harmonic polynomials are those of $D_*$. Hence
+$D_*\dd\sigma$ is this measure and $D_*\ge0$.
+\end{proof}
+
+\section{The dual criterion}\label{sec:dual}
+
+\subsection{Radial functions}
+For $r>0$ let
+\[
+ T(r)=\frac{r^n(r^2-1)}2,\qquad B_p(r)=r^p-r^n-(p-n)T(r),\qquad C(r)=B_0(r)=1-r^n+nT(r).
+\]
+Write $\delta=1-A$ and $B=B_{n-1}$. By \eqref{eq:position},
+\begin{equation}\label{eq:means}
+ \av{T(\rho)}=0,\qquad\av{C(\rho)}=\delta,\qquad\av{B_p(\rho)}=\av{\rho^p}-A .
+\end{equation}
+Moreover $B_p=r^n\big(\xi^{a_p}-1-a_p(\xi-1)\big)$ with $\xi=r^2$ and $a_p=(p-n)/2$, so $B_p\ge0$
+for $p\le n$ and for $p\ge n+2$ by convexity, $B_{n+2}=0$, and $C>0$ except for a
+double zero at $r=1$.
+
+\subsection{The data of a certificate}
+A certificate concerns one dimension $n$, rational radius bounds
+$0<l<1<H$ as in Lemma~\ref{marg}, and a volume interval $[a,b]\subset(0,1]$. It
+consists of the following data.
+
+\smallskip\noindent\emph{Powers.} A list $\mathcal P$ of exponents containing $n-1$ and
+$n+2$, and possibly $n+2k$ and $n-3$, with the coordinates
+$\pi_p=\rho^p-1$, $p\in\mathcal P$.
+
+\smallskip\noindent\emph{Features.} Functions $\phi_1,\dots,\phi_N$ of $x=1/\rho$, continuous
+and piecewise polynomial on $[1/H,1/l]$, so that $\phi_i(x)$ is Lipschitz
+on $\sph$.
+
+\smallskip\noindent\emph{Outputs.} A set $\Omega$ containing $z$ and possibly $\Phi$ (if
+$n+2k\in\mathcal P$) and $D$ (if $n-3\in\mathcal P$, $n\ge7$). The output functions are
+\[
+ Y_z=z-A,\qquad Y_\Phi=A\Phi_k-A,\qquad Y_D=A-D_*,
+\]
+with the exponents $p(z)=n-1$, $p(\Phi)=n+2k$, $p(D)=n-3$, signs
+$\varepsilon=(1,1,-1)$, and multipliers $\mu_z(j)=q_j$, $\mu_\Phi(j)=m_j$,
+$\mu_D(j)=(1+\lambda_j/(n-3))q_j$, so that
+$(Y_\omega)_j=\varepsilon_\omega\mu_\omega(j)(\pi_{p(\omega)})_j$ for $j\ge2$ and
+$\av{Y_\omega}=\varepsilon_\omega\av{B_{p(\omega)}(\rho)}$. Put $y_\omega=Y_\omega/A$. By (H) and
+Lemmas~\ref{moment} and~\ref{section},
+\begin{equation}\label{eq:outbounds}
+ y_z\le P_z(\rho):=x-1,\qquad y_\Phi\le P_\Phi(\rho):=P_\Lambda(\rho)-1,\qquad y_D\le P_D:=1 .
+\end{equation}
+
+\smallskip\noindent\emph{Matrices and multipliers.} A symmetric matrix $Q$ indexed by
+$\mathcal P\cup\{1,\dots,N\}\cup\Omega$ whose output block is diagonal,
+$Q_{\omega\omega'}=-c_\omega\delta_{\omega\omega'}$ with $c_\omega\ge0$; a positive semidefinite $N\times N$
+matrix $R$; a vector $\beta\in\R^N$ with $\psi:=\sum_i\beta_i\phi_i'\ge0$, where
+$\beta=0$ unless the features are $C^1$; a radial function $V$, piecewise
+polynomial in $r$ and $1/r$; numbers $t_\omega$ $(\omega\in\Omega)$, $u_a,u_b,g$; and finitely many
+radial functions $\vartheta_\ell$ with multipliers $\nu_\ell\ge0$. Let
+$u_A$ be the affine interpolation of $u_a,u_b$ on $[a,b]$.
+
+\smallskip\noindent\emph{Energy.} A function $\cE(r,e)$, affine in $e$, such that
+\begin{equation}\label{eq:E}
+ \av{\nabla\phi^tR\nabla\phi}\le\av{\cE(\rho,|\nabla x|^2)}
+\end{equation}
+for every body considered; $\phi=(\phi_i(x))_i$. Section~\ref{sec:families} gives
+$\cE$ for each family.
+
+\smallskip
+Let $\Psi$ be the vector of the functions $\pi_p(\rho)$, $\phi_i(x)$ and $Y_\omega$
+on $\sph$, and for $r\in[l,H]$ let $\Psi_0(r)$ be the vector with entries
+$r^p-1$, $\phi_i(1/r)$ and $0$ in the output coordinates. Put
+$L_\omega(r)=(Q\Psi_0(r))_\omega+t_\omega/2$ and
+\begin{multline}\label{eq:G}
+ \cG_A(r,e,y)=\Psi_0^tQ\Psi_0+A\sum_{\omega}\big(2L_\omega y_\omega-ac_\omega y_\omega^2\big)+\cE(r,e)
+ -a\psi e+A(mx\psi-\psi'e)(P_z-y_z)\\
+ -(1-A)V-\sum_\omega t_\omega\varepsilon_\omega B_{p(\omega)}+u_AT+g(C-1+A)+\sum_\ell\nu_\ell\vartheta_\ell ,
+\end{multline}
+where $x=1/r$, $\psi=\psi(x)$, $\psi'=\psi'(x)$, and the radial functions are evaluated at $r$.
+
+\begin{theorem}[dual criterion]\label{dual}
+Let $\mathfrak K$ be a class of origin-symmetric convex bodies satisfying
+\eqref{eq:position}, (H), $l\le\rho\le H$ and $a\le A<1$, $A\le b$, such that
+$\av{\vartheta_\ell(\rho)}\ge0$ for all $\ell$ and all $K\in\mathfrak K$. Assume \eqref{eq:E} and:
+\begin{enumerate}
+\item[(C1)] for every even $j\ge2$ the quadratic form
+\[
+ \mathfrak q_j(v)=(S_jv)^tQ(S_jv)+\lambda_jv_\phi^tRv_\phi-\lambda_jq_jv_{n-1}\,\beta^tv_\phi
+\]
+is nonnegative for all $v=(v_\pi,v_\phi)$, $v_\pi=(v_p)_{p\in\mathcal P}$, with $v_{n+2}=0$ if $j=2$; here
+$S_jv$ appends the entries $\varepsilon_\omega\mu_\omega(j)v_{p(\omega)}$ $(\omega\in\Omega)$ to $v$;
+\item[(C2)] $\av\Psi^tQ\av\Psi\ge\delta\av{V(\rho)}$ for every $K\in\mathfrak K$;
+\item[(C3)] for $A\in\{a,b\}$, $l\le r\le H$, $0\le e\le l^{-2}-r^{-2}$ and all $y$ with
+$y_\omega\le P_\omega(r)$, we have $\cG_A(r,e,y)<0$, except that for $A=b=1$ and $r=1$ only
+$\cG_1(1,e,y)\le0$ is required.
+\end{enumerate}
+Then $\mathfrak K$ is empty.
+\end{theorem}
+
+\begin{proof}
+Let $K\in\mathfrak K$ and put $e=|\nabla x|^2$. All entries of $\Psi$ lie in $L^2(\sigma)$,
+$\pi_p(\rho)$, $\phi_i(x)$ and $z$ are Lipschitz, and for $j\ge2$ the vector of
+degree-$j$ components of $\Psi$ equals $S_jv_j$, where $v_j(u)$ collects the
+degree-$j$ components of $\pi_p(\rho)$ and $\phi_i(x)$ at $u$
+(Lemma~\ref{mult}, \eqref{eq:phi}, Lemma~\ref{section}); for $j=2$ the
+entry $v_{n+2}$ vanishes by \eqref{eq:position}. So (C1) gives
+$\mathfrak q_j(v_j(u))\ge0$ for every $u$. Integrating and summing over $j\ge2$,
+with $\phi_\beta=\beta^t\phi$ and $z_j=q_j(\rho^{n-1})_j$, Parseval gives
+\begin{equation}\label{eq:pars}
+ \av{\Psi^tQ\Psi}-\av\Psi^tQ\av\Psi+\av{\nabla\phi^tR\nabla\phi}-\av{\nabla\phi_\beta\cdot\nabla z}\ge0 .
+\end{equation}
+If $\beta\ne0$, test Lemma~\ref{curv}(a) with the nonnegative Lipschitz
+function $\psi(x)(Ax-z)$ (nonnegative by (H)). As $\nabla\phi_\beta=\psi(x)\nabla x$, this gives
+\begin{equation}\label{eq:mixed}
+ -\av{\nabla\phi_\beta\cdot\nabla z}\le\av{-A\psi e+(mx\psi-\psi'e)(Ax-z)} .
+\end{equation}
+Insert \eqref{eq:E}, \eqref{eq:mixed} and (C2) into \eqref{eq:pars} and add
+the functions $t_\omega(Y_\omega-\varepsilon_\omega B_{p(\omega)})$, $u_AT$ and $g(C-\delta)$, which have
+mean zero by \eqref{eq:means}, and $\nu_\ell\vartheta_\ell$, which have nonnegative
+mean. The result is $\av{\mathfrak F}\ge0$ for
+\begin{multline*}
+ \mathfrak F=\Psi^tQ\Psi+\cE(\rho,e)-A\psi e+(mx\psi-\psi'e)(Ax-z)-\delta V\\
+ +\sum_\omega t_\omega(Y_\omega-\varepsilon_\omega B_{p(\omega)})+u_AT+g(C-\delta)+\sum_\ell\nu_\ell\vartheta_\ell .
+\end{multline*}
+Write $Y_\omega=Ay_\omega$ and $Ax-z=A(P_z-y_z)$. Since the output block of $Q$ is
+$-\diag(c_\omega)$, $\Psi^tQ\Psi=\Psi_0^tQ\Psi_0+2A\sum(Q\Psi_0)_\omega y_\omega-A^2\sum c_\omega y_\omega^2$, and
+$A^2c_\omega y_\omega^2\ge aAc_\omega y_\omega^2$, $A\psi e\ge a\psi e$. Hence
+$\mathfrak F\le\cG_A(\rho,e,y)$ pointwise. For fixed $(r,e,y)$ the function $\cG_A$ is
+affine in $A$. The point $(\rho(u),e(u),y(u))$ is admissible in (C3) by
+Lemma~\ref{curv}(b) and \eqref{eq:outbounds}, so (C3) at $A=a$ and $A=b$ gives
+$\cG_A<0$ almost everywhere for our $A\in[a,b]$, $A<1$ (if $b=1$, write $A$ as a
+combination of $a$ and $1$ with a positive weight on $a$). Thus $\mathfrak F<0$
+almost everywhere and $\av{\mathfrak F}<0$, a contradiction.
+\end{proof}
+
+\subsection{Degree zero}
+Condition (C2) is verified in one of two ways.
+
+\begin{lemma}[pairs]\label{pairs}
+Let $\bU$ be a vector of piecewise polynomial radial functions with
+$\av{\bU(\rho)}=\av\Psi$ for every $K\in\mathfrak K$. If
+\[
+ \bU(r)^tQ\,\bU(t)\ge\tfrac12\big(C(r)V(t)+C(t)V(r)\big)\qquad(r,t\in[l,H]),
+\]
+then (C2) holds.
+\end{lemma}
+
+\begin{proof}
+Integrate in two independent directions:
+\[
+ \av\Psi^tQ\av\Psi=\iint\bU(\rho(u))^tQ\,\bU(\rho(u'))\dd\sigma(u)\dd\sigma(u')\ge\av{C(\rho)}\av{V(\rho)}=\delta\av{V(\rho)}.\qedhere
+\]
+\end{proof}
+
+By \eqref{eq:means} one may take the entries $B_p-C$ for $\pi_p$ $(p\ne n+2)$,
+$-C$ for $\pi_{n+2}$, $\phi_i$ for the features and $\varepsilon_\omega B_{p(\omega)}$ for $Y_\omega$; any
+function of mean zero, such as $T$, may be added to an entry.
+
+\begin{lemma}[cone]\label{cone}
+Let $\bJ=(B,C,\bJ')$ be a vector of radial functions whose entries in $\bJ'$
+are nonnegative on $[l,H]$, let $\mathfrak U$ be a constant matrix with
+$\av\Psi=\mathfrak U\av{\bJ(\rho)}$, let $V=f^t\bJ$, and let $0\le\varrho_-<\varrho_+\le\infty$. Let $C_0$ be
+the identity matrix except for the upper left $2\times2$ block
+$\begin{psmallmatrix}\varrho_-&\varrho_+\\1&1\end{psmallmatrix}$ if $\varrho_+<\infty$ and
+$\begin{psmallmatrix}1&\varrho_-\\0&1\end{psmallmatrix}$ if $\varrho_+=\infty$. If
+\[
+ C_0^t\big(\mathfrak U^tQ\,\mathfrak U-\tfrac12(fe_2^t+e_2f^t)\big)C_0=Z+\mathcal N
+\]
+with $Z$ positive semidefinite and $\mathcal N$ entrywise nonnegative, then (C2)
+holds for every $K\in\mathfrak K$ with $\varrho_-\le\av{B(\rho)}/\delta\le\varrho_+$.
+\end{lemma}
+
+\begin{proof}
+Under the ratio condition $\av{\bJ(\rho)}=C_0w$ with $w\ge0$, since $\av{B}\ge0$,
+$\av{C}=\delta>0$ and $\av{\bJ'}\ge0$. Then
+$\av\Psi^tQ\av\Psi-\delta\av V=w^t(Z+\mathcal N)w\ge0$.
+\end{proof}
+
+With Lemma~\ref{cone} the functions $\nu_0(B-\varrho_-C)$ and, if $\varrho_+<\infty$,
+$\nu_1(\varrho_+C-B)$ have nonnegative mean and may serve as rows $\vartheta_\ell$. As
+$B\ge0$, finitely many ratio intervals covering $[0,\infty)$ cover every
+body.
+
+\section{Five families of certificates}\label{sec:families}
+
+In all families $\mathcal P$ consists of $n-1$, $n+2$ and, if the output $\Phi$
+is present, $n+2k$, and in the last family also $n-3$. The families
+differ in the features, the energy function $\cE$, the outputs and the
+method for (C2); Table~\ref{tab:cert} shows which family each certificate uses.
+
+\subsection{Polynomial features (families P and P$\Phi$)}
+The features are $\phi=(s,s^2)$ with either $s=x-1$ (then put $s_0=1/H-1$) or
+$s=(x-c)_+$ with a rational $c\in(1,1/l)$ (then $s_0=0$).
+
+\begin{lemma}\label{poly}
+With $\Xi(s)=\sum_{i,j=1}^2R_{ij}\,ij\,\frac{s^{i+j-1}-s_0^{i+j-1}}{i+j-1}$ we have
+$\av{\nabla\phi^tR\nabla\phi}\le m\av{x\,\Xi(s)}$. So \eqref{eq:E} holds with
+$\cE(r,e)=mx\Xi(s(x))$.
+\end{lemma}
+
+\begin{proof}
+$\Xi(s)=\int_{s_0}^s\chi'(\upsilon)^tR\chi'(\upsilon)\dd\upsilon\ge0$ for $\chi(\upsilon)=(\upsilon,\upsilon^2)$, because $s\ge s_0$.
+By Lemma~\ref{curv}(c), $\nabla\phi^tR\nabla\phi=\nabla(\Xi(s))\cdot\nabla x$ almost everywhere,
+and Lemma~\ref{curv}(a) with $\varphi=\Xi(s)$ gives the claim.
+\end{proof}
+
+Family P has the single output $z$, with $c_z=1$. Family P$\Phi$ has the
+outputs $z$ and $\Phi_k$, with $k=2$ for $n=7$ and $k=4$ for $n\ge8$, and
+$c_z=1$, $c_\Phi>0$. In both $\beta=0$, there are no rows $\vartheta$ except in
+one case (Lemma~\ref{iso}), and (C2) is proved by Lemma~\ref{pairs} with
+$\bU$ built from $B-C$, $-C$, $B_{n+2k}-C$, the features and $B$,
+$B_{n+2k}$ as explained after Lemma~\ref{pairs}; for $s=x-1$ the entry of
+the feature $s$ is $s+T$, so that every entry of $\bU$ has a double zero
+at $r=1$. The function $V$ is $f^t\bJ$ with $\bJ$ formed by $B$, $C$, $B_{n+2k}$ and
+the entries of $\bU$ for the features.
+
+\subsection{Linear ramps (family L)}
+Let $r_0>\dots>r_p$ be radii in $(l,1)$, $c_i=1/r_i$, $d_i=c_{i+1}-c_i$ and
+$\phi_i=v_i(x)=\min(1,\max(0,(x-c_i)/d_i))$ for $0\le i<p$. Let $\mathbf h_0,\dots,\mathbf h_p\ge0$
+and let $\mathbf h(x)$ be their piecewise linear interpolation at the points
+$c_i$, constant outside $[c_0,c_p]$. Let $\ell_i\ge0$ satisfy
+\begin{equation}\label{eq:ramp}
+ \ell_id_i^2+(\mathbf h_{i+1}-\mathbf h_i)d_i\ge R_{ii}\qquad(0\le i<p).
+\end{equation}
+
+\begin{lemma}\label{ramp}
+Under \eqref{eq:ramp}, \eqref{eq:E} holds with
+$\cE(r,e)=mx\mathbf h(x)+\ell_i(l^{-2}-x^2)$ for $x\in(c_i,c_{i+1})$ and $\cE=mx\mathbf h(x)$
+elsewhere.
+\end{lemma}
+
+\begin{proof}
+On $\{c_i<x<c_{i+1}\}$ only $v_i$ varies, with $v_i'=1/d_i$, so
+$\nabla\phi^tR\nabla\phi=R_{ii}d_i^{-2}|\nabla x|^2\le(\mathbf h'(x)+\ell_i)|\nabla x|^2$; outside the open cells
+$\nabla\phi=0$ almost everywhere (Lemma~\ref{curv}(c)) and $\mathbf h'=0$ off $[c_0,c_p]$. Hence
+$\nabla\phi^tR\nabla\phi\le\nabla(\mathbf h(x))\cdot\nabla x+\sum_i\ell_i1_{(c_i,c_{i+1})}(x)|\nabla x|^2$. Apply
+Lemma~\ref{curv}(a) to $\varphi=\mathbf h(x)\ge0$ and Lemma~\ref{curv}(b).
+\end{proof}
+
+Only the diagonal of $R$ enters \eqref{eq:ramp}; all of $R$ enters (C1).
+The outputs are $z$ and $\Phi_4$ with $c_z=1$, $c_\Phi>0$, $\beta=0$, and (C2) is
+proved by Lemma~\ref{pairs}.
+
+\subsection{Quadratic splines (families S and SM)}
+Let $r_0>\dots>r_{p'}$ be radii in $(l,H)$ (in family S in $(l,1)$), with $c_i$, $d_i$, $v_i$ as before, and
+\[
+ w_i=\frac{d_iv_i^2+d_{i+1}v_{i+1}(2-v_{i+1})}{d_i+d_{i+1}},\qquad
+ w_i'=\frac{2(v_i-v_{i+1})}{d_i+d_{i+1}}\qquad(0\le i\le p'-2).
+\]
+Each $w_i$ is $C^1$ in $x$ and nondecreasing, from $0$ for $x\le c_i$ to $1$ for
+$x\ge c_{i+2}$; the formula for $w_i'$ holds on every cell and both one-sided
+values agree at the knots. In family S the features are all $w_i$. In
+family SM, if the stored number \texttt{top} is positive, the first \texttt{top} of them are replaced by
+$1-w_i$ and $w_{\texttt{top}}$ is omitted; every feature is nonnegative. By
+Lemma~\ref{curv}(c), $\nabla\phi^tR\nabla\phi=|\nabla x|^2\phi'(x)^tR\phi'(x)$, so \eqref{eq:E} holds
+with equality for
+\[
+ \cE(r,e)=e\,\phi'(1/r)^tR\,\phi'(1/r).
+\]
+Family S has the outputs $z$, $\Phi_4$ with $c_z=1$, $c_\Phi>0$, $\beta=0$ and (C2)
+by Lemma~\ref{pairs}. Family SM (used only for $n=13$) has the outputs $z$,
+$\Phi_4$ and, in the three certificates on $[0.21785,0.43]$, also $D$; here $Q$
+has zero output block, $c_\omega=0$. These three certificates use the mixed
+test, with $\beta_i\le0$ on the features $1-w_i$ and $\beta_i\ge0$ on the others, so
+that $\psi\ge0$; $\psi$ is continuous and piecewise linear in $x$. (C2) is proved by Lemma~\ref{cone}
+with $\bJ=(B,C,B_{n+8},B_{n-3},\phi)$ (without $B_{n-3}$ if $D$ is absent), and the
+rows $\nu_0(B-\varrho_-C)$, $\nu_1(\varrho_+C-B)$ are added.
+
+\subsection{An isoperimetric row in dimension eight}
+One certificate, of family P$\Phi$ for $n=8$ on the interval $[0.46095,0.6]$,
+uses one more row. On $S^7$ let $I(p)$ be the density of the normalized
+cap measure at the boundary of a cap of measure $p$: if the cap of
+angular radius $\alpha$ has measure $p$, then
+\[
+ I(p)=\frac{\sin^6\alpha}{\int_0^\pi\sin^6t\dd t}.
+\]
+Since $dI/dp=6\cot\alpha$, the function $I$ is concave, so $I(p)/p$ is
+nonincreasing. Let $\theta(r)=\arccos(l/r)$.
+
+\begin{lemma}\label{iso}
+Let $n=8$, let $t_0<t_1<\dots<t_N<1$ with $l<t_0$, and for each $i$ let $p_i\ge1$
+and $d_i\ge0$ be such that either $d_i=0$ or, with
+$g_i(r)=1-r^8+\frac{16}{10p_i^2-8}T(r)$,
+\[
+ g_i(t_i)>g_i(p_i),\qquad u_i:=\frac{1-a-g_i(p_i)}{g_i(t_i)-g_i(p_i)}\in(0,1),\qquad
+ d_i<\theta'(t_i)\,\frac{I(u_i)}{u_i}.
+\]
+Let $\mathbf d(t)=d_i$ on $(t_{i-1},t_i]$ and $\mathbf d=0$ elsewhere, and let $\mathbf q\ge0$ be continuous
+and piecewise linear, vanishing outside $(t_0,t_N)$. Then
+$\vartheta(r)=\mathbf q(r)-\int_r^\infty\mathbf d(t)\mathbf q(t)\dd t$ satisfies $\av{\vartheta(\rho)}\ge0$ for every
+body with \eqref{eq:position}, $\rho\ge l$ and $A\ge a$.
+\end{lemma}
+
+\begin{proof}
+Since $1/\rho=\max_{w\in K^\circ}u\cdot w$, we have $\theta(\rho(u))=\min_{w\in K^\circ}\arccos(l\,u\cdot w)$.
+Each function $u\mapsto\arccos(u\cdot w')$ with $|w'|\le1$ is $1$-Lipschitz for the
+geodesic distance (lift $w'$ to a unit vector in $\R^{n+1}$), so $\Theta=\theta(\rho)$ is
+$1$-Lipschitz. Hence for $l<t<t'$ the closed geodesic neighbourhood of radius
+$\theta(t')-\theta(t)$ of $\{\rho\le t\}$ lies in $\{\rho\le t'\}$, and L\'evy's isoperimetric
+inequality on the sphere \cite[Theorem~14.1]{Bar}, \cite{FLM} gives, for
+$F(t)=\sigma\{\rho\le t\}$, $F'(t)\ge\theta'(t)I(F(t))$ at every point of differentiability.
+The distributional derivative of the nondecreasing function $F$ is at
+least its absolutely continuous part, so $dF\ge\theta'(t)I(F(t))\dd t$ as measures.
+
+On $(t_{i-1},t_i]$ with $d_i>0$: $g_i'(r)=80r^7(r^2-p_i^2)/(10p_i^2-8)$, so $g_i$
+decreases on $(0,p_i]$ and is minimal at $p_i$. As $\av{g_i(\rho)}=1-A\le1-a$ by
+\eqref{eq:position} and $t_i<1\le p_i$,
+$1-a\ge g_i(t_i)F(t_i)+g_i(p_i)(1-F(t_i))$, that is, $F(t)\le F(t_i)\le u_i$. Since
+$I(p)/p$ is nonincreasing and $\theta'$ decreases,
+$\theta'(t)I(F(t))\ge\theta'(t_i)\frac{I(u_i)}{u_i}F(t)\ge d_iF(t)$. Thus $dF\ge\mathbf d(t)F(t)\dd t$, and
+integrating $\mathbf q$ against it and using Fubini,
+$\av{\mathbf q(\rho)}=\int\mathbf q\dd F\ge\int\mathbf d\mathbf qF\dd t=\av{\int_\rho^\infty\mathbf d\mathbf q\dd t}$.
+\end{proof}
+
+The row does not depend on $A$, so it keeps $\cG_A$ affine in $A$. The
+program requires in addition $u_i\ge1/2$, for its enclosure of $I(u_i)=I(1-u_i)$
+through caps of angular radius at most $\pi/2$.
+
+\section{Exact verification and the certificates}\label{sec:check}
+
+\subsection{Arithmetic}
+All certificate entries are rationals. The program \texttt{verify.py}
+uses python-flint \cite{Arb}: exact rational polynomials and matrices,
+and Arb balls only for $\pi$, $\Gamma$, $\log$, $\exp$, $\sin$, $\cos$ and square roots. A polynomial $f$ is
+proved positive on $[\alpha,\beta]$ by the Bernstein coefficients of
+$f(\alpha+(\beta-\alpha)\tau)$ of degree $\deg f$: if $f(\alpha+(\beta-\alpha)\tau)=\sum_jc_j\tau^j$, they are
+$\sum_{j\le i}\binom ij c_j/\binom dj$, and since the Bernstein basis is nonnegative
+and sums to one, $f$ is positive if all of them are. Otherwise the
+interval is bisected, up to a fixed depth. Positive definiteness of a
+symmetric matrix is proved by positive leading principal minors. Every
+test that is not conclusive is a failure.
+
+\subsection{The radius and volume bounds}
+For each certificate the program checks $(n+2)l^2\le3$ and
+$H^2(n+2)J(Y_n)>Y_n$ with $Y_n$ exact for odd $n$ and an Arb ball for even $n$.
+For $n=3,4$ it computes the bound of Lemma~\ref{chord} exactly. It checks
+the two scalar inequalities \eqref{T3} and \eqref{T4} of
+Appendix~\ref{app:entropy} and $h_0>1.2296$, and evaluates the bound of
+Proposition~\ref{entropy} with $1.2296$ in Arb.
+
+\subsection{Condition (C1)}
+The program checks that $\mathfrak q_j$ is positive definite for finitely many
+degrees and uses the following lemma for the rest.
+
+\begin{lemma}\label{tail}
+Let $j_*\ge4$ be even, and $j_*>2k$ if $\Phi\in\Omega$. Terms of outputs
+that are not in $\Omega$ are omitted.
+\begin{enumerate}
+\item[(a)] If $c_z>0$, $\beta=0$ and $D\notin\Omega$, then (C1) for all $j\ge j_*$ follows from the
+positive definiteness of the two forms obtained from $\mathfrak q_{j_*}$ (with $\lambda_{j_*}$ and
+$m_{j_*}=0$) by giving the output $z$ the multiplier $q_{j_*}$ or $q_{j_*+2}$.
+\item[(b)] If $c_\omega=0$ for all $\omega$ and $\lambda_j|q_j|$ is nonincreasing for $j\ge j_*$, then
+(C1) for all $j\ge j_*$ follows from the positive definiteness of the forms
+$(S v)^tQ(Sv)+\lambda_{j_*}v_\phi^tRv_\phi-\eta v_{n-1}\beta^tv_\phi$, where $S$ appends
+$\xi v_{n-1}$, $0$ and $-(\xi+\eta/(n-3))v_{n-3}$ for $z$, $\Phi$, $D$, at the five points
+$(\xi,\eta)=(0,0)$, $(0,\lambda_iq_i)$ and $(q_i,\lambda_iq_i)$ for $i\in\{j_*,j_*+2\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $j\ge j_*$ we have $m_j=0$ and $\lambda_j\ge\lambda_{j_*}$, and the form is nondecreasing
+in the coefficient of the term with $R\succeq0$. (a) Without the output $D$ the degree
+enters only through this coefficient and through $q_j$. By Lemma~\ref{mult}(a), all
+$q_j$ with $j\ge j_*$ lie between $q_{j_*}$ and $q_{j_*+2}$, and the form is concave in
+$q_j$ because its coefficient of $q_j^2$ is $-c_zv_{n-1}^2\le0$. (b) The form is
+affine in $(\xi,\eta)=(q_j,\lambda_jq_j)$. For $j\ge i$ with $q_j$ of the sign of $q_i$,
+$0\le\lambda_jq_j/\lambda_iq_i\le1$ and $0\le q_j/(\lambda_jq_j)=1/\lambda_j\le1/\lambda_i$, so $(q_j,\lambda_jq_j)$ lies
+in the triangle with vertices $(0,0)$, $(0,\lambda_iq_i)$, $(q_i,\lambda_iq_i)$.
+\end{proof}
+
+The output $D$ occurs only in family SM. Family P and family P$\Phi$ with $k=2$ use (a) with $j_*=8$; family P$\Phi$
+with $k=4$ and families L and S use (a) with $j_*=10$; family SM uses (b)
+with $j_*=12$. For (b) with $n=13$ the hypothesis holds because
+$(n-6)j^2+n(n-6)j-2n=7j^2+91j-26>0$ (proof of Lemma~\ref{section}). The
+degrees $2,4,\dots,j_*-2$ are checked directly.
+
+\subsection{Condition (C2)}
+For Lemma~\ref{pairs} all entries of $w=(\bU,V,C)$ are polynomials in $r$
+after multiplication by a power of $r$, and they vanish doubly at $r=1$;
+dividing by $(r-1)^2$ on the pieces containing $1$, the inequality reads
+$\tilde w(r)^t\mathcal Z\tilde w(t)\ge0$ with
+$\mathcal Z=\begin{psmallmatrix}Q&0&0\\0&0&-1/2\\0&-1/2&0\end{psmallmatrix}$. Writing $\tilde w$ in the Bernstein basis on
+subintervals, $\tilde w(r)=\sum_i\chi_i(r)w_i$ with $\chi_i\ge0$, it suffices that
+$w_i^t\mathcal Zw_{i'}\ge0$ for all pairs of control vectors, which the program
+checks in exact arithmetic (after dividing each control vector by its
+positive $C$-coordinate in families P$\Phi$, L and S). For Lemma~\ref{cone}
+the matrix identity is checked exactly.
+
+\subsection{Condition (C3) and the moment profiles}
+Multiplying $\cG_A$ by $r^{2q}$, where $r^q$ clears the denominators of the
+features, gives polynomials in $r$ on the pieces between the knots, the
+point $1$, the corners of $P_\Lambda$ and the mesh of Lemma~\ref{iso}. The
+supremum over $y$ is explicit. For $c_\omega>0$,
+$\sup_{y\le P}(2Ly-ac_\omega y^2)=2LP-ac_\omega P^2+(ac_\omega P-L)_+^2/(ac_\omega)$; the program
+adds the last term, without the positive part, on every subinterval where
+$ac_\omega P-L$ is not proved negative. For $c_\omega=0$ it checks that the
+coefficient $2L_\omega$, minus $mx\psi-\psi'e$ for $\omega=z$, is positive at $e=0$ and
+$e=l^{-2}-r^{-2}$ (for $\omega\ne z$ and $b=1$, on the pieces with endpoint $1$,
+positive after exact division by $(r-1)^2$), and substitutes $y=P$. Then $\cG_A$ is affine in $e$, so the
+program checks $e=0$ and $e=l^{-2}-r^{-2}$ (for families P, P$\Phi$ and L the
+function does not depend on $e$, and for family S its coefficient
+$\phi'^tR\phi'$ is nonnegative, so $e=l^{-2}-r^{-2}$ suffices). When $b=1$ and $A=1$
+the point $r=1$ needs care, since there all entries of $\Psi_0$ vanish and
+the supremum of $\cG_1$ over the admissible $y$ is $0$, attained at $y=0$. In family P the program divides the value at $y=P$ by $(r-1)^2$ on
+the piece containing $1$; near $r=1$ the vertex term is not needed,
+because there $aP-L<0$ (at $r=1$ it equals $-t_z/2<0$). In families P$\Phi$, L
+and S the bound, value plus vertex terms, is divided by $(r-1)^2$ when it
+has a double zero at $r=1$. In family SM the point $1$ is an end of the
+pieces, and on the two pieces at $1$ the polynomials for $A=1$ are
+divided by $(r-1)^2$. The hypothesis \eqref{eq:profile} of Lemma~\ref{moment} is
+checked as described after it, on $[0,e_{\rm hi}]$ with the stored $e_{\rm hi}$, after
+checking $I_0(0)<y\le I_0(e_{\rm hi})$ and $y\le Y_n$.
+
+\subsection{The certificates}
+Table~\ref{tab:cert} lists the $24$ certificates, Table~\ref{tab:prof}
+the moment majorants and Table~\ref{tab:vol} the lower bounds for $A$.
+The numbers in the tables are taken from the file \texttt{certificates.json}. In dimension $13$ the three
+certificates on $[0.21785,0.43]$ cover the ratios $\av{B(\rho)}/\delta$ in the
+intervals $[0,0.0033]$, $[0.0033,0.0046]$ and $[0.0046,\infty)$.
+As a negative control we corrupted $41$ entries of the data, one at a
+time; the verifier rejected each of them, while six small changes that
+leave valid certificates were accepted, as they should be. These test
+scripts are not part of the package.
+
+\begin{table}[p]
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{The certificates. Families: P polynomial features, P$\Phi$ the same
+with a moment output, L linear ramps, S quadratic splines, SM quadratic
+splines with the mixed test, the section derivative $D_*$ and the cone
+method for (C2).}\label{tab:cert}
+\begin{tabular}{rllllllll}
+\toprule
+$n$&fam.&$[a,b]$&$l$&$H$&features&outputs&(C2)&remarks\\
+\midrule
+3 & P & $[0.79,0.95]$ & 0.7745 & 1.1095 & $s=x-1$ & $z$ & pairs &  \\
+3 & P & $[0.95,1]$ & 0.7745 & 1.1095 & $s=(x-1.04)_+$ & $z$ & pairs &  \\
+4 & P & $[0.52,0.8]$ & 0.7071 & 1.1434 & $s=x-1$ & $z$ & pairs &  \\
+4 & P & $[0.8,1]$ & 0.7071 & 1.1434 & $s=(x-1.04)_+$ & $z$ & pairs &  \\
+5 & P & $[0.65,0.8]$ & 0.6546 & 1.1695 & $s=x-1$ & $z$ & pairs &  \\
+5 & P & $[0.8,1]$ & 0.6546 & 1.1695 & $s=(x-1.04)_+$ & $z$ & pairs &  \\
+6 & P & $[0.604,0.8]$ & 0.6123 & 1.1903 & $s=(x-1.04)_+$ & $z$ & pairs &  \\
+6 & P & $[0.8,1]$ & 0.6123 & 1.1903 & $s=(x-1.04)_+$ & $z$ & pairs &  \\
+7 & P$\Phi$ & $[0.529,0.59]$ & 0.5773 & 1.2072 & $s=(x-1.02)_+$ & $z$, $\Phi_2$ & pairs &  \\
+7 & P & $[0.59,1]$ & 0.5773 & 1.2072 & $s=(x-1.02)_+$ & $z$ & pairs &  \\
+8 & P$\Phi$ & $[0.46095,0.6]$ & 0.5477 & 1.2213 & $s=(x-1.02)_+$ & $z$, $\Phi_4$ & pairs & Lemma \ref{iso}, 24 cells \\
+8 & P & $[0.6,1]$ & 0.5477 & 1.2213 & $s=(x-1.02)_+$ & $z$ & pairs &  \\
+9 & L & $[0.39947,0.5]$ & 0.5222 & 1.2332 & 7 ramps & $z$, $\Phi_4$ & pairs &  \\
+9 & P$\Phi$ & $[0.5,1]$ & 0.5222 & 1.2332 & $s=(x-1.02)_+$ & $z$, $\Phi_4$ & pairs &  \\
+10 & L & $[0.34483,0.5]$ & 0.5 & 1.2434 & 7 ramps & $z$, $\Phi_4$ & pairs &  \\
+10 & P$\Phi$ & $[0.5,1]$ & 0.5 & 1.2434 & $s=(x-1.02)_+$ & $z$, $\Phi_4$ & pairs &  \\
+11 & L & $[0.29668,0.52]$ & 0.4803 & 1.2522 & 7 ramps & $z$, $\Phi_4$ & pairs &  \\
+11 & P$\Phi$ & $[0.52,1]$ & 0.4803 & 1.2522 & $s=(x-1.02)_+$ & $z$, $\Phi_4$ & pairs &  \\
+12 & S & $[0.25454,0.54]$ & 0.4629 & 1.2599 & 8 splines & $z$, $\Phi_4$ & pairs &  \\
+12 & P$\Phi$ & $[0.54,1]$ & 0.4629 & 1.2599 & $s=(x-1.02)_+$ & $z$, $\Phi_4$ & pairs &  \\
+13 & SM & $[0.21785,0.43]$ & 0.447213 & 1.266729 & 11 splines & $z$, $\Phi_4$, $D_*$ & cone & ratio $[0,0.0033]$ \\
+13 & SM & $[0.21785,0.43]$ & 0.447213 & 1.266729 & 11 splines & $z$, $\Phi_4$, $D_*$ & cone & ratio $[0.0033,0.0046]$ \\
+13 & SM & $[0.21785,0.43]$ & 0.447213 & 1.266729 & 11 splines & $z$, $\Phi_4$, $D_*$ & cone & ratio $[0.0046,\infty)$ \\
+13 & SM & $[0.43,1]$ & 0.447213 & 1.266729 & 3 splines & $z$, $\Phi_4$ & cone & $\beta=0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[p]
+\footnotesize
+\caption{The moment majorants of Lemma~\ref{moment}: order $k$, the rational
+$y\le Y_n$, the bracket $e_{\rm hi}$ and the pairs $(c,s)$, with
+$\Phi_k\le\min(c-s(\rho-1))$.}\label{tab:prof}
+\begin{tabular}{rrlll}
+\toprule
+$n$&$k$&$y$&$e_{\rm hi}$&pairs $(c,s)$\\
+\midrule
+7 & 2 & $16/35$ & 0.71900 & $(1.21,0)$, $(1.264,1.8)$ \\
+8 & 4 & $2147573/5000000$ & 0.73331 & $(2.24,0)$, $(2.845,10)$ \\
+9 & 4 & $1015873/2500000$ & 0.74800 & $(2.45,0)$, $(3.09,11)$ \\
+10 & 4 & $3865631/10000000$ & 0.75900 & $(2.65,0)$, $(3.245,11.3)$ \\
+11 & 4 & $3694083/10000000$ & 0.76900 & $(2.85,0)$, $(3.38,11.6)$ \\
+12 & 4 & $708699/2000000$ & 0.77700 & $(3.05,0)$, $(3.525,11.9)$ \\
+13 & 4 & $17049617049/50000000000$ & $105218929/2^{27}$ & twelve pairs, from $(3.2349,0)$ to $(107.0773,400)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\footnotesize
+\caption{Lower bounds for $A$ (Lemma~\ref{chord} with the stored $l,H$, and
+Proposition~\ref{entropy} with $h_0=1.2296$), rounded to the digits shown, and
+the lowest endpoint of the certificates.}\label{tab:vol}
+\begin{tabular}{rrrlr}
+\toprule
+$n$&chord bound&entropy bound&used&lowest $a$\\
+\midrule
+3 & 0.79873 & 0.8540472 & chord & 0.79 \\
+4 & 0.53045 & 0.7699486 & chord & 0.52 \\
+5 & 0.28284 & 0.6854865 & entropy & 0.65 \\
+6 & 0.12816 & 0.6046202 & entropy & 0.604 \\
+7 & 0.05209 & 0.5294566 & entropy & 0.529 \\
+8 & 0.01958 & 0.4609775 & entropy & 0.46095 \\
+9 & 0.00692 & 0.3994769 & entropy & 0.39947 \\
+10 & 0.00232 & 0.3448344 & entropy & 0.34483 \\
+11 & 0.00074 & 0.2966881 & entropy & 0.29668 \\
+12 & 0.00023 & 0.2545464 & entropy & 0.25454 \\
+13 & 0.00007 & 0.2178592 & entropy & 0.21785 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Proof of Theorem~\ref{main}}
+Let $3\le n\le13$ and suppose that $K$ satisfies \eqref{eq:position} and (H)
+with $A<1$. By Lemma~\ref{marg}, $l\le\rho\le H$ for the bounds of the
+certificates of dimension $n$. By Lemma~\ref{chord} ($n\le4$) or
+Proposition~\ref{entropy} ($n\ge5$) and Table~\ref{tab:vol}, $A$ is at least
+the lowest endpoint $a$, and the intervals of Table~\ref{tab:cert} cover
+$[a,1]$ (in dimension $13$ together with all ratios
+$\av{B(\rho)}/\delta\in[0,\infty)$). Theorem~\ref{dual}, with the checks of this
+section, excludes every such $K$. Hence $A=1$ and the argument of
+Section~\ref{sec:position} completes the proof.\qed
+
+\subsection{Running the verifier}
+In a folder containing only \texttt{verify.py} and \texttt{certificates.json},
+the command \texttt{python verify.py} (Python~3 with python-flint; we used
+Python~3.12 and python-flint~0.9.0) takes a few seconds and prints
+{\scriptsize
+\begin{verbatim}
+entropy inequalities (A.1)-(A.2): 149028 boxes; h_0 > 1.2296: passed
+n= 3: A in [79/100, 1) excluded by 2 certificates; chord bound 0.79873: passed
+n= 4: A in [13/25, 1) excluded by 2 certificates; chord bound 0.53045: passed
+n= 5: A in [13/20, 1) excluded by 2 certificates; entropy bound 0.6854865: passed
+n= 6: A in [151/250, 1) excluded by 2 certificates; entropy bound 0.6046202: passed
+n= 7: A in [529/1000, 1) excluded by 2 certificates; entropy bound 0.5294566: passed
+n= 8: A in [9219/20000, 1) excluded by 2 certificates; entropy bound 0.4609775: passed
+n= 9: A in [39947/100000, 1) excluded by 2 certificates; entropy bound 0.3994769: passed
+n=10: A in [34483/100000, 1) excluded by 2 certificates; entropy bound 0.3448344: passed
+n=11: A in [7417/25000, 1) excluded by 2 certificates; entropy bound 0.2966881: passed
+n=12: A in [12727/50000, 1) excluded by 2 certificates; entropy bound 0.2545464: passed
+n=13: A in [4357/20000, 1) excluded by 4 certificates; entropy bound 0.2178592: passed
+ALL PASSED
+\end{verbatim}}
+\noindent The bounds in this output and in Table~\ref{tab:vol} are rounded to the
+digits shown; all comparisons use the unrounded enclosures. The program
+\texttt{independent\_check.py} repeats all checks with the referees'
+methods and computes its own brackets for the moment profiles: Fractions with root isolation by sympy, integer Bernstein
+coefficients, exact $LDL^t$ pivots, Arb root isolation and mpmath
+intervals.
+
+\clearpage
+\appendix
+
+\section{The entropy lemma}\label{app:entropy}
+
+This appendix proves Proposition~\ref{entropy}. The argument, the
+weight and the constants are those of Shao \cite[Section ``Entropy and
+mean-square support'']{Sh5}, who adapts the Gaussian transport method of
+Kipp and Milman \cite{KM}. We use natural logarithms, write $\gamma$ for the
+standard Gaussian measure on $\R^n$ and $Z$ for a standard Gaussian vector,
+and $\Ent(\nu)=-\int\nu\log\nu$ for a probability density $\nu$. In this appendix the
+letters $B,F,G,H,J,M,T,c,d,\alpha,\beta,\eta$ have the meanings given here, unrelated to
+the rest of the paper.
+
+\subsection*{Cited facts}
+(i) Let $\nu=e^{-U}$ be a probability density on $\R^n$ with $U$ smooth and
+$\alpha I\preceq D^2U\preceq\beta I$, $0<\alpha\le\beta$. The quadratic optimal transport map $T$ from
+$\gamma$ to $\nu$ is the gradient of a convex function, unique $\gamma$-almost
+everywhere (Brenier \cite{Br}); it is a smooth diffeomorphism
+\cite{CaR,CF}, and $\tau=DT$ satisfies $\beta^{-1/2}I\preceq\tau\preceq\alpha^{-1/2}I$. The upper
+bound is Caffarelli's contraction theorem \cite{Ca}; the two-sided bound
+is due to Valdimarsson \cite{Va} and Kolesnikov \cite{Kol}. This is the
+formulation of \cite[Section~2, (2.1)--(2.2)]{KM}. (ii) Brouwer's fixed point theorem.
+(iii) Hermite expansion: for $f\in W^{1,2}(\gamma)$ with Hermite components $f_k$ of
+degree $k$, $\E|\nabla f(Z)|^2=\sum_kk\|f_k\|^2_{L^2(\gamma)}$ \cite{Ja}. Hence
+$\Var f(Z)\le\frac1{k_0}\E|\nabla f(Z)|^2$ if $f$ has no components of degrees $1,\dots,k_0-1$;
+an even $f$ has none of odd degree. (iv) For a $C^1$ function $G$ on an
+interval and symmetric matrices with spectrum there, the derivative of
+$G(\tau)$ in a frame diagonalizing $\tau$ has entries $G[\tau_i,\tau_j]\partial\tau_{ij}$, where
+$G[x,y]$ is the divided difference ($G'(x)$ if $x=y$) \cite[Theorem~V.3.3]{Bh}.
+
+\subsection*{A weighted matrix inequality}
+Let $\nu$ be as in (i) and even. Then $T$ is odd, by uniqueness. Let $w$ be
+continuous, positive and nondecreasing on $[0,\infty)$, and
+\[
+ H(x)=\int_1^xw(t)\frac{dt}t,\qquad F(x)=\int_0^xw(t)^2\dd t,\qquad G(x)=F(x)/x .
+\]
+
+\begin{lemma}\label{weighted}
+$2\,\E\|H(\tau)-\E H(\tau)\|_\HS^2\le\E\tr G(\tau)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal Lv=\tr(\tau^{-1}D^2v)-\nabla U(T)\cdot\nabla v$. The Monge--Amp\`ere equation gives
+$\log\det\tau=U(T)-|z|^2/2+{\rm const}$; differentiating,
+$\operatorname{div}\tau^{-1}=-\tau^{-1}\nabla\log\det\tau=-\nabla U(T)+\tau^{-1}z$ (using the symmetry of the
+third derivatives of the potential), so
+$\mathcal Lv=e^{|z|^2/2}\operatorname{div}(e^{-|z|^2/2}\tau^{-1}\nabla v)$ and
+$-\E[w\,\mathcal Lv]=\E[\nabla w^t\tau^{-1}\nabla v]$. Differentiating the Monge--Amp\`ere
+equation twice gives
+\[
+ I+\mathcal L\tau=\tau D^2U(T)\tau+\mathcal Q,\qquad \mathcal Q_{ij}=\tr(\tau^{-1}\partial_i\tau\,\tau^{-1}\partial_j\tau),
+\]
+and both matrices on the right are positive semidefinite. In a frame
+diagonalizing $\tau(z)$ write $C_{ijk}=\partial_i\tau_{jk}$, which is symmetric in $i,j,k$,
+and $\tau_i$ for the eigenvalues; then $\mathcal Q_{ii}=\sum_{jk}C_{ijk}^2/(\tau_j\tau_k)$. By the spectral bounds
+$\tr\mathcal Q\ge\alpha|D\tau|^2$ and $|\nabla\tr\tau|^2\le n|D\tau|^2$, where $|D\tau|^2=\sum C_{ijk}^2$. Testing the
+trace of the identity with $\chi_R^2$, where $\chi_R$ is a cutoff equal to $1$ on
+the ball of radius $R$, $0$ outside radius $2R$, with $|\nabla\chi_R|\le2/R$, and
+bounding the boundary term $2\E[\chi_R\nabla\chi_R^t\tau^{-1}\nabla\tr\tau]$ by Cauchy--Schwarz and
+$\tau^{-1}\preceq\beta^{1/2}I$, gives
+$\E\chi_R^2\tr\mathcal Q\le n+O(R^{-1})(\E\chi_R^2\tr\mathcal Q)^{1/2}$. So $D\tau\in L^2(\gamma)$, and the same
+cutoffs justify integration by parts against bounded functions of $\tau$
+with bounded divided differences. Testing with $G(\tau)\succeq0$, dropping
+$\tr(G(\tau)\tau D^2U(T)\tau)\ge0$ and using (iv),
+\[
+ \E\tr G(\tau)\ge\E\sum_{i,j,k}C_{ijk}^2\Big(\frac{G(\tau_i)}{\tau_j\tau_k}+\frac{G[\tau_i,\tau_j]}{\tau_k}\Big)
+ =\E\sum_{i,j,k}\frac{C_{ijk}^2}{\tau_i\tau_j\tau_k}\,\tau_iF[\tau_i,\tau_j],
+\]
+since $xG(x)+xyG[x,y]=xF[x,y]$. On the other hand, by (iv) and
+$H[x,y]^2\le F[x,y]/(xy)$ (Cauchy--Schwarz in
+$H(y)-H(x)=\int_x^yw(t)t^{-1}dt$),
+\[
+ \E|DH(\tau)|^2=\E\sum_{i,j,k}C_{ijk}^2H[\tau_i,\tau_j]^2\le\E\sum_{i,j,k}\frac{C_{ijk}^2}{\tau_i\tau_j\tau_k}\,\tau_kF[\tau_i,\tau_j].
+\]
+Symmetrize both sums over the permutations of $(i,j,k)$. For three
+numbers $x,y,z$ the first coefficient becomes
+$\frac16\sum_{\rm cyc}(x+y)F[x,y]$ and the second $\frac13\sum_{\rm cyc}zF[x,y]$. As $F$ is convex,
+its secant slopes $F[x,y]$ are ordered oppositely to the omitted arguments
+$z$, so by rearrangement each of the two pairings in
+$\sum_{\rm cyc}(x+y)F[x,y]$ is at least $\sum_{\rm cyc}zF[x,y]$. Hence
+$\E|DH(\tau)|^2\le\E\tr G(\tau)$. The entries of $H(\tau)$ are even functions of $Z$, so
+by (iii) with $k_0=2$, $2\Var H(\tau)_{ij}\le\E|\nabla H(\tau)_{ij}|^2$; summing over $i,j$
+proves the lemma.
+\end{proof}
+
+\subsection*{The weight and the position}
+From now on $w$ is the piecewise linear interpolation of the values
+\[
+\begin{array}{c|ccccc}
+x&0&0.08&0.25&0.5&0.8\\\hline
+w&0.254248&0.365123&0.476913&0.600668&0.729678
+\end{array}
+\]
+\[
+\begin{array}{c|ccccc}
+x&1&1.5&2&3&4\\\hline
+w&0.811045&1.009007&1.199330&1.745&2.205
+\end{array}
+\]
+with the last segment continued to infinity. All its intercepts and
+slopes are positive, so $H$ is increasing and concave with $H(1)=0$, and on
+every half-line $[x_0,\infty)$, $x_0>0$, it has an affine minorant with positive slope.
+
+\begin{lemma}\label{positionA}
+There is a positive definite matrix $L$ such that the transport map $T_L$
+from $\gamma$ to the image $L_\#\nu$ of $\nu$ under $y\mapsto Ly$ satisfies $\E H(\tau_L)=0$,
+where $\tau_L$ is the derivative of $T_L$.
+\end{lemma}
+
+\begin{proof}
+For $\delta I\preceq L\preceq RI$ the image density satisfies (i) with the constants
+$\alpha R^{-2}$, $\beta\delta^{-2}$, so $\tau_L=DT_L$ has spectrum in $[\delta/\sqrt\beta,R/\sqrt\alpha]$. Let
+$J(L)=\E H(\tau_L)$. It is continuous: along $L_k\to L$ the odd maps $T_{L_k}$ are
+equi-Lipschitz, so a subsequence converges locally uniformly to a
+convex gradient pushing $\gamma$ to the limit law, which is $T_L$ by
+uniqueness; the derivatives converge weakly in $L^2(\gamma)$; $\E\log\det\tau_{L_k}$
+converges to $\E\log\det\tau_L$ because
+$\Ent(L_\#\nu)=\Ent(\gamma)+\E\log\det\tau_L$ and $\Ent(L_\#\nu)=\Ent(\nu)+\log\det L$; and the
+uniform convexity of $-\log\det$ on the spectral interval, used at
+$\tau_L$, upgrades the convergence to strong $L^2$. If $Le=\delta e$ for a unit vector
+$e$, Gaussian integration by parts gives
+$e^t\E\tau_Le=\E[(e\cdot Z)(e\cdot T_L)]\le\delta\sqrt{\Var(e\cdot X)}$ for $X\sim\nu$. Jensen's
+inequality for the concave $H$, first on the spectral measure of $\tau_L$ at $e$
+and then in expectation, gives
+$e^tJ(L)e\le H(e^t\E\tau_Le)\le H(\delta\sqrt{\Var(e\cdot X)})$, which is negative for $\delta$ small. If $Le=Re$, the Gaussian Poincar\'e
+inequality gives $R^2\Var(e\cdot X)\le\E|\tau_Le|^2\le(R/\sqrt\alpha)e^t\E\tau_Le$, and with an
+affine minorant of $H$ with positive slope on $[\delta/\sqrt\beta,\infty)$, applied to the
+spectrum of $\tau_L$, we get $e^tJ(L)e>0$ for $R$ large. By
+Brouwer's theorem the map sending $L$ to the orthogonal projection of $L-J(L)$
+onto the convex set $\{\delta I\preceq L\preceq RI\}$ has a fixed point; testing the projection
+inequality in the inward directions $\pm ee^t$ excludes the boundary, and at an
+interior fixed point $J(L)=0$.
+\end{proof}
+
+\subsection*{Proof of Proposition~\ref{entropy}}
+Let $\nu$ be as in (i), even, in the position of Lemma~\ref{positionA}, and
+$M=\E\tau$ in an eigenbasis $e_1,\dots,e_n$ of $M$, with $a_i=M_{ii}$ and
+$v_i=\E|(\tau-M)e_i|^2$. By Jensen as above, $0=e_i^tJe_i\le H(a_i)$, so $a_i\ge1$. By
+Gaussian integration by parts $T-MZ$ is orthogonal to linear functions,
+and it is odd, so its coordinates have no Hermite components of degree
+below $3$ and $\Var(e_i\cdot(T-MZ))\le v_i/3$ by (iii). Hence
+$\Cov(T)_{ii}\le a_i^2+v_i/3$ and by Hadamard's inequality
+$\frac12\log\det\Cov(T)\le\frac12\sum_i\log(a_i^2+v_i/3)$. With
+$c=0.1389$, $d=0.5848$, $D_0=0.00783$, $B=0.18147$, $\eta=0.012247$ we use the
+scalar inequalities
+\begin{align}
+ \tfrac12\log(a^2+v/3)&\le c(v+a^2-1)+d(a-1)+D_0\qquad(a\ge1,\ v\ge0),\label{T3}\\
+ c(x^2-1)+d(x-1)-\log x&\le B+H(x)^2-G(x)/2+\eta H(x)\qquad(x>0),\label{T4}
+\end{align}
+proved below. Sum \eqref{T3} over $i$, use $\sum_i(a_i^2+v_i)=\E\tr\tau^2$ and
+$\sum_ia_i=\E\tr\tau$, and apply \eqref{T4} to the eigenvalues of $\tau$. Since
+$\E\tr H(\tau)=\tr J=0$, and $\E\tr H(\tau)^2\le\frac12\E\tr G(\tau)$ by Lemma~\ref{weighted},
+\[
+ \tfrac12\log\det\Cov(T)-\E\log\det\tau\le n(B+D_0).
+\]
+By the Monge--Amp\`ere equation $\Ent(\nu)=\Ent(\gamma)+\E\log\det\tau$, so
+$\Ent(\nu)-\frac12\log\det\Cov(\nu)\ge n(\frac12\log(2\pi e)-B-D_0)=nh_0$. Under a linear map
+$L$ the entropy and $\frac12\log\det\Cov$ both change by $\log|\det L|$, so the
+inequality holds in every position. For the uniform density on $K$ use
+$U_j=j\,(\operatorname{dist}(\cdot,K)^2*\zeta_j)+|y|^2/j$ with an even smooth mollifier $\zeta_j$
+supported in the ball of radius $1/j$, and the probability densities
+$\nu_j=e^{-U_j}/Z_j$. The squared distance is convex with a $2$-Lipschitz gradient
+(the residual of the metric projection is $1$-Lipschitz), so $U_j$
+satisfies (i) with $\alpha=2/j$, $\beta=2j+2/j$. As $j\to\infty$, $e^{-U_j}\to1_K$ almost
+everywhere, and $U_j\ge(\operatorname{dist}(y,K)-1)_+^2$ for $j\ge1$ gives a common Gaussian
+tail, which dominates the masses $Z_j$, the second moments and the entropy
+integrands, using $U_je^{-U_j}\le2e^{-U_j/2}$. In the
+limit $\log|K|-\frac12\log\det\Cov(K)\ge nh_0$, which in the position
+\eqref{eq:position} is $|K|\ge e^{nh_0}(n+2)^{-n/2}$, that is, the assertion.
+
+\subsection*{The scalar inequalities}
+For \eqref{T3}: the maximum of the difference over $v\ge0$ is at
+$v=3((6c)^{-1}-a^2)_+$. On the
+branch $v>0$ the difference of the two sides is convex in $a$, and on
+the branch $v=0$ it is concave in $a$ with maximum at
+$r_0=(\sqrt{d^2+8c}-d)/(4c)>(6c)^{-1/2}$. So it suffices to check the points
+$(a,v)=(1,3((6c)^{-1}-1))$ and $(r_0,0)$, which \texttt{verify.py} does in Arb
+(the margins, printed by \texttt{independent\_check.py}, are $9.2\cdot10^{-6}$ and
+$9.1\cdot10^{-6}$). For \eqref{T4}: on each
+segment write $w=\alpha+\beta x$; then $H=g_i+\alpha\log x+\beta x$ and
+$G=\alpha^2+\alpha\beta x+\beta^2x^2/3+k_i/x$ with constants $g_i,k_i$ fixed by continuity,
+$F(0)=0$ and $H(1)=0$. Let $\mathcal J$ be the left side minus the right side plus
+$B$; then $x\mathcal J'=2cx^2+dx-1-(2H+\eta)w+(w^2-G)/2$. For $0<x\le10^{-6}$ this is
+positive because $w\ge\alpha$, $G\le w^2$ and $H\le H(10^{-6})$, and
+$-1-(2H(10^{-6})+\eta)\alpha>0$; so $\mathcal J$ increases there. For $x\ge64$, on the last
+segment, $2g_8+\eta+2\alpha\log64>0$ gives $2H+\eta>2\beta x$ and
+$x\mathcal J'/x^2\le2c-5\beta^2/3+(d+\alpha\beta)/x+|k_8|/(2x^3)$, which is negative at $x=64$ and
+decreasing; so $\mathcal J$ decreases there. On $[10^{-6},64]$ the program bisects
+with exact rational endpoints and Arb enclosures until $\mathcal J<B$ on each
+piece; it accepts $149028$ pieces. The final check is
+$h_0=\frac12\log(2\pi e)-B-D_0=1.229638\ldots>1.2296$.
+
+\section{Data format}\label{app:data}
+
+The file \texttt{certificates.json} contains an object with the entry
+\texttt{entropy} (the nodes and values of $w$ and the constants of
+\eqref{T3}--\eqref{T4}) and the list \texttt{records}. All numbers are
+strings of rationals, except for integer indices. Every record has \texttt{n}, \texttt{family}
+(\texttt{poly}, \texttt{poly-moment}, \texttt{ramp}, \texttt{spline},
+\texttt{spline-mixed} for P, P$\Phi$, L, S, SM), \texttt{range}${}=[l,H,a,b]$,
+\texttt{Q}, \texttt{R}, the vector \texttt{f} of $V=f^t\bJ$, the multipliers
+\texttt{t} $=(t_\omega)$, \texttt{u} $=(u_a,u_b)$ and \texttt{g}. Moment outputs have
+\texttt{profile} $=\{k,y,e_{\rm hi},\text{lines}\}$ with lines $[c,s]$.
+\begin{itemize}
+\item P and P$\Phi$: \texttt{offset} is null for $s=x-1$ and $c-1$ for $s=(x-c)_+$.
+In P the coordinates are $(\pi_{n-1},\pi_{n+2},Y_z,s,s^2)$ and
+$\bJ=(B,C,s+T,s^2)$ or $(B,C,s,s^2)$; in P$\Phi$ they are
+$(\pi_{n-1},\pi_{n+2},\pi_{n+2k},s,s^2,Y_z,Y_\Phi)$ and $\bJ=(B,C,B_{n+2k},s,s^2)$. The record for
+$n=8$ on $[0.46095,0.6]$ has \texttt{iso} with the mesh $[t_0,t_N]=[0.65,0.89]$
+(equally spaced), the rates $d_i$, the numbers $p_i$ (\texttt{z}) and the
+interior values of $\mathbf q$.
+\item L and S: \texttt{knots} are the radii $r_0>r_1>\dots$; L has
+\texttt{height} ($\mathbf h_i$) and \texttt{loc} ($\ell_i$). The coordinates are
+$(\pi_{n-1},\pi_{n+2},\pi_{n+8},\phi,Y_z,Y_\Phi)$ and $\bJ=(B,C,B_{n+8},\phi)$.
+\item SM: \texttt{knots}, \texttt{top}, \texttt{diff} (whether $D$ is an
+output), \texttt{ratio} $=[\varrho_-,\varrho_+]$ (null for $\varrho_+=\infty$), \texttt{Z} of
+Lemma~\ref{cone}, \texttt{beta} ($\beta$) and \texttt{nu} ($\nu_0,\nu_1$). The
+coordinates are
+\[
+ (\pi_{n-1},\pi_{n+2},\pi_{n+8},\pi_{n-3},\phi,Y_z,Y_\Phi,Y_D),
+\]
+and $\bJ=(B,C,B_{n+8},B_{n-3},\phi)$, without $\pi_{n-3}$, $Y_D$ and $B_{n-3}$ if
+\texttt{diff} is false.
+\end{itemize}
+In families P$\Phi$, L and S the output block of $Q$ is $-\diag(1,c_\Phi)$, in
+family P it is $-1$, and the stored $t$ multiplies $Y_\omega-\varepsilon_\omega B_{p(\omega)}$; in SM the output
+block is $0$.
+
+\begin{thebibliography}{99}
+
+\bibitem[Arb]{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66}
+(2017), 1281--1292; python-flint, \url{https://github.com/flintlib/python-flint}.
+
+\bibitem[Bar]{Bar} A.~Barvinok, \emph{Math 710: Measure Concentration},
+lecture notes, University of Michigan, 2005, Theorem~14.1.
+
+\bibitem[Bh]{Bh} R.~Bhatia, \emph{Matrix Analysis}, Graduate Texts in
+Mathematics 169, Springer, New York, 1997.
+
+\bibitem[Br]{Br} Y.~Brenier, \emph{Polar factorization and monotone
+rearrangement of vector-valued functions}, Comm. Pure Appl. Math.
+\textbf{44} (1991), 375--417.
+
+\bibitem[BP]{BP} H.~Busemann and C.~M.~Petty, \emph{Problems on convex
+bodies}, Math. Scand. \textbf{4} (1956), 88--94.
+
+\bibitem[Ca]{Ca} L.~A.~Caffarelli, \emph{Monotonicity properties of optimal
+transportation and the FKG and related inequalities}, Comm. Math. Phys.
+\textbf{214} (2000), 547--563; erratum \textbf{225} (2002), 449--450.
+
+\bibitem[CaR]{CaR} L.~A.~Caffarelli, \emph{The regularity of mappings with a
+convex potential}, J. Amer. Math. Soc. \textbf{5} (1992), 99--104.
+
+\bibitem[CF]{CF} D.~Cordero-Erausquin and A.~Figalli, \emph{Regularity of
+monotone transport maps between unbounded domains}, Discrete Contin.
+Dyn. Syst. \textbf{39} (2019), 7101--7112.
+
+\bibitem[EG]{EG} L.~C.~Evans and R.~F.~Gariepy, \emph{Measure Theory and Fine
+Properties of Functions}, revised edition, CRC Press, Boca Raton, 2015.
+
+\bibitem[Fei]{Fei} F.~D.~Fei, \emph{The sixth Busemann--Petty problem in
+dimension three}, 2026,
+\href{https://doi.org/10.5281/zenodo.25217521}{doi:10.5281/zenodo.25217521}.
+
+\bibitem[FLM]{FLM} T.~Figiel, J.~Lindenstrauss and V.~D.~Milman, \emph{The
+dimension of almost spherical sections of convex bodies}, Acta Math.
+\textbf{139} (1977), 53--94.
+
+\bibitem[Gr]{Gr} H.~Groemer, \emph{Geometric Applications of Fourier Series
+and Spherical Harmonics}, Cambridge University Press, Cambridge, 1996.
+
+\bibitem[HD]{HD} BIOS $\times$ Delirium Research Lab, \emph{The sixth problem of
+Busemann and Petty in high dimensions}, 1 January 2027, companion paper.
+
+\bibitem[Kol]{Kol} A.~V.~Kolesnikov, \emph{Global H\"older estimates for optimal
+transportation}, Math. Notes \textbf{88} (2010), 678--695.
+
+\bibitem[Ja]{Ja} S.~Janson, \emph{Gaussian Hilbert Spaces}, Cambridge
+Tracts in Mathematics 129, Cambridge University Press, Cambridge, 1997.
+
+\bibitem[KM]{KM} C.~Kipp and E.~Milman, \emph{A simple proof of the slicing
+theorem via Gaussian transport}, preprint, 2026,
+\href{https://arxiv.org/abs/2611.41211}{arXiv:2611.41211}.
+
+\bibitem[Ko]{Ko} A.~Koide, \emph{Central Sections, Maximal Cones, and
+Curvature Rigidity}, preprint, Figshare, 23 December 2026,
+\href{https://doi.org/10.6084/m9.figshare.35478157}{doi:10.6084/m9.figshare.35478157}.
+
+\bibitem[RTYZ]{RTYZ} D.~Ryabogin, K.~Tatarko, V.~Yaskin and A.~Zvavitch,
+\emph{Solutions to the sixth and eighth Busemann--Petty problems in
+$\R^3$}, preprint,
+\href{https://arxiv.org/abs/2612.37716}{arXiv:2612.37716}.
+
+\bibitem[Sch]{Sch} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski
+Theory}, second expanded edition, Cambridge University Press,
+Cambridge, 2014.
+
+\bibitem[Sh5]{Sh5} S.~Shao, \emph{Central sections, polarity, and the fifth
+problem of Busemann and Petty}, preprint,
+\href{https://arxiv.org/abs/2612.41854}{arXiv:2612.41854}.
+
+\bibitem[Va]{Va} S.~I.~Valdimarsson, \emph{On the Hessian of the optimal transport
+potential}, Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) \textbf{6} (2007), 441--456.
+
+\bibitem[Sh8]{Sh8} S.~Shao, \emph{Affine entropy and the eighth problem of
+Busemann and Petty}, preprint,
+\href{https://arxiv.org/abs/2612.41857}{arXiv:2612.41857}.
+
+\end{thebibliography}
+\end{document}
