@@ -17,7 +17,7 @@ The abstract of a [talk by J. Terkel](https://math.camden.rutgers.edu/files/PUMC
 
 ## Lean
 
-[lean/OneInH.lean](lean/OneInH.lean) proves the general upper bound, the exact value for cyclic groups and every target, and Conjecture F.5 in the form of the book. Kneser's theorem was not in Mathlib, so the file also proves it (after M. DeVos, [arXiv:1303.3539](https://arxiv.org/abs/1303.3539)). Lean 4.36.0, Mathlib of 16 November 2026, only the axioms `propext`, `Classical.choice`, `Quot.sound`; replayed by the independent checker nanoda (28533 declarations, no errors, [log](lean/OneInH.nanoda.log)). The exactness theorem for noncyclic groups is not formalised.
+[lean/OneInH.lean](lean/OneInH.lean) proves the general upper bound, the exact value for cyclic groups and every target, and Conjecture F.5 in the form of the book. Kneser's theorem was not in Mathlib, so the file also proves it (after M. DeVos, [arXiv:1303.3539](https://arxiv.org/abs/1303.3539)). Mantas Bakšys and Yaël Dillies had formalised Kneser's theorem in Lean before us, in 2023, in [LeanCamCombi](https://github.com/YaelDillies/cam-combi/blob/594b4b3c02a4785834021938497bee6a77f1599c/LeanCamCombi/Kneser/Kneser.lean). Lean 4.36.0, Mathlib of 16 November 2026, only the axioms `propext`, `Classical.choice`, `Quot.sound`; replayed by the independent checker nanoda (28533 declarations, no errors, [log](lean/OneInH.nanoda.log)). The exactness theorem for noncyclic groups is not formalised.
 
 ## Reproduction
 

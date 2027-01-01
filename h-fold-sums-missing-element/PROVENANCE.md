@@ -37,16 +37,16 @@ The packet proves Conjectures F.5 and F.22 of Bajnok's book Additive Combinatori
 | `CITATION.cff` | `1219` | `07a8cb5e1b23e050d0fd03952dc03220a0183ac9e646d8884709c4b25c26a001` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `506` | `d9c85e6d78dad32d78aea5646e7996a6524b7b79a80f003f21018384bbed1f83` |
-| `One-in-h.pdf` | `258458` | `741f5bf0c66029356038a3a4a71adc745de3db9c22d71ced87d031019656830e` |
-| `README.md` | `3325` | `e757089c94f375596adc80b7865087d0ce1e72eb2448ff61af74550a2d5e7012` |
-| `RU.md` | `4202` | `7858379cae870232fbab9f03c560245a312d1de08bd47c379abab84de2e7332b` |
+| `One-in-h.pdf` | `259302` | `fbdb8af15b7ace41cdfb31d0606696e672b9d6ff56547c3debc4f5564d8aa05f` |
+| `README.md` | `3557` | `0c64bd581a205da07f9cb369ffbcf2528a451bac539232002a5fc32ee8f77638` |
+| `RU.md` | `4457` | `12b09fefa412224c3af80236536d592137fecdc65aa03217003eeb1439f43e49` |
 | `check/exceptions.py` | `8088` | `b8da9d4a06974bab7a62702c78ae152440f5b13bc3c8f47d55bc3a9c73af2b27` |
 | `check/groups.cpp` | `4393` | `e042838a46dfafc34a291524b6102be960565b3f1a96b7502b1c71785e5348dc` |
 | `check/missing.py` | `11102` | `4006024c88d11fecaba4e36e281776713f8b946f14f18ae9dcbcbff0482467ea` |
 | `lean/OneInH.lean` | `100826` | `4546bd85d8bd3be8afc1d84c4ea628c438acecd56252f996e5cf2ec76495d51c` |
 | `lean/OneInH.log` | `405` | `25a5bf09099a34cc29c89484d3346b01d746248af2671c7506842ec38a2a4b06` |
 | `lean/OneInH.nanoda.log` | `3718` | `86ed6b6ace2c15869aadbd237781882c291c246f43ceb5481dbc39ca1eed6dbd` |
-| `one-in-h.typ` | `20687` | `e9ddbcde76a9af3ec3e543181d00f2f4a857e1789f8ddb0945bbe2ff06cecfbe` |
+| `one-in-h.typ` | `20914` | `c629584c13dcd7219e255d41861055964e343c4c414c79dca0a2ce63cd7702c9` |
 | `verify_packet.py` | `1134` | `9ca96199d4e3625aec41c5f086cbdcb3ecc723e4e87d3b8248d7d87db72010cb` |
 
 ## 4. Release & Publication Boundary
