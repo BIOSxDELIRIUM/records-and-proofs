@@ -1,0 +1,8 @@
+'LocalMatching.dimension_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalMatching.dimension_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalMatching.Invariant.count_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalMatching.Invariant.count_dvd_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalMatching.Invariant.divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalMatching.count_dvd_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalMatching.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LocalMatching.primitive_57' depends on axioms: [propext, Classical.choice, Quot.sound]

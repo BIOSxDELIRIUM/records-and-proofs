@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "No small group can build the missing Moore graph"
+abstract: "Around any vertex a Moore graph of degree 57 and diameter 2 consists of 57 branches with 56 leaves each and a perfect matching between any two branches. We prove that at every vertex of such a graph the matchings generate the alternating or the symmetric group of degree 56. Primitivity follows from an eigenvalue multiplicity and is verified in Lean 4; the groups between PSL(3,4) and its normaliser on 56 hyperovals are excluded by a complete search for sharply transitive sets. The same holds for any 54 of the branches, and on any 48 branches the leaves cannot be divided consistently into halves. Existence of the graph remains open."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - Moore graph of degree 57
+  - primitive permutation group
+  - sharply transitive set
+  - antipodal cover of a complete graph
+  - hyperovals of the projective plane of order 4
+  - Lean 4

@@ -1,0 +1,4 @@
+group of order 80640, 22 classes; classes without fixed points: 2520:4 6720:6 280:2 2520:8 5760:7 2240:6 5040:8 10080:8 5760:14
+class 5760:7: 21087 candidates, 56 symmetries, 132 first branches, 9097 second branches, 121624740 nodes, sets found 0, 493 s; nodes by size: 2:1 3:132 4:9097 5:376556 6:7082713 7:46697929 8:66977916 9:480341 10:51 11:1 12:1 13:2
+class 2520:4: 18100 candidates, 128 symmetries, 104 first branches, 4784 second branches, 464618 nodes, sets found 0, 3 s; nodes by size: 2:1 3:104 4:4784 5:87696 6:298267 7:73047 8:615 9:23 10:6 11:23 12:52
+NO SHARPLY TRANSITIVE SET HAS A QUOTIENT IN THESE CLASSES

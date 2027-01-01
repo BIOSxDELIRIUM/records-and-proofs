@@ -1,0 +1,39 @@
+theorem LocalMatching.primitive.{u_1} :
+  forall {V : Type u_1} {G : SimpleGraph V} {r : V} [inst._@.Primitive.2728923297._hygCtx._hyg.6 : Fintype V]
+    [inst._@.Primitive.2728923297._hygCtx._hyg.9 : DecidableRel (SimpleGraph.Adj G)] {k : Nat}
+    {R : LocalMatching.Leaf G r → LocalMatching.Leaf G r → Prop},
+  SimpleGraph.IsSRGWith G (HAdd.hAdd (HPow.hPow k (OfNat.ofNat 2)) (OfNat.ofNat 1)) k (OfNat.ofNat 0)
+      (OfNat.ofNat 1) →
+  Or (Eq k (OfNat.ofNat 3)) (Or (Eq k (OfNat.ofNat 7)) (Eq k (OfNat.ofNat 57))) → LocalMatching.Invariant R → Or
+    (Eq R Eq) (Eq R LocalMatching.Same) :=
+  _
+
+theorem LocalMatching.primitive_57.{u_1} :
+  forall {V : Type u_1} {G : SimpleGraph V} {r : V} [inst._@.Primitive.1310959348._hygCtx._hyg.6 : Fintype V]
+    [inst._@.Primitive.1310959348._hygCtx._hyg.9 : DecidableRel (SimpleGraph.Adj G)]
+    {R : LocalMatching.Leaf G r → LocalMatching.Leaf G r → Prop},
+  SimpleGraph.IsSRGWith G (OfNat.ofNat 3250) (OfNat.ofNat 57) (OfNat.ofNat 0) (OfNat.ofNat 1) →
+  LocalMatching.Invariant R → Or (Eq R Eq) (Eq R LocalMatching.Same) :=
+  _
+
+theorem LocalMatching.dimension_57.{u_1 u_2} :
+  forall {V : Type u_1} {G : SimpleGraph V} {r : V} [inst._@.Primitive.3761253536._hygCtx._hyg.6 : Fintype V]
+    [inst._@.Primitive.3761253536._hygCtx._hyg.9 : DecidableRel (SimpleGraph.Adj G)] {K : Type u_2}
+    [inst._@.Primitive.3761253536._hygCtx._hyg.35 : Field K]
+    {W : (forall (i : LocalMatching.Centre G r), Submodule K (LocalMatching.Branch i → K))} {d : Nat}
+    [inst._@.Primitive.3761253536._hygCtx._hyg.60 : CharZero K]
+    {H : SimpleGraph.IsSRGWith G (OfNat.ofNat 3250) (OfNat.ofNat 57) (OfNat.ofNat 0) (OfNat.ofNat 1)},
+  LocalMatching.Stable _ W d → Dvd.dvd (OfNat.ofNat 5) d :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 17914 declarations with no errors
+
+real	0m12.651s
+user	0m6.056s
+sys	0m0.125s
