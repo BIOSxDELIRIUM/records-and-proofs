@@ -34,7 +34,7 @@ The packet refutes Conjecture F.190 of Bajnok's book Additive Combinatorics: A M
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `CITATION.cff` | `1200` | `ecc2fd327daade6c2df6dac9e8fe5e6b7a3e1a7c1a900aa32b46c254fa3080fb` |
-| `Four-out-of-Fourteen.pdf` | `185600` | `d7a5d23bae6d95c41d0bbcb030270e781382f311420d624e8fea47cb28ef55d4` |
+| `Four-out-of-Fourteen.pdf` | `185590` | `29a50cd94e5f6cc2c89eb7ab1ebc7278b9af3f09764038bf9866865a0fe9377c` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `530` | `39365139335ef2b1ff84814342916bd5cc3a4ca19d5cef3e217d59d7b7cad2b0` |
 | `README.md` | `2181` | `098aa79a82ece93366b2c17d9de005a5c3d2814b076d683301a30548ae1a7d7d` |
