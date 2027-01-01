@@ -48,7 +48,7 @@ Theorem 4 uses the local–global principle for quadratic forms (O'Meara, 63:21 
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `Arithmetic-and-the-Missing-Moore-Graph.pdf` | `287541` | `c8dcebed58183860c4f4403e45701188bb8f15be27bb97152368cd2faf3e42d3` |
+| `Arithmetic-and-the-Missing-Moore-Graph.pdf` | `287531` | `21e0dcc9943bfdae25e9c450fea43cd6f0de6493a19287d501ebadc7298b7d8e` |
 | `CITATION.cff` | `1187` | `3d5071a1504834f1df668fcadc194a6df4864688a4e1f89add785305aeb870e5` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `596` | `078232ff02bd13396cab4ee4c4d574fb63a1ab68c24c980a05fc305d7bc12696` |
