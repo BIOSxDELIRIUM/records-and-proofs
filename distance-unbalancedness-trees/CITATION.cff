@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "The runner-up to the star: a conjecture on distance-unbalancedness of trees"
+abstract: "The distance-unbalancedness of a graph is the sum, over all pairs of vertices, of the absolute difference between the numbers of vertices closer to one and closer to the other. We prove that every tree with n >= 5 vertices that is not a star has distance-unbalancedness at least 3(n-2)^2/2, rounded up, with equality for exactly one tree: two equal stars whose centres are joined by an edge for even n and by a path of length two for odd n. This was conjectured by Miklavic and Sparl (Conjecture 4.3 of Distance-unbalancedness of graphs, 2021)."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - distance-unbalancedness
+  - distance-balanced graphs
+  - Mostar index
+  - trees
+  - extremal graph theory
