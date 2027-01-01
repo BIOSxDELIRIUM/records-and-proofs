@@ -65,6 +65,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: python3 moore57-partial-graphs/verify_packet.py
       - run: python3 moore57-arithmetic/verify_packet.py
+      - run: python3 moore57-matching-group/verify_packet.py
   folkman:
     runs-on: ubuntu-latest
     timeout-minutes: 120
