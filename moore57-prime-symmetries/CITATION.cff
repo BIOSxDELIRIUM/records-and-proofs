@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "Prime symmetries that arithmetic cannot exclude"
+abstract: "An automorphism of prime order of a Moore graph of degree 57 and diameter 2, whose existence is open, can only have order 3, 5, 7, 11, 13 or 19. For each of these primes we construct a positive definite unimodular lattice of rank 3250 with an operator that satisfies the identity and both parity conditions in (1) and with an automorphism of this order that has the right traces and is at every prime equivalent to a permutation of the vertices (for the order 5 without fixed vertices). So these lattice axioms and trace data alone cannot rule out any of the six orders. Under the hypotheses of Theorem 1, including existence of an SRG lattice and the dimension bounds, the discriminant criterion of Djematene and Koval is necessary and sufficient for an SRG lattice with a fixed-point-free symmetry of order p."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the program; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - Moore graph
+  - strongly regular graph
+  - automorphism
+  - integral lattice
+  - Hermitian form
+  - reciprocity law

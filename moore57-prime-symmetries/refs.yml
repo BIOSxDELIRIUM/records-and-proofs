@@ -1,0 +1,70 @@
+reach:
+  type: Article
+  title: The exact reach of arithmetic conditions for strongly regular graphs
+  author: BIOS × Delirium Research Lab
+  date: 2027-01-01
+  url: https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/srg-arithmetic-exact-reach
+vt:
+  type: Article
+  title: Open strongly regular graphs that cannot be vertex-transitive
+  author: BIOS × Delirium Research Lab
+  date: 2027-01-01
+  url: https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/srg-not-vertex-transitive
+moore:
+  type: Article
+  title: Arithmetic does not obstruct the missing Moore graph
+  author: BIOS × Delirium Research Lab
+  date: 2027-01-01
+  url: https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/moore57-arithmetic
+dj3:
+  type: Article
+  title: "Le graphe de Conway srg(99,14,1,2) n'a pas d'automorphisme d'ordre 3"
+  author: Djematene, Dilan
+  date: 2026-10
+  serial-number: {doi: 10.5281/zenodo.23305122}
+  note: Zenodo
+kaut:
+  type: Article
+  title: "Prime-order automorphisms of strongly regular graphs: an isotypic eigenlattice discriminant obstruction"
+  author: Kovaľ, Anton
+  date: 2026-11
+  serial-number: {doi: 10.5281/zenodo.24653415}
+  note: Zenodo, version 1.1
+ms:
+  type: Article
+  title: Search for properties of the missing Moore graph
+  author: ["Mačaj, Martin", "Širáň, Jozef"]
+  date: 2010
+  page-range: 2381-2398
+  parent:
+    type: Periodical
+    title: Linear Algebra and its Applications
+    volume: 432
+btab:
+  type: Web
+  title: Parameters of strongly regular graphs
+  author: Brouwer, Andries E.
+  date: 2027-01-01
+  url: https://aeb.win.tue.nl/graphs/srg/srgtab.html
+jac:
+  type: Article
+  title: Hermitian forms over local fields
+  author: Jacobowitz, Ronald
+  date: 1962
+  page-range: 441-465
+  parent:
+    type: Periodical
+    title: American Journal of Mathematics
+    volume: 84
+scharlau:
+  type: Book
+  title: Quadratic and Hermitian Forms
+  author: Scharlau, Winfried
+  date: 1985
+  publisher: Springer
+inv:
+  type: Article
+  title: No involutions in the missing Moore graph
+  author: Ishida, Yawara
+  date: 2026-06
+  serial-number: {arxiv: 2606.29183}
