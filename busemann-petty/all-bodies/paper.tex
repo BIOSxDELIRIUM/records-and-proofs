@@ -1,0 +1,824 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.0in,textheight=8.8in,centering]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ls}{\lesssim_{*}}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Lip}{Lip}
+\title[The sixth problem of Busemann and Petty]{The sixth problem of Busemann and Petty\\ in high dimensions}
+\author{BIOS x Delirium Research Lab}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+Among origin-symmetric convex bodies of sufficiently large dimension,
+ellipsoids uniquely minimize the fraction of volume occupied by the
+largest inscribed cone based on a central hyperplane section.
+For a body whose fraction is at most that of the ball, we approximate
+the normalized section function in suitable coordinates by its spherical
+harmonics through degree twelve with error at most $n^{-3}$ in a
+weighted $L^{64}$ norm. The weight can be exponentially large.
+We control high frequencies
+by applying the slicing theorem to convolution powers. The positive
+fourth-degree term in the resulting expansion and spherical
+isoperimetry then reduce the problem to a relative estimate near equality.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+
+Write $B^j$ for the Euclidean unit ball, $\kappa_j=|B^j|$, and use
+volume in the dimension of the set. For a convex body $K=-K$ in
+$\R^n$ let $h(u)=\max_{x\in K}\ip xu$ and
+$\rho(u)=\max\{r:ru\in K\}$ for $u\in S^{n-1}$. The largest cone
+with base $K\cap u^\perp$ and apex in $K$ has volume
+$h(u)|K\cap u^\perp|/n$. Problem~6 of Busemann and Petty
+\cite{BP} asks which bodies minimize the largest such volume
+relative to $|K|$.
+
+\begin{theorem}\label{main}
+There is an absolute integer $N$ such that for all $n\ge N$ and
+all origin-symmetric convex bodies $K\subset\R^n$,
+\[
+  \max_{u\in S^{n-1}} h(u)\,|K\cap u^\perp|
+  \ \ge\ \frac{\kappa_{n-1}}{\kappa_n}\,|K|.
+\]
+Equality holds if and only if $K$ is an ellipsoid.
+\end{theorem}
+
+In dimension three the result was proved in two recent preprints,
+by F.~D.~Fei \cite{Fei} and, independently, by Ryabogin, Tatarko,
+Yaskin and Zvavitch \cite{RTYZ}.
+A preprint of A.~Koide \cite{Ko} proves the
+result for $4\le n\le11$ and local minimality, strict up to linear
+maps, in a neighbourhood of the ball for each $n\ge3$. We have
+not checked its proofs.
+
+In our earlier paper of the same title \cite[Theorems 1 and 2]{Lab}
+we proved the inequality up to a factor $1-O(n^{-1/4}\sqrt{\log n})$
+for general bodies. We obtained the sharp result in high dimensions
+when $K$ is contained in a centred ellipsoid $E$ and
+$|K|\ge(1-2\cdot10^{-5})|E|$. Here we remove the
+volume hypothesis. Our $N$ is not explicit. A companion paper
+\cite{Up} gives a computer-assisted proof for $3\le n\le13$, which
+does not use Koide's preprint. To our knowledge the general problem
+remains open in the intervening dimensions $14\le n<N$.
+
+Jiang, Lee and Vempala \cite[Conjecture 6]{JLV} conjectured that
+for independent centred log-concave vectors $X,Y$ in $\R^n$ with
+identity covariance, the $2$-Wasserstein distance from
+$\ip XY/\sqrt n$ to a standard normal is $O(n^{-1/2})$.
+Liu \cite[Corollary 5.2]{Liu}, conditional on Letwin's estimates
+\cite[Theorems 1.2 and 2.5]{Le}, bounds the square of this distance
+by $20/n$.
+We do not use this approximation. We need a density at zero as a
+function of direction, with enough precision to distinguish the
+contributions of two consecutive even harmonics. Our main probabilistic inputs
+are the logarithmic Poincar\'e bound of Klartag and the slicing
+theorem of Klartag and Lehec.
+
+Suppose the maximal cone fraction is at most that of the ball.
+We use the maximizing position of Shao \cite[Lemma 2.1]{Sh} for
+Problem~5 and the radial normalization of \cite[Section 5]{Lab}.
+They remove degree two from the angular density proportional to
+$\rho^{n-1}$. This density can concentrate on a set of exponentially
+small spherical measure. The main new estimate,
+Proposition~\ref{expansion}, recovers the section function in a norm
+that gives full weight to such directions. Averaging against the
+same density makes degree four contribute a positive square.
+Degree six has the opposite sign. We control it by comparing a
+radial level set with a spherical cap. Finally we bound the mass of
+exceptional directions relative to the size of the perturbation.
+
+\section{Position and measures}\label{position}
+
+Let $\sigma$ denote uniform probability on $S^{n-1}$. Unmarked
+integrals and norms on the sphere use $\sigma$. Let $Rf(u)$ be the
+probability average of $f$ on $S^{n-1}\cap u^\perp$. Polar integration
+gives
+\[
+ |K|=\kappa_n\int\rho^n,\qquad
+ |K\cap u^\perp|=\kappa_{n-1}R(\rho^{n-1})(u).
+\]
+The second expression is continuous by rotating the equator.
+The maximal cone fraction is invariant under invertible linear maps,
+which carry the family of cones bijectively to the corresponding
+family and multiply all volumes by the absolute determinant.
+For the rest of the proof suppose the maximum in Theorem~\ref{main}
+is \emph{at most} its right side. We will prove that a linear image
+of $K$ is the unit ball.
+
+Here and below $c,C$ are positive absolute constants that may change.
+All estimates are uniform in the body for sufficiently large $n$.
+The notation $a\asymp b$ means $cb\le a\le Cb$.
+We use the following results for log-concave densities on Euclidean spaces.
+\begin{itemize}
+\item Marginalization and convolution preserve log-concavity
+(Pr\'ekopa's theorem and its consequence for convolutions,
+\cite[Theorem 3.3 and Proposition 3.5]{SW}).
+\item For an even log-concave probability density $f$ on $\R^n$ with
+positive definite covariance $Q$,
+$\|f\|_\infty=f(0)\le C^n(\det Q)^{-1/2}$
+(Klartag and Lehec \cite[Theorem 1.2 and (5)--(6)]{KL},
+using Ball's reduction to convex bodies).
+\item If $W$ has a centred log-concave density with covariance $I$
+in $\R^n$, $n\ge2$, then
+$\Var f(W)\le C\log n\,\E|\nabla f(W)|^2$
+for locally Lipschitz $f$ of finite energy
+(Klartag \cite[Theorem 1.2 and (1.3)--(1.5)]{Kl}).
+For covariance $Q>0$ the bound acquires the factor $\|Q\|_{\rm op}$,
+by applying it to $Q^{-1/2}W$ with test function $f(Q^{1/2}\cdot)$.
+\end{itemize}
+
+\begin{lemma}\label{norm}
+Let $K=-K$ be a convex body in $\R^n$, with $n$ sufficiently large,
+and suppose $h(u)|K\cap u^\perp|\le(\kappa_{n-1}/\kappa_n)|K|$
+for every unit $u$. A linear image, again denoted by $K$, satisfies
+\begin{equation}\label{normal}
+ c_0^n\le Z:=\int\rho^n=\int\rho^{n-1}\le1,\qquad
+ G=\rho^{n-1}/Z,\quad d\mu=G\,d\sigma,\quad
+ \E_\mu uu^t=I/n
+\end{equation}
+for an absolute $c_0>0$. In this position
+\begin{equation}\label{critical}
+ \E_\mu\rho=1,\qquad \rho\le h\le1/RG .
+\end{equation}
+If $X$ is uniform in $K$ and $Y=\sqrt n X$, then
+\begin{equation}\label{rough}
+ cI\le\Cov Y\le CI,\quad c\le RG\le C,\quad
+ \rho\le C,\quad \Lip(\rho)\le C\sqrt n,\quad G\le C_0^n .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with an image $K_0$ whose uniform point $X_0$ has covariance $I/n$,
+obtained by the inverse square root of the covariance and scaling.
+Slicing gives $|K_0|\ge(c/\sqrt n)^n\ge c^n\kappa_n$.
+Here $\kappa_n^{1/n}\asymp n^{-1/2}$ and
+$b_n:=\kappa_{n-1}/(\sqrt n\,\kappa_n)\asymp1$.
+Indeed the cube of side $2/\sqrt n$ lies in the ball, integration
+of $e^{-n|x|^2/2}$ gives the upper volume bound, and
+$1/(\sqrt n\, b_n)=\int_{-1}^1(1-t^2)^{(n-1)/2}\,dt\asymp n^{-1/2}$
+by restricting to $|t|\le n^{-1/2}$ and comparing with a Gaussian.
+
+Maximize $\int_{K_0}|Tx|^{-1}\,dx$ over $\det T=1$.
+As $\|T\|_{\rm op}\to\infty$, the least singular value tends to zero,
+so $TK_0$ lies in a slab of vanishing width. The integral over $TK_0$
+tends to zero. Inside $rB^n$ it is $O_n(r^{n-1})$, outside $RB^n$
+it is at most $|K_0|/R$, and the volume in a fixed intervening annulus
+tends to zero. Bounded closed parts of this matrix set are compact,
+with inverses bounded. Domination by a multiple of $|x|^{-1}$ gives
+continuity, hence attainment, and justifies differentiation along
+$e^{tA}T$ for symmetric traceless $A$. At a maximizer the derivative is
+\[
+ -\int_{TK_0}\ip{Ax}x|x|^{-3}\,dx
+ =-\frac{n\kappa_n}{n-1}\int\rho_{TK_0}^{n-1}\ip{Au}u=0 .
+\]
+Thus the weighted second moment is scalar, with its trace fixing the
+constant. Dilate $TK_0$ by
+\[
+ s=\frac{\int\rho_{TK_0}^{n-1}}{\int\rho_{TK_0}^{n}}
+   =\frac{n-1}{n}\E|TX_0|^{-1}\ge\frac{n-1}{n}
+\]
+by maximality, Jensen and $\E|X_0|^2=1$. The moments now coincide,
+$Z=s^n|K_0|/\kappa_n\ge c_0^n$, and H\"older gives
+$Z\le Z^{(n-1)/n}$. The volume formulas give \eqref{critical}.
+
+By polar coordinates we may write
+\begin{equation}\label{laws}
+ X=B\rho(V)V,\qquad d\nu(V)=\rho(V)\,d\mu(V),\qquad
+ \Prob(B\le t)=t^n\quad(0\le t\le1),
+\end{equation}
+where $V\sim\nu$ and $B$ are independent. Fix $a=c_0/4$, so that
+$\mu\{\rho<2a\}\le(2a)^{n-1}/Z\le e^{-cn}$.
+For any unit $v$, the set
+$\{2a\le\rho\le4,\ |\ip uv|\le2/\sqrt n\}$ has $\mu$-mass at least
+$1-e^{-cn}-1/4-1/4$ by \eqref{normal}--\eqref{critical}. Its
+$\nu$-mass is at least $2a(1/2-e^{-cn})$ by \eqref{laws}.
+Thus $\Prob(|\ip Yv|\le8)\ge c$.
+The marginal density is even and log-concave, continuous at zero
+since its logarithm is concave near zero. Its maximum is
+\begin{equation}\label{density}
+ \frac{|K\cap v^\perp|}{\sqrt n\,|K|}=b_n RG(v).
+\end{equation}
+It follows that $RG\ge c$, whence $\rho\le h\le C$. Now
+\[
+ \E\ip Yv^2=\frac{n^2}{n+2}\E_\mu\rho^3\ip uv^2\asymp1
+\]
+by discarding $\rho<2a$ for the lower bound. Slicing in dimension one
+bounds \eqref{density} from above. Also $h(v)\ge(\E\ip Xv^2)^{1/2}
+\ge c/\sqrt n$, so by separation $K$ contains $(c/\sqrt n)B^n$.
+Its gauge, equal to $1/\rho$ on the sphere, is $C\sqrt n$-Lipschitz
+in Euclidean distance by the triangle inequality, hence also in
+geodesic distance since $|u-v|\le d_{S^{n-1}}(u,v)$. Taking reciprocals costs at most
+$(\max\rho)^2$, and $G\le C_0^n$ follows from \eqref{normal}.
+\end{proof}
+
+\section{High frequencies by convolution powers}
+
+Keep the position of Lemma~\ref{norm}. For a probability $\lambda$
+on the sphere write $\|\cdot\|_{p,\lambda}$ for its $L^p$ norm.
+Set $\varphi(\xi)=\E\exp(i\ip{\xi}Y)$.
+
+\begin{lemma}\label{tail}
+With $Y$ as in Lemma~\ref{norm}, for $\lambda=\sigma$ or $\mu$
+and any fixed $A>0$, there is a
+$B_A$ depending only on $A$ and the absolute constants in
+\eqref{rough} such that, for all sufficiently large $n$,
+\[
+ \int_{B_A\sqrt{\log n}}^\infty
+       \|\varphi(s\,\cdot)\|_{64,\lambda}\,ds\le n^{-A}.
+\]
+Moreover, for $\lambda$-almost every $u$,
+\begin{equation}\label{invert}
+ RG(u)=\frac1{\pi b_n}\int_0^\infty\varphi(su)\,ds .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any integer $m\ge1$, the sum of $m$ independent copies of $Y$
+has an even log-concave density $f_m$ of covariance at least $cmI$.
+Slicing and Plancherel give
+\begin{equation}\label{planch}
+ \int_{\R^n}|\varphi(\xi)|^{2m}\,d\xi
+   =(2\pi)^n\int_{\R^n} f_m^2
+   \le (2\pi)^n\|f_m\|_\infty\le (C/\sqrt m)^n .
+\end{equation}
+For completeness, insert $e^{-v|\xi|^2/2}$ on the left for $v>0$.
+Fubini and the Gaussian integral give
+$(2\pi)^n\E f_m(S+\sqrt v\,W)$, where $S$ has density $f_m$ and
+$W$ is an independent standard Gaussian. Indeed both expressions
+equal $(2\pi)^n\E\gamma_{v,n}(S-S')$ for an independent copy $S'$
+and the centred Gaussian density $\gamma_{v,n}$ of covariance $vI$.
+The expectation of $f_m$ tends to $\int f_m^2$ by bounded convergence.
+Its logarithm is concave and finite inside the support, and the
+boundary has volume zero by shrinking the convex support about an
+interior point. Monotone convergence
+on the left gives \eqref{planch}.
+
+On $[t,2t]$, $t>0$, the probability $ds\,d\lambda(u)/t$ in coordinates
+$\xi=su$ has density at most $C_0^n/(n\kappa_n t^n)$ relative to
+$d\xi$, increasing $C_0$ to at least one. Thus for $m\ge32$,
+H\"older first in $u$, then in $s$, gives
+\[
+ \int_t^{2t}\|\varphi(s\,\cdot)\|_{64,\lambda}\,ds
+ \le t\left(\frac{C_1\sqrt{n/m}}{t}\right)^{n/(2m)}.
+\]
+For $t\le t_0:=2C_1\sqrt{n/32}$ take
+$m=\lceil4C_1^2 n/t^2\rceil\le8C_1^2n/t^2$.
+The bound is at most $t\,2^{-t^2/(16C_1^2)}$. For $t>t_0$ take $m=32$,
+giving $t(t_0/(2t))^{n/64}$. Sum over
+$t=2^j B_A\sqrt{\log n}$, $j\ge0$. The first bounds decrease
+at least geometrically for large $n$ and their sum is at most
+$n^{-A}/2$ for $B_A$ large. The remaining sum is at most
+$t_0\,2^{-n/64}/(1-2^{1-n/64})$.
+
+Consequently the integral in \eqref{invert} converges absolutely
+on almost every ray by Fubini. Inserting $e^{-vs^2/2}$ in it gives
+$b_n^{-1}\E\gamma_{v,1}(\ip Yu)$ by evenness. As $v\downarrow0$
+this tends to $RG(u)$ by continuity and boundedness of the density
+in \eqref{density} at zero. Dominated convergence on each integrable
+ray proves \eqref{invert}.
+\end{proof}
+
+\section{Harmonics under the angular measure}
+
+Write $\cH_k$ for the restrictions of homogeneous harmonic polynomials
+of degree $k$ and $\Pi_k$ for orthogonal projection in $L^2(\sigma)$
+onto this space. Put $G_k=\Pi_kG$. We record the calculations with
+probability measure, as the dimensional factors will matter.
+
+Write $A[y^k]$ for a symmetric $k$-tensor applied to $k$ copies of $y$.
+The Laplacian takes the trace times $k(k-1)$, so harmonicity means
+trace-freeness. In the Hilbert--Schmidt inner product the adjoint
+of trace inserts a symmetrized identity, i.e.\ multiplies the
+polynomial by $|y|^2$. This is injective. Splitting into the trace
+kernel and the image of its adjoint, then iterating, decomposes
+polynomials on the sphere into harmonics and gives
+\begin{equation}\label{dim}
+ d_k:=\dim\cH_k=\binom{n+k-1}k-\binom{n+k-3}{k-2}
+ \ \ge\ \tfrac12(n/k)^k\qquad(1\le k\le D_*\log n)
+\end{equation}
+for any fixed $D_*>0$ and $n$ sufficiently large depending on $D_*$.
+The second binomial is zero for $k<2$ and otherwise its ratio to
+the first is $k(k-1)/((n+k-1)(n+k-2))$.
+
+Set $D_j(d)=\prod_{i=0}^{j-1}(d+2i)$. The uniform moment tensor of
+order $2j$ in dimension $d$ on the unit sphere is the sum over
+pairings of products of identities divided by $D_j(d)$. Indeed a
+standard Gaussian has these pairings by expanding $e^{|t|^2/2}$,
+and its independent radius has moment $D_j(d)$ by radial integration
+by parts. Odd moments vanish. Different harmonic degrees are therefore
+orthogonal, since some pair must lie within the larger tensor.
+These spaces span a dense subspace of $L^2(\sigma)$.
+To see uniform approximation of continuous functions, average against
+$(1+\ip uv)^\ell$ divided by its integral in $v$, independent of $u$.
+Outside any fixed cap about $u$ the mass tends to zero uniformly
+by comparison with a cap of half the angular radius. These averages
+are polynomials, and continuous functions are dense by regularity
+of spherical measure.
+
+Only cross-pairings survive in the square of a harmonic, giving
+\begin{equation}\label{tensor}
+ \int A[(\sqrt n\,u)^k]^2\,d\sigma(u)
+   =\frac{n^k k!}{D_k(n)}|A|_{\hs}^2
+ \quad\text{for symmetric trace-free }A .
+\end{equation}
+The law of a uniform orthogonal pair is unchanged by exchange, so
+$R$ is self-adjoint and preserves integrals. It contracts $L^2$ by
+Jensen. For the equator at $u$ replace the identity in each pairing
+by $I-uu^t$ and $d$ by $n-1$. Only the $-uu^t$ terms survive. Thus
+\begin{equation}\label{radon}
+ R|_{\cH_{2j}}=r_{2j}I,\qquad
+ r_{2j}=(-1)^j\frac{(2j-1)!!}{D_j(n-1)},\qquad r_0=1 .
+\end{equation}
+Odd degrees vanish and $|r_{2j+2}/r_{2j}|=(2j+1)/(n-1+2j)<1$
+for $n>2$. By \eqref{normal}, $G_0=1$ and $G_2=0$.
+
+\begin{lemma}\label{angular}
+In the position of Lemma~\ref{norm}, for every fixed $D_*>0$,
+all sufficiently large $n$ depending on $D_*$ and $1\le k\le D_*\log n$,
+\begin{equation}\label{ang}
+ \|H\|_{64,\mu}\le M_k\|H\|_2\quad(H\in\cH_k),\qquad
+ \|G_k\|_2\le M_k,\qquad
+ M_k=(Ck\sqrt{\log n})^k n^{\lfloor k/4\rfloor/2}.
+\end{equation}
+The constant $C$ is absolute. Set $M_0=1$.
+\end{lemma}
+
+\begin{proof}
+Let $z=\sqrt n\,U$ for $U\sim\mu$, so $\E zz^t=I$.
+For a polynomial $F$ with values in any finite-dimensional Euclidean
+space, assume $\sup_{|y|=\sqrt n}|F(y)|\le\exp(L\log^2 n)$ for
+fixed $L$. For $p=2,64$ we claim
+\begin{equation}\label{poin}
+ \|F(z)-\E F(z)\|_{L^p}
+ \le C\sqrt{\log n}\,\big\||DF(z)|_{\hs}\big\|_{L^p}+e^{-cn}.
+\end{equation}
+Here $DF$ is the ambient derivative, and only the dimension threshold
+depends on $L$. First, for the law of $Y$ this bound holds without
+the additive error for locally Lipschitz fields $W$.
+Indeed at $p=2$ sum the Poincar\'e inequalities over coordinates,
+using \eqref{rough}. Put $W_0=W-\E W(Y)$ and
+$m_p=\|W_0(Y)\|_{L^p}$. Apply the scalar inequality to $|W_0|^{p/2}$
+and use H\"older to get, for $p=4,8,16,32,64$,
+\[
+ m_p^p\le m_{p/2}^p+C p^2\log n\,m_p^{p-2}
+                  \big\||DW(Y)|_{\hs}\big\|_{L^p}^2 .
+\]
+Divide by $m_p^{p-2}$ when positive and use $m_{p/2}\le m_p$ to
+iterate.
+
+As $a=c_0/4$, $\nu\{\rho<2a\}\le(2a)^n/Z\le2^{-n}$.
+Take $W(y)=\chi(|y|/\sqrt n)F(\sqrt n\,y/|y|)$, zero at the origin,
+where $\chi$ is zero up to $a/2$, one from $a$ on and linear between.
+The exceptional probability $\Prob(|Y|<a\sqrt n)$ is at most
+$\nu\{\rho<2a\}+2^{-n}\le Ce^{-cn}$ by \eqref{laws}.
+Thus replacing $W(Y)$ by $F(\sqrt n V)$ and the derivative term
+coming from $\chi$ both cost exponentially little in $L^p$,
+even with the stated growth. On the support of $\chi$ the angular
+map has derivative of operator norm at most $2/a$.
+Since $\nu\le C\mu$, its contribution is bounded by
+$C\big\||DF(z)|_{\hs}\big\|_{L^p}$. To transfer the left side use
+$\mu\le(2a)^{-1}\nu$ on $\rho\ge2a$, with exponentially small
+error elsewhere by the same growth bound. Replacing the centring
+constant by the new mean costs at most a factor two by Jensen.
+This proves \eqref{poin}.
+
+Let $A$ be symmetric trace-free of order $k$ with $|A|_{\hs}=1$.
+Let $F_j(y)$ be the tensor obtained by inserting $j$ copies of $y$
+into $A$, and put $U_j=\big\||F_j(z)|_{\hs}\big\|_{L^{64}}$.
+The derivative of $F_j$ is $jF_{j-1}$ up to slot order.
+The mean of $F_j(z)$ vanishes for odd $j$ by symmetry and for $j=2$ by isotropy and zero trace.
+For even $j\ge4$ we want to lose a factor $\sqrt n$ only once
+per four slots. To this end set
+\[
+ W(y)=F_{j-1}(y)-(j-1)(\E F_{j-2}(z))[y],
+\]
+where brackets contract one more slot. We have
+$\E F_j(z)=\E(W(z)[z])$ since the subtracted term after contraction
+has expectation $(j-1)$ times a trace of $\E F_{j-2}(z)$, hence zero.
+Since $W$ is odd and $DW=(j-1)(F_{j-2}-\E F_{j-2}(z))$, we obtain
+\begin{align*}
+ |\E F_j(z)|_{\hs}
+ &\le\sqrt n\,\big\||W(z)|_{\hs}\big\|_{L^2}\\
+ &\le\sqrt n\,(Cj\sqrt{\log n})^3 U_{j-4}+e^{-cn}.
+\end{align*}
+Indeed apply \eqref{poin} successively to $W,F_{j-2},F_{j-3}$,
+the last being odd. All fields satisfy the growth condition with
+$L$ depending only on $D_*$ since on this sphere $|F_j(y)|_{\hs}\le n^{j/2}$
+and, by contraction, $|W(y)|_{\hs}\le n^{(j-1)/2}+(j-1)n^{(j-2)/2}\sqrt n
+=j n^{(j-1)/2}$. Polynomial factors in the error are absorbed by
+decreasing $c$.
+
+Applying \eqref{poin} also to $F_j$ gives, with $b=Ck\sqrt{\log n}$,
+\[
+ U_j\le b U_{j-1}+\sqrt n\,b^3U_{j-4}+e^{-cn}
+\]
+with the second term omitted for $j<4$. Starting at $U_0=1$,
+induction gives $U_j\le (4b)^j n^{\lfloor j/4\rfloor/2}$.
+The first term uses at most a quarter of this bound, the second
+at most $1/(4^4b)$ since the floor drops by one.
+Now $D_k(n)/n^k\le\exp(k(k-1)/n)\le2$, so \eqref{tensor} gives
+the first assertion of \eqref{ang}. Testing $G$ against unit harmonics
+gives the second.
+\end{proof}
+
+\section{A finite expansion of the section function}
+
+\begin{proposition}\label{expansion}
+Under the hypotheses and in the position of Lemma~\ref{norm}, uniformly
+for all sufficiently large $n$,
+\begin{equation}\label{finite}
+ e:=RG-1=\sum_{k=4,6,8,10,12} r_kG_k+w,\qquad
+ \|w\|_{64,\mu}\le n^{-3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Projecting a small $L^2(\sigma)$ error onto all degrees up to order
+$\log n$ and using \eqref{ang} would incur a prohibitive factor.
+We therefore estimate the higher degrees directly.
+We give a bound that works both for the Taylor remainder and for
+the intervening degrees of the Taylor polynomial. Write
+$r=|X|\le H_0$ with $H_0$ absolute, $V=X/|X|$ as in \eqref{laws},
+and $z(u,v)=\sqrt n\,\ip uv$. Consider a measurable family
+$Q_r$ of even polynomials of degree at most $\ell\le D_*\log n$, with
+\[
+ \sup_{0\le r\le H_0}\|Q_r(z(u,v))\|_{L^2(\sigma\otimes\sigma)}
+ \le L .
+\]
+The integral operator with this kernel acts by a scalar $q_k(r)$
+on $\cH_k$. Indeed for a monomial of degree $k+2j$ the pairing
+formula gives, for $H\in\cH_k$,
+\[
+ \int z(u,v)^{k+2j}H(u)\,d\sigma(u)
+ =\frac{n^{(k+2j)/2}(k+2j)!}{2^j j!\,D_{k+j}(n)}H(v).
+\]
+Each harmonic slot must pair with a distinct linear factor and the
+rest pair among themselves. Lower powers and opposite parity give zero.
+Expanding the kernel in orthonormal bases thus gives
+$\sum_k d_k|q_k(r)|^2\le L^2$.
+
+Put $P(u)=\E Q_r(z(u,V))$. For $\|H\|_2=1$ in $\cH_k$,
+\[
+ \left|\int PH\right|=|\E q_k(r)H(V)|
+ \le C L M_k/\sqrt{d_k}
+\]
+by $\nu\le C\mu$ and \eqref{ang}. This estimate allows arbitrary
+dependence of $r$ on $V$. Taking the supremum and using \eqref{ang}
+again gives
+\begin{equation}\label{kernel}
+ \|\Pi_k P\|_{64,\mu}+\|\Pi_kP\|_2
+ \le C L M_k^2/\sqrt{d_k}.
+\end{equation}
+Uniformly for $1\le k\le D_*\log n$, \eqref{dim} implies
+\begin{equation}\label{sum}
+ \frac{M_k^2}{\sqrt{d_k}}
+ \le (C k^{5/2}\log n)^k n^{-k/2+\lfloor k/4\rfloor}
+ \le n^{-2k/9}
+\end{equation}
+for $n$ large depending on $D_*$, since $2/9<1/4$.
+
+Take $T=B_{12}\sqrt{\log n}$ from Lemma~\ref{tail} and $\ell$ the
+least even integer at least $L_0\log n$, with $L_0$ a large absolute
+constant to be fixed and $D_*=L_0+2$. For $Q_r(z)=(rz)^\ell$ we may
+take $L=H_0^\ell\sqrt{(2\ell-1)!!}\le(C\sqrt \ell)^\ell$ by the pairing formula.
+Taking $C\ge H_0\sqrt2$ and including $k=0$ ($M_0=d_0=1$,
+$|\Pi_0P|\le L$), we sum \eqref{kernel} to obtain
+\[
+ \|\E\ip{\,\cdot\,}Y^\ell\|_{64,\mu}
+   +\|\E\ip{\,\cdot\,}Y^\ell\|_2\le(C\sqrt \ell)^\ell ,
+\]
+where $C$ is independent of $L_0$. Let $Q_{s,r}(z)$ be the Taylor
+polynomial of $\cos(srz)$ through order $\ell-1$ and set
+$P_s(u)=\E Q_{s,r}(z(u,V))$. For $0\le s\le T$, the pointwise
+remainder is at most $|srz|^\ell/\ell!$. Thus
+\[
+ \|\varphi(s\,\cdot)-P_s\|_{64,\mu}+
+ \|\varphi(s\,\cdot)-P_s\|_2\le(CT/\sqrt \ell)^\ell\le n^{-12}.
+\]
+Indeed $\ell!\ge(\ell/3)^\ell$ by integrating $\log x$ from $1$
+to $\ell$. Choose $L_0$ so that $CB_{12}/\sqrt{L_0}\le1/2$
+and $L_0\log 2>12$. All uses of \eqref{ang} and \eqref{sum} are
+then for a fixed $D_*$ independent of $K,n$.
+The same remainder estimate in $L^2(\sigma\otimes\sigma)$ at
+each fixed $r$ shows that $Q_{s,r}$ satisfies the kernel bound
+with $L=2$. Therefore the sum of $\|\Pi_kP_s\|_{64,\mu}$ for $k\ge14$
+is $O(n^{-28/9})$ by \eqref{kernel}--\eqref{sum}.
+
+Finally let $P=(\pi b_n)^{-1}\int_0^T P_s\,ds$. By
+Lemma~\ref{tail} and the Taylor bound,
+$\|RG-P\|_{64,\mu}+\|RG-P\|_2=O(n^{-11})$.
+For $k\le12$ the projected errors satisfy
+$\|\Pi_k(RG-P)\|_{64,\mu}\le M_k\|RG-P\|_2$,
+with $\max_{k\le12} M_k\le n^2$ for large $n$.
+All higher degrees of $P$ together cost $O(Tn^{-28/9})=o(n^{-3})$.
+Using \eqref{radon}, evenness and $G_2=0$ proves \eqref{finite}.
+\end{proof}
+
+\section{The signed average and spherical isoperimetry}
+
+Write $a\ls b$ if $a\le C(\log n)^C b$ with absolute constants.
+Define the nonnegative difference
+\[
+ \delta=(1+e)^{-1}-\rho\ge0 .
+\]
+Since $\E_\mu\rho=1$, we have the exact identity
+\begin{equation}\label{recip}
+ \E_\mu\delta=-\E_\mu e+\E_\mu\frac{e^2}{1+e}.
+\end{equation}
+The sign of the first term will matter twice.
+
+\begin{lemma}\label{signed}
+In the position of Lemma~\ref{norm}, for all sufficiently large $n$,
+\begin{equation}\label{first}
+ \E_\mu\delta\ls n^{-2},\qquad
+ \|e\|_{64,\mu}\ls n^{-3/2},\qquad
+ \mu\{|e|\ge1/n\}\le n^{-30}.
+\end{equation}
+Moreover,
+\begin{equation}\label{six}
+ \E_\mu\delta\ls n^{-3}(1+\|G_6\|_2^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k=4,6,8,10,12$, \eqref{ang} and \eqref{radon} give
+\[
+ \|r_kG_k\|_{64,\mu}\le |r_k|M_k^2
+       \ls n^{-k/2+\lfloor k/4\rfloor}.
+\]
+The five exponents are $-1,-2,-2,-3,-3$, respectively. Thus
+$\|e\|_{64,\mu}\ls n^{-1}$ by \eqref{finite}. As $1+e\ge c$,
+$\E_\mu[e^2/(1+e)]\ls n^{-2}$. Since
+$\E_\mu G_k=\|G_k\|_2^2$, keeping degree four gives
+\[
+ 0\le\E_\mu\delta+r_4\|G_4\|_2^2\ls n^{-2}.
+\]
+Now $r_4=3/((n-1)(n+1))$, so $\|G_4\|_2\ls1$. Its contribution
+to $\|e\|_{64,\mu}$ is therefore at most
+$r_4M_4\|G_4\|_2\ls n^{-3/2}$. This proves the norm bound in
+\eqref{first}. Markov gives $\mu\{|e|\ge1/n\}\ls n^{-32}$,
+which suffices for large $n$.
+Now $\E_\mu[e^2/(1+e)]\ls n^{-3}$.
+Only degrees six and ten have negative multipliers in \eqref{finite},
+and $|r_{10}|M_{10}^2\ls n^{-3}$. This gives \eqref{six}.
+\end{proof}
+
+Put
+\[
+ D=\log(1/Z),\qquad A=\{\rho\ge1-3/n\},\quad v=\sigma(A),
+ \qquad E=\{\rho>1+2/n\},\quad \tau=\mu(E).
+\]
+By \eqref{critical}, $E\subset\{e<-1/n\}$ for $n>2$, so
+$\tau\le n^{-30}$. Define $F=G\one_{E^c}$. The bound
+$F\le\exp(D+2)$ will be useful once we control $D$.
+
+\begin{lemma}\label{cap}
+Under the hypotheses and in the position of Lemma~\ref{norm},
+for all sufficiently large $n$ we have $v\asymp Z$ and
+\begin{equation}\label{iso}
+ \begin{cases}
+ v\sqrt{1+D}, &v\le1/2,\\
+ 1-v, &v>1/2
+ \end{cases}
+ \ \le C n Z\,\mu(A^c).
+\end{equation}
+In fact $v>1/2$, and hence $Z\ge c$ and $\|F\|_\infty\le C$.
+\end{lemma}
+
+\begin{proof}
+If $|e|\le1/n$ and $\delta\le1/n$ then
+$1-2/n\le\rho\le1+2/n$. By \eqref{first} this event has
+$\mu$-mass at least $1/2$ and $G\le C/Z$ there. Conversely
+$G\ge c/Z$ on $A$, proving $v\asymp Z$.
+
+Let $A_d$ denote the closed geodesic $d$-neighbourhood, with
+$d=\beta n^{-3/2}$ for a sufficiently small absolute $\beta>0$.
+By \eqref{rough}, $\rho\ge1-4/n$ throughout $A_d$, so
+\begin{equation}\label{shell}
+ \sigma(A_d\setminus A)\le C Z\,\mu(A^c).
+\end{equation}
+L\'evy's spherical isoperimetric inequality
+\cite[Theorem 14.1, p.~57]{Bar} says that among closed subsets of
+the unit sphere of prescribed measure a cap minimizes the measure
+of every closed geodesic neighbourhood. Apply it to $A$, closed by
+continuity. Write $w(t)$ for the measure of a cap of angular radius
+$t$, and $J(w(t))=w'(t)=c_n\sin^{n-2}t$, $c_n\asymp\sqrt n$ by
+normalization. Since $J'(w(t))=(n-2)\cot t$, $J$ is concave and
+symmetric. Thus $J(w)\ge c\sqrt n\min(w,1-w)$.
+
+For $w\le1/4$ we also have $J(w)\ge c w\sqrt{n\log(1/w)}$.
+Indeed, $J(w)/w$ decreases by concavity, so $\log w(t)$ is concave.
+Its chord to the equator yields
+\[
+ \frac{J(w(t))}{w(t)}\ge
+ \frac{\log(1/(2w(t)))}{\pi/2-t}.
+\]
+For $t\le\pi/2$ we have $w(t)\le C\exp(-cn(\pi/2-t)^2)$ by
+integrating $\cos^{n-2}x\le\exp(-(n-2)x^2/2)$.
+This proves the stronger bound. For $v\le1/4$ the cap stays
+below half measure over distance $d$ since $d\max J\le C/n$.
+Its gain is at least $dJ(v)$ since $J$ is increasing there.
+For $v>1/4$ integrate the first bound on $J$ until distance $d$
+or until the complementary measure halves, giving a gain at least
+$c(1-v)/n$. Here $v\asymp Z$ gives $\log(1/v)=D+O(1)$, so
+$\log(1/v)\asymp1+D$ for $v\le1/4$ since $\log(1/v)\ge\log4$,
+while for $1/4<v\le1/2$ we have $D=O(1)$ and $v\sqrt{1+D}\asymp1-v$.
+Together with \eqref{shell} this proves \eqref{iso}.
+
+For every $v$, the inclusion at the start of this proof and Markov's
+inequality give
+\begin{equation}\label{bad}
+ \mu(A^c)\le\mu\{|e|>1/n\}+n\E_\mu\delta .
+\end{equation}
+Suppose now that $v\le1/2$. By \eqref{first} we have
+$\mu(A^c)\ls n^{-1}$. Since $v\asymp Z$, \eqref{iso} gives
+$\sqrt{1+D}\ls1$. We use this to improve the bound on degree six.
+
+Indeed a degree-six harmonic $H$ with $\|H\|_2=1$ satisfies
+$\|H\|_q\le C q^3$ for every even integer $q\ge2$.
+Write $H(u)=T[(\sqrt n\,u)^6]$, so $|T|_{\hs}\le C$ by
+\eqref{tensor}. In the pairing formula for its $q$th moment the
+factor $n^{3q}/D_{3q}(n)$ is at most one. Internal pairs vanish
+and every remaining contraction is at most $|T|_{\hs}^q$ in
+absolute value. To see this, merge two tensors, contracting all
+pairs between them at once. Flattening the shared slots into one
+index gives matrix multiplication, whose Hilbert--Schmidt norm is
+at most the product of the two norms by Cauchy--Schwarz. Use a
+tensor product when there are no shared pairs. Iteration creates
+no internal pairs. There are at most $(6q)^{3q}$ pairings.
+
+Take the least even $q\ge D+2$. Since $\int F\le1$ and
+$F\le\exp(D+2)$, we have $\|F\|_{q/(q-1)}\le\exp((D+2)/q)$.
+H\"older on $E^c$ and Cauchy--Schwarz under $\mu$ on $E$ give
+\[
+ \left|\int GH\right|\le
+ \exp((D+2)/q)\|H\|_q+\sqrt{\tau}\,\|H\|_{2,\mu}\ls1.
+\]
+Here $q\ls1$ and $\|H\|_{2,\mu}\le M_6$ by \eqref{ang}.
+Thus $\|G_6\|_2\ls1$. Now \eqref{six} and \eqref{bad} give
+$\mu(A^c)\ls n^{-2}$. Substitution into \eqref{iso} yields
+$1\le\sqrt{1+D}\ls n^{-1}$, a contradiction for sufficiently large
+$n$. This proves the lemma.
+\end{proof}
+
+\section{Rigidity}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Let $g=\|F-1\|_2^2\le C$ by Lemma~\ref{cap}. In this section
+all constants are absolute, with no logarithmic factors. We first
+show that
+\begin{equation}\label{relative}
+ \tau\le n^{-6}g .
+\end{equation}
+For $g\ge n^{-4}$ this follows from $\tau\le n^{-30}$. For smaller
+$g$ we exploit the sign of the discarded part. On $E$,
+$RF\le RG\le1/\rho<1-1/n$. With $z=\sigma(E)$, self-adjointness gives
+\begin{equation}\label{duality}
+ z/n\le\int_E R(1-F)\le\sqrt g\,\|R\one_E\|_2 .
+\end{equation}
+
+The kernel of $R^2$ relative to $\sigma$ is
+$K_2(u,v)=a_n(1-\ip uv^2)^{-1/2}$, with $a_n\le1$.
+Indeed, choose $w$ uniformly on the equator of $u$, then $v$ uniformly
+on the equator of $w$. Since $u\in w^\perp$, the coordinate
+$t=\ip uv$ has density proportional to $(1-t^2)^{(n-4)/2}$,
+whereas under $\sigma$ the exponent is $(n-3)/2$.
+These formulas follow from the cap derivative above with
+$t=\cos\theta$. Rotations fixing $u$ give uniform conditional
+latitudes, and normalization gives $a_n\le1$. Uniformly in $u$,
+\[
+ \int K_2(u,v)^{n/2}\,d\sigma(v)
+ \le C\sqrt n\int_{-1}^1(1-t^2)^{n/4-3/2}\,dt\le C
+\]
+for large $n$, by Gaussian comparison. Thus H\"older in $v$ gives
+\[
+ \|R\one_E\|_2^2
+ =\int_{E\times E} K_2\,d\sigma\,d\sigma\le C z^{2-2/n}.
+\]
+By \eqref{duality}, $z\le(Cn\sqrt g)^n$, including $z=0$.
+Since $G\le C_0^n$ and $g<n^{-4}$,
+\[
+ \tau\le (Cn\sqrt g)^n\le C^2n^2g\,(C/n)^{n-2}\le n^{-6}g .
+\]
+This proves \eqref{relative} even at $g=0$.
+
+The truncation may reintroduce degree two. Nevertheless
+$\|\Pi_2F\|_2=\|\Pi_2(G-F)\|_2\le Cn\tau$ because a unit quadratic
+harmonic has supremum at most $Cn$ by \eqref{tensor}.
+As $\int F=1-\tau$, Parseval and \eqref{radon} give
+\[
+ \|RF-1\|_2^2\le\tau^2+r_2^2(Cn\tau)^2+r_4^2g\le Cg/n^4 .
+\]
+Also $0\le R(G-F)\le RG\le C$ and $\int R(G-F)=\tau$.
+Thus $\|e\|_2^2\le Cg/n^4$ and, by boundedness of $F$ and $e$,
+\begin{equation}\label{square}
+ \E_\mu e^2\le\|F\|_\infty\|e\|_2^2+\tau\|e\|_\infty^2\le Cg/n^4 .
+\end{equation}
+Positivity and the sign of degree four give
+\[
+ \E_\mu e=\int G\,RG-1
+ \ge\int F\,RF-1
+ \ge(1-\tau)^2-1-|r_2|(Cn\tau)^2-|r_6|g\ge-Cg/n^3 .
+\]
+Consequently \eqref{recip} gives $\E_\mu\delta\le Cg/n^3$.
+By \eqref{bad} and \eqref{square},
+$\mu(A^c)\le n^2\E_\mu e^2+n\E_\mu\delta\le Cg/n^2$.
+Since $v>1/2$, \eqref{iso} gives $1-v\le Cg/n$.
+
+Finally $|\rho-1|\le C|e|+\delta$ and $0\le\delta\le C$,
+so $\E_\mu|\rho-1|^2\le Cg/n^3$. On $A\setminus E$ we have
+$G\ge c$ and $1-3/n\le\rho\le1+2/n$, whence
+$|F-Z^{-1}|\le Cn|\rho-1|$ by the mean value theorem.
+Elsewhere $|F-Z^{-1}|\le C$, and $\sigma(E)\le\tau$ since $G\ge1$
+on $E$. Comparison with the constant $Z^{-1}$ yields
+\[
+ g=\Var_\sigma F+\tau^2
+ \le\int(F-Z^{-1})^2+\tau^2
+ \le C\big(n^2\E_\mu|\rho-1|^2+1-v+\tau\big)\le Cg/n .
+\]
+Hence $g=0$ for all sufficiently large $n$, and \eqref{relative}
+forces $\tau=0$. Thus $G=1$ almost everywhere and by continuity
+everywhere. The constant radius is one by \eqref{critical}.
+Undoing the linear maps gives an ellipsoid. The ball attains
+equality in every direction, hence so does every ellipsoid.
+\end{proof}
+
+\begin{thebibliography}{RTYZ}
+\small\raggedright
+
+\bibitem[Bar]{Bar} A. Barvinok, \href{https://www.math.uchicago.edu/~shmuel/AAT-readings/Combinatorial\%20Geometry,\%20Concentration,\%20Real\%20Algebraic\%20Geometry/Barvinok\%20concentration\%20notes.pdf\#page=57}{\emph{Math 710: Measure Concentration}},
+lecture notes, Winter 2005, Theorem 14.1, p.~57.
+
+\bibitem[Lab]{Lab} BIOS x Delirium Research Lab,
+\emph{The sixth problem of Busemann and Petty in high dimensions},
+earlier version with partial results, 1 January 2027,
+\href{https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/busemann-petty/six}%
+{\texttt{BIOSxDELIRIUM/records-and-proofs}}, folder \texttt{busemann-petty/six}.
+
+\bibitem[BP]{BP} H. Busemann and C. M. Petty,
+\emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94.
+
+\bibitem[Fei]{Fei} F. D. Fei,
+\emph{The sixth Busemann--Petty problem in dimension three},
+2026, \href{https://doi.org/10.5281/zenodo.25217521}{doi:10.5281/zenodo.25217521}.
+
+\bibitem[JLV]{JLV} H. Jiang, Y. T. Lee and S. S. Vempala,
+\emph{A generalized central limit conjecture for convex bodies},
+\href{https://arxiv.org/abs/1909.13127}{arXiv:1909.13127}.
+
+\bibitem[Kl]{Kl} B. Klartag,
+\emph{Logarithmic bounds for isoperimetry and slices of convex sets},
+\href{https://doi.org/10.15781/jsjy-0b06}{Ars Inven. Anal. (2023), Paper No.~4}, 17 pp.
+
+\bibitem[KL]{KL} B. Klartag and J. Lehec,
+\emph{Affirmative resolution of Bourgain's slicing problem using Guan's bound},
+\href{https://doi.org/10.1007/s00039-025-00718-w}{Geom. Funct. Anal. \textbf{35} (2025), 1147--1168}.
+
+\bibitem[Ko]{Ko} A. Koide,
+\emph{Central sections, maximal cones, and curvature rigidity},
+2026, \href{https://doi.org/10.6084/m9.figshare.35478157}{doi:10.6084/m9.figshare.35478157}.
+
+\bibitem[Le]{Le} B. Letwin,
+\emph{The KLS constant is $O(\log^{1/4}n)$},
+\href{https://arxiv.org/abs/2607.24164v1}{arXiv:2607.24164v1}.
+
+\bibitem[Liu]{Liu} T. Liu,
+\emph{Stein kernels and normal approximation for log-concave bilinear forms},
+\href{https://arxiv.org/abs/2608.27657v2}{arXiv:2608.27657v2}.
+
+\bibitem[RTYZ]{RTYZ} D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch,
+\emph{Solutions to the sixth and eighth Busemann--Petty problems in $\R^3$},
+\href{https://arxiv.org/abs/2612.37716}{arXiv:2612.37716}.
+
+\bibitem[SW]{SW} A. Saumard and J. A. Wellner,
+\emph{Log-concavity and strong log-concavity: a review},
+\href{https://arxiv.org/abs/1404.5886}{arXiv:1404.5886}.
+
+\bibitem[Sh]{Sh} S. Shao,
+\emph{Central sections, polarity, and the fifth problem of Busemann and Petty},
+\href{https://arxiv.org/abs/2612.41854}{arXiv:2612.41854}.
+\bibitem[Up]{Up} BIOS $\times$ Delirium Research Lab, \emph{The sixth
+Busemann--Petty problem in dimensions up to thirteen}, 2027,
+\url{https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/busemann-petty/up-to-13}.
+
+\end{thebibliography}
+
+\medskip
+\noindent The proof was found and written with language models and checked by
+several of them, and no person has refereed it yet.
+\end{document}
