@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "Thirty-nine instead of forty: sums of three distinct elements in cyclic groups"
+abstract: "Bajnok conjectured an exact formula for the smallest number of sums of three distinct elements of an m-subset of the cyclic group of order n (Conjecture D.56 in Additive Combinatorics: A Menu of Research Problems). We show that it is false: 16 residues modulo 410 have 39 sums, and the conjectured minimum is 40. For n = 10q, m = 16 (q >= 41 prime) and n = 15q, m = 23 (q >= 61 prime) we determine the exact minimum, 39 and 59, and all extremal sets."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - additive combinatorics
+  - restricted sumsets
+  - cyclic groups
+  - counterexample
