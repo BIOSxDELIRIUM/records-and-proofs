@@ -34,8 +34,9 @@ Integral Z[G]-equivariant cokernel decomposition of Takemura's primitive-root ci
 | `CITATION.cff` | `1244` | `01628631a3c67815a36b77e79aacfefe3b5d554c2129e71afce45ea93ef225c3` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `1121` | `663eac0ab72e8d73c627d9850e64e3175cccc0629041dd6b76409bb754f38bcb` |
-| `README.md` | `4552` | `5f43edcd18e1e53089b6600f3507e10da83bb0eef8fa77f3486fe8fa180e4210` |
+| `README.md` | `5029` | `8d3281c056b6620cf8f5e198f1f9b67fb5be3539e96e5f31c2240702f42165d2` |
 | `WAVE3_TAKEMURA_EXTENDED_NOTE.md` | `3749` | `79ab84f5ad9137e7900b6e7b98a3aa61026f053a2a9a0d6811525d529871786f` |
+| `check_census_pari.py` | `1261` | `52c6702f4bb99a1747ebc86644a09aa77f952a7be23634c867a99701a4b1653d` |
 | `comparator_thm3.json` | `1482` | `611199dc4caa3ac077123def91a34e84eb54f8fb83130c54fd843b358c555d35` |
 | `gen_takemura_thm3_lean.py` | `40725` | `ccb3783d35b9f6479d2a6141089ec529207c17b950eaae93f2dbb9515478a1ba` |
 | `neg_controls/neg_poisoned1022639badform.lean` | `227` | `760f808def9289bfb3cca40f8047a2c1ace4cc5ea3cdf7692d5e7c3bc17aae31` |

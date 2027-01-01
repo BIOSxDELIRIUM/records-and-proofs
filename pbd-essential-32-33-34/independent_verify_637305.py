@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Zero-shared-code independent verifier for Open Problem 637305:
+Zero-shared-code independent verifier for problem 637305 (a known result, see README.md):
 Essentiality of v = 32, 33, 34 in N_5^infty = {1} U {v >= 5}.
 
 Verifies independently (without importing or copying neon-637305 code):

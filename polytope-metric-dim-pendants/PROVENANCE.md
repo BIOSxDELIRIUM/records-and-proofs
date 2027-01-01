@@ -1,4 +1,4 @@
-# PROVENANCE — Counterexamples and Unbounded Metric-Dimension Gap for Convex Polytopes with Outer-Face Pendants (Lean 4.36.0)
+# PROVENANCE — Metric dimension of polytope graphs with leaves on the outer face (Lean 4.36.0)
 
 - **Work ID:** `helium:polytope-metric-dim-pendants-6644180`
 - **Location:** `BIOSxDELIRIUM/records-and-proofs/polytope-metric-dim-pendants`
@@ -8,7 +8,7 @@
 - **Verification Class:** `lean_dual_kernel`
 - **Public Status:** `staged_for_live_release`
 
-Zero-import Lean 4.36.0 proofs constructing 3-connected planar counterexamples (W_5 on 6 vertices and unique-longest-face U_8 on 8 vertices) where attaching one pendant edge to each outer-face vertex strictly increases metric dimension from 2 to 3, together with universal lower bound dim(G') >= dim(G), the Pendant Dominance Lemma, and an infinite 3-connected family G_{2t} (t >= 3, n = 8t + 1) with dim(G_{2t}) <= t and dim(G'_{2t}) >= 2t (gap >= t, ratio >= 2).
+Zero-import Lean 4.36.0 proofs constructing 3-connected planar examples (W_5 on 6 vertices and unique-longest-face U_8 on 8 vertices) where attaching one pendant edge to each outer-face vertex strictly increases metric dimension from 2 to 3, together with universal lower bound dim(G') >= dim(G), the Pendant Dominance Lemma, and an infinite 3-connected family G_{2t} (t >= 3, n = 8t + 1) with dim(G_{2t}) <= t and dim(G'_{2t}) >= 2t (gap >= t, ratio >= 2). An unbounded gap with base dimension exactly 3 was published earlier by JunHong Ong (22 December 2026).
 
 ## 1. System Attribution (What Found What)
 
@@ -29,14 +29,14 @@ Zero-import Lean 4.36.0 proofs constructing 3-connected planar counterexamples (
 
 | Relative Path | Bytes | SHA-256 |
 |---|---:|---|
-| `CITATION.cff` | `1028` | `a8e16bc53571d427462a8bf39097cc3cafac71f31aa917851ade6fe395a5afc7` |
+| `CITATION.cff` | `1589` | `3802757b34e6fda9dcc9cd389c5cf7dba7021c8db66f9211271d7b481ad9527d` |
 | `GeneratedCerts.lean` | `8754` | `754552afff33ff6c86e9bfcf18221f3f75a6afd9ce38a40dc18c350285672c89` |
 | `InfiniteFamily6644180.lean` | `69448` | `6e17f0c5024523b1ede213286c80c5cf3151a2eab956ded64bc127d38b045b78` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `1013` | `5c0472d813ceb32d6ab3d16eaa9fb0f6aec285d9c918378220f79f9dedb2fdf5` |
 | `Proof6644180.lean` | `47364` | `698d3422a67aefae46c88573606ba47d4de8c72af8f8d7281b912d70cdb14e41` |
 | `Proof6644180_full.lean` | `56118` | `06ba2e6f33e4c8f837bf64b1285477c7f100c9cfb6c3fdbb79e6086da43a1c90` |
-| `README.md` | `3849` | `820f30d6ce53300842c0af6e56476686bb7bb89a0080e16a6688034089e5ced9` |
+| `README.md` | `4547` | `aeb46ecaa927daac3d08ae2ecc66c1e7f28b1fd5b08587e1592b00b02b13d1a5` |
 | `check_axioms_6644180.lean` | `57928` | `77c1cc2bd16c2bb8a8fe32e0b70ed6753cf9c207910e2844695cc98c01197917` |
 | `construct_unbounded_gap.py` | `16602` | `59aca95467805e1fec557b3cfafaf3e804e1f8fb9ef672a552480289e4af7460` |
 | `gen_lean_certs.py` | `8690` | `83cf60b638d3809f6064fdd812f3780e1fd94f70487d76042983969837f05a42` |

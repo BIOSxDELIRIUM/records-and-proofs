@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization or verification artifact, please cite it as below."
-title: "Erdos Problem #65(ii): Stationary-Coboundary Order Lower Bounds (n >= 82,805) and D = 9 Sharpness (Lean 4.36.0)"
-abstract: "Conditional minimum-counterexample order lower bounds for Erdos Problem #65(ii) (which remains open on erdosproblems.com/65 as of 2026-12-31): n >= 82,805 (general), n >= 82,824 (nonbipartite), |V(4-core)| >= 84,068, and exact D = 9 chord-cover sharpness family, with 7 zero-Mathlib Lean 4.36.0 theorems verified via leanchecker, leanchecker-paranoid, and nanoda_bin alongside an exact Python Fraction infinite-orthant partition audit."
+title: "Erdos Problem #65(ii), Smaller Side 3: Certified Arithmetic for Order Lower Bounds at Girth at Least 12 (n >= 82,805) and D = 9 Sharpness (Lean 4.36.0)"
+abstract: "Certified arithmetic for order lower bounds of a minimal counterexample of girth at least 12 to Erdos Problem #65(ii) with smaller side 3 (the problem remains open on erdosproblems.com/65 as of 2026-12-31; girth below 12 is not covered, and the reduction from graphs to the certified inequalities is not included): n >= 82,805 (general), n >= 82,824 (nonbipartite), |V(4-core)| >= 84,068, and exact D = 9 chord-cover sharpness family, with 7 zero-Mathlib Lean 4.36.0 theorems verified via leanchecker, leanchecker-paranoid, and nanoda_bin alongside an exact Python Fraction infinite-orthant partition audit."
 type: software
 authors:
   - name: "BIOS × Delirium Research Lab"

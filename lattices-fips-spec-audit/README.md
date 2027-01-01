@@ -2,7 +2,7 @@
 
 Independent line-by-line audit of [`anthropics/formal-math/lattices`](https://github.com/anthropics/formal-math/tree/main/lattices) (commit `6bb031d7`, Lean `v4.34.1`), paired with a standalone zero-Mathlib Lean `4.36.0` formalization (`lattices_fips_audit_lean436/`) replayed through `leanchecker`, `leanchecker-paranoid`, and the independent Rust kernel `nanoda_bin`.
 
-This package is a technical specification-fidelity audit; it does not claim any defect in NIST FIPS 203/204 or any unsoundness in Lean's kernel, and it credits prior public audits by CIRG Statement #1, R. Riedinger (`arXiv:2612.02416`), and Aleksey Komissarov (`ad3002`, `anthropics/formal-math#70`, `doi:10.5281/zenodo.24704226`).
+This package is a technical specification-fidelity audit; it does not claim any defect in NIST FIPS 203/204 or any unsoundness in Lean's kernel, and it credits prior public audits and related work by CIRG Statement #1, R. Riedinger (`arXiv:2612.02416`), and Aleksey Komissarov (`ad3002`, `anthropics/formal-math#70`, `doi:10.5281/zenodo.24704226`).
 
 ## Contents
 

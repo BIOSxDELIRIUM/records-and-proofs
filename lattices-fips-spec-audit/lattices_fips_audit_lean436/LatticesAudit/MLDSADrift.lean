@@ -30,7 +30,7 @@ theorem mldsa_power2round_exact_range (t : Int) :
   omega
 
 /-- **Theorem 2 (`mldsa_frozen_d13_noise_collapse`):**
-Exact quantification of the undocumented ML-DSA frozen `d = 13` specification drift
+Exact quantification of the ML-DSA frozen `d = 13` specification drift
 (`PaperDefs/P01/Cases.lean:376, 544` & `proof/QLStatement/P01/Performs.lean:330-332`):
 1. Real FIPS 204 (`q = 8380417`) attains `|t₀| = 4096` at `t = 4096` with `|t₀|/q > 2^{-11}`
    (`4096 * 2048 > 8380417`), exceeding `1 / (1023 * 2^23)` by strictly more than `4,190,000×`.

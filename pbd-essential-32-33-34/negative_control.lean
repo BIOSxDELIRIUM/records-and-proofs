@@ -1,6 +1,6 @@
 /-
   negative_control.lean
-  Independent Lean 4.36.0 compile-fail negative control for Open Problem 637305.
+  Independent Lean 4.36.0 compile-fail negative control for problem 637305.
   Must FAIL `/opt/homebrew/bin/lean` with exit code 1.
   Tests that mutating the PG(2, 5) Singer difference set from {0,1,3,8,12,18}
   to {0,1,3,8,12,19} (mod 31) is REJECTED by the exact uniqueness checker.

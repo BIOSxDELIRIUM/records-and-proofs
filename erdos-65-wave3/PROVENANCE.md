@@ -1,4 +1,4 @@
-# PROVENANCE — Erdos #65(ii) Wave 3 Stationary-Coboundary Order Upgrade (n >= 82,805; nonbip >= 82,824; 4-core >= 84,068; D=9 sharp)
+# PROVENANCE — Erdos #65(ii), smaller side 3, girth at least 12: arithmetic for order bounds (n >= 82,805; nonbip >= 82,824; 4-core >= 84,068; D=9 sharp)
 
 - **Work ID:** `erdos65_wave3`
 - **Location:** `BIOSxDELIRIUM/records-and-proofs/erdos-65-wave3`
@@ -27,10 +27,10 @@ Zero-Mathlib Lean 4.36.0 formalization of 7 headline arithmetic/monotonicity/out
 
 | Relative Path | Bytes | SHA-256 |
 |---|---:|---|
-| `CITATION.cff` | `1015` | `1a6547e96b05a0da0be1e6d4cf380737023366d341b2a773289cfa67e52de838` |
+| `CITATION.cff` | `1227` | `4f0cba1d49fca46e62b6f31c3d0093d258c4e326771a5758196e6d868dac990a` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `1005` | `320db4413694e7441d9434d6c1480672836604dabbb5faabab2f00e1111d581e` |
-| `README.md` | `6160` | `b10f3ea634581fd8c76d7056b257fb8c2de7875fdda1a41e581a39e70eba758a` |
+| `README.md` | `8167` | `c191144ec60b18a5a879fd6f94d791cb93551f330f7d8e4b5f8f58544c99ca8a` |
 | `erdos65_wave3_lean436/Erdos65Wave3.lean` | `78` | `acc527888e0fcc084e5df534c83410a06077b349bcce64756653eff0c88c6285` |
 | `erdos65_wave3_lean436/Erdos65Wave3/Bounds.lean` | `15703` | `786fc2296eb24e6a2a7acc5575008049c47bd3884069bfc1c98b3e1bf22a015e` |
 | `erdos65_wave3_lean436/Erdos65Wave3/Core.lean` | `4097` | `e145aa09f7d3d93d6734a86bd464d82c2f1b296c7f24cd5c981a342de23eb85a` |

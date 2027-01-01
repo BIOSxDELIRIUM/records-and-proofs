@@ -38,7 +38,7 @@ Resolution of the Chang and Lo Faro (2003) flower intersection problem for Kirkm
 | `Kts15Witnesses.lean` | `61567` | `d2ae3493a0bfefca9ffc845a6dffcc49ccf4ab26e541949d1a33a48c9b6c34a5` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `979` | `5eac7fa593b348daeb853238222524bcf3023dba0940efc1889aa836a8fec79c` |
-| `README.md` | `3718` | `fb2e8bd15917701cbac565fa4c59d27b53b917c4942241608e68448275288337` |
+| `README.md` | `4521` | `2f3093aaba5de10f043ef3e54f13e9896fcac9ff10453560406ba457f2200857` |
 | `emit_k22_lean.rs` | `31172` | `0498defaf9c928762c558896c01a455797f88f2be3365538c411c00470f21dca` |
 | `emit_k22_t1.rs` | `25812` | `fc0d175b859207cba0f2682a8f4a3a0ab56b0ccc309410005d6bab00ae038c90` |
 | `kts15_flower.rs` | `40524` | `3bf8a9bc824dcc9d60ed03c7ca710e1f4599b03880614036445990d9a5132aca` |

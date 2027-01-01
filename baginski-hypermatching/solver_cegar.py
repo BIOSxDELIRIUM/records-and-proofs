@@ -13,7 +13,7 @@ For any r-uniform hypergraph H on N = (r+1)*n - 1 vertices:
   Note: every 2-coloring into {0, 1} <= Z_n has zero-sum iff monochromatic,
   so H -> (n*K_r^r)_{Z_n} => H -> (n*K_r^r)_2.
 
-This solver tests the four smallest open cases:
+This solver tests the four smallest cases:
   1. (n, r, l) = (2, 2, 4) on 5 vertices  (complete classification over all 34 graphs)
   2. (n, r, l) = (2, 2, 5) on 5 vertices  (complete classification over all 34 graphs)
   3. (n, r, l) = (3, 2, 4) on 8 vertices  (CEGAR over K_4-saturated + minimum-edge + Turan + non-iso)

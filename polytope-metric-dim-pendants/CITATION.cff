@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization or verification artifact, please cite it as below."
-title: "Counterexamples and Unbounded Metric-Dimension Gap for Convex Polytopes with Outer-Face Pendants (Lean 4.36.0)"
-abstract: "Zero-import Lean 4.36.0 proofs constructing 3-connected planar counterexamples (W_5 on 6 vertices and unique-longest-face U_8 on 8 vertices) where attaching one pendant edge to each outer-face vertex strictly increases metric dimension from 2 to 3, together with universal lower bound dim(G') >= dim(G), the Pendant Dominance Lemma, and an infinite 3-connected family G_{2t} (t >= 3, n = 8t + 1) with dim(G_{2t}) <= t and dim(G'_{2t}) >= 2t (gap >= t, ratio >= 2)."
+title: "Metric dimension of polytope graphs with leaves on the outer face (Lean 4.36.0)"
+abstract: "Zero-import Lean 4.36.0 proofs constructing 3-connected planar examples (W_5 on 6 vertices and unique-longest-face U_8 on 8 vertices) where attaching one pendant edge to each outer-face vertex strictly increases metric dimension from 2 to 3, together with universal lower bound dim(G') >= dim(G), the Pendant Dominance Lemma, and an infinite 3-connected family G_{2t} (t >= 3, n = 8t + 1) with dim(G_{2t}) <= t and dim(G'_{2t}) >= 2t (gap >= t, ratio >= 2). An unbounded gap with base dimension exactly 3 was published earlier by JunHong Ong (22 December 2026)."
 type: software
 authors:
   - name: "BIOS × Delirium Research Lab"
@@ -9,6 +9,16 @@ repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
 license: "MIT"
 version: "1.0.0"
 date-released: "2026-12-31"
+references:
+  - type: software
+    title: "Exact Metric Dimension After Attaching Leaves to Polytope Graphs"
+    authors:
+      - family-names: "Ong"
+        given-names: "JunHong"
+    version: "0.1.0"
+    date-released: "2026-12-22"
+    repository-code: "https://github.com/junhong128/imran-bokhary-baig-metric-dimension-conjecture-counterexample"
+    notes: "Earlier and with a stronger ratio: for every even n >= 8, metric dimension 3 becomes ceil(n/3) after attaching leaves. Read in full."
 keywords:
   - metric dimension
   - convex polytopes

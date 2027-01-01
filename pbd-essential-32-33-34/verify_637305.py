@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent clean-room verifier for Open Problem 637305:
+Independent clean-room verifier for problem 637305 (a known result, see README.md):
   Are 32, 33, and 34 essential in the PBD-closed set N_5^infty = {1} U {v >= 5}?
   Answer: YES — NO nontrivial PBD(v, K_{>=5}) exists for v = 32, 33, or 34.
 
@@ -297,4 +297,4 @@ if __name__ == "__main__":
     test_arithmetic_elimination()
     test_v32_latin_squares()
     test_v33_k8_1factors()
-    print("\nALL INDEPENDENT CHECKS PASSED FOR OPEN PROBLEM 637305 (32, 33, 34 ESSENTIAL IN N_5^infty)!")
+    print("\nALL INDEPENDENT CHECKS PASSED FOR PROBLEM 637305 (32, 33, 34 ESSENTIAL IN N_5^infty)!")

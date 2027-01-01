@@ -5,7 +5,7 @@
 
 ## Attribution and Scope
 
-The 150-point $75 \times 75$ no-three-in-line configuration itself was **not** discovered by our lab: it is taken from the public Bielefeld University no-three-in-line archive ([Achim Flammenkamp, no3in](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html#06), entry dated 2026-12-24, configuration file [n75_rct4.few](https://wwwhomes.uni-bielefeld.de/achim/no3in/download/configurations/n75_rct4.few)). No priority for the configuration is claimed.
+The 150-point $75 \times 75$ no-three-in-line configuration itself was **not** discovered by our lab: it was found by **Samridh** (announced 24 December 2026, symmetry class rct4; simulated-annealing programs written with AI and run on GPUs). We took it from the public Bielefeld University no-three-in-line archive ([Achim Flammenkamp, no3in](https://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html#06), entry dated 2026-12-24, configuration file [n75_rct4.few](https://wwwhomes.uni-bielefeld.de/achim/no3in/download/configurations/n75_rct4.few)). No priority for the configuration is claimed.
 
 This package provides an independent, self-contained formal proof in zero-Mathlib Lean 4.36.0 establishing both the lower bound ($150$ points in $\{0, \dots, 74\}^2$ with no three collinear) and the pigeonhole upper bound ($\le 2n = 150$), corroborated by independent Python and C++ checkers.
 

@@ -19,7 +19,7 @@ This package addresses structural questions around Kenichi Takemura's primitive-
     - 3 3D rank-$3$ cube witness certificates (`thm3_rank3_witness_p4019207_l3`, `thm3_rank3_witness_p8124503_l3`, `thm3_rank3_witness_p9487991_l3`, 27 distinct reduced forms each).
   - **6 poisoned negative controls** (`neg_controls/`), all rejected.
   - **Multi-kernel replay (`verification/`):** Fresh Lean `4.36.0`, `leanexport`, `leanchecker`, `leanchecker-paranoid`, and independent Rust kernel `nanoda_bin` logs and receipt.
-- **Exhaustive Census Receipts & Generators:** `theorem3_examples_receipt.json`, `theorem3_extended_350k_receipt.json`, `theorem3_extended_1500k_receipt.json`, `theorem3_extended_10m_receipt.json`, plus portable Python scripts (`scan_theorem3_examples.py`, `scan_extended_350k.py`, `scan_extended_1500k.py`, `gen_takemura_thm3_lean.py`).
+- **Exhaustive Census Receipts & Generators:** `theorem3_examples_receipt.json`, `theorem3_extended_350k_receipt.json`, `theorem3_extended_1500k_receipt.json`, `theorem3_extended_10m_receipt.json`, plus portable Python scripts (`scan_theorem3_examples.py`, `scan_extended_350k.py`, `scan_extended_1500k.py`, `gen_takemura_thm3_lean.py`). The Python scripts reach $p \le 1{,}500{,}000$. The C programs that produced the $10^7$ receipt (`takemura_fast_scan.c`, `takemura_rank_c.c`) are not included; [check_census_pari.py](check_census_pari.py) recounts the whole range with PARI in a few minutes and gives the same numbers: 332,397 primes and 1,630 witnesses (1328, 240, 41, 14, 4, 2, 1 for $\ell = 3, 5, 7, 11, 13, 17, 19$), with $\ell$-rank 3 exactly at the three primes above. PARI's `quadclassunit` assumes GRH.
 
 ## Verification Boundary
 

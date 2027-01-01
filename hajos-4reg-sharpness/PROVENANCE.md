@@ -1,4 +1,4 @@
-# PROVENANCE — Sharpness of Hajos' Cycle-Decomposition Bound for 4-Regular Graphs and Extremal Family G_p (Lean 4.36.0)
+# PROVENANCE — Cycle partitions of 4-regular graphs and the exact value of c(G_p) (Lean 4.36.0)
 
 - **Work ID:** `helium:hajos-4reg-sharpness-4061286`
 - **Location:** `BIOSxDELIRIUM/records-and-proofs/hajos-4reg-sharpness`
@@ -29,11 +29,11 @@ Zero-import Lean 4.36.0 formalization of cycle-decomposition bounds for simple 4
 
 | Relative Path | Bytes | SHA-256 |
 |---|---:|---|
-| `CITATION.cff` | `1049` | `6f34f69834fbc2813e6a0c5c3a78f518424642ef3b664429978f3b34e30a8269` |
+| `CITATION.cff` | `1057` | `42e91cd82d5333c32e91687d902f6955010753eb2a15e00d88bcc6e85eaeb964` |
 | `Hajos4Reg.lean` | `194512` | `38b25ee760f83c65a4a7341d7577c5d25d397de53c6b4beb4e44c4c1c3b08493` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `1011` | `280ec68ceb7a416c766d81027153ca89f6a74305bdb9c6fa00b4c6c899df0068` |
-| `README.md` | `3551` | `5f751db93fc47524ded49fa2c3d9510170dd655458a591d2624af5d4e3d435ed` |
+| `README.md` | `4088` | `67aa0a1d71ae6e5863e2ebe8215b24661feb457f502b4c694e989866faec94b3` |
 | `check_axioms_4061286.lean` | `194961` | `9c81bd9ce1e42c4981d5b00f087338f4f3ec2ffc19124f57b68d14e4741b5eb4` |
 | `hajos4reg.rs` | `37217` | `2454ad6d25a81a53807ebdddfd998d57165e1c4a230b71279361f15a9fbc3853` |
 | `lean-toolchain` | `25` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |

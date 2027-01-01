@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization or verification artifact, please cite it as below."
-title: "Refutation of Baginski (2005) Hypermatching Ramsey Witness Uniqueness (Four Smallest Cases, Lean 4.36.0)"
-abstract: "Zero-import Lean 4.36.0 certificates refuting uniqueness of clique-free hypergraph witnesses for hypermatching Ramsey numbers N(n*K_r^r, l; 2) = N(n*K_r^r, l; Z_n) = (r+1)n - 1 across the four smallest parameter tuples (n,r,l) in {(2,2,4), (2,2,5), (3,2,4), (2,3,5)}, plus matching lower-bound non-arrowing proofs and independent kernel replay via leanchecker and nanoda."
+title: "Non-isomorphic witnesses for small hypermatchings (Lean 4.36.0)"
+abstract: "Zero-import Lean 4.36.0 certificates showing non-uniqueness of clique-free hypergraph witnesses for hypermatching Ramsey numbers N(n*K_r^r, l; 2) = N(n*K_r^r, l; Z_n) = (r+1)n - 1 for four small parameter tuples (n,r,l) in {(2,2,4), (2,2,5), (3,2,4), (2,3,5)}, plus matching lower-bound non-arrowing proofs and independent kernel replay via leanchecker and nanoda. Cases (2,2,4) and (2,2,5) follow from Theorem 10 of Burr, Erdos and Lovasz (1976)."
 type: software
 authors:
   - name: "BIOS × Delirium Research Lab"
@@ -9,6 +9,23 @@ repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
 license: "MIT"
 version: "1.0.0"
 date-released: "2026-12-31"
+references:
+  - type: article
+    title: "On graphs of Ramsey type"
+    authors:
+      - family-names: "Burr"
+        given-names: "S. A."
+      - family-names: "Erdős"
+        given-names: "P."
+      - family-names: "Lovász"
+        given-names: "L."
+    journal: "Ars Combinatoria"
+    volume: 1
+    start: 167
+    end: 190
+    year: 1976
+    url: "https://www.renyi.hu/~p_erdos/1976-23.pdf"
+    notes: "Theorem 10 characterizes the graphs G with G -> 2K_2 and gives cases (2,2,4) and (2,2,5)."
 keywords:
   - hypergraph Ramsey numbers
   - hypermatching

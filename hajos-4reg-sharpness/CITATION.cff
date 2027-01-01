@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization or verification artifact, please cite it as below."
-title: "Sharpness of Hajos' Cycle-Decomposition Bound for 4-Regular Graphs and Extremal Family G_p (Lean 4.36.0)"
-abstract: "Zero-import Lean 4.36.0 formalization of cycle-decomposition bounds for simple 4-regular graphs: base sharpness on K_5 and T_6, universal 2-cycle decomposition for all simple 4-regular graphs on n = 7 and n = 8 vertices, strict Hajos bound for all Hamiltonian 4-regular graphs with n = 11 or n >= 13, 2-edge-cut lower bound c(G) >= 3 with exact n = 10 witness, and an infinite connected simple 4-regular family G_p on n = 9p + 11 vertices with exact c(G_p) = 4p + 4 = (4n - 8)/9."
+title: "Cycle partitions of 4-regular graphs and the exact value of c(G_p) (Lean 4.36.0)"
+abstract: "Zero-import Lean 4.36.0 formalization of cycle-decomposition bounds for simple 4-regular graphs: base sharpness on K_5 and T_6, universal 2-cycle decomposition for all simple 4-regular graphs on n = 7 and n = 8 vertices, strict Hajos bound for all Hamiltonian 4-regular graphs with n = 11 or n >= 13, 2-edge-cut lower bound c(G) >= 3 with exact n = 10 witness, and an infinite connected simple 4-regular family G_p on n = 9p + 11 vertices with exact c(G_p) = 4p + 4 = (4n - 8)/9, which is below the Hajos bound."
 type: software
 authors:
   - name: "BIOS × Delirium Research Lab"

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this formalization or verification artifact, please cite it as below."
 title: "Independent Lean 4.36.0 Verification of the No-Three-in-Line Grid Bound D(75) = 150"
-abstract: "Independent zero-Mathlib Lean 4.36.0 formalization and multi-kernel replay (leanchecker, leanchecker-paranoid, nanoda) verifying both the 150-point Bielefeld (2026-12-24) configuration and the universal upper bound D(75) <= 150, with corroborative Python and C++ checks."
+abstract: "Independent zero-Mathlib Lean 4.36.0 formalization and multi-kernel replay (leanchecker, leanchecker-paranoid, nanoda) verifying both the 150-point configuration found by Samridh (2026-12-24, Bielefeld archive of A. Flammenkamp) and the universal upper bound D(75) <= 150, with corroborative Python and C++ checks."
 type: software
 authors:
   - name: "BIOS × Delirium Research Lab"

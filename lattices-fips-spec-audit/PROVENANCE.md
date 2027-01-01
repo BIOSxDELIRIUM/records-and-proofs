@@ -31,16 +31,16 @@ Line-by-line specification-fidelity audit of anthropics/formal-math/lattices (co
 | Relative Path | Bytes | SHA-256 |
 |---|---:|---|
 | `CITATION.cff` | `1047` | `eb6739106aaed216ab49aaf3e6a7774cc54168dc1a8bfac3db8319254cdcfb12` |
-| `LATTICES_DEEP_AUDIT_CRYPTO_P02_P04_20261230.md` | `14921` | `ecf25476f41cd072271995357a99894920f504f19c6383afae0f3b07158bee6e` |
-| `LATTICES_QLSTATEMENT_AUDIT_20261230.md` | `9207` | `25b12246a4ec357985b387bad98a4dd14717abacf98d1ca162f4a9c15abd5e33` |
-| `LATTICES_SPEC_AUDIT_20261230.md` | `4268` | `a849afcf57ddca152bf8af14890e5102d98a9c900dc63253ae19a55a18434906` |
+| `LATTICES_DEEP_AUDIT_CRYPTO_P02_P04_20261230.md` | `14903` | `1a026c360e13dc4c740d0ac608d9fc57fd605917a11d450111022a0232468fbb` |
+| `LATTICES_QLSTATEMENT_AUDIT_20261230.md` | `9198` | `969c092e9c6f9c7f2a4b7bc2824dd17a72cc46a47aac14d5b2940b4051ad894f` |
+| `LATTICES_SPEC_AUDIT_20261230.md` | `3900` | `6d1859333e99c8b5224e20a46f38726f1c13c44f1723d4aaa49e6538e0f7d448` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `1051` | `a26a5ae50720491dff9dab0d186aac185eedf17dee23eb425d9f9b59b700d7d8` |
-| `README.md` | `2990` | `721dd0ed578a65fd1fb040dfc2f87defd464edddbfcfc4164405a5b4e5604a18` |
+| `README.md` | `3007` | `9020f077873e5302c2bbe1f6bea47b247f4c9164bb68eb9dbce3f6e4502b594e` |
 | `VERIFIED_QUOTES.json` | `958` | `0fc8649c2f27a64b620363ad07c0148d3476757480656013995d61d9ffa72f63` |
 | `comparator.json` | `443` | `eb275bb7ed635632d73f9be63681022760f18dbe3423d43d916b7afd673dad2e` |
 | `lattices_fips_audit_lean436/LatticesAudit/Defs.lean` | `4953` | `843ec992eb1b3ddaaafdeadcb714f27774a0d7e48e9dab3d040d8153138f9eff` |
-| `lattices_fips_audit_lean436/LatticesAudit/MLDSADrift.lean` | `5136` | `ed70b874716bc3afc02aa4c1440075a1ae2cc534e4de5a450c10e8089dd28d31` |
+| `lattices_fips_audit_lean436/LatticesAudit/MLDSADrift.lean` | `5123` | `7fb488e31d9b480756fcebed66ee1ef84122fad5319574101c62966dd19a8655` |
 | `lattices_fips_audit_lean436/LatticesAudit/MLKEMDrift.lean` | `7268` | `04e9bca328795f5ef421a06476ed6f3ea0542ee8b28d09cdb8840187b4129980` |
 | `lattices_fips_audit_lean436/LatticesAudit/NegacyclicRing.lean` | `12481` | `0d940f958aa32fb4742abb87c8842cc80bb9ca6f316ea11b1251dc71cc5612f9` |
 | `lattices_fips_audit_lean436/LatticesAudit/SchurWeylTightening.lean` | `7764` | `265be7f69f67730f9a1454b317f2ef669026b4aa3857245381dc9730a604be71` |

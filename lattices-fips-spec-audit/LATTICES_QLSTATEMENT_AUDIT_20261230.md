@@ -1,6 +1,6 @@
 # Primary Audit of `anthropics/formal-math/lattices/proof/QLStatement/` & `QL/P01/MaxSlope/Exist.lean` (2026-12-30)
 
-**Audited revision (`[П]`):** `https://github.com/anthropics/formal-math` (`HEAD 6bb031d7`, `lattices/`, Lean `v4.34.1`)  
+**Audited revision:** `https://github.com/anthropics/formal-math` (`HEAD 6bb031d7`, `lattices/`, Lean `v4.34.1`)  
 **Companion audits:**
 - [LATTICES_SPEC_AUDIT_20261230.md](LATTICES_SPEC_AUDIT_20261230.md) (`PaperDefs/P01/Cases.lean` FIPS 203/204 specification fidelity)
 - [LATTICES_DEEP_AUDIT_CRYPTO_P02_P04_20261230.md](LATTICES_DEEP_AUDIT_CRYPTO_P02_P04_20261230.md) (`CryptoDefs/`, `Challenge/Machine.lean`, `PaperDefs/P02–P04`, `Weyl/Dim.lean`)

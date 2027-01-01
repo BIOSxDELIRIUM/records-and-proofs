@@ -1,7 +1,7 @@
 # Deep Primary Specification & Machine-Model Audit of `anthropics/formal-math/lattices/` (`CryptoDefs`, `Challenge/Machine`, `PaperDefs/P01–P04`, and `QL/P01/Weyl/Dim`)
 
 **Date:** 2026-12-30  
-**Audited revision (`[П]`):** `https://github.com/anthropics/formal-math` (`HEAD 6bb031d7`, `lattices/`, Lean `v4.34.1`)  
+**Audited revision:** `https://github.com/anthropics/formal-math` (`HEAD 6bb031d7`, `lattices/`, Lean `v4.34.1`)  
 **Companion audit:** [LATTICES_SPEC_AUDIT_20261230.md](LATTICES_SPEC_AUDIT_20261230.md) (which audited `PaperDefs/P01/Cases.lean` FIPS 203/204 specification fidelity).  
 **Scope of this Wave 5 expansion:** Independent line-by-line audit of `CryptoDefs/` (`Foundations.lean`, `Blocks.lean`, `Probability.lean`, `Problem.lean`, `HostProgram.lean`, `Complexity.lean`, `Notions.lean`), `Challenge/Machine.lean`, `PaperDefs/Common/{Programs,Circuits,Lattices}.lean`, `PaperDefs/P01/{PartOne..PartFive}.lean`, `PaperDefs/{P02,P03,P04}.lean`, `PaperDetails/P01/Cases.lean`, `proof/QL/P01/Weyl/Dim.lean`, and `proof/QL/Minimal/ToldDegree.lean`. Every file:line reference below was read directly on the live sparse checkout.
 
@@ -66,4 +66,4 @@ The `lattices/` formalization is architecturally disciplined: its custom Knill-s
 ---
 
 ## 3. Verification Provenance
-All file paths and line numbers above were directly read and grep-verified (`[П]`) on `https://github.com/anthropics/formal-math` (`lattices/`, commit `6bb031d7`). No external files or upstream repositories were modified.
+All file paths and line numbers above were directly read and grep-verified on `https://github.com/anthropics/formal-math` (`lattices/`, commit `6bb031d7`). No external files or upstream repositories were modified.

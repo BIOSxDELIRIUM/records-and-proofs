@@ -1,4 +1,4 @@
-# PROVENANCE — Exact Cycle-vs-Star Ramsey Numbers R(C_6, K_{1,n}) = n + 5 for n = 13..17 (Lean 4.36.0)
+# PROVENANCE — Lean proofs of R(C_6, K_{1,n}) = n + 5 for 13 <= n <= 17 (Lean 4.36.0)
 
 - **Work ID:** `helium:ramsey-c6-star-13-17-7034413`
 - **Location:** `BIOSxDELIRIUM/records-and-proofs/ramsey-c6-star-13-17`
@@ -8,7 +8,7 @@
 - **Verification Class:** `lean_dual_kernel`
 - **Public Status:** `staged_for_live_release`
 
-Unconditional zero-import Lean 4.36.0 proofs of the five exact cycle-versus-star Ramsey numbers R(C_6, K_{1,n}) = n + 5 for n = 13, 14, 15, 16, 17, paired with an independent Lean textbook-definition fidelity bridge and verified through leanchecker, leanchecker-paranoid, and nanoda.
+Unconditional zero-import Lean 4.36.0 proofs of the five exact cycle-versus-star Ramsey numbers R(C_6, K_{1,n}) = n + 5 for n = 13, 14, 15, 16, 17, paired with an independent Lean textbook-definition fidelity bridge and verified through leanchecker, leanchecker-paranoid, and nanoda. All five values were published earlier by T. Dzido (2026); this work is a formalization and claims no priority for the values.
 
 ## 1. System Attribution (What Found What)
 
@@ -29,11 +29,11 @@ Unconditional zero-import Lean 4.36.0 proofs of the five exact cycle-versus-star
 
 | Relative Path | Bytes | SHA-256 |
 |---|---:|---|
-| `CITATION.cff` | `824` | `a170f34964d49bb61d9cc220fbd4bc07bca30620999250a42dd320f6771de1c4` |
+| `CITATION.cff` | `1355` | `a499bea765dc2603a58fb361aea8699e8b781b594d7147e94843c280f22d2256` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `1010` | `9fe0d62ba6b94e2c8fc31c8e630fefddae986d7141f8c5d47eb491b90fe35ee6` |
 | `RC6Star.lean` | `311551` | `62e3fbd5548c29469675181d9539080efd31be2796328c65654cc9e308ee79a4` |
-| `README.md` | `2915` | `f6d20a7ec5b1a9a9f13d228a2538ecaea7c9cf74acb9a409eee90fddf2ae5d9c` |
+| `README.md` | `3214` | `4a4265426790a874dde590c1885d57b60daae16f91dceb9a1527e8dd288f1152` |
 | `fidelity_tail_7034413.lean` | `6919` | `dfc1689b2129acb6192a271fafdf1af24412ea4dabe142bdf60f8cb97a3a0b2a` |
 | `lean-toolchain` | `25` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
 | `neg_7034413_c6_n16.lean` | `1132` | `bf240f60f6cffbae650ed3db90db1f0ee92d4616fbff562539281274e848c3a0` |

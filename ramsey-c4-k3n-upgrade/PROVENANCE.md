@@ -31,7 +31,7 @@
 | `CITATION.cff` | `911` | `385e03e05f338ddb87ea196596689503c09ffe3e9c83c8a9951076dc1ec3fc97` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `960` | `fab2fbf97a28406c1f1c6e08a26a44a0f54fcefe57c29b94b12cc82edf8aea10` |
-| `README.md` | `4362` | `589172f07c7134a8c76abf923fab2f8939c552fc35512e8a3aa9575c3911dbae` |
+| `README.md` | `4886` | `8692179506327298c286b630fa0d40d6cd908350990345a0dc1ab8cce04d229e` |
 | `lean-toolchain` | `25` | `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a` |
 | `repair/moore.py` | `5451` | `00218d207234b038681b8afcdef3cec859f2e27b791eeeeb70572356758b7c9e` |
 | `repair/test_repair.py` | `4455` | `67519ddce5145fd805a440a61883dc104499df3b993da3a2deb93fd0069ba80a` |
