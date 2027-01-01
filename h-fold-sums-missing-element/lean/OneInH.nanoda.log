@@ -1,0 +1,90 @@
+theorem OneInH.upper_bound.{u_1} :
+  forall {G : Type u_1} [inst._@.OneInH.4144860970._hygCtx._hyg.3 : AddCommGroup G]
+    [inst._@.OneInH.4144860970._hygCtx._hyg.6 : Fintype G] [inst._@.OneInH.4144860970._hygCtx._hyg.9 : DecidableEq G]
+    (h : Nat) (hh : LE.le (OfNat.ofNat 1) h) (t : G) (A : Finset G),
+  (forall (f : Fin h → G),
+    (forall (i : Fin h), Membership.mem A (f i)) → Ne (Finset.sum Finset.univ (fun (i : Fin h) => f i)) t) →
+  Exists
+    (fun (L : AddSubgroup G) =>
+    LE.le (Finset.card A)
+      (HMul.hMul (Nat.card (Subtype (fun (x : G) => Membership.mem L x)))
+        (HDiv.hDiv
+          (HSub.hSub
+            (HAdd.hAdd
+              (HSub.hSub (AddSubgroup.index L)
+                (Nat.card
+                  (Subtype (fun (x : HasQuotient.Quotient G L) => Eq (HSMul.hSMul h x) (QuotientAddGroup.mk t))))) h)
+            (OfNat.ofNat 1)) h))) :=
+  _
+
+theorem OneInH.zmod_exact (n h : Nat) (hn : LT.lt (OfNat.ofNat 0) n) (hh : LT.lt (OfNat.ofNat 0) h) (t : ZMod n) :
+  IsGreatest
+    (Set.ofPred
+      (fun (k : Nat) =>
+      Exists
+        (fun (A : Finset (ZMod n)) =>
+        And
+          (forall (f : Fin h → ZMod n),
+          (forall (i : Fin h), Membership.mem A (f i)) → Ne (Finset.sum Finset.univ (fun (i : Fin h) => f i)) t)
+          (Eq (Finset.card A) k))))
+    (Finset.sup (Nat.divisors n)
+      (fun (d : Nat) =>
+      HMul.hMul
+        (HDiv.hDiv
+          (HSub.hSub
+            (HAdd.hAdd (HSub.hSub d (ite (Dvd.dvd (Nat.gcd d h) (ZMod.val t)) (Nat.gcd d h) (OfNat.ofNat 0))) h)
+            (OfNat.ofNat 1)) h) (HDiv.hDiv n d))) :=
+  _
+
+theorem OneInH.bajnok_F5 (n h : Nat) (hn : LT.lt (OfNat.ofNat 0) n) (hh : LT.lt (OfNat.ofNat 0) h) :
+  IsGreatest
+    (Set.ofPred
+      (fun (k : Nat) =>
+      Exists
+        (fun (A : Finset (ZMod n)) =>
+        And
+          (forall (f : Fin h → ZMod n),
+          (forall (i : Fin h), Membership.mem A (f i)) → Ne (Finset.sum Finset.univ (fun (i : Fin h) => f i))
+            (OfNat.ofNat 0)) (Eq (Finset.card A) k))))
+    (Finset.sup (Nat.divisors n)
+      (fun (d : Nat) =>
+      HMul.hMul
+        (Int.toNat
+          (HAdd.hAdd
+            (HDiv.hDiv (HSub.hSub (HSub.hSub (Nat.cast d) (OfNat.ofNat 1)) (Nat.cast (Nat.gcd d h))) (Nat.cast h))
+            (OfNat.ofNat 1))) (HDiv.hDiv n d))) :=
+  _
+
+theorem OneInH.kneser_readable.{u_1} :
+  forall {G : Type u_1} [inst._@.OneInH.2457770999._hygCtx._hyg.3 : AddCommGroup G]
+    [inst._@.OneInH.2457770999._hygCtx._hyg.6 : Fintype G] [inst._@.OneInH.2457770999._hygCtx._hyg.9 : DecidableEq G]
+    {A B : Finset G},
+  Finset.Nonempty A → Finset.Nonempty B → Exists
+    (fun (K : AddSubgroup G) =>
+    And
+      (forall (g : G),
+      Iff (Membership.mem K g)
+        (Eq
+          (Finset.image
+            (fun (x._@.OneInH.2457770999._hygCtx._hyg.56 : G) => HAdd.hAdd x._@.OneInH.2457770999._hygCtx._hyg.56 g)
+            (HAdd.hAdd A B)) (HAdd.hAdd A B)))
+      (LE.le
+        (HAdd.hAdd
+          (Finset.card
+            (Finset.filter
+              (fun (y : G) => Exists (fun (a : G) => And (Membership.mem A a) (Membership.mem K (HSub.hSub y a))))
+              Finset.univ))
+          (Finset.card
+            (Finset.filter
+              (fun (y : G) => Exists (fun (b : G) => And (Membership.mem B b) (Membership.mem K (HSub.hSub y b))))
+              Finset.univ)))
+        (HAdd.hAdd (Finset.card (HAdd.hAdd A B)) (Nat.card (Subtype (fun (x : G) => Membership.mem K x)))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 28533 declarations with no errors

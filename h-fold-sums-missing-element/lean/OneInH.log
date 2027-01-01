@@ -1,0 +1,5 @@
+'OneInH.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneInH.zmod_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneInH.bajnok_F5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneInH.kneser_readable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OneInH.kneserAperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]

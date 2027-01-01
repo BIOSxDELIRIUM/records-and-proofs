@@ -3,7 +3,7 @@
 - **Work ID:** `h-fold-sums-missing-element`
 - **Discovered / Produced By:** BIOS × Delirium Research Lab, AI-assisted (GPT-6.3 Astra and Claude Opus 5.6)
 - **Discovery Date (UTC):** `2027-01-01T11:50:00Z`
-- **Verified Date (UTC):** `2027-01-01T13:34:19Z`
+- **Verified Date (UTC):** `2027-01-01T13:49:48Z`
 - **Verification Class:** `written_proof_model_reviewed`
 - **Public Status:** `published: 2027-01-01`
 
@@ -15,7 +15,7 @@ The packet proves Conjectures F.5 and F.22 of Bajnok's book Additive Combinatori
 |---|---|---|---|
 | GPT-6.3 Astra | the first proof of Conjecture F.5, the same bound v_h(n,h) for all groups of order n, the case of prime h with the family Z_9 x Z_(3^a) | 2027-01-01 | ideas used in `one-in-h.typ`, Sections 2 and 4 |
 | Claude Opus 5.6 | the bound for all groups and all targets in the present form, Theorem 2, the list of exceptions and their values, the family Z_8 x Z_(2^a), the text and all programs | 2027-01-01 | this folder |
-| Claude Opus 5.5 | independent check of the first proof by reading and by a separate program | 2027-01-01 | no file in this folder |
+| Claude Opus 5.5 | independent check of the first proof by reading and by a separate program; the Lean proof | 2027-01-01 | `lean/OneInH.lean` |
 
 ## 2. Verification Checks Passed
 
@@ -26,6 +26,7 @@ The packet proves Conjectures F.5 and F.22 of Bajnok's book Additive Combinatori
 | The list of exceptions among all groups of order at most 200 | `check/missing.py` | six pairs |
 | Exact values of the exceptions, complete search | `check/exceptions.py` | 10, 22, 10, 20, 26, 20 |
 | Theorems 1 and 2, all groups of order at most 36, all t, 2 <= h <= 12 | `check/groups.cpp` | equal in all cases |
+| Theorem 1, Corollary 3, Conjecture F.5 and Kneser's theorem in Lean 4.36.0 | `lean/OneInH.lean` | compiled, standard axioms only; replayed by nanoda, 28533 declarations, no errors; added on 2027-01-01 after the first release, statements reviewed by GPT-6.3 Astra |
 | Everything in one run | `python3 verify_packet.py` | PACKET VERIFIED |
 | Model review | GPT-6.3 Astra | accepted without blockers, five small remarks applied |
 
@@ -33,16 +34,19 @@ The packet proves Conjectures F.5 and F.22 of Bajnok's book Additive Combinatori
 
 | Path | Bytes | SHA-256 |
 |---|---:|---|
-| `CITATION.cff` | `1219` | `76c1de6421d02b507f95425626c04e34522e3f6def7a7b8ad6ecec5cb2820554` |
+| `CITATION.cff` | `1219` | `07a8cb5e1b23e050d0fd03952dc03220a0183ac9e646d8884709c4b25c26a001` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `506` | `d9c85e6d78dad32d78aea5646e7996a6524b7b79a80f003f21018384bbed1f83` |
-| `One-in-h.pdf` | `255917` | `784d5b1d09cc41fd6600b3b9a420d2645ad71a916f202735daba790a0ee905e4` |
-| `README.md` | `2744` | `8fdc3e7e5fd18213e129cd685e817b2d09470dbc5fa652a7e1fe8d8d56fdf0a4` |
-| `RU.md` | `3818` | `8b9637cee83866ff7b354a447fa04ddb0334c2edd273bebe635b586ca30a95e0` |
+| `One-in-h.pdf` | `258458` | `741f5bf0c66029356038a3a4a71adc745de3db9c22d71ced87d031019656830e` |
+| `README.md` | `3325` | `e757089c94f375596adc80b7865087d0ce1e72eb2448ff61af74550a2d5e7012` |
+| `RU.md` | `4202` | `7858379cae870232fbab9f03c560245a312d1de08bd47c379abab84de2e7332b` |
 | `check/exceptions.py` | `8088` | `b8da9d4a06974bab7a62702c78ae152440f5b13bc3c8f47d55bc3a9c73af2b27` |
 | `check/groups.cpp` | `4393` | `e042838a46dfafc34a291524b6102be960565b3f1a96b7502b1c71785e5348dc` |
 | `check/missing.py` | `11102` | `4006024c88d11fecaba4e36e281776713f8b946f14f18ae9dcbcbff0482467ea` |
-| `one-in-h.typ` | `20134` | `2f83dc3092a27f29d07888472b0a18e13d5e7af5f0de55341b568076b1528389` |
+| `lean/OneInH.lean` | `100826` | `4546bd85d8bd3be8afc1d84c4ea628c438acecd56252f996e5cf2ec76495d51c` |
+| `lean/OneInH.log` | `405` | `25a5bf09099a34cc29c89484d3346b01d746248af2671c7506842ec38a2a4b06` |
+| `lean/OneInH.nanoda.log` | `3718` | `86ed6b6ace2c15869aadbd237781882c291c246f43ceb5481dbc39ca1eed6dbd` |
+| `one-in-h.typ` | `20687` | `e9ddbcde76a9af3ec3e543181d00f2f4a857e1789f8ddb0945bbe2ff06cecfbe` |
 | `verify_packet.py` | `1134` | `9ca96199d4e3625aec41c5f086cbdcb3ecc723e4e87d3b8248d7d87db72010cb` |
 
 ## 4. Release & Publication Boundary

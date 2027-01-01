@@ -170,6 +170,8 @@ The remaining entries of the table are $T(ZZ_9 times ZZ_9,6)=10$, where ${2} tim
 
 The complete searches are short. For $h=3$ and $h=4$ we split $A$ into its parts in the cosets of $3G$ or $2G$. Theorem 1 bounds the size of each part, so in a larger set almost all parts would have the largest possible size. There are few such parts, and no combination of them misses 0. For $h=6$ every element of $A$ has order 9, one of them can be moved to $(1,0)$ by an automorphism, and a search through all sets with this element takes a few thousand steps. The comments in #run("check/exceptions.py") give the details. The program also searches $ZZ_8 times ZZ_16$ directly.
 
+*A machine-checked proof.* Theorem 1, Corollary 3 and Conjecture F.5 in the form of [1] are also proved in Lean 4 with Mathlib, in the file #run("lean/OneInH.lean"). Kneser's theorem was not in Mathlib, so the file contains a proof of it after DeVos [7]. The proof depends only on the three standard axioms and was replayed with the independent checker nanoda. Theorem 2 for noncyclic groups is not formalised.
+
 *Computer checks.* The programs need only Python. #run("check/missing.py") compares Theorems 1 and 2 with an exhaustive search for all groups of order from 2 to 20, all $t$ and $2<=h<=10$ (3168 cases). It tests the sets from the proof of Theorem 2 by definition for $t=0$ and 362 pairs $(G,h)$ with $2<=h<=12$ and noncyclic $G$ of order at most 48 that satisfy the condition of Theorem 2, tests the intervals of Corollary 3 for all $n,h<=36$ and all $t$, checks Conjecture F.22 by an exhaustive search for $n<=24$, and finds the list of pairs in the table among all $h>=3$ and all groups of order at most 200. (For $h>=|G|$ the maximum $W_0 (G,h)$ is always attained at a cyclic quotient.) The separate program #run("check/groups.cpp") does the same comparison for all groups of order at most 36, all $t$ and $2<=h<=12$.
 
 #sec[References]
@@ -182,4 +184,5 @@ The complete searches are short. For $h=3$ and $h=4$ we split $A$ into its parts
 [J. Terkel, On maximum size zero-$h$-sum-free sets in cyclic groups, abstract of a talk, #link("https://math.camden.rutgers.edu/files/PUMC-2023-Program-and-Campus-Map.pdf")[Philadelphia Undergraduate Mathematics Conference], Rutgers University–Camden, 1 April 2023.],
 [J. Terkel, Signed zero-sum-free sets and signed sum-free sets, #link("https://jacobterkel.github.io/addcomb2.html")[blog post], 29 June 2021.],
 [M. Kneser, Abschätzung der asymptotischen Dichte von Summenmengen, _Math. Z._ 58 (1953), 459–484.],
+[M. DeVos, A short proof of Kneser's addition theorem for abelian groups, 2013, #link("https://arxiv.org/abs/1303.3539")[arXiv:1303.3539].],
 )

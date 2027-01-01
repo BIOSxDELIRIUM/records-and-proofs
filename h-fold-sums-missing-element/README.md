@@ -15,6 +15,10 @@ How many residues modulo n can we choose so that no h of them, repetition allowe
 
 The abstract of a [talk by J. Terkel](https://math.camden.rutgers.edu/files/PUMC-2023-Program-and-Campus-Map.pdf) (2023) announces the maximum for t = 0 in all cyclic groups and in infinitely many noncyclic ones. We have not found a text with the proof, and we make no claim of priority. This is an AI-assisted research note from the BIOS × Delirium Research Lab. It has not been reviewed by an outside mathematician.
 
+## Lean
+
+[lean/OneInH.lean](lean/OneInH.lean) proves the general upper bound, the exact value for cyclic groups and every target, and Conjecture F.5 in the form of the book. Kneser's theorem was not in Mathlib, so the file also proves it (after M. DeVos, [arXiv:1303.3539](https://arxiv.org/abs/1303.3539)). Lean 4.36.0, Mathlib of 16 November 2026, only the axioms `propext`, `Classical.choice`, `Quot.sound`; replayed by the independent checker nanoda (28533 declarations, no errors, [log](lean/OneInH.nanoda.log)). The exactness theorem for noncyclic groups is not formalised.
+
 ## Reproduction
 
 Python 3.9 or newer is enough. No external packages.
