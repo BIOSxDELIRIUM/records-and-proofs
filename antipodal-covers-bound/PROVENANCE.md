@@ -31,7 +31,7 @@ The packet proves a necessary condition for antipodal distance-regular covers of
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `CITATION.cff` | `1228` | `54851bc11fce23e38eaf5edc260e77eb62cef7e06e2801d0283be008b71791a8` |
-| `Covers-That-Cannot-Exist.pdf` | `251433` | `98f7263078b934976d499e9625721039fc34d2f55d92165d4b3bc0eec4fbbc26` |
+| `Covers-That-Cannot-Exist.pdf` | `251423` | `2a0d3189b437bda45be6ec22de054740576dc5cd11bd56ffaf6bce1898916702` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `526` | `76c7e9ab2be6067c5a78f83a9064e130ec4dce8096fa41f9124f8a0baa66446b` |
 | `README.md` | `2652` | `220be4363e7a08e9c45fd1180e7773d22e1eb6e29cbd28428c72ae55df8fc9eb` |
