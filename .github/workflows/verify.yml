@@ -63,6 +63,8 @@ jobs:
       - run: python3 two-generators-abelian-groups/verify_packet.py
       - run: python3 greedy-two-colouring-slow/verify_packet.py
       - run: python3 h-fold-sums-missing-element/verify_packet.py
+      - run: python3 signed-sums-distinct-residues/verify_packet.py
+      - run: python3 subset-sums-last-five-groups/verify_packet.py
       - run: python3 rooks-triangular-board/verify_packet.py
       - run: python3 three-distinct-elements-cyclic/verify_packet.py
       - run: python3 signed-sumsets-cyclic/verify_packet.py
