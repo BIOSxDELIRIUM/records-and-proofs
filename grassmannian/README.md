@@ -8,12 +8,12 @@ The distance is the squared chordal distance of the table: d^2 = n - tr(PQ), whe
 
 | against the table | packings here |
 |---|---|
-| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->14<!--/gr-beats--> |
+| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->6<!--/gr-beats--> |
 | larger by 0.000000001 to 0.000001 | <!--gr-beats-small-->4<!--/gr-beats-small--> |
-| at the value the table now shows | <!--gr-at-->260<!--/gr-at--> |
-| behind a later improvement by others | <!--gr-behind-->1044<!--/gr-behind--> |
+| at the value the table now shows | <!--gr-at-->269<!--/gr-at--> |
+| behind a later improvement by others | <!--gr-behind-->1043<!--/gr-behind--> |
 
-The table credits this repository in <!--gr-credit-->337<!--/gr-credit--> of its rows.
+The table credits this repository in <!--gr-credit-->349<!--/gr-credit--> of its rows.
 
 The 184 rows added on 24 December ([list](added-2026-12-24.csv)):
 
@@ -45,7 +45,7 @@ From 25 December 2026 a scheduled job runs the search programs again every hour 
 | 27 December 2026 | 12 | 20 | [larger](added-2026-12-27.csv), [small](added-small-2026-12-27.csv) |
 | 28 December 2026 | 29 | 35 | [larger](added-2026-12-28.csv), [small](added-small-2026-12-28.csv) |
 | 29 December 2026 | 24 | 19 | [larger](added-2026-12-29.csv), [small](added-small-2026-12-29.csv) |
-| 1 January 2027 | 14 | 5 | [larger](added-2027-01-01.csv), [small](added-small-2027-01-01.csv) |
+| 1 January 2027 | 14 | 7 | [larger](added-2027-01-01.csv), [small](added-small-2027-01-01.csv) |
 <!--/gr-scheduled-->
 
 ## Two constructions with exact values
