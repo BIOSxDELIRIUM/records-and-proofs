@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "Open strongly regular graphs that cannot be vertex-transitive"
+abstract: "Brouwer's table lists 1221 complementary pairs of parameter sets with integral eigenvalues and at most 1300 vertices for which the existence of a strongly regular graph is open. For 32 of them we show that no graph is vertex-transitive, and for 66 of them that no graph is a Cayley graph. The tool is the comparison of determinants modulo 1 - zeta_p by Djematene and Koval, which we write in a closed form: if all prime divisors of the difference r - s of the eigenvalues have odd order modulo an odd prime p, and there is an automorphism of order p without fixed vertices, then an explicit divisor of v is a square modulo p. The proof uses the product formula for the norm residue symbol of a quadratic extension. The condition is checked on real graphs with real automorphisms."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the program; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - strongly regular graph
+  - automorphism
+  - vertex-transitive graph
+  - Cayley graph
+  - partial difference set
+  - reciprocity law

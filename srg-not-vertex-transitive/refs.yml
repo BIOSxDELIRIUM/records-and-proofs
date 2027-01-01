@@ -1,0 +1,73 @@
+dj3:
+  type: Article
+  title: "Le graphe de Conway srg(99,14,1,2) n'a pas d'automorphisme d'ordre 3"
+  author: Djematene, Dilan
+  date: 2026-10
+  serial-number: {doi: 10.5281/zenodo.23305122}
+  note: Zenodo
+kaut:
+  type: Article
+  title: "Prime-order automorphisms of strongly regular graphs: an isotypic eigenlattice discriminant obstruction"
+  author: Kovaľ, Anton
+  date: 2026-11
+  serial-number: {doi: 10.5281/zenodo.24653415}
+  note: Zenodo, version 1.1
+ms:
+  type: Article
+  title: Search for properties of the missing Moore graph
+  author: ["Mačaj, Martin", "Širáň, Jozef"]
+  date: 2010
+  page-range: 2381-2398
+  parent:
+    type: Periodical
+    title: Linear Algebra and its Applications
+    volume: 432
+hughes:
+  type: Article
+  title: Collineations and generalized incidence matrices
+  author: Hughes, Daniel R.
+  date: 1957
+  page-range: 284-296
+  parent:
+    type: Periodical
+    title: Transactions of the American Mathematical Society
+    volume: 86
+dkw:
+  type: Article
+  title: Automorphisms of strongly regular graphs with applications to partial difference sets
+  author: ["De Winter, Stefaan", "Kamischke, Ellen", "Wang, Zeying"]
+  date: 2016
+  page-range: 471-485
+  parent:
+    type: Periodical
+    title: Designs, Codes and Cryptography
+    volume: 79
+ns:
+  type: Article
+  title: Character theoretic techniques for nonabelian partial difference sets
+  author: ["Nelson, Seth R.", "Swartz, Eric"]
+  date: 2025
+  serial-number: {arxiv: 2507.23039}
+btab:
+  type: Web
+  title: Parameters of strongly regular graphs
+  author: Brouwer, Andries E.
+  date: 2027-01-01
+  url: https://aeb.win.tue.nl/graphs/srg/srgtab.html
+srg460:
+  type: Article
+  title: "Strongly regular graphs with parameters (460, 99, 18, 22) from spreads and biplanes"
+  author: ["Plummer, Dylan", "Kovaľ, Anton"]
+  date: 2026-12
+  serial-number: {doi: 10.5281/zenodo.25583248}
+  note: Zenodo
+marusic:
+  type: Article
+  title: On vertex symmetric digraphs
+  author: Marušič, Dragan
+  date: 1981
+  page-range: 69-81
+  parent:
+    type: Periodical
+    title: Discrete Mathematics
+    volume: 36
