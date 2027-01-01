@@ -31,7 +31,7 @@ The packet determines the minimum size of signed sumsets with at most s terms in
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `CITATION.cff` | `1054` | `29eff719b71faba101d1c58b5eb2f6adb2252e37f52695398c950636ef634dff` |
-| `Eight-Instead-of-Nine.pdf` | `128615` | `83a81fd0ebe7650f9ce1fb89f540568bdea2281878a0b152947918405fc25806` |
+| `Eight-Instead-of-Nine.pdf` | `128605` | `52392169e03b5627a208f5e00f9467759b588778f2c7a339341b69f4c201ba1d` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `522` | `5badb4b5dcbaa12ba97f9a0666117c354181a2c15704b8b292f7c598d4237d5e` |
 | `README.md` | `1973` | `b2eaf97e0980f4c33be978bad64f7d3186379a056010f1fd5a932fd7c90ad749` |
