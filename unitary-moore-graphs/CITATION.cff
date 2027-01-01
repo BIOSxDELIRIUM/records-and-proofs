@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "Unitary Moore graphs"
+abstract: "A Moore graph of degree k and diameter 2 is the same as a family of permutation matrices P_ij of size k-1 that satisfy one matrix equation. We replace them by unitary matrices of any size r. The argument of Hoffman and Singleton still gives k = q^2+q+1, but now every q >= 1 occurs: there is a solution invariant under all permutations of the k indices, given by the representation of the symmetric group with the Young diagram of q+1 rows of length q (a special case of a theorem of Fickus, Iverson, Jasper and Mixon). For q = 1 and q = 2 it is the Petersen graph and the Hoffman-Singleton graph. We show that a solution of degree kappa gives one of degree 9 kappa - 6; the degrees 3 and 7 of the known graphs give 21 and 57. For degree 57 the size is 92820, while the graph, whose existence is open, would have size 55. For degree 21, where no Moore graph of diameter 2 exists, there is a solution of the smallest possible size 3, a 63 x 63 matrix of zeros and sixth roots of unity."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the program; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - Moore graph
+  - Hoffman-Singleton graph
+  - equi-isoclinic tight fusion frame
+  - symmetric group
+  - unitary matrices

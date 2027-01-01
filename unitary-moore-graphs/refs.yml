@@ -1,0 +1,59 @@
+hs:
+  type: article
+  title: On Moore graphs with diameters 2 and 3
+  author: ["Hoffman, A. J.", "Singleton, R. R."]
+  date: 1960
+  page-range: 497-504
+  parent: {type: periodical, title: IBM Journal of Research and Development, volume: 4}
+gh:
+  type: article
+  title: Distance regular covers of the complete graph
+  author: ["Godsil, C. D.", "Hensel, A. D."]
+  date: 1992
+  page-range: 205-238
+  parent: {type: periodical, title: "Journal of Combinatorial Theory, Series B", volume: 56}
+fijm1:
+  type: article
+  title: Equi-isoclinic subspaces, covers of the complete graph, and complex conference matrices
+  author: ["Fickus, M.", "Iverson, J. W.", "Jasper, J.", "Mixon, D. G."]
+  date: 2022
+  parent: {type: periodical, title: "arXiv:2212.12617"}
+fijm2:
+  type: article
+  title: Totally symmetric Grassmannian codes
+  author: ["Fickus, M.", "Iverson, J. W.", "Jasper, J.", "Mixon, D. G."]
+  date: 2024
+  parent: {type: periodical, title: "arXiv:2406.19542"}
+ov:
+  type: article
+  title: A new approach to representation theory of symmetric groups
+  author: ["Okounkov, A.", "Vershik, A."]
+  date: 1996
+  page-range: 581-605
+  parent: {type: periodical, title: Selecta Mathematica, volume: 2}
+cvl:
+  type: book
+  title: "Designs, Graphs, Codes and their Links"
+  author: ["Cameron, P. J.", "van Lint, J. H."]
+  date: 1991
+  publisher: Cambridge University Press
+bar:
+  type: article
+  title: On the factorization of the complete uniform hypergraph
+  author: ["Baranyai, Zs."]
+  date: 1975
+  page-range: 91-108
+  parent: {type: proceedings, title: "Infinite and Finite Sets, Colloquia Mathematica Societatis János Bolyai 10"}
+ms:
+  type: article
+  title: Search for properties of the missing Moore graph
+  author: ["Mačaj, M.", "Širáň, J."]
+  date: 2010
+  page-range: 2381-2398
+  parent: {type: periodical, title: Linear Algebra and its Applications, volume: 432}
+ish:
+  type: article
+  title: No involutions in the missing Moore graph
+  author: ["Ishida, Y."]
+  date: 2026
+  parent: {type: periodical, title: "arXiv:2606.29183"}
