@@ -63,6 +63,7 @@ jobs:
       - run: python3 antipodal-covers-bound/verify_packet.py
       - run: python3 two-generators-abelian-groups/verify_packet.py
       - run: python3 greedy-two-colouring-slow/verify_packet.py
+      - run: python3 unitary-moore-graphs/verify_packet.py
       - run: python3 restricted-sums-one-more-point/verify_packet.py
       - run: python3 h-fold-sums-missing-element/verify_packet.py
       - run: python3 signed-sums-distinct-residues/verify_packet.py
