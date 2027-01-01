@@ -30,7 +30,7 @@ The packet answers thirteen problems from Bajnok's book "Additive Combinatorics:
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `CITATION.cff` | `1146` | `7c601f4c438d72a75b7bc6d0d95beed255be35c656a8fb033dfebd10193be8b2` |
-| `Diamonds-and-Squares.pdf` | `347913` | `323967847a4f8c7c6bb733109ee41c9f9cc3c79d500fff1017dda132fba2a6e9` |
+| `Diamonds-and-Squares.pdf` | `347903` | `610c4493d38d0dae8ac58d04b8ce4c90e2554d946850c1a1b1d8f48de5a230df` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `524` | `ddc700e145cb402b1c860297a75f806a2b260c11a25370861b7a9969fe7e8f60` |
 | `README.md` | `2635` | `caf3628bc52ae929c0ce04d7124182808ace6f5383cd26b8e924fc2ab71a1811` |
