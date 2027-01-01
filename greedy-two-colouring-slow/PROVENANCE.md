@@ -30,7 +30,7 @@ The packet points out that a conjecture of R. Cowen (Problem 19.5 of the 19th Br
 | Path | Bytes | SHA-256 |
 |---|---:|---|
 | `CITATION.cff` | `1125` | `655cffc75bf8e55509e33dbb0ea1847d338f0b62c3ba1768eb97982a949dd8c3` |
-| `Greedy-and-Slow.pdf` | `126191` | `eb653ecba9f770df393a9842171378cf65a5a6ea2e9b7578e08caa44e8e81f31` |
+| `Greedy-and-Slow.pdf` | `126181` | `97ac871066c481f3f0b2d27cee513d4ae2aa54d77e71d807dc1ebdf780b64885` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `520` | `1945b90a23a073ae89680162f86bca0ade80b5af168ad767befa10ea648e35b8` |
 | `README.md` | `1945` | `7af368885ae85710213ea15b3eb99d8619f2d19b9dd9b785ad1d597fe0abc621` |
