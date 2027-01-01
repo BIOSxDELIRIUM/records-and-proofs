@@ -1,0 +1,5 @@
+Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+'conjecture_2_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'conjecture_1_is_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_potential_56_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+leanchecker 4.36.0: no errors

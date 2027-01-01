@@ -1,0 +1,3 @@
+nanoda 0.4.17 (independent kernel for Lean 4), permitted axioms: propext, Classical.choice, Quot.sound
+declarations: conjecture_1_is_false, conjecture_2_is_false, exists_cyclic_57_22, exists_potential_of_field, exists_potential_thin, exists_potential_56_31
+Checked 10020 declarations with no errors

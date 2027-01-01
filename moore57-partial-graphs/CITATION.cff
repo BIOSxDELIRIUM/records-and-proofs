@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note, its graphs or its programs, please cite it as below."
+title: "Two conjectures on partial Moore graphs of degree 57 are false"
+abstract: "Smith and Montemanni conjectured in 2026 that no potential t-subgraph of a Moore graph of degree 57 exists for t >= 21, and that the cyclic construction gives none. The plane over the field with 29 elements gives a potential 30-subgraph, and an explicit table of shifts modulo 56 gives a cyclic potential 22-subgraph. Both counterexamples are verified in Lean 4. Another construction gives a potential 31-subgraph for degree 56. An example with t = 23 also satisfies the eigenvalue bounds valid in a Moore graph. Graphs of girth 5 on 3250 vertices that contain the whole radius-two tree and have 59109 edges (by a construction from the projective plane of order 49) and 62873 edges are given; the best value reported by Smith and Montemanni is 51234. Existence of the Moore graph remains open."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - Moore graph of degree 57
+  - girth 5
+  - elliptic semiplane
+  - Baer subplane
+  - covering graph of a complete graph
+  - Lean 4
