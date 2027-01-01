@@ -35,7 +35,7 @@ The packet proves Conjecture 4.3 of S. Miklavic and P. Sparl, Distance-unbalance
 | `LICENSE-TEXT` | `524` | `2f79db0cafd36107bdec7b38f83a1e89d665ec605206c678f3521294d9b6723a` |
 | `README.md` | `1755` | `9befdbb66629e5762828cab59c0abadb43a5d8d44d66601d63df62112025b9c3` |
 | `RU.md` | `2940` | `e00b4ffbf54ccb2629fd2fafd2670670a08d8f70c1d150c150d9d5b507cb9cc0` |
-| `The-Runner-Up-to-the-Star.pdf` | `142897` | `66481bbdff19e57d128e4957abc85c1cf31f891315f9b47faf49c93f401c7cf2` |
+| `The-Runner-Up-to-the-Star.pdf` | `142887` | `8fccdb341d7466a752c684dd9a96ec3439d3dfa57335713143328e64e9e482d2` |
 | `check/trees.py` | `4386` | `cb0c2897600d420de7635b424e947e2a0e1257c606f5753f80e46e7f14db416d` |
 | `runner-up.typ` | `11103` | `996695249400a20869f68bbd9a361a16ba327875588450a999e8e72b17860cdb` |
 | `verify_packet.py` | `938` | `a72faa9fff94c166cde474b7271b98d0c86cba2aea4eb092bb5020c41e0b8be2` |
