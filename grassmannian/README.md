@@ -1,4 +1,4 @@
-# <!--gr-count-->1321<!--/gr-count--> packings for the table of Grassmannian packings
+# <!--gr-count-->1322<!--/gr-count--> packings for the table of Grassmannian packings
 
 **How far apart can N subspaces of dimension n in R^m be?** Henry Cohn keeps [the table of the best known answers](https://cohn.mit.edu/grassmannian), which N. J. A. Sloane started from his joint work with R. H. Hardin and J. H. Conway ([1996](https://projecteuclid.org/euclid.em/1047565645)). On <!--gr-day-->1 January 2027<!--/gr-day--> it had <!--gr-rows-->3,511<!--/gr-rows--> rows, <!--gr-starred-->1,208<!--/gr-starred--> of them marked as meeting an upper bound.
 
@@ -8,12 +8,12 @@ The distance is the squared chordal distance of the table: d^2 = n - tr(PQ), whe
 
 | against the table | packings here |
 |---|---|
-| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->6<!--/gr-beats--> |
-| larger by 0.000000001 to 0.000001 | <!--gr-beats-small-->2<!--/gr-beats-small--> |
-| at the value the table now shows | <!--gr-at-->262<!--/gr-at--> |
-| behind a later improvement by others | <!--gr-behind-->1051<!--/gr-behind--> |
+| larger smallest distance than the table shows, by more than 0.000001 | <!--gr-beats-->14<!--/gr-beats--> |
+| larger by 0.000000001 to 0.000001 | <!--gr-beats-small-->4<!--/gr-beats-small--> |
+| at the value the table now shows | <!--gr-at-->260<!--/gr-at--> |
+| behind a later improvement by others | <!--gr-behind-->1044<!--/gr-behind--> |
 
-The table credits this repository in <!--gr-credit-->338<!--/gr-credit--> of its rows.
+The table credits this repository in <!--gr-credit-->337<!--/gr-credit--> of its rows.
 
 The 184 rows added on 24 December ([list](added-2026-12-24.csv)):
 
@@ -45,7 +45,7 @@ From 25 December 2026 a scheduled job runs the search programs again every hour 
 | 27 December 2026 | 12 | 20 | [larger](added-2026-12-27.csv), [small](added-small-2026-12-27.csv) |
 | 28 December 2026 | 29 | 35 | [larger](added-2026-12-28.csv), [small](added-small-2026-12-28.csv) |
 | 29 December 2026 | 24 | 19 | [larger](added-2026-12-29.csv), [small](added-small-2026-12-29.csv) |
-| 1 January 2027 | 6 | 2 | [larger](added-2027-01-01.csv), [small](added-small-2027-01-01.csv) |
+| 1 January 2027 | 14 | 5 | [larger](added-2027-01-01.csv), [small](added-small-2027-01-01.csv) |
 <!--/gr-scheduled-->
 
 ## Two constructions with exact values
