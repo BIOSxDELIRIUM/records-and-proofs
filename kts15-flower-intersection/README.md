@@ -1,11 +1,13 @@
 # Chang & Lo Faro (2003) Flower Intersection Problem for $\mathrm{KTS}(15)$ ($r = 7$): $IR^*[7] = J[7] \setminus \{22\}$
 
+**Correction (1 January 2027).** This page read as if the determination of $IR^*[7]$ were ours. The positive cases are proved in the main theorem of [Chang and Lo Faro (2003)](https://www.sciencedirect.com/science/article/abs/pii/S0378375801002828), which left only 22 undecided for $r=7$. The exclusion of 22 follows from computations published earlier: [Amjadi and Soltankhah (2017), proof of Lemma 4](https://www.researchgate.net/publication/317753160) and [Grannell, Griggs and Murphy (1999), appendix](https://grannell.net/Papers/SWITCH2.pdf#page=16), which cover the two possible trade types. We found no earlier explicit statement of this conclusion for two systems. Our contribution here is a Lean formalization and an independent check.
+
 **Author:** BIOS × Delirium Research Lab  
 **Verification:** Zero-import Lean 4.36.0 + `leanchecker` + `leanchecker-paranoid` + Rust `nanoda_bin` (only `{propext, Classical.choice, Quot.sound}`; zero `sorry`, zero `native_decide`, zero `Lean.ofReduceBool`)
 
 ## Summary of Formalized Theorems
 
-Chang and Lo Faro (2003, *J. Statist. Plann. Inference* 110(1–2):159–177, `10.1016/s0378-3758(01)00282-8`) investigated the flower intersection spectrum $IR^*[r]$ for Kirkman triple systems $\mathrm{KTS}(2r+1)$, leaving $r \in \{7, 13, 16, 19\}$ open. For $r = 7$ ($v = 15$, 35 total triples, 7 triples in a fixed flower, 28 non-flower triples), we determine $IR^*[7] = \{0, 1, \dots, 21, 24, 28\} = J[7] \setminus \{22\}$.
+Chang and Lo Faro (2003, *J. Statist. Plann. Inference* 110(1–2):159–177, `10.1016/s0378-3758(01)00282-8`) investigated the flower intersection spectrum $IR^*[r]$ for Kirkman triple systems $\mathrm{KTS}(2r+1)$, leaving $r \in \{7, 13, 16, 19\}$ open. For $r = 7$ ($v = 15$, 35 total triples, 7 triples in a fixed flower, 28 non-flower triples), the positive cases of Chang and Lo Faro and the exclusion of 22 give $IR^*[7] = \{0, 1, \dots, 21, 24, 28\} = J[7] \setminus \{22\}$.
 
 The following components are unconditionally proved in zero-import Lean 4.36.0 and independently replayed through `leanchecker`, `leanchecker-paranoid`, and Rust `nanoda_bin`:
 
