@@ -34,7 +34,7 @@ The packet solves Problems E.110 and E.112 of Bajnok's book Additive Combinatori
 | `CITATION.cff` | `1194` | `6ae6f0098d51d08b4259a43b48cdf30bc747557c86e51e05f1b31da002d4d8f7` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `522` | `ccea158427304717a161af041e338733ad33e9051890b64d90dbc294088d21f7` |
-| `Last-Five-Groups.pdf` | `135933` | `27b13505db56b107a7e8ccb73ce7b00e40def0307cb8e31d105abba8054a4fd5` |
+| `Last-Five-Groups.pdf` | `135923` | `89fe5de59eb6a6bdf6f601746a9f482b7bee67553298d917b170817d9a068b95` |
 | `README.md` | `2298` | `d465cbc6adc146dda49ccdab3d12124222f7cb3d88cf8d16427dc91c8a3a5f64` |
 | `RU.md` | `3705` | `0acc5c96bb88d09efd5a03d22538ef80a964ca16a5daa0572773a4069cce1507` |
 | `check/asymmetric.cpp` | `3872` | `fedf7b3845d9c572462858b7b552e4a536d8db7173b91d02aa64dc047edaa65d` |
