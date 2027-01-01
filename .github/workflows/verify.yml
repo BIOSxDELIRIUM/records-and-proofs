@@ -33,6 +33,7 @@ jobs:
       - run: c++ -O2 -std=c++17 -o /tmp/small hendry/small_cases.cpp && /tmp/small 9 9 | tee /dev/stderr | grep -q '^s= 5  max edges found =  27 '
       - run: python3 equilateral-l1-sums/verify.py
       - run: pip install mpmath && python3 equilateral-l1-sums/second_check.py
+      - run: pip install python-flint sympy && python3 planar-slicing-entropy/verify.py && python3 planar-slicing-entropy/check_identities.py
       - run: python3 closed-cycles/verify.py
       - run: python3 closed-cycles/second_check.py 14
       - run: python3 tight63/verify63.py tight63/cert63.json

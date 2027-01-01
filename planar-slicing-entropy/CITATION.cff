@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note, its certificate or its programs, please cite it as below."
+title: "A sharp entropy inequality for even log-concave densities in the plane"
+abstract: "For every even log-concave probability density f on the plane, h(f) >= log 12 + (1/2) log det Cov(f), with equality exactly for uniform densities on centred parallelograms, and the deficit is at least (h(f) + log ||f||_inf)/(1250e). This is the two-dimensional case of the entropy form, due to Fradelizi and Marin Sola, of the conjecture that the cube has the largest isotropic constant among origin-symmetric convex bodies. Ball's fourth-moment body reduces the problem to an area inequality; a Wirtinger inequality on a half-circle controls the level sets; the remaining control problem is settled by a piecewise polynomial certificate checked by three programs in exact and ball arithmetic."
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "CC-BY-4.0"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - isotropic constant
+  - slicing problem
+  - differential entropy
+  - log-concave densities
+  - convex bodies
+  - Ball bodies
+  - computer-assisted proof

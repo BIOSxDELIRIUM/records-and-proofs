@@ -1,0 +1,754 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\sph}{S^1}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\inter}{int}
+\title[Sharp planar entropy inequality for even log-concave densities]{A sharp entropy inequality\\ for even log-concave densities in the plane}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{1 January 2027}
+
+\begin{document}
+\begin{abstract}
+For every even log-concave probability density $f$ on $\R^2$ we prove
+$h(f)\ge\log 12+\tfrac12\log\det\Cov(f)$, with equality exactly for
+uniform densities on parallelograms centred at the origin; moreover the
+deficit is at least $(h(f)+\log\|f\|_\infty)/(1250e)$. This is the
+two-dimensional case of the entropy form, due to Fradelizi and
+Mar\'in Sola, of the conjecture that the cube has the largest isotropic
+constant among origin-symmetric convex bodies. The planar case for
+bodies has long been known, but the entropy form is not known to follow
+from it. Ball's fourth-moment body reduces the problem to an inequality
+between its area and the entropy. A Wirtinger inequality on a half-circle
+bounds how fast the level sets of the potential can change shape, and the
+remaining one-dimensional control problem is settled by an explicit
+piecewise polynomial certificate, checked in exact and ball arithmetic
+by three programs.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a random vector in $\R^n$ with density $f$ let $h(f)=-\int f\log f$
+be its differential entropy and $\Cov(f)$ its covariance matrix. For a
+convex body $K$ let $U_K$ be the uniform density on $K$ and $|K|$ its
+volume. The isotropic constant $L_K$ is defined by
+$L_K^{2n}=\det\Cov(U_K)/|K|^2$; it is invariant under invertible affine
+maps. Bourgain's slicing problem asked whether $L_K$ is bounded by an
+absolute constant; Klartag and Lehec settled it \cite{KL}, building on a
+bound of Guan. The sharp versions ask for more: among all convex bodies
+the simplex, and among origin-symmetric bodies the cube, should have the
+largest isotropic constant. The first is now a theorem \cite{OA}; the
+second is open for $n\ge3$. The symmetric statement,
+\begin{equation}\label{body}
+ \det\Cov(U_K)\le 12^{-n}|K|^2\qquad(K=-K),
+\end{equation}
+with equality only for parallelotopes, goes back to a suggestion of
+K.~Ball \cite[p.~83]{Ba88}; the isotropic position behind it was
+developed by Milman and Pajor \cite{MP}. In the plane \eqref{body} is a
+theorem: Bisztriczky and B\"or\"oczky \cite{BB} proved it, Campi and
+Gronchi \cite{CG} and Meckes \cite{Me} obtained more general planar
+inequalities, and the equality case is in \cite{CG} and in Saroglou's
+characterization of extremals \cite{Sa}.
+
+Fradelizi and Mar\'in Sola \cite[Conjecture~4(ii)]{FMS} proposed the
+entropy form: for every even log-concave probability density $f$ on $\R^n$,
+\begin{equation}\label{entropy}
+ h(f)\ \ge\ \frac n2\log 12+\frac12\log\det\Cov(f).
+\end{equation}
+For $f=U_K$ it is \eqref{body}, since $h(U_K)=\log|K|$. Conversely,
+\eqref{body} in $\R^{n+m}$ for all $m$ implies \eqref{entropy} in $\R^n$
+\cite[Proposition~5.1]{FMS}, and Goel showed that dimension $n+11$
+suffices and that the two conjectures, stated in all dimensions, are
+equivalent \cite{Go1}. These reductions do not deduce the planar case of
+\eqref{entropy} from the planar case of \eqref{body}. In dimension one \eqref{entropy} is a
+theorem of Madiman, Nayar and Tkocz \cite{MNT}.
+
+Several results on these questions appeared in the last months of 2026.
+OpenAI proved the non-symmetric analogue $h(f)\ge n+\frac12\log\det\Cov(f)$
+for every log-concave density on $\R^n$, with equality for products of
+one-sided exponential laws, and deduced that simplices maximize the
+isotropic constant \cite{OA}. For even densities Shao proved
+$h(f)-\frac12\log\det\Cov(f)\ge 1.2296\,n$ \cite[Proposition~13.2]{Sh},
+against $\frac12\log 12\approx1.2425$ in \eqref{entropy}. Goel proved
+that the cube is a strict local maximizer of the isotropic constant and
+that \eqref{entropy} holds for densities close enough to uniform
+densities on parallelepipeds \cite{Go2,Go3}. Fang proved a sharp planar
+variance inequality for the laws with density proportional to
+$e^{-\|x\|_K}$, whose extremal case is again the parallelogram
+\cite{Fa}. Chen disproved, in dimensions $n\ge3$, a different functional
+conjecture of \cite{FMS} (their Conjecture~4(i), about $\max f$ instead
+of the entropy) \cite{Ch}. To our knowledge \eqref{entropy} was open for
+every $n\ge2$; the general case remains open.
+
+\begin{theorem}\label{main}
+Let $f$ be an even log-concave probability density on $\R^2$. Then
+\[
+ h(f)\ \ge\ \log 12+\tfrac12\log\det\Cov(f),
+\]
+with equality if and only if $f$ is the uniform density on a parallelogram centred at the origin.
+\end{theorem}
+
+The proof gives a remainder. For an even log-concave density,
+$\|f\|_\infty=f(0)$ for the upper semicontinuous version, and
+$h(f)+\log\|f\|_\infty\ge0$, with equality exactly for uniform
+densities; this quantity is invariant under linear maps.
+
+\begin{theorem}\label{stab}
+Under the assumptions of Theorem~\ref{main},
+\[
+ h(f)-\log 12-\tfrac12\log\det\Cov(f)\ \ge\ \frac{h(f)+\log\|f\|_\infty}{1250\,e}.
+\]
+\end{theorem}
+
+Both sides of Theorem~\ref{stab} add under products of independent
+vectors, and the deficit is invariant under linear maps. Applying
+Theorem~\ref{main} to $f\otimes U_{[-1/2,1/2]}$ recovers the
+one-dimensional case \cite{MNT}, and we obtain:
+
+\begin{corollary}\label{prod}
+Inequality \eqref{entropy}, with the remainder of Theorem~\ref{stab},
+holds for every density on $\R^n$ that is an invertible linear image of a product of
+even log-concave densities on $\R$ or $\R^2$; equality holds only for
+uniform densities on centred parallelotopes.
+\end{corollary}
+
+\subsection*{Method} Write $f=e^{-V}/I$ with $V$ convex, $V(0)=0$. Ball's
+fourth-moment body $L$ has the same second moments as $e^{-V}$
+(Section~\ref{sec:red}), so the planar case of \eqref{body} applied to
+$L$ reduces Theorem~\ref{main} to the area inequality
+$|L|\le I\exp(\frac12\int Vf)$. This inequality is an equality for
+every uniform density; it compares how fast the level sets
+$\{V\le t\}$ grow with how far the fourth-moment body can stretch them.
+The planar input is Lemma~\ref{planar}: by a Wirtinger inequality on a
+half-circle, the area $A(t)$ of $\{V\le t\}$ and the largest logarithmic
+radial speed $B(t)$ of these sets satisfy $A''\le2B(A'-BA)$. It says that
+the sets can grow in very different directions at different speeds only
+if $\sqrt A$ is strictly concave. What remains is a one-dimensional
+optimal control problem with two state variables, one for the entropy
+and one for the radial growth (Section~\ref{sec:trunc}). We settle it
+with an explicit sub-solution, a function $q(t,x,y)$ that is piecewise
+linear in $t$ and polynomial in $(x,y)$ (Section~\ref{sec:cert}).
+
+\subsection*{Human and computer parts} Everything in
+Sections~\ref{sec:red}--\ref{sec:approx} is proved by hand, with one
+exception: the inequality of Lemma~\ref{cert} for
+$t_1\le t\le 14$, a finite statement about the rational data in the file
+\texttt{certificate.txt}. It is checked by three programs, in integer,
+ball and again ball arithmetic, the last written separately from the
+other two (Section~\ref{sec:check}). No floating-point output of the
+linear programs that found the certificate enters the proof.
+
+\subsection*{Provenance} The argument and the certificate were found
+with the help of AI systems, together with two other computer-assisted
+proofs of Theorem~\ref{main}: one with a piecewise trilinear
+sub-solution, and one that avoids smoothing by using Bonnesen's
+inequality for pairs of level sets. We present the variant whose
+certificate is simplest to check and which gives Theorem~\ref{stab}. An
+AI referee checked the notes line by line and wrote the third verifier.
+No human has refereed the proof yet.
+
+\section{Reduction to an area inequality}\label{sec:red}
+
+\subsection{Potentials} Let $f$ be an even log-concave probability
+density on $\R^2$. Changing $f$ on a null set, $f=\|f\|_\infty e^{-V}$ with
+$V\colon\R^2\to[0,\infty]$ convex, even and lower semicontinuous, and
+$V(0)=0$. Write
+\[
+ g=e^{-V},\qquad I=\int g=\|f\|_\infty^{-1},\qquad
+ h_*=\frac1I\int Vg=h(f)+\log\|f\|_\infty,\qquad h(f)=\log I+h_* .
+\]
+The domain of $V$ is convex, symmetric and has interior points, so it
+contains a neighbourhood of $0$, where $V$ is finite and continuous. For
+$t>0$ the level set $K_t=\{V\le t\}$ is therefore a closed convex set
+with $0$ in its interior, and $|K_t|\le e^tI$; so $K_t$ is compact. If
+$K_1\subset\{|x|<\rho\}$, convexity of $V$ on $[0,x]$ gives
+$V(x)\ge|x|/\rho-1$. Hence all moments of $f$ and $\int V g$ are finite.
+
+\subsection{Ball's body} Define $L$ by its radial function
+\begin{equation}\label{L}
+ \rho_L(u)^4=4\int_0^\infty r^3g(ru)\dd r\qquad(u\in\sph).
+\end{equation}
+By the bounds above $\rho_L$ is bounded above and below by positive
+constants. If $g=\mathbf 1_K$ then $L=K$.
+
+\begin{lemma}[Ball \cite{Ba88}]\label{ball}
+$L$ is an origin-symmetric convex body.
+\end{lemma}
+
+\begin{proof}
+We include the standard argument. Let $\|x\|=\rho_L(x/|x|)^{-1}|x|$, so that
+$\|x\|^{-4}=4\int_0^\infty r^3 g(rx)\dd r$. Let $\|v\|=\|w\|=1$ and
+$0<\lambda<1$. The functions $4r^3g(rv)$ and $4r^3g(rw)$ are
+probability densities on $(0,\infty)$, continuous and positive on an
+interval starting at $0$. Let $a,b\colon(0,1)\to(0,\infty)$ be their
+quantile functions, so that $4a^3g(av)a'=4b^3g(bw)b'=1$. Put
+$d=((1-\lambda)/a+\lambda/b)^{-1}$, $\alpha=(1-\lambda)d/a$ and
+$\eta=\lambda d/b$. Then $\alpha+\eta=1$, $d=\alpha a+\eta b$,
+$d((1-\lambda)v+\lambda w)=\alpha av+\eta bw$ and
+$d'/d=\alpha a'/a+\eta b'/b$. By log-concavity and the inequality of
+arithmetic and geometric means,
+\[
+ 4d^3g\bigl(d((1-\lambda)v+\lambda w)\bigr)d'
+ \ge 4d^4\Bigl(\frac{g(av)a'}{a}\Bigr)^{\alpha}\Bigl(\frac{g(bw)b'}{b}\Bigr)^{\eta}
+ =\frac{d^4}{a^{4\alpha}b^{4\eta}}\ge1 .
+\]
+Integrating over $s\in(0,1)$ and substituting $r=d(s)$ gives
+$\|(1-\lambda)v+\lambda w\|^{-4}\ge1$. By homogeneity of $\|\cdot\|$ this
+is the convexity of $L=\{\|x\|\le1\}$.
+\end{proof}
+
+\begin{lemma}\label{moments}
+$\int_L xx^T\dd x=\int xx^Tg(x)\dd x$. Hence $\Cov(f)=(|L|/I)\Cov(U_L)$.
+\end{lemma}
+
+\begin{proof}
+In polar coordinates both sides equal $\int_{\sph}\frac14\rho_L(u)^4\,uu^T\dd u$.
+Both $f$ and $U_L$ are even, so their means vanish.
+\end{proof}
+
+\begin{theorem}[\cite{BB,CG,Sa}]\label{planarbody}
+Let $K\subset\R^2$ be an origin-symmetric convex body. Then
+$\det\Cov(U_K)\le|K|^2/144$, with equality if and only if $K$ is a
+parallelogram.
+\end{theorem}
+
+For an origin-symmetric planar convex body $K$ and for $f$ put
+\[
+ \delta_{\rm body}(K)=\log\frac{|K|}{12}-\frac12\log\det\Cov(U_K)\ \ge0,\qquad
+ \delta(f)=h(f)-\log12-\frac12\log\det\Cov(f).
+\]
+
+\begin{proposition}\label{red}
+Let $0<\epsilon\le1/4$. If $h_*\le2$ and $|L|\le I\,(e^{h_*/2}-\epsilon h_*)$, then
+\[
+ \delta(f)\ \ge\ \frac{2\epsilon}{e}\,h_*+\delta_{\rm body}(L).
+\]
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{moments}, $\frac12\log\det\Cov(f)=\log(|L|/I)+\frac12\log\det\Cov(U_L)$,
+so $\delta(f)=\bigl(h_*-2\log(|L|/I)\bigr)+\delta_{\rm body}(L)$ exactly.
+By hypothesis
+$h_*-2\log(|L|/I)\ge-2\log(1-\epsilon h_*e^{-h_*/2})\ge2\epsilon h_*e^{-h_*/2}\ge 2\epsilon h_*/e$.
+\end{proof}
+
+By Lemma~\ref{ball} and Theorem~\ref{planarbody}, $\delta_{\rm body}(L)\ge0$.
+Theorems~\ref{main} and~\ref{stab} therefore follow from the next
+theorem, proved in Section~\ref{sec:approx}.
+
+\begin{theorem}[Area inequality]\label{area}
+For every even log-concave probability density on $\R^2$, with the notation above,
+\[
+ h_*\le 2\qquad\text{and}\qquad |L|\ \le\ I\Bigl(e^{h_*/2}-\frac{h_*}{2500}\Bigr).
+\]
+\end{theorem}
+
+For the uniform density on a convex body both sides equal $|K|$, so the
+area inequality alone says nothing about the shape; the parallelogram
+enters only through Theorem~\ref{planarbody}.
+
+\section{Level sets of smooth potentials}\label{sec:smooth}
+
+Let $\cV$ be the class of even functions $V\in C^\infty(\R^2)$ with
+$V(0)=0$ and $D^2V\ge cI_2$ everywhere, for some $c>0$. For $V\in\cV$
+and $t>0$ the set $K_t=\{V\le t\}$ is a compact convex body with smooth
+boundary of positive curvature and $0$ in its interior, and $K_0=\{0\}$.
+Let $R(t,u)$ be its radial function and $k(t,\theta)$ its support function
+in the direction $e_\theta=(\cos\theta,\sin\theta)$. By the implicit
+function theorem both are smooth on $(0,\infty)\times\sph$, and so is
+$A(t)=|K_t|=\frac12\int_{\sph}R^2\dd u$, with
+$A'(t)=\int_{\sph}R\,\partial_tR\dd u>0$ and $A(t)\to0$ as $t\downarrow0$.
+
+\begin{lemma}\label{basic}
+Let $V\in\cV$.
+\begin{enumerate}
+\item For $s,t\ge0$ and $0\le\lambda\le1$,
+$(1-\lambda)K_s+\lambda K_t\subset K_{(1-\lambda)s+\lambda t}$. Hence
+$R(\cdot,u)$ and $k(\cdot,\theta)$ are nondecreasing and concave, and
+$R(s,u)\ge (s/t)R(t,u)$ for $s\le t$.
+\item Let $B(t)=\max_u\partial_t\log R(t,u)$. Then
+$B(t)=\max_\theta\partial_t\log k(t,\theta)$, $0<B(t)\le1/t$, $B$ is
+locally Lipschitz, and $A'\le 2BA$.
+\item $A'(t)/t$ is nonincreasing on $(0,\infty)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $V(x)\le s$ and $V(y)\le t$, then $V((1-\lambda)x+\lambda y)\le(1-\lambda)s+\lambda t$.
+Concavity of $k$ follows since support functions add under Minkowski
+addition, concavity of $R$ by taking $x,y$ on one ray, and the last
+claim from concavity and $R(0,u)=0$.
+
+(2) For $\tau>0$ the smallest $\lambda$ with $K_{t+\tau}\subset\lambda K_t$
+equals both $\max_uR(t+\tau,u)/R(t,u)$ and $\max_\theta
+k(t+\tau,\theta)/k(t,\theta)$. As $R$ and $k$ are $C^1$ in $t$ uniformly
+in the angle, both maxima are $1+\tau\max(\cdot)+o(\tau)$ with the two
+maxima in the statement, which are therefore equal. By (1),
+$\partial_tR\le R/t$. $B$ is a maximum of functions that are $C^1$ in
+$t$, uniformly in $u$, hence locally Lipschitz. Finally
+$A'=\int R\,\partial_tR\le B\int R^2=2BA$.
+
+(3) $A'(t)/t=\int (R/t)\,\partial_tR\dd u$, and $R/t$ and $\partial_tR$
+are nonnegative and nonincreasing in $t$ by (1).
+\end{proof}
+
+\begin{lemma}[Planar inequality]\label{planar}
+For $V\in\cV$ and $t>0$,
+\[
+ A''\le 2B\,(A'-BA).
+\]
+Consequently $\sqrt A$ is concave, and with $p=tA'/A$ and $z=tB$ we have
+$0<p\le 2z\le2$ and
+\begin{equation}\label{Asecond}
+ \frac{tA''}{A'}\le 2z\Bigl(1-\frac zp\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $2\pi$-periodic functions put $M(a,b)=\frac12\int_0^{2\pi}(ab-a'b')\dd\theta$,
+where $'$ is $d/d\theta$. The boundary point of $K_t$ with outer normal
+$e_\theta$ is $ke_\theta+k_\theta e_\theta^\perp$, its derivative in $\theta$
+is $(k+k_{\theta\theta})e_\theta^\perp$ with $k+k_{\theta\theta}>0$, and
+$A=\frac12\int k(k+k_{\theta\theta})=M(k,k)$. Differentiating,
+$A'=2M(k,k_t)$ and
+\[
+ A''=2M(k_t,k_t)+\int_0^{2\pi}k_{tt}(k+k_{\theta\theta})\dd\theta\le2M(k_t,k_t),
+\]
+because $k_{tt}\le0$ by Lemma~\ref{basic}(1). Let $B=B(t)$ be attained
+at $\theta_0$ and put $w=k_t-Bk$. Since $K_t=-K_t$, $k$ is
+$\pi$-periodic in $\theta$, so $w(\theta_0)=w(\theta_0+\pi)=0$. On each
+interval of length $\pi$ between these zeros,
+$\int w'^2\ge\int w^2$ (expand $w$ in a sine series). Hence $M(w,w)\le0$,
+that is $2M(k_t,k_t)\le4BM(k,k_t)-2B^2M(k,k)=2BA'-2B^2A$.
+
+Maximizing $2BA'-2B^2A$ over $B$ gives $A''\le A'^2/(2A)$, which is
+concavity of $\sqrt A$. Next $p\le2z$ is $A'\le2BA$, $z\le1$ is $B\le1/t$,
+and \eqref{Asecond} is the inequality divided by $A'/t$.
+\end{proof}
+
+\begin{remark}
+The key step $M(w,w)\le0$ is the second-order term in $\tau$ of Bonnesen's
+inequality $|P|-2rV(P,Q)+r^2|Q|\le0$ (see \cite{Sch}), where $V(P,Q)$ is
+the mixed area and $r$ the inradius of $P$ relative to $Q$, applied to
+$P=K_t$ and $Q=K_{t+\tau}$. For the level sets $[-1,1]\times[-t,t]$ of
+the product of a uniform and a Laplace law both sides of
+Lemma~\ref{planar} vanish.
+\end{remark}
+
+\section{Truncation and two state variables}\label{sec:trunc}
+
+Let $V\in\cV$ and let $Z$ be a standard exponential random variable. Put
+\[
+ g_j(t)=\int_0^t\frac{s^{j-1}e^{-s}}{(j-1)!}\dd s=1-e^{-t}\sum_{i<j}\frac{t^i}{i!},\qquad
+ H(t)=\frac{2g_3(t)}{g_2(t)},\qquad D(t)=\frac{t^2}{\sqrt{24g_4(t)}}-1,
+\]
+and, for $t>0$,
+\[
+ I_t=\int_{K_t}e^{-V}=\E A(Z\wedge t),\qquad h_t=\frac1{I_t}\int_{K_t}Ve^{-V},\qquad
+ S_t=\frac12\int_{\sph}\bigl(\E R(Z\wedge t,u)^4\bigr)^{1/2}\dd u .
+\]
+As $t\uparrow\infty$, $I_t\to I$, $h_t\to h_*$ and $S_t\to|L|$ by monotone
+convergence; as $t\downarrow0$, $I_t\le A(t)\to0$ and $S_t\le A(t)\to0$.
+
+\begin{lemma}\label{ident}
+$I_t'=e^{-t}A'$, $(I_th_t)'=te^{-t}A'$, and
+$(I_te^{h_t/2})'=e^{-t}A'(1+G(t,h_t))$ with $G(t,h)=e^{h/2}(1+\frac{t-h}2)-1$.
+Moreover $0\le h_t\le H(t)<\min(t,2)$; in particular $h_*\le2$.
+\end{lemma}
+
+\begin{proof}
+The image of Lebesgue measure on $K_t$ under $V$ is $A'(s)\dd s$ on $(0,t)$,
+which gives the first two identities, and the third follows. Let $\mu$
+be the probability measure on $(0,t)$ proportional to $se^{-s}\dd s$
+and $\omega(s)=A'(s)/s$, nonincreasing by Lemma~\ref{basic}(3). Then
+$h_t=\E_\mu[s\,\omega]/\E_\mu[\omega]\le\E_\mu[s]=H(t)$ by Chebyshev's
+inequality. $H(t)$ is the mean of $\mu$, so $H(t)<t$, and it increases
+to $2$.
+\end{proof}
+
+\begin{lemma}\label{radial}
+Let $r(s,t)=\exp(-\int_s^tB)$ and define $\beta$ by
+$1+\beta(t)=\bigl(\E r(Z\wedge t,t)^4\bigr)^{-1/2}$. Then
+$R(s,u)/R(t,u)\ge r(s,t)\ge s/t$ for $s\le t$, $0\le\beta\le D$, and
+\[
+ S_t'\le e^{-t}A'(1+\beta),\qquad t\beta'=2z(1+\beta)\bigl(1-e^{-t}(1+\beta)^2\bigr),\qquad
+ tD'=2(1+D)\bigl(1-e^{-t}(1+D)^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+The first claim holds because $\partial_v\log R(v,u)\le B(v)\le1/v$. Since
+$\E R(Z\wedge t)^4=\int_0^te^{-s}R(s)^4\dd s+e^{-t}R(t)^4$, its $t$-derivative is
+$4e^{-t}R^3\partial_tR$, so
+\[
+ \partial_t\bigl(\E R(Z\wedge t,u)^4\bigr)^{1/2}
+ =2e^{-t}R\,\partial_tR\Bigl[\E\Bigl(\frac{R(Z\wedge t,u)}{R(t,u)}\Bigr)^4\Bigr]^{-1/2}
+ \le2e^{-t}R\,\partial_tR\,(1+\beta),
+\]
+and integration over $u$ gives the bound for $S_t'$. For
+$\kappa=\E r(Z\wedge t,t)^4=\int_0^te^{-s}r(s,t)^4\dd s+e^{-t}$ one finds
+$\kappa'=-4B(\kappa-e^{-t})$, which is the equation for $\beta$. Replacing
+$B(v)$ by $1/v$ replaces $\kappa$ by $\E((Z\wedge t)/t)^4=24g_4(t)/t^4$ and
+$\beta$ by $D$. Finally $r(s,t)\in[s/t,1]$ gives $0\le\beta\le D$.
+\end{proof}
+
+Set $x=h_t/H(t)$ and $y=\beta/D$; both lie in $[0,1]$. Let
+\[
+ F_t(p)=1-\Bigl(1-\frac{g_1}t\Bigr)p+\Bigl(1-\frac{2g_1}t+\frac{2g_2}{t^2}\Bigr)\frac{p^2}4,
+\]
+\[
+ m_H=\frac{tH'}H=\Bigl(\frac tH-1\Bigr)\frac{e^{-t}t^2}{g_2},\qquad
+ m_D=\frac{tD'}D=2\Bigl(1+\frac1D\Bigr)\frac{g_5}{g_4},
+\]
+and $v_0=2g_1/D$, $v_1=6e^{-t}D$, $v_2=2e^{-t}D^2$.
+
+\begin{lemma}\label{state}
+For $t>0$,
+\begin{align}
+ tx'&\ge -m_Hx+e^{-t}\Bigl(\frac tH-x\Bigr)\frac p{F_t(p)},\label{xeq}\\
+ ty'&=Y(t,y,z):=-m_D(1-z)y+z(1-y)\bigl[v_0+v_1y+v_2(y+y^2)\bigr].\label{yeq}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For $s\le t$, concavity of $\sqrt A$ gives
+$\sqrt{A(s)}\le\sqrt{A(t)}\,(1-\frac p2(1-\frac st))$, and the right side is
+nonnegative since $p\le2$. Squaring and averaging over $s=Z\wedge t$
+gives $I_t\le A(t)F_t(p)$; here we used $\E(Z\wedge t)=g_1$ and
+$\E(Z\wedge t)^2=2g_2$. By Lemma~\ref{ident},
+$th_t'=(t-h_t)\,te^{-t}A'/I_t=(t-h_t)e^{-t}pA/I_t$ with $t-h_t>0$, and
+\eqref{xeq} follows from $tx'=th_t'/H-m_Hx$. For \eqref{yeq}, insert
+$\beta=yD$ and the two equations of Lemma~\ref{radial} into
+$ty'=t\beta'/D-m_Dy$ and expand; $v_0$ arises from
+$1-e^{-t}=g_1$. The formulas for $m_H$ and $m_D$ follow from
+$g_j'=e^{-t}t^{j-1}/(j-1)!$ and $g_5=g_4-e^{-t}t^4/24$.
+\end{proof}
+
+\section{The certificate and the smooth case}\label{sec:cert}
+
+For a function $q(t,x,y)$ define the residual
+\begin{equation}\label{resid}
+\begin{aligned}
+ \cR[q](t,x,y,p,z)={}&tq_t+(2-t)q+2z\Bigl(1-\frac zp\Bigr)q+\frac{yD(t)-G(t,xH(t))}t\\
+ &+q_x\Bigl[-m_Hx+e^{-t}\Bigl(\frac tH-x\Bigr)\frac p{F_t(p)}\Bigr]+q_y\,Y(t,y,z).
+\end{aligned}
+\end{equation}
+
+\begin{lemma}[Certificate]\label{cert}
+There are knots $t_1<t_2<\dots<t_{853}$ with $t_1<1/10$ and $t_{853}=14$,
+and a continuous function $q$ on $(0,\infty)\times[0,1]^2$, zero for
+$t\le t_1$, equal to $8/25$ for $t\ge14$, linear in $t$ on each
+$[t_i,t_{i+1}]$ and a polynomial of degree at most $5$ in each of $x,y$,
+such that $q\ge0$, $q_x\le0$, $q_y\ge0$, and
+\[
+ \cR[q](t,x,y,p,z)\le-\frac1{2500}
+\]
+for every $t>0$ other than a knot and all $x,y\in[0,1]$, $p\in(0,2]$, $z\in[0,1]$.
+\end{lemma}
+
+The variables $p$ and $z$ are treated independently here; the
+constraint $p\le2z$ is not used. The knots and the coefficients of $q$
+are the rational numbers in \texttt{certificate.txt}. For $t\le t_1$
+and $t\ge14$ the lemma is proved by hand in Section~\ref{sec:check};
+for $t_1\le t\le14$ it is the certified part of the proof.
+
+\begin{proposition}\label{smoothcase}
+Theorem~\ref{area} holds for $f=e^{-V}/I$ whenever $V\in\cV$.
+\end{proposition}
+
+\begin{proof}
+The bound $h_*\le2$ is in Lemma~\ref{ident}. Let $q$ be as in
+Lemma~\ref{cert} and put $P(t)=t^2e^{-t}A'(t)\,q(t,x(t),y(t))$, a locally
+Lipschitz function. Away from the knots,
+\[
+ P'=te^{-t}A'\Bigl[(2-t)q+\frac{tA''}{A'}q+tq_t+q_x\,tx'+q_y\,ty'\Bigr]
+\]
+almost everywhere. We bound $tA''/A'$ by \eqref{Asecond}, using $q\ge0$,
+then $tx'$ from below by \eqref{xeq}, using $q_x\le0$, and insert
+\eqref{yeq}. By Lemmas~\ref{ident} and~\ref{radial},
+$(S_t-I_te^{h_t/2})'\le e^{-t}A'(\beta-G(t,h_t))=te^{-t}A'(yD-G(t,xH))/t$.
+Altogether $\Phi=S_t-I_te^{h_t/2}+P$ satisfies
+\[
+ \Phi'\le te^{-t}A'\,\cR[q]\le-\tfrac1{2500}\,te^{-t}A'=-\tfrac1{2500}(I_th_t)'.
+\]
+As $t\downarrow0$, $\Phi(t)\to0$, because $P=0$ for $t\le t_1$, $h_t\le2$ and $S_t,I_t\to0$.
+Integrating, $S_T-I_Te^{h_T/2}+P(T)\le-I_Th_T/2500$. Drop $P(T)\ge0$ and let $T\to\infty$.
+\end{proof}
+
+\section{Approximation and proof of the theorems}\label{sec:approx}
+
+\begin{lemma}\label{approx}
+Let $V$ be as in Section~\ref{sec:red}. There are $V_j\in\cV$ with
+$I_j\to I$, $I_jh_{*,j}\to Ih_*$ and $|L_j|\to|L|$, where $I_j$, $h_{*,j}$
+and $L_j$ are defined as in Section~\ref{sec:red} with $V_j$ in place of $V$.
+\end{lemma}
+
+\begin{proof}
+Let $W_j(x)=\inf_y\{V(y)+j|x-y|^2\}$, a finite, even, convex function
+with $0\le W_j(x)\le j|x|^2$, nondecreasing in $j$, with $W_j\to V$
+pointwise (with value $+\infty$ off $\dom V$). Let $\psi_j$ be an even
+mollifier supported in $\{|y|\le1/j\}$, and
+$V_j=W_j*\psi_j+|x|^2/j-c_j$ with $c_j=(W_j*\psi_j)(0)\in[0,1/j]$.
+Then $V_j\in\cV$ with $D^2V_j\ge(2/j)I_2$. At interior points of
+$\dom V$, $V_j\to V$ by continuity of $V$ and $W_j\le V$ from above and
+monotonicity in $j$ from below; off the closure of $\dom V$,
+$V_j\to\infty$ by the same monotonicity. The boundary of $\dom V$ is a
+null set, and it meets each ray from $0$ in at most one point. From
+$V(x)\ge a|x|-b$ we get $W_j(x)\ge a|x|-b-a^2/(4j)$ and
+$V_j(x)\ge a|x|-b'$ uniformly in $j$. Dominated convergence now gives
+the convergence of $I_j$ and $I_jh_{*,j}$, of $\rho_{L_j}(u)^4$ for
+every $u$ by \eqref{L}, and then of $|L_j|=\frac12\int\rho_{L_j}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{area}]
+Apply Proposition~\ref{smoothcase} to $V_j$ and pass to the limit with
+Lemma~\ref{approx}; $h\mapsto e^{h/2}-h/2500$ is continuous. The bound
+$h_*\le2$ passes to the limit as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{main} and~\ref{stab}]
+By Theorem~\ref{area}, Proposition~\ref{red} applies with $\epsilon=1/2500$ and gives
+$\delta(f)\ge h_*/(1250e)+\delta_{\rm body}(L)$, which contains
+Theorem~\ref{stab} and the inequality of Theorem~\ref{main}. If
+$\delta(f)=0$ then $h_*=\int Vf=0$, so $V=0$ almost everywhere on its
+domain and $f$ is uniform on the symmetric convex body
+$K=\overline{\dom V}$. Then $L=K$ and $\delta_{\rm body}(K)=0$, so $K$ is a
+parallelogram by Theorem~\ref{planarbody}. Conversely, for
+$K=T[-1,1]^2$ one has $h=\log(4|\det T|)$ and
+$\det\Cov=(\det T)^2/9$, so equality holds.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{prod}]
+The deficit $\delta$ and $h+\log\|f\|_\infty$ are additive under products
+and invariant under invertible linear maps, and $\delta(U_{[-1/2,1/2]})=0$
+and $h(U_{[-1/2,1/2]})+\log 1=0$. Apply Theorem~\ref{stab} to each
+planar factor and to $f_i\otimes U_{[-1/2,1/2]}$ for each
+one-dimensional factor $f_i$. Equality forces every factor to be
+uniform on an interval or a parallelogram.
+\end{proof}
+
+\section{The computation}\label{sec:check}
+
+\subsection{The data} The file \texttt{certificate.txt} has $853$ lines
+of $37$ integers. Line $i$ gives $10^{12}t_i$ and $10^{12}C^{(i)}_{jk}$,
+$0\le j,k\le5$, and
+$q(t_i,x,y)=\sum_{j,k}C^{(i)}_{jk}b_j(x)b_k(y)$ with the Bernstein
+polynomials $b_j(s)=\binom5js^j(1-s)^{5-j}$; between knots $q$ is linear
+in $t$. The first line has $t_1\approx0.0856$ and all coefficients zero,
+the last has $t_{853}=14$ and all coefficients $8/25$. Every line has
+$C_{jk}\ge0$, $C_{j+1,k}\le C_{jk}$ and $C_{j,k+1}\ge C_{jk}$. These
+conditions give $q\ge0$, $q_x\le0$, $q_y\ge0$, because Bernstein
+coefficients of a derivative are multiples of differences of
+coefficients, and $q(t)$ is a convex combination of two lines.
+
+\subsection{The outer ranges} For $0<t\le t_1$, $q=0$, and
+$\cR=(yD-G(t,xH))/t$. Since $\partial_hG=e^{h/2}(t-h)/4\ge0$ for
+$h\le t$, and $xH\le t$, we have $G\ge G(t,0)=t/2$. By Jensen's
+inequality $24g_4/t^4=\int_0^14s^3e^{-ts}\dd s\ge e^{-4t/5}$, so
+$D\le e^{2t/5}-1\le\frac{2t/5}{1-2t/5}$. For $t\le1/10$ this gives
+$\cR\le\frac{2/5}{1-1/25}-\frac12=-\frac1{12}$. For $t\ge14$,
+$q=8/25$ and $q_t=q_x=q_y=0$; also $2z(1-z/p)\le p/2\le1$,
+$G\ge t/2$ and $g_4(t)\ge g_4(14)>9/10$, so $D/t\le
+t/\sqrt{21.6}<0.22\,t$ and $\cR\le\frac8{25}(3-t)+0.22t-\frac12<-0.9$.
+
+\subsection{The range $[t_1,14]$: three verifiers} What is verified is
+the inequality of Lemma~\ref{cert} on each of the $852$ intervals
+$[t_i,t_{i+1}]$, for all $(t,x,y,p,z)$, with the exact functions $H$,
+$D$, $m_H$, $m_D$, $v_i$, $F_t$ and $G$. All three programs rest on the
+same reductions, each of them elementary:
+\begin{enumerate}
+\item On a subinterval $[l,r]$ each coefficient function is enclosed by
+its values at $l$ and $r$, computed in rigorous arithmetic: $e^{-t}$
+decreases, and $g_j$, $H$, $D$, $g_5/g_4$, $1-g_1/t$ and
+$1-2g_1/t+2g_2/t^2$ increase (the last two are $\E(1-\mu)$ and
+$\E(1-\mu)^2$ for $\mu=\min(Z/t,1)$, and $H$, $g_5/g_4$ are truncated
+means). The signs $q\ge0$, $q_x\le0$, $q_y\ge0$, $x,y,1-y\ge0$ and $t/H>1$
+decide which endpoint to use. Because $F_t(p)$ decreases in $t$ and
+$q_x\le0$, a larger $F$ may replace $F_t$.
+\item The gain term: $G(t,h)/t$ increases in $t$ for fixed $h$ (its
+$t$-derivative is $(1-e^{h/2}(1-h/2))/t^2\ge0$) and in $h\le t$, so on
+$[l,r]$ one may replace $G(t,xH(t))/t$ by $G(l,xH(l))/l$, and then
+$e^{h/2}$ by a Taylor polynomial, a lower bound because
+$1+\frac{t-h}2\ge0$.
+\item After these replacements the residual, for fixed $(t,p,z)$, is a
+polynomial in $(x,y)$ whose Bernstein coefficients (in degree $16$ in
+each variable) have the form $C+\mathcal Z z-2Qz^2/p+\Gamma\,p/F(p)$ with
+$Q\ge0$ and $\Gamma\le0$. A polynomial on $[0,1]^2$ is at most its
+largest Bernstein coefficient, so it suffices to bound each coefficient
+over $p\in(0,2]$, $z\in[0,1]$. The checks $4v<1$, $u>4v$,
+$1-2u+4v>0$ and $u-6v+8v^2>0$ for $F(p)=1-up+vp^2$ show that
+$F>0$ and $p/F(p)$ is convex on $[0,2]$.
+\end{enumerate}
+The programs differ in how they handle time and the controls.
+\texttt{integer\_check.py} (only Python integers, scale $10^{36}$) and
+\texttt{verify.py} (ball arithmetic, python-flint \cite{Arb}) treat each
+knot interval at once: they bound the coefficient functions by constants
+on $128$ subintervals, use that the residual is affine in $t$ except for
+$-tq$, whose deviation from linear interpolation is at most
+$(t_{i+1}-t_i)|\Delta q|/4$, and bound the controls by completing the
+square in $z$ and taking a tangent to the convex function $p/F(p)$.
+\texttt{independent\_check.py} was written separately from the
+mathematical statement of Lemma~\ref{cert}. It bisects each knot interval
+adaptively (into $7112$ pieces in total), treats the quadratic
+$tq_t+(2-t)q$ exactly on each piece, uses a Taylor polynomial of degree
+$8$ in the gain, maximizes over $z$ in closed form and bounds the
+resulting concave function of $p$ by a tangent. All three programs
+confirm the bound $-1/2500$ everywhere; the largest upper bound found by
+the first is $-4.38\cdot10^{-4}$, and the third stops refining a piece as
+soon as the threshold is met. On one core the running times are
+about $90$, $10$ and $90$ seconds. Modified certificates (a line scaled
+by $1\%$ or $3\%$, one coefficient lowered by $2\%$, a knot moved, two
+coefficients swapped) are rejected by all three programs. The search for
+$q$ was a sequence of linear programs solved backwards in time; none of
+its numerical output is used.
+
+\section{Examples and remarks}\label{sec:rem}
+
+\subsection{Examples} Table~\ref{tab} lists the deficit
+$\delta(f)$ and the exponent $\vartheta(f)=\log(|L|/I)/(h_*/2)$, which the
+area inequality bounds by $1$, for some even log-concave densities. Uniform
+densities give $\vartheta$ undefined and $\delta=\delta_{\rm body}$. For
+$f\propto e^{-\|x\|_K^p}$ one has $\delta(f)=\delta_{\rm body}(K)+
+2\log\Gamma(1+\frac2p)+\frac2p-\log\Gamma(1+\frac4p)$. The largest value of
+$\vartheta$ we met is $0.938$, for the product of a uniform and a Laplace
+law, whose level sets give equality in Lemma~\ref{planar}. As a
+control, $e^{-|x|^{1/2}}$, which is not log-concave, gives
+$\delta\approx-0.20$. These values are floating-point computations
+and are not used in the proof.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+density & $\delta(f)$ & $\vartheta(f)$\\
+\midrule
+uniform on a square, or on any parallelogram & $0$ & --\\
+uniform on the regular hexagon & $\log(3\sqrt3/5)\approx0.03848$ & --\\
+uniform on the regular octagon & $\log\bigl(4/(1+2\sqrt2)\bigr)\approx0.04384$ & --\\
+uniform on the disc & $\log(\pi/3)\approx0.04612$ & --\\
+uniform on the unit ball of $\ell_4^2$ & $0.03115$ & --\\
+$e^{-\|x\|_\infty}$ & $2+2\log2-\log24\approx0.20824$ & $0.8959$\\
+$e^{-|x|^2}$ (Gaussian) & $1+\log(\pi/6)\approx0.35297$ & $0.6931$\\
+$e^{-\|x\|_\infty}$ restricted to $[-1,1]^2$ & $0.11818$ & $0.8056$\\
+$e^{-(\|x\|_\infty-1)_+}$ & $0.24449$ & $0.7963$\\
+uniform on $[-1,1]$ times Laplace & $1+\log2-\frac12\log24\approx0.10412$ & $0.9383$\\
+$e^{-x^2-xy-y^2-x^4-y^4}$ & $0.32623$ & $0.6012$\\
+\bottomrule
+\end{tabular}
+\caption{Deficits and area exponents (numerical).}\label{tab}
+\end{table}
+
+\subsection{Why a certificate} The simplest sub-solutions do not
+exist. If $q$ depended on $t$ only, the worst case in \eqref{resid}
+would be $x=0$, $y=1$, $p=2z=2$, and $\cR\le0$ would read
+$tq'\le(t-3)q+\frac12-D/t$. A nonnegative $q$ vanishing near $0$ then
+stays below the bounded solution $Q$ of $tQ'=(t-3)Q+\frac12-D/t$, for which $Q(0)=\frac1{30}$;
+numerically $D(t)/t>\frac12$ for $t>1.204$, and $Q$ becomes negative
+near $t=1.76$. The two state variables are coupled: $y=1$ means that at
+every earlier time some direction grew as fast as in a cone. This keeps $x$
+away from $0$ ($x=1$ for a cone, and $x$ lies between $\frac12$ and
+$\frac34$ for the product of a uniform and a Laplace law), hence an entropy gain. The certificate encodes this coupling. Its margin
+$1/2500$ is small, and sampling shows a maximum of the residual near
+$-10^{-3}$ on a tenth of the knot intervals, which suggests that the
+control problem with the constraints used here has little room. We
+could not remove the computation: a proof by hand would need either an
+explicit value function or more geometric information than
+Lemma~\ref{planar}.
+
+\subsection{Open questions} The general case of \eqref{entropy}, and
+\eqref{body} in dimension three, remain open. The constant in
+Theorem~\ref{stab} is certainly not optimal.
+
+\begin{thebibliography}{MNT}
+
+\bibitem[Arb]{Arb} F.~Johansson, \emph{Arb: efficient arbitrary-precision
+midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017),
+1281--1292; used through python-flint.
+
+\bibitem[Ba88]{Ba88} K.~Ball, \emph{Logarithmically concave functions and
+sections of convex sets in $\R^n$}, Studia Math. \textbf{88} (1988), 69--84.
+
+\bibitem[BB]{BB} T.~Bisztriczky and K.~B\"or\"oczky, \emph{About the centroid
+body and the ellipsoid of inertia}, Mathematika \textbf{48} (2001), 1--13.
+
+\bibitem[CG]{CG} S.~Campi and P.~Gronchi, \emph{On the reverse
+$L^p$-Busemann--Petty centroid inequality}, Mathematika \textbf{49} (2002), 1--11.
+
+\bibitem[Ch]{Ch} J.~Chen, \emph{Even counterexamples to a functional slicing
+conjecture}, preprint, Zenodo, 26 December 2026,
+\href{https://doi.org/10.5281/zenodo.25653148}{doi:10.5281/zenodo.25653148}.
+
+\bibitem[Fa]{Fa} Y.~Fang, \emph{A sharp variance bound for quadratic forms
+under planar norm-exponential laws}, preprint, Zenodo, 30 December 2026,
+\href{https://doi.org/10.5281/zenodo.25783869}{doi:10.5281/zenodo.25783869}.
+
+\bibitem[FMS]{FMS} M.~Fradelizi and F.~Mar\'in Sola, \emph{Entropy, slicing
+problem and functional Mahler's conjecture}, Indiana Univ. Math. J.
+\textbf{75} (2026), 825--843;
+\href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406} (2024).
+
+\bibitem[Go1]{Go1} D.~Goel, \emph{The sharp slicing conjecture for symmetric
+convex bodies and its entropy form stand or fall together, equality cases
+included}, preprint, Zenodo, 26--27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25697686}{doi:10.5281/zenodo.25697686}
+(first version \href{https://doi.org/10.5281/zenodo.25664166}{25664166}).
+
+\bibitem[Go2]{Go2} D.~Goel, \emph{The sharp slicing conjecture for symmetric
+convex bodies holds near the cube in every dimension}, preprint, Zenodo,
+29 December 2026,
+\href{https://doi.org/10.5281/zenodo.25748298}{doi:10.5281/zenodo.25748298}.
+
+\bibitem[Go3]{Go3} D.~Goel, \emph{Symmetric convex bodies within a small
+dimension-free total variation distance of the cube satisfy the sharp slicing
+conjecture}, preprint, Zenodo, 27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25678434}{doi:10.5281/zenodo.25678434}.
+
+\bibitem[KL]{KL} B.~Klartag and J.~Lehec, \emph{Affirmative resolution of
+Bourgain's slicing problem using Guan's bound}, preprint,
+\href{https://arxiv.org/abs/2412.15044}{arXiv:2412.15044} (2024).
+
+\bibitem[Me]{Me} M.~W.~Meckes, \emph{Sylvester's problem for symmetric
+convex bodies and related problems}, Monatsh. Math. \textbf{145} (2005), 307--319.
+
+\bibitem[MNT]{MNT} M.~Madiman, P.~Nayar and T.~Tkocz, \emph{Sharp
+moment-entropy inequalities and capacity bounds for symmetric log-concave
+distributions}, IEEE Trans. Inform. Theory \textbf{67} (2021), 81--94.
+
+\bibitem[MP]{MP} V.~D.~Milman and A.~Pajor, \emph{Isotropic position and
+inertia ellipsoids and zonoids of the unit ball of a normed
+$n$-dimensional space}, in: Geometric Aspects of Functional Analysis
+(1987--88), Lecture Notes in Math. 1376, Springer, Berlin, 1989, 64--104.
+
+\bibitem[OA]{OA} OpenAI, \emph{A sharp entropy bound and the simplex
+inequality for isotropic constants}, preprint, 5 October 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem[Sa]{Sa} C.~Saroglou, \emph{Characterizations of extremals for some
+functionals on convex bodies}, Canad. J. Math. \textbf{62} (2010), 1404--1418.
+
+\bibitem[Sch]{Sch} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski
+Theory}, second expanded edition, Cambridge University Press, Cambridge, 2014.
+
+\bibitem[Sh]{Sh} S.~Shao, \emph{Central sections, polarity, and the fifth
+problem of Busemann and Petty}, preprint,
+\href{https://arxiv.org/abs/2612.41854}{arXiv:2612.41854} (25 December 2026).
+
+\end{thebibliography}
+\end{document}
