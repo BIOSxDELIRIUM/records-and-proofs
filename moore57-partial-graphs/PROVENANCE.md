@@ -39,7 +39,7 @@ The packet refutes two published conjectures. It does not decide whether a Moore
 | `CITATION.cff` | `1322` | `2c04bbbba79804fbcb6c7709bebb34217c6c4f0d08a75dd66d1a47d00fbe1310` |
 | `LICENSE-CODE` | `1086` | `b21bfeda8dbf771eb46b3fd19cd8eb3ae2106e5a0fc4f283e3705a0ddf06cc5d` |
 | `LICENSE-TEXT` | `579` | `fe1534e0bf56c5e2bffe521d1cf5e0ef3fd6796f17a22e9cdafa9589edd91357` |
-| `Partial-Moore-Graphs-of-Degree-57.pdf` | `259767` | `e0ca84aa07d84856a6ddf1f031b7d0b0228a072a460d8a765c10afa1b7b338f1` |
+| `Partial-Moore-Graphs-of-Degree-57.pdf` | `259757` | `ff2a379a25097e51a68e4e9d2b2a1708cdff5323cfbf5e8e38fc955ce2b12532` |
 | `README.md` | `5189` | `76f903e23ee9b0c0fa116140b7f5794f79bf21328942fa572f94a197631bb865` |
 | `RU.md` | `4491` | `d83c13e04aa0a1916ffdb867b63db328c543e79e2417721bb9dac7b922fd93a3` |
 | `check/augmented.py` | `1117` | `14dddc624f9a97ac892257bb52045f8ddb17c1f5adf718100750dae84e4991ed` |
