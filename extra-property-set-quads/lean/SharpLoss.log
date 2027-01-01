@@ -1,0 +1,4 @@
+'SetMaximum.kaplan_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SetMaximum.maximum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SetMaximum.maximum_eq_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SetMaximum.sharp_loss' depends on axioms: [propext, Classical.choice, Quot.sound]

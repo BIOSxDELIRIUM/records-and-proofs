@@ -1,0 +1,47 @@
+theorem EvenQuads.conjecture6 :
+  forall {d n k : Nat},
+  LE.le (OfNat.ofNat 1) n → IsLeast (Set.ofPred (fun (i : Nat) => LE.le n (HPow.hPow (OfNat.ofNat 2) i))) k →
+  (forall (S : Finset (EvenQuads.Board d)),
+  Eq (Finset.card S) n → LT.lt k
+      (Module.finrank (ZMod (OfNat.ofNat 2))
+        (Subtype
+          (fun (x : Fin d → EvenQuads.K) =>
+          Membership.mem (vectorSpan (ZMod (OfNat.ofNat 2)) (SetLike.coe S)) x))) →
+  LE.le (EvenQuads.quads S) (EvenQuads.q d (HSub.hSub n (OfNat.ofNat 1)))) :=
+  _
+
+theorem EvenQuads.maximum_eq :
+  forall {d k n : Nat},
+  LE.le k d → LE.le n (HPow.hPow (OfNat.ofNat 2) k) → Eq (EvenQuads.q d n) (EvenQuads.q k n) :=
+  _
+
+theorem EvenQuads.recursion :
+  forall {d j h t : Nat},
+  Eq h (HPow.hPow (OfNat.ofNat 2) j) → LE.le (OfNat.ofNat 2) h → LE.le t h → LE.le (HAdd.hAdd h t)
+      (HPow.hPow (OfNat.ofNat 2) d) →
+  Eq (HMul.hMul (OfNat.ofNat 4) (EvenQuads.q d (HAdd.hAdd h t)))
+    (HAdd.hAdd
+      (HAdd.hAdd (Nat.choose h (OfNat.ofNat 3))
+        (HMul.hMul (HMul.hMul (OfNat.ofNat 2) h) (Nat.choose t (OfNat.ofNat 2))))
+      (HMul.hMul (OfNat.ofNat 4) (EvenQuads.q d t))) :=
+  _
+
+theorem EvenQuads.best_unique :
+  forall {d n : Nat} (S : Finset (EvenQuads.Board d)),
+  Eq (Finset.card S) n → Iff (Eq (EvenQuads.quads S) (EvenQuads.q d n))
+    (Exists
+      (fun (e : AffineEquiv (ZMod (OfNat.ofNat 2)) (EvenQuads.Board d) (EvenQuads.Board d)) =>
+      Eq (Finset.image (DFunLike.coe e) (EvenQuads.initial d n)) S)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 19786 declarations with no errors
+
+real	0m5,080s
+user	0m4,970s
+sys	0m0,074s

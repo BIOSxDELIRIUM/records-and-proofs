@@ -1,0 +1,4 @@
+'EvenQuads.conjecture6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenQuads.maximum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenQuads.recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenQuads.best_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

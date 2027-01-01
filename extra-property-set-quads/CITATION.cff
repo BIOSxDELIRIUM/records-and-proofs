@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "An extra property costs a card: a sharp bound for the games SET and EvenQuads"
+abstract: "Let p be 2 or 3, let n >= 1 and let k be the smallest integer with p^k >= n. We show that a set of n points of a space over the field with p elements that is not contained in an affine subspace of dimension k has at most as many lines (p = 3) or quads, four points with sum zero (p = 2), as the best set of n - 1 points. For p = 2 this was conjectured by Byrapuram et al. in 2023. It follows that the sets of n points of a binary space with the largest number of quads, or the largest additive energy, are unique up to affine bijections. The bounds and the uniqueness have been verified in Lean 4."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - SET card game
+  - EvenQuads
+  - additive energy
+  - lines in ternary affine space
+  - extremal combinatorics
+  - Lean 4
