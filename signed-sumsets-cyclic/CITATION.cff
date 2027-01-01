@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "Eight instead of nine: signed sums in cyclic groups and a conjecture of Matzke"
+abstract: "For a set A of m residues modulo n consider all sums of at most s terms from A, where terms may be repeated and may be taken with a minus sign. We determine the smallest possible number of different sums for all n, m and s. This disproves Conjecture D.38 (Matzke, 2013) in Bajnok's Additive Combinatorics: A Menu of Research Problems. The smallest counterexample with s >= 2 is the set {0, 1, 11, 21} modulo 22, which has eight sums of at most two terms instead of nine. The conjecture is true for odd n, and whenever it fails it is too large by one."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - signed sumsets
+  - additive combinatorics
+  - cyclic groups
+  - Kneser's theorem
+  - counterexample
