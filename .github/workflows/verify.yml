@@ -59,6 +59,7 @@ jobs:
       - uses: actions/checkout@v5
       - run: python3 kaplan-set-conjecture/verify_packet.py
       - run: python3 extra-property-set-quads/verify_packet.py
+      - run: python3 antipodal-covers-bound/verify_packet.py
       - run: python3 signed-sumsets-cyclic/verify_packet.py
       - run: python3 distance-unbalancedness-trees/verify_packet.py
   moore57:
