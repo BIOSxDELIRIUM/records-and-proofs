@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "Diamonds and squares: two generators of a finite abelian group"
+abstract: "The coefficients of the signed sums xg+yh with |x|+|y| <= s of two elements of a finite abelian group form a diamond, which becomes a square after a rotation. We answer thirteen problems from Bajnok's book Additive Combinatorics: A Menu of Research Problems (A.18, B.47, B.60, B.61, B.62, C.52, C.54, F.47, F.51, F.60, F.64, F.65, F.67 for pairs), most of them with one lemma on lattices whose index is close to L^2. This includes a proof of Day's Conjecture C.53 with a better bound. We also find the largest noncyclic group with two generators and directed diameter at most s, for s >= 2."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the programs; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - additive combinatorics
+  - finite abelian groups
+  - signed sumsets
+  - Cayley graphs
+  - perfect Lee codes
