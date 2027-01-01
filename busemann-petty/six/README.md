@@ -1,5 +1,7 @@
 # The sixth problem of Busemann and Petty in high dimensions
 
+**Update, 1 January 2027.** Two later papers of the lab prove the exact inequality for every symmetric convex body: [all-bodies](../all-bodies) in every sufficiently high dimension and [up-to-13](../up-to-13) in dimensions 3 to 13. This note was written before them, and what it says about open cases describes the situation at that time.
+
 Let K be an origin-symmetric convex body in Rⁿ, h its support function and κⱼ the volume of the unit ball Bʲ. In 1956 Busemann and Petty asked which K minimize
 
 max over unit vectors u of h(u) · |K ∩ u^⊥| / |K|.

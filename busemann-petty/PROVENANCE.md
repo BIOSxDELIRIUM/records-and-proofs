@@ -1,5 +1,7 @@
 # PROVENANCE — The sixth and seventh problems of Busemann and Petty in high dimensions
 
+The attribution, review and release history below covers the original two notes in [six](six) and [seven](seven). For the later proofs see [all-bodies/PROVENANCE.md](all-bodies/PROVENANCE.md) and [up-to-13/PROVENANCE.md](up-to-13/PROVENANCE.md).
+
 - **Work ID:** `busemann-petty-high-dimensions`
 - **Location:** `BIOSxDELIRIUM/records-and-proofs/busemann-petty`
 - **Discovered / Produced By:** BIOS × Delirium Research Lab; the proofs were found and written by Anthropic's Claude Opus 5.6
@@ -8,7 +10,7 @@
 - **Verification Class:** `written_proof_model_reviewed`
 - **Public Status:** `staged_for_live_release`
 
-Two written proofs in English, not formal ones. Language models reviewed them; no person has. The programs test constants and look for counterexamples; they do not prove the theorems.
+The original two notes are written proofs in English, not formal ones. Language models reviewed them; no person has. The programs test constants and look for counterexamples; they do not prove the theorems.
 
 ## 1. System Attribution (What Found What)
 
@@ -21,6 +23,7 @@ Two written proofs in English, not formal ones. Language models reviewed them; n
 | GPT-6.3 (OpenAI) | Refereed both problems and revised the text of the sixth; no error found; asked for credit to Jiang, Lee and Vempala, Letwin, Liu and Shao | `2027-01-01T02:36:00Z` | `six/paper.tex, seven/paper.tex` |
 | Claude (Anthropic), separate run | Final reading of the revised sixth paper; found that Koide's preprint of 23 December 2026 was missing and that three statements about the scope were wrong; all corrected | `2027-01-01T03:13:47Z` | `six/paper.tex, six/README.md` |
 | GPT-6.3 (OpenAI), separate runs | Blind verification of the whole package before release. Two rounds returned it with corrections: sentences on the pages that claimed more than is proved, one remark of the sixth paper and the description of the seventh problem. The next round accepted it | `2027-01-01T03:51:19Z` | `all files` |
+| Claude Opus 5.6 (Anthropic) | Brought the page for general readers and the README of the first note in line with the later papers all-bodies and up-to-13. GPT-6.3 compared the new sentences with the statements of the theorems | `2027-01-01T14:37:36Z` | `six/page/index.html, six/README.md, CITATION.cff` |
 
 ## 2. Verification Checks Passed
 
@@ -39,15 +42,15 @@ Two written proofs in English, not formal ones. Language models reviewed them; n
 
 | Relative Path | Bytes | SHA-256 |
 |---|---:|---|
-| `README.md` | `2251` | `8f1205f62039f63e30bb43c31e7b286e9c4124a8ed8c941c336a676c1dbadf5c` |
-| `CITATION.cff` | `1035` | `3f9cbd0d4ae7f85085298b15e0bfd3415db890e7710abe847045aa9350df4896` |
+| `README.md` | `3810` | `6d35303d55b9e5aadc07ceb06f08c1c74f4eeceb274c24efc70ff0f49b3721e5` |
+| `CITATION.cff` | `1042` | `ac3f5ef71383c653f2e9657697ab7658df03973fc6b0dc3ed0426ebb377ea245` |
 | `LICENSE-CODE` | `1091` | `17c614b9d8d35da34d8b24860e886c0be584c1a6d58b236bf18ce8cf4be4a9ce` |
 | `LICENSE-TEXT` | `576` | `32c727f2058bb2f2b095bc8cc6c2f09f87bceea75efb76213c32d115890fee3c` |
-| `six/README.md` | `5253` | `aeb7ab8343b560106ab6bf1fb94940a556f83ac61f20d914d647f393928b4405` |
+| `six/README.md` | `5593` | `bc417421c3e746e4a8245780b69517de6774f5530376abd6d04ec1ba8733195f` |
 | `six/paper.tex` | `31520` | `e3f84da37d3a720648fd84f33b5579e2284d4d8df3a0be09da0330bdda5699dc` |
 | `six/paper.pdf` | `138555` | `c95d5fa99e1dc6675c04d1891d2d6124a58eb2d92f229acd3a448eeed1125319` |
 | `six/check.py` | `5167` | `90b6a5c7cc871d64e533bb6bafb925b3b3038db910b6f32379673a30afa75a98` |
-| `six/page/index.html` | `24883` | `80f377aaf25f286a18c4fab8a04d385ee5dca5d3d57d818eccbc3e527aa8d885` |
+| `six/page/index.html` | `25591` | `f2080e27704e41f97b6cbdc2fcd97c1200e7e7a44eb59fcf1aeda753ea00e04d` |
 | `seven/README.md` | `3117` | `99969f6d306e0c3dc0b7c24478c909fb5c0055de7857dec18a95865337a418e4` |
 | `seven/paper.tex` | `19000` | `3cbf1d0f66ff72d45fa578af47e0d73b2baa5afdc4757bc2eac423d254948a69` |
 | `seven/paper.pdf` | `99547` | `4ec3c3a8e8eb6e23e87e22f7d4bc83656d5d54341a9704002537f6ee4385e3bc` |

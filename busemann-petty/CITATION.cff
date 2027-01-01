@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use these notes, please cite them as below."
 title: "The sixth and seventh problems of Busemann and Petty in high dimensions"
-abstract: "Two written proofs. Sixth problem (1956): for every origin-symmetric convex body K in R^n the largest cone with a central section as its base and its apex in K is at least 1 - O(n^(-1/4) sqrt(log n)) times as large as in an ellipsoid of the same volume, and in high dimensions the exact inequality holds, with equality only for ellipsoids, if K lies in an ellipsoid and fills all but a fixed small fraction of it. Seventh problem: ellipsoids are asymptotically optimal, with error O(n^(-1/6) (log n)^(2/3))."
+abstract: "Four written proofs. Sixth problem (1956): among origin-symmetric convex bodies K in R^n of the same volume, the largest cone with a central section as its base and its apex in K is smallest for ellipsoids and only for them, in dimensions 3 to 13 (computer-assisted) and in every sufficiently high dimension (without an explicit bound); an earlier note proves the asymptotic statement with error O(n^(-1/4) sqrt(log n)). Seventh problem: ellipsoids are asymptotically optimal, with error O(n^(-1/6) (log n)^(2/3))."
 authors:
   - name: "BIOS × Delirium Research Lab"
 repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
