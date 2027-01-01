@@ -64,6 +64,7 @@ jobs:
       - run: python3 antipodal-covers-bound/verify_packet.py
       - run: python3 two-generators-abelian-groups/verify_packet.py
       - run: python3 greedy-two-colouring-slow/verify_packet.py
+      - run: python3 moore57-prime-symmetries/verify_packet.py
       - run: python3 srg-not-vertex-transitive/verify_packet.py
       - run: python3 srg-arithmetic-exact-reach/verify_packet.py
       - run: python3 unitary-moore-graphs/verify_packet.py
