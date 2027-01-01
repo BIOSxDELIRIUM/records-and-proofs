@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its programs, please cite it as below."
+title: "One in h: sets whose h-fold sums miss an element"
+abstract: "For a finite abelian group G, an element t and an integer h we bound the size of a set A such that no sum of h elements of A, repetition allowed, is equal to t. The bound is the maximum of |L| ceil(([G:L]-N)/h) over the subgroups L of G, where N is the number of solutions of hx = t+L in G/L. It is exact if for every prime p dividing h the Sylow p-subgroup of hG is cyclic, and for h = 2. For cyclic groups and t = 0 this proves Conjectures F.5 and F.22 of Bajnok's book Additive Combinatorics: A Menu of Research Problems. For groups of order at most 200 and t = 0 the bound is exact with six exceptions, for which we give the exact values, as well as for two infinite families."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the programs; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - additive combinatorics
+  - finite abelian groups
+  - sumsets
+  - Kneser's theorem
+  - zero-sum-free sets
