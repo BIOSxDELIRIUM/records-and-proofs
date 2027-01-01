@@ -34,7 +34,7 @@ The packet refutes Conjecture D.56 in Bajnok's book "Additive Combinatorics: A M
 | `LICENSE-TEXT` | `529` | `b8ae8f3df388d05956ccb673526f3773a31d77684471c64664f38ba5dea05e2f` |
 | `README.md` | `2004` | `64f7ef3f6c7fe4ef8bbb048c6b2349716e2db71b086482b72f25e4817da5bf61` |
 | `RU.md` | `2926` | `5466cfad29cb6a1e86ae88fa8b05f5b892c77066b90f28b99887fbb917bec431` |
-| `Thirty-Nine-Instead-of-Forty.pdf` | `158969` | `b27dc7ffccd8fe8e0d9b2f8b59417f4d696d2114f694385d8c08607518c51bf3` |
+| `Thirty-Nine-Instead-of-Forty.pdf` | `158959` | `87cf6b6e100254e1b9c177330f5aa677d4444dd0b02eb8f7ff6bd910204ec80a` |
 | `check/triples.py` | `4290` | `2be1b537fcd76cda604ed0f2f213bfb7bfd16e3772f8c37719ada0568d15c0ad` |
 | `thirty-nine.typ` | `12443` | `4ddbbf9f63ebcc73125c779f8eba840397a739e53e776c637a250d33c1cc49cb` |
 | `verify_packet.py` | `1028` | `9bdb0279f6931f4623ccfa87b118fb45423dda79589b913acff665dfbab9c8b8` |
