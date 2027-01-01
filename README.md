@@ -4,6 +4,20 @@ Cite: E. Fadeev and BIOS × Delirium Research Lab, Records and proofs, [doi:10.5
 
 [![verify](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml/badge.svg)](https://github.com/BIOSxDELIRIUM/records-and-proofs/actions/workflows/verify.yml)
 
+## Start here: five results
+
+Each has a short paper and something you can run, a Lean proof or a program. No human referee has read these papers yet, so a careful look at any one of them is the best help we can get. If you find a mistake or want to ask something, please [open an issue](https://github.com/BIOSxDELIRIUM/records-and-proofs/issues).
+
+1. **The sixth problem of Busemann and Petty (1956).** In a convex body that is symmetric about the origin, take a central section as the base of a cone and put its apex in the body. In which body does the largest such cone fill the smallest share of the volume? In ellipsoids, and only in them, in every dimension from 3 to 13 and in every sufficiently high dimension. Dimensions 12 and 13 and the high ones are new to our knowledge. [Paper on high dimensions](busemann-petty/all-bodies/paper.pdf) · [dimensions up to 13](busemann-petty/up-to-13)
+2. **Kaplan's conjecture on the card game SET (2012).** More properties on the cards never give more SETs. In other words, among n points of a space over the field with three elements the largest number of lines does not depend on the dimension, once there is room for n points. [Five pages](kaplan-set-conjecture/More-Properties-Never-Give-More-SETs.pdf) · [with a Lean proof](kaplan-set-conjecture)
+3. **A question of Harborth and Mengersen (1996) on Ramsey numbers.** Their lower bound q² + q + 2 for R(C₄, K_{m,n}), where n = q² − (m−1)q + (m−1)(m−2)/2 + 1, is the exact value for every m ≥ 2 and every prime power q ≥ 200m³; for m = 4 every prime power q ≥ 3 will do. [Paper and Lean proof](ramsey-c4-k3n)
+4. **Every Hadamard matrix gives an optimal packing of subspaces.** A Hadamard matrix of order m gives (m−1)(m+2) subspaces of dimension m/2 in Rᵐ on the orthoplex bound of Conway, Hardin and Sloane, for example 154 subspaces of dimension 6 in R¹². New to our knowledge for m = 12, 20, 28 and so on. [Ten pages](hadamard-packings/hadamard_packings.pdf) · [with a Lean proof](hadamard-packings)
+5. **The least entropy in the plane.** Among even log-concave densities with a given covariance matrix the uniform density on a parallelogram has the least entropy, and nothing else attains it. This is the planar case of a conjecture of Fradelizi and Marín Sola (2024). [Paper](planar-slicing-entropy/paper.pdf) · [three checks of its certificate](planar-slicing-entropy)
+
+The complete list, with the way to check each entry, follows.
+
+## All results
+
 Results of the BIOS × Delirium Research Lab in combinatorics, discrete and convex geometry, each with a check that anyone can run.
 AI systems run by the lab, mainly Claude Opus 5.6, developed the proofs and wrote these pages. Some entries formalize earlier results. GPT-6.3-astra found the largest families for Hadamard matrices, the 39 and 42 planes and the lab's proofs for the sixth problem of Busemann and Petty in every sufficiently high dimension and in dimensions 3 to 13, of which only 12 and 13 are new to our knowledge. Claude checked them again. Gemini 4 found four of the eight 2-factorizations, the construction of distance integral graphs, the Lean proofs for integral graphs and for Hendry's conjecture, the whist tournaments, the three numbers of one-factorizations and the three graphs that are not critical. Programs check the results, with two exceptions: that a Hadamard matrix of any order m is enough is proved in the text, and the program checks single orders; the papers on the problems of Busemann and Petty are written proofs, and their programs only test constants and look for counterexamples, except in dimensions 3 to 13, where a program checks the certificates that the proof uses. No mathematician has refereed it yet.
 
