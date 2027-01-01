@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "Conference graphs and sums of two squares: the classical condition is exact"
+abstract: "A conference graph on v vertices, or a symmetric conference matrix of order v+1, can exist only if v is a sum of two squares. We replace the lattice Z^v on which the adjacency matrix acts by an arbitrary positive definite unimodular lattice and keep the identity of the matrix and both parity conditions. For v >= 13, v = 1 (mod 4), v not a square, we show that such a lattice, called an SRG lattice, exists if and only if v is a sum of two squares. Arithmetic conditions that follow solely from the SRG lattice axioms give no further restriction. Together with the companion note on integral eigenvalues, every open entry of Brouwer's table of strongly regular graphs up to 1300 vertices has such a lattice. The existence of the graphs is not decided."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the program; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-01"
+keywords:
+  - conference graph
+  - conference matrix
+  - strongly regular graph
+  - sum of two squares
+  - integral lattice
+  - Hasse invariant

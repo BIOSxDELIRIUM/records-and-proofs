@@ -1,0 +1,38 @@
+reach:
+  type: Article
+  title: The exact reach of arithmetic conditions for strongly regular graphs
+  author: BIOS × Delirium Research Lab
+  date: 2027-01-01
+  url: https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/srg-arithmetic-exact-reach
+belevitch:
+  type: Article
+  title: Theory of 2n-terminal networks with applications to conference telephony
+  author: Belevitch, Vitold
+  date: 1950
+  page-range: 231-244
+  parent:
+    type: Periodical
+    title: Electrical Communication
+    volume: 27
+lintseidel:
+  type: Article
+  title: Equilateral point sets in elliptic geometry
+  author: ["van Lint, J. H.", "Seidel, J. J."]
+  date: 1966
+  page-range: 335-348
+  parent:
+    type: Periodical
+    title: Indagationes Mathematicae
+    volume: 28
+btab:
+  type: Web
+  title: Parameters of strongly regular graphs
+  author: Brouwer, Andries E.
+  date: 2027-01-01
+  url: https://aeb.win.tue.nl/graphs/srg/srgtab.html
+omeara:
+  type: Book
+  title: Introduction to Quadratic Forms
+  author: O'Meara, O. Timothy
+  date: 1963
+  publisher: Springer
