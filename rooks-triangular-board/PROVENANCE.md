@@ -38,7 +38,7 @@ The packet proves 3(n+1)/7 <= gamma(n) <= 11n/24 + 2 and gamma(n) >= cn - 3/7 wi
 | `LICENSE-TEXT` | `534` | `5bc3946411c896d0d78acad52fce839f9ac9730ac7932da8b1edb736acf8ef35` |
 | `README.md` | `2914` | `985bdfa51732f71e0d41d439a851f755ed89c48b3bff181b477810919b904d35` |
 | `RU.md` | `2872` | `e9edc9731ca48bf0243479acddebfd5ee11e28dc641a1d66a8939985831cb95e` |
-| `Three-Rooks-on-a-Triangle.pdf` | `200384` | `1cc8c096b1391f7899469fd2ec40a12c4499fd2852822e5cbf3d318342b2e674` |
+| `Three-Rooks-on-a-Triangle.pdf` | `200374` | `30e0c669e0dc3901b956d12254657ad2d9a3c93c2ca76d473222a8f07b69655f` |
 | `check/bound.py` | `3846` | `4995e82476f3336ceab9a546163633206c5b90255ecc9756f712cf6d5dab3405` |
 | `check/rooks.py` | `3912` | `ffdbd1e638251ff9830b1014f8bf8e663f2d76943f2b2199335e110ff6ba6573` |
 | `lean/RookBoard.lean` | `45196` | `15c17706d13990c4920fe26d5917b41cc574b77b5537ebcd040ca71dad8e1a9d` |
