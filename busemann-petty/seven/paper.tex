@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}\newtheorem*{remarks}{Remarks}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\var}{Var}
+\title{The seventh problem of Busemann and Petty: a short proof of asymptotic optimality of ellipsoids}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{1 January 2027}
+\begin{document}\maketitle
+\begin{abstract}
+In 1956 Busemann and Petty asked which origin-symmetric convex bodies $K\subset\R^n$ minimize the integral of $1/|K\cap\nu^\perp|$ over the boundary of $K$, where $\nu$ is the normal. Equivalently, which $n$-dimensional normed space has the smallest Busemann--Hausdorff area of its unit sphere? Ellipsoids are not minimizers for $n=2$ and $n=3$. We give a short proof that they are asymptotically optimal: the integral is at least $1-O(n^{-1/6}(\log n)^{2/3})$ times its value for the ball. The proof uses Busemann's convexity theorem as a calibration, together with a central limit theorem for the inner product of two independent random points of $K$. Ryabogin, Tatarko, Yaskin and Zvavitch report a stronger inequality of A.~Chatterjee and V.~Iverson, which gives exact optimality in all sufficiently large dimensions.
+\end{abstract}
+
+\section{Introduction}
+Let $K=-K$ be a convex body in $\R^n$, $n\ge2$. Let $|\cdot|$ denote volume in the relevant dimension and $\kappa_j$ the volume of the Euclidean ball $B^j$. In 1956 Busemann and Petty \cite{BP} posed ten problems about such bodies. The seventh one asks: \emph{which $K$ minimize}
+\[ J(K)=\int_{\partial K}\frac{dS(x)}{|K\cap\nu(x)^\perp|}\ ? \]
+Here $\nu(x)$ is the outer unit normal and $dS$ is surface area. If $K$ is the unit ball of a norm, then $\kappa_{n-1}J(K)$ is the Busemann--Hausdorff area of its unit sphere. The functional $J$ is invariant under invertible linear maps, and $J(B^n)=n\kappa_n/\kappa_{n-1}$. Ellipsoids are not minimizers for $n=2$ \cite{BP} and, by a recent example of Prymak \cite{Pr}, not for $n=3$. Thompson \cite[Problem 7.4.1]{Th} asked whether they are minimizers in all sufficiently large dimensions.
+
+\begin{theorem}\label{seven}
+There is a universal constant $C$ such that for every $n\ge2$ and every origin-symmetric convex body $K\subset\R^n$
+\[ J(K)\ \ge\ \Bigl(1-C\,\frac{(\log n)^{2/3}}{n^{1/6}}\Bigr)J(B^n) . \]
+\end{theorem}
+
+A stronger statement has been reported. According to \cite[p.~21]{RTYZ}, A.~Chatterjee and V.~Iverson proved with the assistance of a language model that $|K|^{n-1}|(IK)^\circ|\ge(\kappa_n/\kappa_{n-1})^n$ for all $n\ge N$, where $IK$ is the intersection body of $K$. Since $J(K)=n\,V(K,\dots,K,(IK)^\circ)$, Minkowski's first inequality then gives $J(K)\ge J(B^n)$ for $n\ge N$, which answers Thompson's question. In the inequality for $IK$ one must take $N\ge8$ \cite[Corollary 13]{RTYZ}. We have not seen a manuscript. Theorem \ref{seven} is weaker, but its proof is short and independent of that work.
+
+If $K$ is in isotropic position, then all its central sections have volume between $|K|/\sqrt{12}$ and $|K|/\sqrt2$. This alone gives an asymptotic lower bound with the constant $1/\sqrt\pi\approx0.56$ in place of $1$. To reach the sharp constant one needs directions in which the marginal of $K$ is close to Gaussian. The normals of $K$ need not be such directions. The point of the calibration in Proposition \ref{cal} is that nothing about the distribution of the normals is needed. Only the sections orthogonal to a random point of $K$, slightly perturbed by a Gaussian vector, enter the estimate, and for these Proposition \ref{clt} applies.
+
+\section{Preliminaries}
+The problem is linearly invariant, so we assume that $K$ is isotropic: if $X$ is uniformly distributed in $K$, then $\E X\otimes X=I_n$. Let $Y$ be an independent copy of $X$. For $w\ne0$ let $F(w)$ be the density of $\ip Yw$ at $0$ and put
+\begin{equation}\label{norm}
+N(w)=\frac1{F(w)}=\frac{|K|\,|w|}{|K\cap w^\perp|},\qquad N(0)=0.
+\end{equation}
+For a unit vector $\theta$ the density of $\ip Y\theta$ is even and log-concave with variance one. Such a density is largest at $0$, and its value there lies between $1/\sqrt{12}$ and $1/\sqrt2$ \cite{He,MP}. Hence
+\begin{equation}\label{two}
+\sqrt2\,|w|\le N(w)\le\sqrt{12}\,|w| .
+\end{equation}
+
+Let $Z$ be a random vector with a density. Its Poincar\'e constant is at most $P$ if
+\[ \var g(Z)\le P\,\E|\nabla g(Z)|^2\qquad\text{for all locally Lipschitz $g$ with }g(Z)\in L^2 . \] If $Z$ is isotropic, linear functions $g$ show that $P\ge1$. Throughout, $c,C>0$ are universal constants that may change from line to line. We use the following facts about isotropic log-concave random vectors $Z$ in $\R^n$.
+\begin{itemize}
+\item[(a)] Its Poincar\'e constant is at most $C\log n$. This follows from Klartag's bound for the isoperimetric constant \cite{Kl} and Cheeger's inequality.
+\item[(b)] If its Poincar\'e constant is at most $P$ and $g$ is $L$-Lipschitz, then $\var g(Z)\le PL^2$ and, by \cite{GM,BL},
+\[ \P(|g(Z)-\E g(Z)|\ge r)\le C\exp\bigl(-cr/(L\sqrt P)\bigr)\qquad\text{for all }r>0. \]
+\item[(c)] $\P(|Z|\le\varepsilon\sqrt n)\le(C\varepsilon)^{c\sqrt n}$ for all $\varepsilon>0$ (Paouris \cite{Pa}).
+\end{itemize}
+We may assume that $n\ge n_0$ for a universal $n_0$, because for smaller $n$ Theorem \ref{seven} is trivial when $C$ is large. Fix $P=C\log n\ge1$ as in (a). By (b) we have $\E|Z|\ge\sqrt{n-P}$ and
+\begin{equation}\label{shell}
+\P\bigl(|Z|^2\le(1-\delta)n\bigr)\le C\exp\bigl(-c\,\delta\sqrt{n/P}\,\bigr)\qquad\text{for }\ \frac{CP}n\le\delta\le\frac12 .
+\end{equation}
+Together with (c) this gives
+\begin{equation}\label{small}
+\E\Bigl[\frac{\sqrt n}{|Z|}\,;\,|Z|^2\le\frac n2\Bigr]\le n\,\P\bigl(|Z|^2\le\tfrac n2\bigr)+\int_n^\infty\P\Bigl(|Z|\le\frac{\sqrt n}r\Bigr)dr\le\frac C{n^2},\qquad \E\frac n{|Z|^2}\le C .
+\end{equation}
+
+\section{The inner product of two independent vectors}
+Jiang, Lee and Vempala \cite{JLV} conjectured that for independent isotropic log-concave $Y,W$ the $W_2$ distance from $\ip YW/\sqrt n$ to a standard Gaussian is $O(n^{-1/2})$. By \cite[Theorem 7]{JLV} and Klartag's bound \cite{Kl} it is $O(n^{-1/2+\delta})$ for every $\delta>0$. Assuming two estimates of Letwin \cite[Theorems 1.2 and 2.5]{Le}, Liu \cite{Liu} proves the conjecture, with squared distance at most $20/n$. Since $|\E e^{isU}-\E e^{isV}|\le|s|\,W_2(U,V)$, either result could replace Proposition \ref{clt} below. It would give Theorem \ref{seven} with error $O(n^{-1/6+\delta})$ for every $\delta>0$, or $O(n^{-1/6}(\log n)^{1/3})$ subject to \cite{Le}. Proposition \ref{clt} gives the stated rate, has an elementary proof, and assumes a Poincar\'e constant instead of log-concavity.
+\begin{proposition}\label{clt}
+Let $Y,W$ be independent centered isotropic random vectors in $\R^n$ which have densities and Poincar\'e constants at most $P$. Then for all $s\in\R$
+\[ \Bigl|\E e^{is\ip YW/\sqrt n}-e^{-s^2/2}\Bigr|\ \le\ \frac P{\sqrt n}\,(2+|s|). \]
+\end{proposition}
+\begin{proof}
+Let $a(s)$ be the expectation on the left. Since $a(-s)=\overline{a(s)}$, we may assume $s\ge0$. We use a Stein kernel of $Y$, following \cite{CFP}. For centered locally Lipschitz vector fields $\varphi$ with $\varphi(Y)$ and $\nabla\varphi(Y)$ in $L^2$, the Cauchy--Schwarz and Poincar\'e inequalities and $\E|Y|^2=n$ give
+\[ |\E\ip Y{\varphi(Y)}|\le\sqrt n\,\bigl(\E|\varphi(Y)|^2\bigr)^{1/2}\le\sqrt{nP}\,\bigl(\E\|\nabla\varphi(Y)\|^2_{HS}\bigr)^{1/2}. \]
+Thus $\nabla\varphi\mapsto\E\ip Y{\varphi(Y)}$ is well defined and continuous on the gradients of such fields. By the Riesz theorem it is represented by a matrix-valued function $T$ in the closure of these gradients in $L^2$ of the law of $Y$, so that
+\begin{equation}\label{stein}
+\E\ip Y{\varphi(Y)}=\E\ip{T(Y)}{\nabla\varphi(Y)}_{HS},\qquad \E\|T(Y)\|_{HS}^2\le nP .
+\end{equation}
+Since $\E Y=0$, the identity extends to fields that are not centered, and by linearity to complex-valued ones. With $\varphi(y)=y$ we get $\E\tr T(Y)=n$. For fixed $w$ let $\varphi(y)=w\,e^{is\ip yw/\sqrt n}$, so that $\nabla\varphi(y)=\frac{is}{\sqrt n}\,w\otimes w\;e^{is\ip yw/\sqrt n}$. Since $\E|\ip YW|<\infty$ and $\E\bigl[\|T(Y)\|_{HS}|W|^2\bigr]=n\,\E\|T(Y)\|_{HS}<\infty$, we may differentiate under the expectation and average over $w=W$ to get
+\[ a'(s)=\frac i{\sqrt n}\,\E\ip YW e^{is\ip YW/\sqrt n}=-\frac sn\,\E\,\ip{T(Y)W}{W}\,e^{is\ip YW/\sqrt n}. \]
+
+First we replace $\ip{T(Y)W}W$ by $\tr T(Y)$. For fixed $y$ the variable $\ip{T(y)W}W$ has mean $\tr T(y)$ and variance at most $P\,\E|(T(y)+T(y)^*)W|^2\le4P\|T(y)\|_{HS}^2$. To see this, apply the Poincar\'e inequality to the quadratic form truncated at $\pm M$, which only decreases the norm of the gradient, and let $M\to\infty$, using dominated convergence for the means and Fatou's lemma for the variances. The replacement therefore changes the right-hand side by at most
+\[ \frac sn\,2\sqrt P\;\E\|T(Y)\|_{HS}\ \le\ \frac{2sP}{\sqrt n}. \]
+What remains is $-\frac sn\E\tr T(Y)\,\psi(Y)$ with $\psi(y)=\E e^{is\ip yW/\sqrt n}$, and $\E\psi(Y)=a(s)$. We have $\nabla\psi(y)=\frac{is}{\sqrt n}\,q$, where $q=\E We^{is\ip yW/\sqrt n}\in\mathbb C^n$. Since $W$ is isotropic,
+\[ |q|^2=\E\,e^{is\ip yW/\sqrt n}\sum_jW_j\bar q_j\le\Bigl(\E\Bigl|\sum_jW_j\bar q_j\Bigr|^2\Bigr)^{1/2}=|q|, \]
+so $|q|\le1$, and $\E|\psi(Y)-a(s)|^2\le Ps^2/n$ by the Poincar\'e inequality for $Y$. Moreover $\E(\tr T(Y))^2\le n\,\E\|T(Y)\|^2_{HS}\le n^2P$. Hence, by the Cauchy--Schwarz inequality,
+\[ \Bigl|\frac sn\,\E\tr T(Y)\,\psi(Y)-s\,a(s)\Bigr|=\frac sn\Bigl|\E\tr T(Y)\,(\psi(Y)-a(s))\Bigr|\le\frac sn\cdot n\sqrt P\cdot\sqrt{\frac{Ps^2}n}=\frac{Ps^2}{\sqrt n}. \]
+Altogether $|a'(s)+s\,a(s)|\le\frac P{\sqrt n}(2s+s^2)$. Since $a(0)=1$,
+\[ |a(s)-e^{-s^2/2}|\le\frac P{\sqrt n}\int_0^s e^{-(s^2-r^2)/2}(2r+r^2)\,dr\le\frac{P(2+s)}{\sqrt n}\int_0^s r\,e^{-(s^2-r^2)/2}\,dr\le\frac{P(2+s)}{\sqrt n}.\qedhere \]
+\end{proof}
+
+\section{Proof of Theorem \ref{seven}}
+By \eqref{norm}, $J(K)=|K|^{-1}\int_{\partial K}N(\nu)\,dS$. By Busemann's theorem \cite{Bu} the function $N$ is a norm, so \eqref{two} shows that $N$ is $\sqrt{12}$-Lipschitz. Let $G$ be a standard Gaussian vector in $\R^n$, independent of $X$ and $Y$.
+
+\begin{proposition}[Calibration]\label{cal}
+Let $m(t)=\E N(X+\sqrt t\,G)$. Then $J(K)\ge 2m'(t)$ for every $t>0$, and consequently
+\[ J(K)\ \ge\ \frac2\tau\,\bigl(m(2\tau)-m(\tau)\bigr)\qquad(\tau>0). \]
+\end{proposition}
+\begin{proof}
+Put $N_t(x)=\E N(x+\sqrt t\,G)$. This function is smooth, satisfies $\partial_tN_t=\frac12\Delta N_t$, and $\nabla N_t(x)=\E\,\nabla N(x+\sqrt t\,G)$. Since $N$ is a norm, $\ip{\nabla N(w)}{u}\le N(u)$ for all $u$ whenever the gradient exists. Averaging gives $\ip{\nabla N_t(x)}{u}\le N(u)$ for all $x$ and $u$. We use this with $u=\nu(x)$ and apply the divergence theorem:
+\[ |K|\,J(K)=\int_{\partial K}N(\nu)\,dS\ \ge\ \int_{\partial K}\ip{\nabla N_t}{\nu}\,dS=\int_K\Delta N_t\,dx=|K|\,\E\,\Delta N_t(X)=2|K|\,m'(t). \]
+The second claim follows by integration over $[\tau,2\tau]$.
+\end{proof}
+
+The point $x+\sqrt t\,G$ at which the gradient is taken need not be related to the normal $\nu(x)$. This is why no information about the normals of $K$ is needed.
+
+For $0<t\le1$ let $W=(X+\sqrt t\,G)/\sqrt{1+t}$. This vector is isotropic and log-concave. Poincar\'e constants are subadditive for sums of independent vectors, so the Poincar\'e constant of $W$ is at most $(P+t)/(1+t)\le P$. Let $Q=N(W)/\sqrt n$. Then $1/Q$ is the density at $0$ of $\ip Yw/\sqrt n$ for $w=W$, and
+\begin{equation}\label{mt}
+m(t)=\sqrt{n(1+t)}\;\E Q .
+\end{equation}
+
+\begin{lemma}\label{dens}
+For $n\ge n_0$ and $0<t\le1$ we have $\bigl|\E\frac1Q-\frac1{\sqrt{2\pi}}\bigr|\le C\varepsilon_t$, where $\varepsilon_t=\dfrac{P\log n}{\sqrt n\,t}$.
+\end{lemma}
+\begin{proof}
+Let $p$ be the density of $S=\ip YW/\sqrt n$. Given $W=w$, the density of $S$ is even and log-concave, so it is largest at $0$ and continuous there. By \eqref{two} and \eqref{small} its value at $0$ has finite expectation, and dominated convergence shows that $p$ is continuous at $0$ with $p(0)=\E\frac1Q$. Let $a(s)=\E e^{isS}$. Integrating over $G$ first,
+\[ |a(s)|\le\E\exp\Bigl(-\frac{s^2t|Y|^2}{2n(1+t)}\Bigr)\le\E\exp\Bigl(-\frac{s^2t|Y|^2}{4n}\Bigr). \]
+The right-hand side is integrable in $s$, since $\E|Y|^{-1}<\infty$. By Fourier inversion
+\[ \Bigl|p(0)-\frac1{\sqrt{2\pi}}\Bigr|\le\frac1\pi\int_0^\infty|a(s)-e^{-s^2/2}|\,ds . \]
+Let $s_1=\sqrt{64\log n/t}\ge1$. By Proposition \ref{clt} the integral over $[0,s_1]$ is at most $\frac P{\sqrt n}\bigl(2s_1+\frac{s_1^2}2\bigr)\le C\varepsilon_t$. For the tail we have $\int_{s_1}^\infty e^{-s^2/2}ds\le n^{-32}$. On the event $|Y|^2>n/2$ we use $\int_{s_1}^\infty e^{-s^2t/8}ds\le Ct^{-1/2}n^{-8}$. On its complement we use $\int_0^\infty e^{-s^2t|Y|^2/4n}ds=\sqrt{\pi n/t}\,/|Y|$ and \eqref{small}. The tail is therefore at most $Ct^{-1/2}n^{-2}\le C\varepsilon_t$.
+\end{proof}
+
+\begin{lemma}\label{inv}
+For $n\ge n_0$ and $0<t\le1$ we have $\bigl|\E Q-\sqrt{2\pi}\bigr|\le C\varepsilon_t$.
+\end{lemma}
+\begin{proof}
+Put $\mu=\E Q$. By \eqref{two} and $\E|W|\ge\sqrt{n-P}$ we have $1\le\mu\le\sqrt{12}$. The function $w\mapsto N(w)/\sqrt n$ is $\sqrt{12/n}$-Lipschitz. Hence $\var Q\le12P/n$ and $\P(Q<\mu/2)\le Ce^{-c\sqrt{n/P}}$ by (b). From the identity
+\[ \frac1Q=\frac1\mu-\frac{Q-\mu}{\mu^2}+\frac{(Q-\mu)^2}{\mu^2Q} \]
+we get $0\le\E\frac1Q-\frac1\mu=\E\frac{(Q-\mu)^2}{\mu^2Q}$. On $\{Q\ge\mu/2\}$ the integrand is at most $2(Q-\mu)^2/\mu^3$, which contributes at most $24P/n$. On $\{Q<\mu/2\}$ it is at most $1/Q\le\sqrt n/(\sqrt2|W|)$. By the Cauchy--Schwarz inequality and \eqref{small} the contribution of this event is at most $Ce^{-c\sqrt{n/P}}\le C/n$. Thus $|\E\frac1Q-\frac1\mu|\le CP/n\le C\varepsilon_t$. Together with Lemma \ref{dens} this gives $|\frac1\mu-\frac1{\sqrt{2\pi}}|\le C\varepsilon_t$, and it remains to multiply by $\mu\sqrt{2\pi}\le\sqrt{24\pi}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{seven}]
+Let $0<\tau\le\frac12$. By Proposition \ref{cal}, \eqref{mt} and Lemma \ref{inv} with $t=\tau$ and $t=2\tau$,
+\[ J(K)\ge\frac{2\sqrt n}\tau\Bigl(\sqrt{2\pi}\,\bigl(\sqrt{1+2\tau}-\sqrt{1+\tau}\bigr)-C\varepsilon_\tau\Bigr). \]
+Here $\frac2\tau(\sqrt{1+2\tau}-\sqrt{1+\tau})=\frac2{\sqrt{1+2\tau}+\sqrt{1+\tau}}\ge\frac1{\sqrt{1+2\tau}}\ge1-\tau$. Hence
+\[ J(K)\ge\sqrt{2\pi n}\,\Bigl(1-\tau-\frac{C\varepsilon_\tau}\tau\Bigr). \]
+Choose $\tau=\bigl(P\log n/\sqrt n\bigr)^{1/3}$, which is at most $\frac12$ for $n\ge n_0$. Then $\varepsilon_\tau/\tau=\tau$, and $\tau\le C(\log n)^{2/3}n^{-1/6}$. Finally
+\[ J(B^n)=\frac{n\kappa_n}{\kappa_{n-1}}=2\sqrt\pi\,\frac{\Gamma(\frac{n+1}2)}{\Gamma(\frac n2)}\le\sqrt{2\pi n}. \qedhere \]
+\end{proof}
+
+\begin{remarks}
+1. For a general bound $P$ on the Poincar\'e constant of isotropic log-concave vectors in $\R^n$ the proof gives the error $C(P\log n/\sqrt n)^{1/3}$. For asymptotic optimality alone it therefore suffices that $P\log n=o(\sqrt n)$. The first bounds of this strength came with Chen's work on the Kannan--Lov\'asz--Simonovits conjecture \cite{Ch}. The rate in Theorem \ref{seven} uses $P=O(\log n)$. Song and Zhang \cite{SZ} have announced that $P=O(1)$. The proof would then give the error $O(n^{-1/6}(\log n)^{1/3})$.
+
+2. Theorem \ref{seven} has no slack in the leading constant. For an $\ell_1$-sum of two Euclidean balls of total dimension $n$ one computes $J=J(B^{n+1})$, although these bodies are far from ellipsoids.
+
+\end{remarks}
+
+\paragraph{Origin of this note.} The arguments were found and written by Anthropic's Claude working inside the BIOS $\times$ Delirium Research Lab. Three language models, Google's Gemini 4 Neon, OpenAI's GPT-6.3 and a separate run of Claude, were each given the full text of an earlier version and asked to break the proof. None found an error in the proof. The separate run of Claude suggested the better exponent in the final step, and this version takes up the other remarks. No person has refereed the note. The literature search was updated on 1 January 2027.
+
+\begin{thebibliography}{99}\small
+\bibitem{BL} S. Bobkov and M. Ledoux, Poincar\'e's inequalities and Talagrand's concentration phenomenon for the exponential distribution, \emph{Probab. Theory Related Fields} 107 (1997), 383--400.
+\bibitem{Bu} H. Busemann, A theorem on convex bodies of the Brunn--Minkowski type, \emph{Proc. Nat. Acad. Sci. U.S.A.} 35 (1949), 27--31.
+\bibitem{BP} H. Busemann and C. M. Petty, Problems on convex bodies, \emph{Math. Scand.} 4 (1956), 88--94.
+\bibitem{Ch} Y. Chen, An almost constant lower bound of the isoperimetric coefficient in the KLS conjecture, \emph{Geom. Funct. Anal.} 31 (2021), 34--61.
+\bibitem{CFP} T. A. Courtade, M. Fathi and A. Pananjady, Existence of Stein kernels under a spectral gap, and discrepancy bounds, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} 55 (2019), 777--790.
+\bibitem{GM} M. Gromov and V. D. Milman, A topological application of the isoperimetric inequality, \emph{Amer. J. Math.} 105 (1983), 843--854.
+\bibitem{He} D. Hensley, Slicing convex bodies---bounds for slice area in terms of the body's covariance, \emph{Proc. Amer. Math. Soc.} 79 (1980), 619--625.
+\bibitem{JLV} H. Jiang, Y. T. Lee and S. S. Vempala, A generalized central limit conjecture for convex bodies, arXiv:1909.13127, 28 September 2019.
+\bibitem{Kl} B. Klartag, Logarithmic bounds for isoperimetry and slices of convex sets, \emph{Ars Inven. Anal.} (2023), Paper No. 4.
+\bibitem{Le} B. Letwin, The KLS constant is $O(\log^{1/4}n)$, arXiv:2607.24164, 27 July 2026.
+\bibitem{Liu} T. Liu, Stein kernels and normal approximation for log-concave bilinear forms, arXiv:2608.27657, 27 August 2026, revised 1 September 2026.
+\bibitem{MP} V. D. Milman and A. Pajor, Isotropic position and inertia ellipsoids and zonoids of the unit ball of a normed $n$-dimensional space, in \emph{Geometric Aspects of Functional Analysis (1987--88)}, Lecture Notes in Math. 1376, Springer, 1989, 64--104.
+\bibitem{Pa} G. Paouris, Small ball probability estimates for log-concave measures, \emph{Trans. Amer. Math. Soc.} 364 (2012), 287--308.
+\bibitem{Pr} A. Prymak, On the seventh Busemann--Petty problem, arXiv:2612.39407 (2026).
+\bibitem{RTYZ} D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, Solutions to the sixth and eighth Busemann--Petty problems in $\mathbb R^3$, arXiv:2612.37716, 22 December 2026.
+\bibitem{SZ} Z. Song and X. Zhang, An $O(1)$ bound for the KLS constant, arXiv:2610.01447, 1 October 2026, revised 27 November 2026.
+\bibitem{Th} A. C. Thompson, \emph{Minkowski Geometry}, Encyclopedia Math. Appl. 63, Cambridge Univ. Press, 1996.
+\end{thebibliography}
+\end{document}

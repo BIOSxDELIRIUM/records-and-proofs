@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{proposition}[theorem]{Proposition}\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}\newtheorem*{remarks}{Remarks}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}\renewcommand{\P}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\var}{Var}
+\title{The sixth problem of Busemann and Petty in high dimensions}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{1 January 2027}
+\begin{document}\maketitle
+\begin{abstract}
+In 1956 Busemann and Petty asked which origin-symmetric convex bodies $K\subset\R^n$ minimize $\max_uh_K(u)|K\cap u^\perp|/|K|$, where $h_K$ is the support function. Up to a factor $1/n$ this is the share of $K$ filled by the largest cone with a central section as its base and with its apex in $K$. Ellipsoids are the only minimizers for $n=3$, as was proved in December 2026, and the same has been announced for $4\le n\le11$. We prove that ellipsoids are asymptotically optimal as $n\to\infty$: for every $K$ the quantity is at least $1-O(n^{-1/4}\sqrt{\log n})$ times its value for the ball. We also prove the exact inequality in all sufficiently high dimensions, with equality only for ellipsoids, for every body that lies in an ellipsoid and fills all but a small fixed fraction of it (the proof allows $2\cdot10^{-5}$). The first result rests on a central limit theorem for the inner product of two independent random points of $K$, the second on spherical harmonics and the isoperimetric inequality on the sphere.
+\end{abstract}
+
+\section{Introduction}
+Let $K=-K$ be a convex body in $\R^n$, $n\ge2$. Write $h_K(u)=\max_{x\in K}\ip xu$, let $|\cdot|$ denote volume in the relevant dimension and $\kappa_j$ the volume of the Euclidean ball $B^j$. In 1956 Busemann and Petty \cite{BP} posed ten problems about such bodies. The sixth one asks:
+
+\begin{center}\emph{Which $K$ minimize the quantity} $\ |K|^{-1}\max_{|u|=1}h_K(u)\,|K\cap u^\perp|$\,?\end{center}
+
+The largest cone with base $K\cap u^\perp$ and apex in $K$ has volume $\frac1nh_K(u)|K\cap u^\perp|$, so the question is how small the largest such cone can be. The quantity is invariant under invertible linear maps, and for ellipsoids it equals $\kappa_{n-1}/\kappa_n$. For $n=2$ ellipses are the only minimizers by the Blaschke--Santal\'o inequality, because then $|K\cap u^\perp|$ is twice the radial function of $K$ in the direction orthogonal to $u$. It is conjectured that ellipsoids are the answer in every dimension \cite{MMZ}. In December 2026 Fei \cite{Fei} and, independently, Ryabogin, Tatarko, Yaskin and Zvavitch \cite{RTYZ} proved that ellipsoids are the only minimizers for $n=3$. Both papers derive this from the sharp inequality $|K|^2|(IK)^\circ|\le64/27$, where $IK$ is the intersection body, and \cite{RTYZ} shows that the analogous inequality fails for $n\ge5$. For $4\le n\le11$ Koide \cite{Ko} has announced that ellipsoids are the only minimizers, and for every $n\ge3$ that up to linear maps they are strict local minimizers, in a neighbourhood of the ball whose size may depend on $n$. We are not aware of other results on Problem 6 for $n\ge4$ beyond constant factors. For the related fifth and eighth problems the case of bodies close to the ball was settled in \cite{ANRY}, and Shao \cite{Sh} has announced a solution of the fifth problem in all dimensions $n\ge3$.
+
+\begin{theorem}\label{six}
+There is a universal constant $C$ such that for every $n\ge2$ and every origin-symmetric convex body $K\subset\R^n$
+\[ \max_{|u|=1}h_K(u)\,|K\cap u^\perp|\ \ge\ \Bigl(1-C\,\frac{(\log n)^{1/2}}{n^{1/4}}\Bigr)\frac{\kappa_{n-1}}{\kappa_n}\,|K| . \]
+\end{theorem}
+
+\begin{theorem}\label{exact}
+There are universal constants $c_0>0$ and $N$ with the following property. Let $n\ge N$ and let $K\subset\R^n$ be an origin-symmetric convex body which is contained in an origin-symmetric ellipsoid $E$ with $|K|\ge(1-c_0)|E|$. Then
+\[ \max_{|u|=1}h_K(u)\,|K\cap u^\perp|\ \ge\ \frac{\kappa_{n-1}}{\kappa_n}\,|K| , \]
+with equality only if $K$ is an ellipsoid.
+\end{theorem}
+
+The hypothesis does not become more restrictive as $n$ grows, whereas the neighbourhood in the local result of \cite{Ko} may depend on $n$. It allows, for example, a ball from which arbitrarily many pairs of parallel hyperplanes cut off up to $c_0=2\cdot10^{-5}$ of its volume in all. It is satisfied whenever the Banach--Mazur distance of $K$ to the ball is at most $1+c_0/n$.
+
+Compared with \cite{Fei,RTYZ,Ko}, which concern $3\le n\le11$ or a neighbourhood of the ball that may depend on $n$, the new points are Theorem \ref{six}, which holds for all bodies in every dimension, and in Theorem \ref{exact} a neighbourhood whose size, measured by volume, does not depend on $n$. The estimate for inner products behind Theorem \ref{six} is close to known results, which are described in Section \ref{sec:inner}. As far as we know, the reduction of Problem 6 to this estimate in Section \ref{sec:six} is new.
+
+\paragraph{About the proofs.} Put $K$ in isotropic position, so that a random point $X$ of $K$ has covariance matrix $I_n$. All central sections then have volume at least $|K|/\sqrt{12}$, and $\max h_K\ge\sqrt{n+2}$. This gives an elementary bound with the constant $\sqrt{\pi/6}\approx0.72$ in place of $1$. To reach the sharp constant one needs a direction in which the marginal of $K$ is close to Gaussian and which is at the same time long enough. A direction $\theta$ chosen uniformly on the sphere will not do. For $K=[-\sqrt3,\sqrt3]^n\cap\sqrt n\,B^n$, whose covariance matrix tends to $I_n$, one finds $h_K(\theta)\approx0.984\sqrt n$ for typical $\theta$, and this loses a constant factor. We take the direction of a random point $X$ of $K$ itself. It satisfies $h_K(X/|X|)\ge|X|\approx\sqrt n$ automatically. The law of $X/|X|$ may give almost all its mass to a set of exponentially small spherical measure, so theorems about most directions on the sphere do not apply. Proposition \ref{clt} replaces them.
+
+For Theorem \ref{exact} we assume the opposite inequality $h_K(u)|K\cap u^\perp|\le\kappa_{n-1}\kappa_n^{-1}|K|$ for all $u$. After a linear normalization it says that the radial function of $K$ is bounded by an explicit expression in the spherical Radon transform of its own power. The normalization removes the harmonics of degree two of this power, all harmonics of degree at least four are strongly damped by the transform, and only degrees $k\equiv2\pmod4$, $k\ge6$, act in the wrong direction. This leads to an inequality of the form $g\le Cg/n$ for the square $g$ of the distance of $K$ to a ball in a suitable $L^2$ norm.
+
+\section{Preliminaries}\label{sec:prelim}
+The problem is linearly invariant, so in Sections \ref{sec:prelim}--\ref{sec:six} we assume that $K$ is isotropic: if $X$ is uniformly distributed in $K$, then $\E X\otimes X=I_n$. Let $Y$ be an independent copy of $X$. For $w\ne0$ let $F(w)$ be the density of $\ip Yw$ at $0$ and put
+\begin{equation}\label{norm}
+N(w)=\frac1{F(w)}=\frac{|K|\,|w|}{|K\cap w^\perp|},\qquad N(0)=0.
+\end{equation}
+For a unit vector $\theta$ the density of $\ip Y\theta$ is even and log-concave with variance one. Such a density is largest at $0$, and its value there lies between $1/\sqrt{12}$ and $1/\sqrt2$ \cite{He,MP}. Hence
+\begin{equation}\label{two}
+\sqrt2\,|w|\le N(w)\le\sqrt{12}\,|w| .
+\end{equation}
+
+Let $Z$ be a random vector with a density. Its Poincar\'e constant is at most $P$ if
+\[ \var g(Z)\le P\,\E|\nabla g(Z)|^2\qquad\text{for all locally Lipschitz $g$ with }g(Z)\in L^2 . \] If $Z$ is isotropic, linear functions $g$ show that $P\ge1$. Throughout, $c,C>0$ are universal constants that may change from line to line. We use the following facts about isotropic log-concave random vectors $Z$ in $\R^n$.
+\begin{itemize}
+\item[(a)] Its Poincar\'e constant is at most $C\log n$. This follows from Klartag's bound for the isoperimetric constant \cite{Kl} and Cheeger's inequality.
+\item[(b)] If its Poincar\'e constant is at most $P$ and $g$ is $L$-Lipschitz, then $\var g(Z)\le PL^2$ and, by \cite{GM,BL},
+\[ \P(|g(Z)-\E g(Z)|\ge r)\le C\exp\bigl(-cr/(L\sqrt P)\bigr)\qquad\text{for all }r>0. \]
+\item[(c)] $\P(|Z|\le\varepsilon\sqrt n)\le(C\varepsilon)^{c\sqrt n}$ for all $\varepsilon>0$ (Paouris \cite{Pa}).
+\end{itemize}
+We may assume that $n\ge n_0$ for a universal $n_0$, because for smaller $n$ Theorem \ref{six} is trivial when $C$ is large. Fix $P=C\log n\ge1$ as in (a). By (b) we have $\E|Z|\ge\sqrt{n-P}$ and
+\begin{equation}\label{shell}
+\P\bigl(|Z|^2\le(1-\delta)n\bigr)\le C\exp\bigl(-c\,\delta\sqrt{n/P}\,\bigr)\qquad\text{for }\ \frac{CP}n\le\delta\le\frac12 .
+\end{equation}
+Together with (c) this gives
+\begin{equation}\label{small}
+\E\Bigl[\frac{\sqrt n}{|Z|}\,;\,|Z|^2\le\frac n2\Bigr]\le n\,\P\bigl(|Z|^2\le\tfrac n2\bigr)+\int_n^\infty\P\Bigl(|Z|\le\frac{\sqrt n}r\Bigr)dr\le\frac C{n^2} .
+\end{equation}
+
+\section{The inner product of two independent vectors}\label{sec:inner}
+Jiang, Lee and Vempala \cite{JLV} conjectured that the $W_2$ distance from $\ip YW/\sqrt n$ to a standard Gaussian is $O(n^{-1/2})$ for independent isotropic log-concave $Y,W$. By \cite[Theorem 7]{JLV} and Klartag's bound \cite{Kl} it is $O(n^{-1/2+\delta})$ for every $\delta>0$. Assuming two estimates of Letwin \cite[Theorems 1.2 and 2.5]{Le}, Liu \cite{Liu} proves the conjecture, with squared distance at most $20/n$. Since $|\E e^{isU}-\E e^{isV}|\le|s|\,W_2(U,V)$, either result could replace Proposition \ref{clt} in Section \ref{sec:six}. It would give Theorem \ref{six} with error $O(n^{-1/4+\delta})$ for every $\delta>0$, or $O(n^{-1/4})$ subject to \cite{Le}. Proposition \ref{clt} gives the stated rate with an elementary proof and assumes a Poincar\'e constant instead of log-concavity.
+
+\begin{proposition}\label{clt}
+Let $Y,W$ be independent centered isotropic random vectors in $\R^n$ which have densities and Poincar\'e constants at most $P$. Then for all $s\in\R$
+\[ \Bigl|\E e^{is\ip YW/\sqrt n}-e^{-s^2/2}\Bigr|\ \le\ \frac P{\sqrt n}\,(2+|s|). \]
+\end{proposition}
+\begin{proof}
+Let $a(s)$ be the expectation on the left. Since $a(-s)=\overline{a(s)}$, we may assume $s\ge0$. We use a Stein kernel of $Y$, following \cite{CFP}. For centered locally Lipschitz $H^1$ fields under the law $\mu$ of $Y$, Cauchy--Schwarz and Poincar\'e give
+\[ |\E\ip Y{\varphi(Y)}|\le\sqrt n\,\bigl(\E|\varphi(Y)|^2\bigr)^{1/2}\le\sqrt{nP}\,\bigl(\E\|\nabla\varphi(Y)\|^2_{HS}\bigr)^{1/2}. \]
+Thus $\nabla\varphi\mapsto\E\ip Y{\varphi(Y)}$ is well defined and continuous on the gradients. By Riesz its representative $T$ in their $L^2(\mu;\R^{n\times n})$ closure satisfies
+\begin{equation}\label{stein}
+\E\ip Y{\varphi(Y)}=\E\ip{T(Y)}{\nabla\varphi(Y)}_{HS},\qquad \E\|T(Y)\|_{HS}^2\le nP .
+\end{equation}
+Since $\E Y=0$, the identity extends to uncentered and complex fields. With $\varphi(y)=y$ we get $\E\tr T(Y)=n$. For fixed $w$ let $\varphi(y)=w\,e^{is\ip yw/\sqrt n}$, so that $\nabla\varphi(y)=\frac{is}{\sqrt n}\,w\otimes w\;e^{is\ip yw/\sqrt n}$. Since $\E|\ip YW|<\infty$ and $\E[\|T(Y)\|_{HS}|W|^2]=n\E\|T(Y)\|_{HS}<\infty$, we may differentiate under the expectation and average over $w=W$ to get
+\[ a'(s)=\frac i{\sqrt n}\,\E\ip YW e^{is\ip YW/\sqrt n}=-\frac sn\,\E\,\ip{T(Y)W}{W}\,e^{is\ip YW/\sqrt n}. \]
+
+First we replace $\ip{T(Y)W}W$ by $\tr T(Y)$. For fixed $y$ the variable $\ip{T(y)W}W$ has mean $\tr T(y)$ and variance at most $P\,\E|(T(y)+T(y)^*)W|^2\le4P\|T(y)\|_{HS}^2$. Apply Poincar\'e to the quadratic form truncated at $\pm M$, which only decreases the gradient norm. Then use dominated convergence for the means and Fatou's lemma for the variances. The replacement therefore changes the right-hand side by at most
+\[ \frac sn\,2\sqrt P\;\E\|T(Y)\|_{HS}\ \le\ \frac{2sP}{\sqrt n}. \]
+What remains is $-\frac sn\E\tr T(Y)\,\psi(Y)$ with $\psi(y)=\E e^{is\ip yW/\sqrt n}$, and $\E\psi(Y)=a(s)$. We have $\nabla\psi(y)=\frac{is}{\sqrt n}\,q$, where $q=\E We^{is\ip yW/\sqrt n}\in\mathbb C^n$. Since $W$ is isotropic,
+\[ |q|^2=\E\,e^{is\ip yW/\sqrt n}\sum_jW_j\bar q_j\le\Bigl(\E\Bigl|\sum_jW_j\bar q_j\Bigr|^2\Bigr)^{1/2}=|q|, \]
+so $|q|\le1$, and $\E|\psi(Y)-a(s)|^2\le Ps^2/n$ by the Poincar\'e inequality for $Y$. Moreover $\E(\tr T(Y))^2\le n\,\E\|T(Y)\|^2_{HS}\le n^2P$. Hence, by the Cauchy--Schwarz inequality,
+\[ \Bigl|\frac sn\,\E\tr T(Y)\,\psi(Y)-s\,a(s)\Bigr|=\frac sn\Bigl|\E\tr T(Y)\,(\psi(Y)-a(s))\Bigr|\le\frac sn\cdot n\sqrt P\cdot\sqrt{\frac{Ps^2}n}=\frac{Ps^2}{\sqrt n}. \]
+Altogether $|a'(s)+s\,a(s)|\le\frac P{\sqrt n}(2s+s^2)$. Since $a(0)=1$,
+\[ |a(s)-e^{-s^2/2}|\le\frac P{\sqrt n}\int_0^s e^{-(s^2-r^2)/2}(2r+r^2)\,dr\le\frac{P(2+s)}{\sqrt n}\int_0^s r\,e^{-(s^2-r^2)/2}\,dr\le\frac{P(2+s)}{\sqrt n}.\qedhere \]
+\end{proof}
+
+\section{Proof of Theorem \ref{six}}\label{sec:six}
+For $x\in K\setminus\{0\}$ let $b(x)=\sqrt n\,F(x)$, the density of $\ip Yx/\sqrt n$ at $0$. For $u=x/|x|$ we have $h_K(u)\ge|x|$, and by \eqref{norm} $|K\cap u^\perp|/|K|=|x|F(x)$. Therefore
+\begin{equation}\label{M}
+M:=\frac1{|K|}\max_{|u|=1}h_K(u)\,|K\cap u^\perp|\ \ge\ |x|^2F(x)=\frac{|x|^2}{\sqrt n}\,b(x)\qquad\text{for every }x\in K\setminus\{0\}.
+\end{equation}
+Put $\delta=C_1(\log n)\sqrt{P/n}$ with a large universal constant $C_1$; then $\delta\le\frac12$ for $n\ge n_0$. We take expectations in \eqref{M} over the event $A=\{|X|^2\ge(1-\delta)n\}$ and get
+\begin{equation}\label{MA}
+M\ \ge\ M\,\P(A)\ \ge\ (1-\delta)\sqrt n\;\E[b(X);A].
+\end{equation}
+By \eqref{two} we have $b(x)\le\sqrt n/(\sqrt2|x|)$. On $A^c\cap\{|X|^2>n/2\}$ this is at most $1$, so by \eqref{shell} and \eqref{small} $\E[b(X);A^c]\le\P(A^c)+C/n^2\le C/n^2$.
+
+It remains to bound $\E b(X)$ from below. For fixed $x$ the density of $\ip Yx/\sqrt n$ is largest at $0$. Hence $b(x)$ is at least the average of this density against a centered Gaussian weight $\varphi_\eta$ of standard deviation $\eta\in(0,1]$. By Fourier inversion for $\varphi_\eta$, Fubini's theorem and Proposition \ref{clt} with $W=X$,
+\begin{align*}
+\E b(X)&\ge\E\,\varphi_\eta\bigl(\ip YX/\sqrt n\bigr)=\frac1{2\pi}\int_{\R}\E e^{is\ip YX/\sqrt n}\,e^{-\eta^2s^2/2}\,ds\\
+&\ge\frac1{2\pi}\int_{\R}e^{-(1+\eta^2)s^2/2}\,ds-\frac P{\pi\sqrt n}\int_0^\infty(2+s)\,e^{-\eta^2s^2/2}\,ds\ \ge\ \frac1{\sqrt{2\pi}}\Bigl(1-\frac{\eta^2}2\Bigr)-\frac{CP}{\sqrt n\,\eta^2}.
+\end{align*}
+With $\eta=(P/\sqrt n)^{1/4}$ we obtain $\E b(X)\ge\frac1{\sqrt{2\pi}}\bigl(1-C(P/\sqrt n)^{1/2}\bigr)$. The errors $\delta$ and $C/n^2$ are smaller, so \eqref{MA} gives
+\[ M\ \ge\ \sqrt{\frac n{2\pi}}\,\Bigl(1-C\,\frac{(\log n)^{1/2}}{n^{1/4}}\Bigr). \]
+Finally $\Gamma(z+\frac12)\le\sqrt z\,\Gamma(z)$ with $z=\frac{n+1}2$ shows that $\dfrac{\kappa_{n-1}}{\kappa_n}=\dfrac{\Gamma(\frac n2+1)}{\sqrt\pi\,\Gamma(\frac{n+1}2)}\le\sqrt{\dfrac{n+1}{2\pi}}$. This proves Theorem \ref{six}. \qed
+
+\section{Proof of Theorem \ref{exact}}\label{near}
+Let $\sigma$ be the rotation-invariant probability measure on $S^{n-1}$; integrals without a domain are over $S^{n-1}$ with respect to $\sigma$, and $\|\cdot\|_p$ is the norm of $L^p(\sigma)$. Let $Rf(u)$ be the average of $f$ over the great subsphere $S^{n-1}\cap u^\perp$. If $\rho$ is the radial function of $K$, then
+\begin{equation}\label{polar}
+|K|=\kappa_n\int\rho^n\,d\sigma,\qquad |K\cap u^\perp|=\kappa_{n-1}\,(R\rho^{n-1})(u).
+\end{equation}
+We use the following facts.
+\begin{itemize}
+\item[(i)] We have $R1=1$, and on spherical harmonics of even degree $k\ge2$ the operator $R$ is multiplication by
+\[ r_k=(-1)^{k/2}\,\frac{1\cdot3\cdots(k-1)}{(n-1)(n+1)\cdots(n+k-3)}; \]
+see \cite{Gr}. The numbers $|r_k|$ decrease in $k$.
+\item[(ii)] $\|Rf\|_n\le\|f\|_{n/(n-1)}$ for bounded measurable $f\ge0$. For positive continuous $f$ this is Busemann's intersection inequality \cite{Bu2} in its form for star-shaped sets, see \cite{Ga}, with $\rho=f^{1/(n-1)}$ in \eqref{polar}. For measurable $f$, approximate in $L^{n/(n-1)}$ and use Fatou along a subsequence with almost everywhere convergence of the transforms, since $R$ contracts $L^1$.
+\item[(iii)] $\|f\|_q\le(q-1)^{k/2}\|f\|_2$ if $q\ge2$ and $f$ is the restriction to the sphere of a polynomial of degree at most $k$ (Beckner \cite{Be}).
+\item[(iv)] Let $A_d$ be the open $d$-neighbourhood, in geodesic distance, of a measurable $A\subset S^{n-1}$. If $0<d\le n^{-1/2}$, then
+\[ \sigma(A_d\setminus A)\ \ge\ c\sqrt n\,d\,\min\bigl(\sigma(A),1-\sigma(A)\bigr). \]
+For $a=\sigma(A)\le1/2$, L\'evy's inequality reduces this to a cap. For a cap of angular radius $t$ and measure $v$, $dv/dt=J(v)=c_n\sin^{n-2}t$. Since $J'(v)=(n-2)\cot t$ and $J(1/2)\asymp\sqrt n$, concavity gives $J(v)\ge2c\sqrt n\min(v,1-v)\ge c\sqrt n\,a$ until $v=3/4$, when the gain is already at least $1/4$. For $a>1/2$ put $B=S^{n-1}\setminus A_d$. Unless the gain is at least $(1-a)/2$, apply the first case to $B$, as $\sigma(B)>(1-a)/2$ and $B_d\setminus B\subset A_d\setminus A$.
+\end{itemize}
+
+In Problem 5, Shao \cite[Lemma 2.1]{Sh} removes degree two by maximizing $\int\rho^{n-1}d\sigma$ over volume-preserving linear images. We use the same moment but also bound the linear map.
+
+\begin{lemma}\label{pos}
+There are universal constants $N$ and $\eta_0>0$ with the following property. Let $n\ge N$, $0\le\eta\le\eta_0$, and let $K\subset B^n$ be an origin-symmetric convex body with $|K|\ge(1-\eta)\kappa_n$. Then there is a symmetric matrix $S$ with trace zero and $\|S\|_{HS}\le8\sqrt\eta$ such that the radial function $\rho$ of $e^SK$ satisfies $\int\rho^{n-1}\,u\otimes u\,d\sigma=\frac1n\int\rho^{n-1}d\sigma\;I_n$ and $\int\rho^nd\sigma\le\int\rho^{n-1}d\sigma$.
+\end{lemma}
+\begin{proof}
+Write $\|S\|$ for $\|S\|_{HS}$ and let $S$ range over the symmetric matrices with $\tr S=0$ and $\|S\|\le\frac1{20}$. Put $I(S)=\int_K|e^Sx|^{-1}dx$, $q(u)=\ip{Su}u$ and $p(u)=|Su|^2$. Then
+\[ \int q\,d\sigma=0,\qquad \|q\|_2\le\frac{2\|S\|}n,\qquad \int p\,d\sigma=\frac{\|S\|^2}n,\qquad \|p\|_2\le\frac{3\|S\|^2}n . \]
+From $1+2x+\frac{19}{10}x^2\le e^{2x}\le1+2x+3x^2$ for $|x|\le\frac1{20}$ we get $1+z\le|e^Su|^2\le1+2q+3p$ with $z=2q+\frac{19}{10}p$. Since $(1+z)^{-1/2}\le1-\frac z2+\frac{z^2}2$ for $|z|\le\frac19$ and $\int p^2d\sigma\le\|S\|^2\int p\,d\sigma$,
+\[ \int|e^Su|^{-1}d\sigma\le1-\frac{19}{20}\frac{\|S\|^2}n+\frac{16\|S\|^2}{n^2}+\frac{4\|S\|^4}n\le1-\frac{\|S\|^2}{2n}. \]
+On the other hand $|e^Su|^{-1}\ge1-\frac12(|e^Su|^2-1)\ge1-q-\frac32p$. Let $D=B^n\setminus K$, so that $|D|\le\eta\kappa_n$. By the Cauchy--Schwarz inequality
+\begin{align*}
+\int_D\Bigl(\frac1{|x|}-\frac1{|e^Sx|}\Bigr)dx&\le|D|^{1/2}\Bigl(\int_{B^n}\frac{(|q|+\frac32p)^2(x/|x|)}{|x|^2}\,dx\Bigr)^{1/2}\\
+&\le\sqrt{\eta\kappa_n}\,\sqrt{2\kappa_n}\,\Bigl(\|q\|_2+\tfrac32\|p\|_2\Bigr)\le\frac{4\sqrt\eta\,\kappa_n\|S\|}n .
+\end{align*}
+Subtracting the integrals over $D$ from those over $B^n$ we obtain
+\[ I(S)-I(0)\le\frac{n\kappa_n}{n-1}\Bigl(\int|e^Su|^{-1}d\sigma-1\Bigr)+\frac{4\sqrt\eta\,\kappa_n\|S\|}n\le\frac{\kappa_n\|S\|}n\Bigl(4\sqrt\eta-\frac{\|S\|}2\Bigr), \]
+which is negative for $\|S\|>8\sqrt\eta$. Thus for $\eta_0=2\cdot10^{-5}$ the maximum of $I$ on the compact set $\{\tr S=0,\ \|S\|\le1/20\}$ is attained at some $S$ with $\|S\|\le8\sqrt\eta<1/20$. Let $A$ be symmetric with $\tr A=0$. For small $\varepsilon$ the polar decomposition gives $e^{\varepsilon A}e^S=Oe^{S_\varepsilon}$ with $O$ orthogonal, $S_\varepsilon=\frac12\log(e^Se^{2\varepsilon A}e^S)$ symmetric, $\tr S_\varepsilon=0$ and $S_\varepsilon\to S$. Hence $\varepsilon\mapsto\int_K|e^{\varepsilon A}e^Sx|^{-1}dx=I(S_\varepsilon)$ has a maximum at $0$, and its derivative there vanishes. In polar coordinates this reads $\int\ip{Au}u\rho^{n-1}d\sigma=0$, which is the first claim. Finally, $\int\rho^nd\sigma\big/\int\rho^{n-1}d\sigma=\frac{n|K|}{(n-1)I(S)}\le\frac{n|K|}{(n-1)I(0)}$, and the last quantity is $\int\rho_K^nd\sigma\big/\int\rho_K^{n-1}d\sigma\le\max\rho_K\le1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{exact}]
+We may assume that the ellipsoid is $B^n$. Put $\eta=c_0=2\cdot10^{-5}$, apply $e^S$ from Lemma \ref{pos} and then a dilation by $s$, chosen so that the new body, again denoted by $K$, satisfies
+\begin{equation}\label{normal}
+\int\rho^n\,d\sigma=\int\rho^{n-1}\,d\sigma=:Z,\qquad G:=\rho^{n-1}/Z,\qquad \int G\,u\otimes u\,d\sigma=\tfrac1nI_n .
+\end{equation}
+By Lemma \ref{pos} we have $s\ge1$, and hence $Z=|K|/\kappa_n\ge1-c_0$. Let $h=h_K$. Suppose that
+\begin{equation}\label{contra}
+\max_uh(u)\,|K\cap u^\perp|\le\frac{\kappa_{n-1}}{\kappa_n}|K|,\qquad\text{that is,}\qquad h(u)\,RG(u)\le1\ \text{ for all }u ;
+\end{equation}
+the two forms agree by \eqref{polar}. We shall show that $K$ is a ball for $n\ge N$. This proves the theorem.
+
+\emph{Step 1: first bounds.} By \eqref{contra}, H\"older's inequality and the Blaschke--Santal\'o inequality $\int\rho^nd\sigma\int h^{-n}d\sigma\le1$,
+\[ 1=\int RG\,d\sigma\le\int\frac1h\,d\sigma\le\Bigl(\int h^{-n}d\sigma\Bigr)^{1/n}\le Z^{-1/n}. \]
+So $Z\le1$ and $s^n\le(1-c_0)^{-1}$. Since $K\subset s\,e^SB^n$ and $|e^{-S}u|^2\ge e^{-2\ip{Su}u}$ by Jensen's inequality,
+\begin{equation}\label{G}
+\rho\le h\le2,\qquad G(u)\le\frac{s^{n-1}}Z|e^{-S}u|^{-(n-1)}\le(1-c_0)^{-2}e^{f(u)},\qquad f(u)=(n-1)\ip{Su}u .
+\end{equation}
+The function $f$ is a spherical harmonic of degree two with $\|f\|_2\le\sqrt2\,\|S\|_{HS}$. By (iii), $\|f\|_j\le(j-1)\sqrt2\,\|S\|_{HS}$ for $j\ge2$. Since $\int f\,d\sigma=0$, $\|S\|_{HS}\le8\sqrt{c_0}$ and $(j-1)^j/j!\le e^j$, we get $\int e^{4f}d\sigma\le1+\sum_{j\ge2}(32e\sqrt{2c_0})^j<2$ and hence $\|G\|_4\le2$ by \eqref{G}. In particular
+\[ g:=\|G-1\|_2^2\le C . \]
+Next, $K$ contains a ball of radius $1/(3\sqrt n)$. Indeed, let $v$ be a unit vector. The set where $\rho<\frac12$ contributes at most $2^{1-n}/Z$ to $\int G\ip uv^2d\sigma=\frac1n$, so there is a point $u$ with $\rho(u)\ge\frac12$ and $\ip uv^2\ge\frac1{2n}$, and $h(v)\ge\rho(u)|\ip uv|\ge1/(3\sqrt n)$. Consequently $1/\rho$, which is the restriction of the norm with unit ball $K$, is $3\sqrt n$-Lipschitz, and
+\begin{equation}\label{lip}
+|\rho(u)-\rho(u')|\le12\sqrt n\,|u-u'| .
+\end{equation}
+
+\emph{Step 2: the function $e=RG-1$.} By \eqref{normal} the function $G-1$ has no harmonics of degree $0$ and $2$, and by symmetry none of odd degree. If $G_k$ is its component of degree $k$, then $e=\sum_{k\ge4}r_kG_k$, so
+\begin{equation}\label{e2}
+\|e\|_2\le r_4\sqrt g\le\frac{4\sqrt g}{n^2} .
+\end{equation}
+By \eqref{contra} we have $1+e\le1/h\le3\sqrt n$. Since parallel sections of $K$ are largest at the centre, $|K|\le2h(u)|K\cap u^\perp|$, and therefore $1+e(u)=RG(u)\ge\frac{\kappa_n}{2\kappa_{n-1}h(u)}\ge c/\sqrt n$.
+
+Split $e=e'+e''$, where $e'$ contains the degrees $k\le20$. By (iii), $\|e'\|_q\le(q-1)^{10}\|e'\|_2$ for $q\ge2$. A harmonic of degree $k\le20$ satisfies $\|G_k\|_\infty\le Cn^{k/2}\|G_k\|_2$, so $\|e'\|_\infty\le C$ and $\|e''\|_\infty\le C\sqrt n$. Finally $\|e''\|_2\le|r_{22}|\sqrt g\le Cn^{-11}\sqrt g$. It follows that
+\begin{equation}\label{Ge2}
+\int Ge^2d\sigma\le2\|G\|_2\|e'\|_4^2+2\|e''\|_2^2+2\|G-1\|_2\,\|e''\|_2\,\|e''\|_\infty\le\frac{Cg}{n^4} .
+\end{equation}
+
+\emph{Step 3: the deficit.} Put $\delta=\frac1{1+e}-\rho$. By \eqref{contra}, $\delta\ge\frac1{1+e}-h\ge0$. By \eqref{normal}, $\int G\rho\,d\sigma=1$. Hence
+\[ \int G\,\delta\,d\sigma=\int\frac G{1+e}\,d\sigma-1=-\int Ge\,d\sigma+\int\frac{Ge^2}{1+e}\,d\sigma . \]
+Here $-\int Ge\,d\sigma=-\int(G-1)R(G-1)d\sigma=-\sum_{k\ge4}r_k\|G_k\|_2^2\le|r_6|\,g$, because $r_4>0$ and $|r_k|\le|r_6|$ for $k\ge6$. By \eqref{Ge2} and the lower bound for $1+e$ the last integral is at most $C\sqrt n\cdot Cgn^{-4}$. Since $|r_6|\le16n^{-3}$,
+\begin{equation}\label{delta}
+\int G\,\delta\,d\sigma\le\frac{Cg}{n^3}.
+\end{equation}
+
+\emph{Step 4: isoperimetry.} Let $A=\{\delta\le\frac1n,\ |e|\le\frac1n\}$ and $d=n^{-3/2}$. Let $u\in A_d\setminus A$ with $|e(u)|\le\frac1n$, and let $u'\in A$ be a point at distance at most $d$ from $u$. Then $\delta(u)>\frac1n$, and by \eqref{lip} $\rho(u)\ge\rho(u')-\frac{12}n\ge1-\frac{14}n$, so $G(u)\ge c$ because $Z\le1$. By \eqref{delta} and \eqref{e2},
+\[ \sigma(A_d\setminus A)\le\sigma\bigl(|e|>\tfrac1n\bigr)+C\int G\,\mathbf 1_{\delta>1/n}\,d\sigma\le n^2\|e\|_2^2+Cn\int G\,\delta\,d\sigma\le\frac{Cg}{n^2}. \]
+By (iv) the left-hand side is at least $\frac cn\min(\sigma(A),1-\sigma(A))$. On the other hand \eqref{delta} and \eqref{Ge2} give $\int G\,\mathbf 1_{A^c}d\sigma\le Cgn^{-2}\le\frac12$, so $\sigma(A)\ge\bigl(\int G\mathbf 1_Ad\sigma\bigr)^2/\|G\|_2^2\ge c$. We conclude that
+\begin{equation}\label{Ac}
+\sigma(A^c)\le\frac{Cg}n .
+\end{equation}
+
+\emph{Step 5: conclusion.} We estimate $g=\int(G-1)^2d\sigma\le\int(G-\frac1Z)^2d\sigma$. On $A$ we have $|\rho-1|\le2|e|+\delta\le\frac3n$, hence $|G-\frac1Z|\le Cn(|e|+\delta)$ and $G\ge c$. Since $\delta^2\le\delta/n$ there, \eqref{e2} and \eqref{delta} give
+\[ \int_A\Bigl(G-\frac1Z\Bigr)^2d\sigma\le Cn^2\|e\|_2^2+Cn\int G\,\delta\,d\sigma\le\frac{Cg}{n^2}. \]
+On $A^c\cap\{|e|\le\frac1n\}$ we have $\rho\le\frac1{1+e}\le1+\frac2n$, so $G\le C$, and by \eqref{Ac} this set contributes at most $Cg/n$. It remains to consider $F=\{|e|>\frac1n\}$. There $(G-\frac1Z)^2\le2G^2+2Z^{-2}$ and $\sigma(F)\le Cgn^{-2}$, so we only need to show that $\int_FG^2d\sigma\le Cg/n$.
+
+If $g\ge n^{-4}$, we use $q=20$ in the bound for $\|e'\|_q$ and get $\sigma(|e'|>\frac1{2n})\le(2n\|e'\|_{20})^{20}\le Cn^{-20}$, while $\sigma(|e''|>\frac1{2n})\le4n^2\|e''\|_2^2\le Cn^{-20}$. Hence $\int_FG^2d\sigma\le\|G\|_4^2\,\sigma(F)^{1/2}\le Cn^{-10}\le Cgn^{-6}$.
+
+If $g<n^{-4}$, we use (ii). It gives $\|e\|_n\le\|R|G-1|\|_n\le\|G-1\|_{n/(n-1)}\le\sqrt g$, so $\sigma(F)\le(n\sqrt g)^n$. Since $\rho\le2$ and $Z\ge\frac12$, $\int_FG^2d\sigma\le4\cdot4^{n}(n\sqrt g)^n=4\,(4n\sqrt g)^2(4n\sqrt g)^{n-2}\le64\,n^2g\,(4/n)^{n-2}\le g/n$.
+
+Altogether $g\le Cg/n$, and therefore $g=0$ for $n\ge N$. Then $G$ and $\rho$ are constant, and $K$ is a ball.
+\end{proof}
+
+
+\begin{remarks}
+1. For asymptotic optimality alone it suffices that $P=o(\sqrt n)$, since the leading error is $O(\sqrt P\,n^{-1/4})$. Chen's work on the Kannan--Lov\'asz--Simonovits conjecture \cite{Ch} gave the first such bounds. The rate in Theorem \ref{six} uses $P=O(\log n)$. Song and Zhang \cite{SZ} have announced that $P=O(1)$. The proof would then give the error $O(n^{-1/4})$.
+
+2. In position \eqref{normal} the hypothesis of Theorem \ref{exact} gave $\rho\le h\le2$, $\|G\|_4\le2$ and $Z\ge\frac12$. The last two bounds suffice, because by convexity they bound $h$ by another universal constant. Take $x\in K$ with $|x|=H:=\max\rho=\max h$. Since $(3x+K)/4\subset K\cap\{|y|\ge H/2\}$, polar integration gives
+\[ 4^{-n}Z(H/2)^{3n-4}\le\int\rho^{4n-4}d\sigma=Z^4\|G\|_4^4 . \]
+As $Z\le1$, this bounds $H$ in terms of $\|G\|_4$. Other fixed bounds on $h$, $\|G\|_4$ and $1/Z$ only change the constants and $N$.
+
+3. It remains open whether the hypothesis of Theorem \ref{exact} can be removed, and whether the inequality holds in every dimension $n\ge4$; for $4\le n\le11$ it is announced in \cite{Ko}.
+\end{remarks}
+
+\paragraph{Origin of this note.} The arguments were found and written by Anthropic's Claude working inside the BIOS $\times$ Delirium Research Lab. Three language models, Google's Gemini 4 Neon, OpenAI's GPT-6.3 and a separate run of Anthropic's Claude Opus 5.5, were each given the full text of an earlier version and asked to break the proofs. None found an error in the proofs, and this version answers their remarks. No person has refereed the note. The literature search was updated on 1 January 2027.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{ANRY} M. A. Alfonseca, F. Nazarov, D. Ryabogin and V. Yaskin, A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball, \emph{Adv. Math.} 390 (2021), 107920.
+\bibitem{Be} W. Beckner, Sobolev inequalities, the Poisson semigroup, and analysis on the sphere $S^n$, \emph{Proc. Nat. Acad. Sci. U.S.A.} 89 (1992), 4816--4819.
+\bibitem{BL} S. Bobkov and M. Ledoux, Poincar\'e's inequalities and Talagrand's concentration phenomenon for the exponential distribution, \emph{Probab. Theory Related Fields} 107 (1997), 383--400.
+\bibitem{Bu2} H. Busemann, Volume in terms of concurrent cross-sections, \emph{Pacific J. Math.} 3 (1953), 1--12.
+\bibitem{BP} H. Busemann and C. M. Petty, Problems on convex bodies, \emph{Math. Scand.} 4 (1956), 88--94.
+\bibitem{Ch} Y. Chen, An almost constant lower bound of the isoperimetric coefficient in the KLS conjecture, \emph{Geom. Funct. Anal.} 31 (2021), 34--61.
+\bibitem{CFP} T. A. Courtade, M. Fathi and A. Pananjady, Existence of Stein kernels under a spectral gap, and discrepancy bounds, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} 55 (2019), 777--790.
+\bibitem{Fei} F. D. Fei, The sixth Busemann--Petty problem in dimension three, preprint, 15 December 2026, \url{https://doi.org/10.5281/zenodo.25217521}.
+\bibitem{Ga} R. J. Gardner, The dual Brunn--Minkowski theory for bounded Borel sets: Dual affine quermassintegrals and inequalities, \emph{Adv. Math.} 216 (2007), 358--386.
+\bibitem{Gr} H. Groemer, \emph{Geometric Applications of Fourier Series and Spherical Harmonics}, Encyclopedia Math. Appl. 61, Cambridge Univ. Press, 1996.
+\bibitem{GM} M. Gromov and V. D. Milman, A topological application of the isoperimetric inequality, \emph{Amer. J. Math.} 105 (1983), 843--854.
+\bibitem{He} D. Hensley, Slicing convex bodies---bounds for slice area in terms of the body's covariance, \emph{Proc. Amer. Math. Soc.} 79 (1980), 619--625.
+\bibitem{JLV} H. Jiang, Y. T. Lee and S. S. Vempala, A generalized central limit conjecture for convex bodies, arXiv:1909.13127, 28 September 2019.
+\bibitem{Kl} B. Klartag, Logarithmic bounds for isoperimetry and slices of convex sets, \emph{Ars Inven. Anal.} (2023), Paper No. 4.
+\bibitem{Ko} A. Koide, Central sections, maximal cones, and curvature rigidity, preprint, 23 December 2026, \url{https://doi.org/10.6084/m9.figshare.35478157.v1}.
+\bibitem{Le} B. Letwin, The KLS constant is $O(\log^{1/4} n)$, arXiv:2607.24164, 27 July 2026.
+\bibitem{Liu} T. Liu, Stein kernels and normal approximation for log-concave bilinear forms, arXiv:2608.27657, 27 August 2026, revised 1 September 2026.
+\bibitem{MMZ} H. Martini, Z. Mustafaev and S. M. Zarbaliev, Some new minimax inequalities for centered convex bodies, \emph{Aequationes Math.} 99 (2025), 1143--1152.
+\bibitem{MP} V. D. Milman and A. Pajor, Isotropic position and inertia ellipsoids and zonoids of the unit ball of a normed $n$-dimensional space, in \emph{Geometric Aspects of Functional Analysis (1987--88)}, Lecture Notes in Math. 1376, Springer, 1989, 64--104.
+\bibitem{Pa} G. Paouris, Small ball probability estimates for log-concave measures, \emph{Trans. Amer. Math. Soc.} 364 (2012), 287--308.
+\bibitem{RTYZ} D. Ryabogin, K. Tatarko, V. Yaskin and A. Zvavitch, Solutions to the sixth and eighth Busemann--Petty problems in $\mathbb R^3$, arXiv:2612.37716, 22 December 2026.
+\bibitem{Sh} S. Shao, Central sections, polarity, and the fifth problem of Busemann and Petty, arXiv:2612.41854, 25 December 2026.
+\bibitem{SZ} Z. Song and X. Zhang, An $O(1)$ bound for the KLS constant, arXiv:2610.01447, 1 October 2026, revised 27 November 2026.
+\end{thebibliography}
+\end{document}
