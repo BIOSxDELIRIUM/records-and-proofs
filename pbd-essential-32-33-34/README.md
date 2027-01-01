@@ -1,4 +1,6 @@
-# PBD Essentiality of 32, 33, and 34 in $N_5^\infty$
+# Lean proofs of the essentiality of 32, 33 and 34 in $N_5^\infty$
+
+**Correction (1 January 2027).** We omitted Ling and Colbourn’s 1996 paper. We have not read it. [Luc Teirlinck’s review](https://zbmath.org/1161257) credits them with determining the minimal generating set for $N_5^\infty$. Our contribution here is a formal proof of the three cases.
 
 **Author:** BIOS × Delirium Research Lab  
 **Verification:** Zero-import Lean 4.36.0 + `leanchecker` + `leanchecker-paranoid` + Rust `nanoda_bin` (only `{propext, Classical.choice, Quot.sound}`; zero `sorry`, zero `native_decide`, zero `Lean.ofReduceBool`)
@@ -7,7 +9,7 @@
 
 Let $N_5^\infty = \{1\} \cup \{v \in \mathbb{N} : v \ge 5\}$. In [`PbdEssential323334.lean`](PbdEssential323334.lean), a nontrivial pairwise balanced design on $v$ points with block sizes in $\{5, \dots, v-1\}$ is defined as `PbdEssential323334.NontrivialPBD5 v`: a list of duplicate-free blocks of `Fin v`, each of length $5 \le |B| < v$, such that every pair of distinct points $x \neq y \in \mathrm{Fin}\,v$ lies in a unique block index.
 
-All five headline theorems are unconditionally kernel-proved with zero external imports:
+The following statements are proved in Lean without external imports.
 
 | Lean Declaration (`PbdEssential323334.lean`) | Formal Statement | Summary |
 |---|---|---|
@@ -21,7 +23,18 @@ All five headline theorems are unconditionally kernel-proved with zero external 
 
 - **Trust boundary:** Zero external computation is assumed by the theorems; all five statements are checked directly by the Lean 4.36.0 kernel and independently replayed from exported NDJSON through `leanchecker`, `leanchecker-paranoid`, and Rust `nanoda_bin` (see [`verification/VERIFICATION_RECEIPT.json`](verification/VERIFICATION_RECEIPT.json) and [`verification/nanoda.log`](verification/nanoda.log)).
 - **Negative controls:** [`negative_control.lean`](negative_control.lean) (corrupted Singer set $\{0,1,3,8,12,19\} \bmod 31$) and [`neg_control_petersen.lean`](neg_control_petersen.lean) are strictly rejected by Lean (`rc != 0`); [`verify_637305.py`](verify_637305.py) and [`independent_verify_637305.py`](independent_verify_637305.py) independently cross-check the combinatorial reductions and negative controls.
-- **Literature caveat:** Essential basis orders for $N_5^\infty$ appear in the combinatorial design literature (including Colbourn & Dinitz, *Handbook of Combinatorial Designs*, 2nd ed., 2007, Table IV.3.23, which was not consulted directly here). Accordingly, this package claims a self-contained, zero-import machine-checked Lean 4 proof and makes no external mathematical priority claim.
+- **Sources.** The review of A. C. H. Ling and C. J. Colbourn, *Concerning the generating set of $\mathbb{Z}_{\ge n}$*, Congr. Numer. 114 (1996), 65–72, does not list the individual orders. We have not checked Table IV.3.23 of the *Handbook of Combinatorial Designs*.
+
+### How the three orders follow from earlier work
+
+[Ling’s thesis, Theorem 26, p. 27](https://uwspace.uwaterloo.ca/bitstreams/1f511ee8-219d-4dac-b725-dbbf66d7e57c/download#page=41) lists $32,33,34$ among the definite exceptions for block sizes $\lbrace 5,6,7\rbrace$. Here is why allowing larger proper blocks makes no difference.
+
+Fix a block $B$ of size $k$ and a point $x$ outside it. The $k$ blocks joining $x$ to the points of $B$ meet one another only at $x$. Each contains at least four points besides $x$, so $v-1\ge4k$. This leaves only $k=8$ to check, at $v=33,34$.
+
+- At 33 all eight joining blocks must have size 5 for every $x$. The blocks other than $B$ through a fixed point of $B$ would partition the 25 outside points into groups of four.
+- At 34 there is one extra point to account for at each $x$. A further block through $x$ would need at least four more points, so exactly one joining block has size 6 and the other seven have size 5. The size-6 blocks meeting $B$ would partition the 26 outside points into groups of five.
+
+Both partitions are impossible.
 
 ## Reproducibility
 

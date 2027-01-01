@@ -1,4 +1,6 @@
-# Exact Cycle-vs-Star Ramsey Numbers $R(C_6, K_{1,n}) = n + 5$ for $n \in \{13, 14, 15, 16, 17\}$
+# Lean proofs of $R(C_6,K_{1,n})=n+5$ for $13\le n\le17$
+
+**Correction (1 January 2027).** We incorrectly described these five cases as open. [Tomasz Dzido (2026, §4.4, Table 3 and Theorem 2, p. 2180)](https://www.sciencedirect.com/science/article/pii/S1877050926034460) gives all five values. Our contribution here is a Lean formalization.
 
 **Author:** BIOS × Delirium Research Lab  
 **Verification:** Zero-import Lean 4.36.0 + `leanchecker` + `leanchecker-paranoid` + Rust `nanoda_bin` (only `{propext, Classical.choice, Quot.sound}`; zero `sorry`, zero `native_decide`, zero `Lean.ofReduceBool`)
@@ -23,7 +25,7 @@ In [`RC6Star.lean`](RC6Star.lean), `RC6Star.IsRamseyC6Star n N` asserts both:
 
 - **Trust boundary:** All five exact values are unconditionally proved inside pure zero-import Lean 4.36.0 and independently replayed through `leanchecker`, `leanchecker-paranoid`, and Rust `nanoda_bin` (see [`verification/VERIFICATION_RECEIPT.json`](verification/VERIFICATION_RECEIPT.json) and [`verification/nanoda.log`](verification/nanoda.log)). The Rust solvers [`sms_c6.rs`](sms_c6.rs) and [`verify_no_shortcuts.rs`](verify_no_shortcuts.rs) and Python scripts [`verify_rc6.py`](verify_rc6.py) / [`verify_7034413.py`](verify_7034413.py) are corroborative only and are not proof assumptions.
 - **Negative controls:** [`negative_control.lean`](negative_control.lean), [`neg_7034413_star.lean`](neg_7034413_star.lean), and [`neg_7034413_c6_n16.lean`](neg_7034413_c6_n16.lean) mutate the lower-bound colorings to create a red $C_6$ or blue $K_{1,n}$ and are strictly rejected by Lean.
-- **Literature context:** Previous exact values were settled by Zhang, Broersma, and Chen (2016) for $n \le 11$ and Sun and Shao (2018) for $R(C_6, K_{1,12}) = 17$; according to Radziszowski's Dynamic Survey *Small Ramsey Numbers* (DS1, `10.37236/21`), the cases $n \ge 13$ remained open prior to this work.
+- **Earlier results.** [Radziszowski’s survey (revision 18)](https://www.combinatorics.org/ojs/index.php/eljc/article/download/DS1/pdf) records the cases through $n=11$ and Sun and Shao’s value 17 for $n=12$. Dzido’s Theorem 3 extends the stated range to $13\le n\le32$ using unpublished extremal graph data. The Lean proofs here cover only $13\le n\le17$.
 
 ## Reproducibility
 

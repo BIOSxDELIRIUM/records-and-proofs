@@ -1,5 +1,7 @@
 # Ramsey numbers of the four-cycle versus complete bipartite graphs
 
+**Correction (1 January 2027).** We incorrectly marked $R(C_4,K_{4,8})=22$ as new. Harborth and Mengersen (1996) gave the lower bound. The upper bound follows from Parsons (1975) and Lortz (2006). Our novelty claim for Theorem D starts at $q=5$.
+
 **BIOSxDELIRIUM lab**
 
 Version 7, 25 December 2026. New in this version: corrections about what was known before. The values $R(C_4,K_{3,24})$, $R(C_4,K_{3,31})$, $R(C_4,K_{2,24})$ and $R(C_4,K_{2,25})$ and the constant for books with $k=2$ follow from earlier work; the theorems and the proofs are unchanged. Theorems H and I (Section 10) were new in version 6, Theorem G and the program for Table 5 in version 5, Theorems F and G (on paper) in version 4, Theorem E and the case $q=3$ of Theorem D in version 3, Theorem D for $q\ge4$ in version 2. Version 1 had the title "The Ramsey numbers $R(C_4,K_{3,n})$ and regular graphs of girth five".
@@ -72,12 +74,14 @@ The authors add that they can show equality in the second bound for $n=4$, and c
 
 The case $q=3$ is $R(C_4,K_{4,4})=14$, the case $n=4$ of [HM96], where no proof is given. For $q=2$ the first statement is false, since $R(C_4,K_{4,2})=9$ [HM96].
 
-**Table 2.** The first numbers in Theorem D.
+For $q=4$ we have $n=8$. In our notation $p=3$ and $s=4$, so [HM96, Theorem 3(ii), (19)] gives the lower bound $8+4\cdot3+2=22$. For the upper bound, take a red-blue colouring of $K_{22}$ with no red $C_4$. By Parsons’ $R(C_4,K_{1,17})=22$ [Par75, as stated in Lor06, Theorem 1], some vertex has at least 17 blue neighbours. Any 17 of them contain a blue $K_{3,8}$ by $R(C_4,K_{3,8})=17$ [Lor06, Lemma 8]. Adding the centre of the star to the part of size 3 gives a blue $K_{4,8}$.
+
+**Table 2.** The first numbers in Theorem D. Bold marks values for which we know of no earlier result.
 
 | $q$ | 3 | 4 | 5 | 7 | 8 | 9 | 11 | 13 | 16 | 17 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | $n=q^2-3q+4$ | 4 | 8 | 14 | 32 | 44 | 58 | 92 | 134 | 212 | 242 |
-| $R(C_4,K_{4,n})$ | 14 | **22** | **32** | **58** | **74** | **92** | **134** | **184** | **274** | **308** |
+| $R(C_4,K_{4,n})$ | 14 | 22 | **32** | **58** | **74** | **92** | **134** | **184** | **274** | **308** |
 | upper bound of [HM96] | 15 | 23 | 33 | 59 | 75 | 93 | 135 | 185 | 275 | 309 |
 
 For $K_{m,n}$ with arbitrary $m$ the lower bound in [HM96, Theorem 4] is $R(C_4,K_{m,n})\ge q^2+q+2$, where $q$ is a prime power and $n=q^2-(m-1)q+\binom{m-1}2+1\ge m$. For $m\le3$ equality holds [HM96], for $m=4$ this is Theorem D. For every $m$ equality holds if $q$ is large:
@@ -122,7 +126,7 @@ If $m\ge2$, then for every $\varepsilon>0$ there are infinitely many $n$ with $R
 
 *What is checked by machine.* Theorems A to I and Corollaries 1 to 4 are proved in Lean (Section 11). The Lean proofs do not rely on the literature: the second bound in (1) and the Hoffman–Singleton theorem are proved there too.
 
-*Novelty.* We found no source for Theorems A, C, D (with $q\ge4$), E (with $m\ge5$), F, G (with $m\ge4$) and H (with $m\ge4$), for the upper bound in Theorem I with $m\ge3$ and $F\ne3K_1$, for Corollary 2 with $q\ge5$ odd, or for $R(C_4,K_{3,13})=25$ and $R(C_4,K_{3,32})=51$. The cases left out are known or are other theorems here: E and H with $m\le3$ are in [HM96], and E with $m=4$ is Theorem D; the upper bound in I follows for $m=1$ from [Par75], for $m=2$ from [HM96] and [FRS78], and for $F=3K_1$ the bound (1) even gives $\frac72$ in the place of 4. We searched in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D to G all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. We have not read the full text of [Lor06]; according to [Rad26] and [Dyb12] it determines the values for $3\le n\le10$. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
+*Novelty.* We found no source for Theorems A, C, D (with $q\ge5$), E (with $m\ge5$), F, G (with $m\ge4$) and H (with $m\ge4$), for the upper bound in Theorem I with $m\ge3$ and $F\ne3K_1$, for Corollary 2 with $q\ge5$ odd, or for $R(C_4,K_{3,13})=25$ and $R(C_4,K_{3,32})=51$. The cases left out are known or are other theorems here: E and H with $m\le3$ are in [HM96], and E with $m=4$ is Theorem D; the upper bound in I follows for $m=1$ from [Par75], for $m=2$ from [HM96] and [FRS78], and for $F=3K_1$ the bound (1) even gives $\frac72$ in the place of 4. We searched in: the 2026 edition of the dynamic survey [Rad26]; the scan of [HM96]; arXiv; the 824 Zenodo records from September to 23 December 2026 that mention "Ramsey" (for Theorems D to G all 1,319 such records of 2026); GitHub; the Leaps in Bounds tables. [Lor06, Table 2] gives the values for $K_{3,n}$ with $3\le n\le10$. We checked Parsons’ star result in [Lor06, Theorem 1] and [Rad26, Table IVa]. We have not read [Par75] directly. For $K_{4,n}$ the survey [Rad26, §3.3] lists exact values only for $n=4,5,6$ (14, 15 and 16) and otherwise refers to [HM96].
 
 ## 2. Good graphs and the neighbourhood of a vertex
 
@@ -614,15 +618,15 @@ The mathematics, the programs, the Lean code and this text were produced from 22
 * [Dyb13] J. Dybizbański. On some Ramsey numbers of $C_4$ versus $K_{2,n}$. J. Combin. Math. Combin. Comput. 87 (2013) 137–145.
 * [ExJa] G. Exoo, R. Jajcay. Dynamic cage survey. Electron. J. Combin., Dynamic Survey DS16.
 * [FRS78] R. J. Faudree, C. C. Rousseau, J. Sheehan. More from the good book. Proc. 9th Southeastern Conf. on Combinatorics, Graph Theory, and Computing, Congr. Numer. 21 (1978) 289–299. We know its bound from [LLP23] and [DLLP25].
-* [HM96] M. Harborth, I. Mengersen. Some Ramsey numbers for complete bipartite graphs. Australas. J. Combin. 13 (1996) 119–128.
+* [HM96] M. Harborth, I. Mengersen. [Some Ramsey numbers for complete bipartite graphs](https://ajc.maths.uq.edu.au/download/13/ocr-ajc-v13-p119.pdf#page=8). Australas. J. Combin. 13 (1996) 119–128.
 * [HS60] A. J. Hoffman, R. R. Singleton. On Moore graphs with diameters 2 and 3. IBM J. Res. Develop. 4 (1960) 497–504.
 * [Jai26] B. Jain. The Ramsey numbers $R(C_4,K_{1,39})=46$ and $R(C_4,K_{1,42})=49$. Zenodo, 7 December 2026, doi:10.5281/zenodo.24956156.
 * [LLP23] T. Li, Q. Lin, X. Peng. Ramsey numbers of quadrilateral versus books. J. Graph Theory 103 (2023) 309–322, arXiv:2108.11201.
-* [Lor06] R. Lortz. A note on the Ramsey number of $K_{2,2}$ versus $K_{3,n}$. Discrete Math. 306 (2006) 2976–2982.
+* [Lor06] R. Lortz. [A note on the Ramsey number of $K_{2,2}$ versus $K_{3,n}$](https://doi.org/10.1016/j.disc.2005.10.037). Discrete Math. 306 (2006) 2976–2982.
 * [MP14] B. D. McKay, A. Piperno. Practical graph isomorphism, II. J. Symbolic Comput. 60 (2014) 94–112.
 * [Nag26] I. Nagpal. A certified computation of $R(C_4,K_{1,39})$. GitHub, 24 July 2026, [ramsey-c4-star39](https://github.com/suitedaces/ramsey-c4-star39).
 * [OW79] M. O'Keefe, P. K. Wong. A smallest graph of girth 5 and valency 6. J. Combin. Theory Ser. B 26 (1979) 145–149.
-* [Par75] T. D. Parsons. Ramsey graphs and block designs, I. Trans. Amer. Math. Soc. 209 (1975) 33–44.
+* [Par75] T. D. Parsons. [Ramsey graphs and block designs, I](https://doi.org/10.1090/S0002-9947-1975-0396317-X). Trans. Amer. Math. Soc. 209 (1975) 33–44.
 * [Rad26] S. P. Radziszowski. Small Ramsey numbers. Electron. J. Combin., Dynamic Survey DS1, revision 18 (24 April 2026).
 * [Rob64] N. Robertson. The smallest graph of girth 5 and valency 4. Bull. Amer. Math. Soc. 70 (1964) 824–825.
 * [SS26] D. Stevanović, I. Stanković. Witness colourings for 10 new lower bounds on small Ramsey numbers. Zenodo, version 2, 21 December 2026, doi:10.5281/zenodo.25480691.
