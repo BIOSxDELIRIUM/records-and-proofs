@@ -32,12 +32,12 @@ Self-contained Eleven-Ramsey-Tests packet: 11 R(C_4, K_{m,n})=3251 equivalences 
 |---|---:|---|
 | `README.md` | `5914` | `5a09f0080e36161bc587e3d618a02b4b612d642d7c89e18eca6419180175d778` |
 | `RU.md` | `6101` | `82f6bf978606abd38112ddd14105d5b4f86f7a8ba049d18f402261c97ffae4ce` |
-| `Eleven-Ramsey-Tests.pdf` | `257217` | `ec2ac89ec47feb9ef244a7e32ca4f1a72503346c46d70e8eb721a573e14684b7` |
+| `Eleven-Ramsey-Tests.pdf` | `257207` | `89d16de85144febc25dc486e09c2c58704fe679d9669dc63c875d3397fe68d9c` |
 | `eleven.typ` | `23601` | `4a3d9f62ee69fbade5340792e1d61f46ef1d5bc319b311ce59892a6711a3944a` |
 | `CITATION.cff` | `1060` | `da00ffbd298eca51ce5c693f4b6953da757568592c0abd55157ea74f9688ad5b` |
 | `LICENSE-CODE` | `1086` | `1646d9ec92e3baeb3180c1ff5ef7d3686f7e8fef757032e5e8afcbd385ffa6c6` |
 | `LICENSE-TEXT` | `1090` | `fb6982fb96df65c4720c0faa3fae98f3615ba3aa390d2dabdbf298a1a93c85c5` |
-| `SHA256SUMS` | `11881` | `0ea61a42c37f34325f6ce0e386028b0522c8e4b41e7bd54d55fb14b187ee8dea` |
+| `SHA256SUMS` | `11881` | `3b6acb6a6aba623481e86de8623c3472971f9b9161fda31df817912507d75bb5` |
 | `verify_packet.py` | `2758` | `765390314defd0d9fde38366b5ab142e2ff04e9b5f2e39ebce873ced5131b972` |
 | `witnesses.py` | `4055` | `b2c15e2c97d7df2e6c88e458050d344f7f1d5546a47a007e08e7e883a6ce05c6` |
 | `checks/final/Full.receipt.json` | `1887` | `b027f6e2ad9f0867e636d0038a5c9fd0546db1423378a670878fa66904856e56` |
