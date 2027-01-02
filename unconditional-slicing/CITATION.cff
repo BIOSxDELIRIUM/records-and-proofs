@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this paper or its programs, please cite it as below."
+title: "The sharp slicing inequality for unconditional convex bodies in dimension three"
+abstract: "A convex body is unconditional if it is symmetric with respect to every coordinate hyperplane. Every unconditional convex body K in R^3 satisfies det Cov K <= 12^{-3}|K|^2, that is, its isotropic constant is at most that of the cube, with equality exactly for parallelepipeds. In every dimension the same holds for unconditional bodies that are invariant under all permutations of n-1 of the coordinates, in particular for the unit balls of all norms invariant under permutations and sign changes, and for unconditional bodies with the coordinate permutation symmetries of a product of segments and rhombi. Using a theorem of Goel it also holds for bodies whose sections across one axis are diagonal images of one good body, such as the balls sum |x_i/a_i|^{p_i} <= 1 with p_i >= 1. The three-dimensional proof ends with a finite statement about six real parameters, verified by interval arithmetic."
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+license: "CC-BY-4.0"
+version: "1.0.0"
+date-released: "2027-01-02"
+keywords:
+  - isotropic constant
+  - slicing problem
+  - unconditional convex bodies
+  - cube
+  - Cartesian symmetric norms
+  - computer-assisted proof

@@ -1,0 +1,1108 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage{amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cK}{\mathcal K}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\title[Sharp slicing for unconditional bodies]{The sharp slicing inequality for unconditional\\ convex bodies in dimension three}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{2 January 2027}
+
+\begin{document}
+\begin{abstract}
+A convex body is unconditional if it is symmetric with respect to every
+coordinate hyperplane. We prove that every unconditional convex body
+$K\subset\R^3$ satisfies $\det\Cov K\le 12^{-3}|K|^2$, that is, its isotropic
+constant is at most that of the cube, with equality exactly for
+parallelepipeds. In every dimension we prove the same inequality, with its
+equality cases, for unconditional bodies that are invariant under all
+permutations of $n-1$ of the coordinates, in particular for the unit balls
+of all norms invariant under permutations and sign changes; more generally
+for every unconditional body that has the coordinate permutation symmetries
+of an unconditional parallelepiped. Using a theorem of Goel on bodies with
+box sections, we also obtain it for bodies whose sections across one axis are
+diagonal images of one body satisfying the inequality, such as the balls
+$\sum_i|x_i/a_i|^{p_i}\le1$ with $p_i\ge1$. The three-dimensional proof
+compares a maximizer with its coordinate sections and ends with a finite
+statement about six real parameters, which we verify by interval arithmetic.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a convex body $K\subset\R^n$ (a compact convex set with non-empty
+interior) let $|K|$ be its volume and $\Cov K$ the covariance matrix of the
+uniform probability measure on $K$. The isotropic constant $L_K$, defined by
+$L_K^{2n}=\det\Cov K/|K|^2$, is invariant under invertible affine maps.
+Bourgain's slicing problem asked whether $L_K$ is bounded by an absolute
+constant; Klartag and Lehec settled it \cite{KL}. The sharp versions ask for
+the extremal bodies. Among all convex bodies the simplex should have the
+largest isotropic constant; a proof is given in the preprint \cite{OA}. Among
+origin-symmetric bodies the cube should be extremal:
+\begin{equation}\label{sharp}
+ \det\Cov K\ \le\ 12^{-n}|K|^2,\qquad\text{that is}\qquad L_K\le L_{[-1,1]^n}=\tfrac1{\sqrt{12}}\qquad(K=-K),
+\end{equation}
+with equality only for parallelotopes. This goes back to a suggestion of
+K.~Ball \cite[p.~83]{Ba88}; the isotropic position behind it was developed
+by Milman and Pajor \cite{MP}. In the plane \eqref{sharp} is a theorem of
+Bisztriczky and B\"or\"oczky \cite{BB}; Campi and Gronchi \cite{CG} and
+Meckes \cite{Me} obtained more general planar inequalities, and for the equality
+case see also \cite{CG} and Saroglou's characterization of extremals
+\cite{Sa}. In recent preprints Goel proved that the cube is a strict local maximizer of the
+isotropic constant among symmetric bodies, up to linear maps, and that
+\eqref{sharp} holds in a dimension-free neighbourhood of the cube
+\cite{Go2,Go3}; he also showed that \eqref{sharp} and its entropy form,
+proposed by Fradelizi and Mar\'in Sola \cite{FMS}, stand or fall together
+\cite{Go1}. After work of Campi, Colesanti and Gronchi \cite{CCG} and of
+Rademacher \cite{Ra}, Kipp derived first-order conditions for maximizers of the
+isotropic constant and strong restrictions on maximizers, also among bodies with
+symmetries \cite{Ki1,Ki2}. Inequality \eqref{sharp} is preserved under $\ell_p$-sums
+\cite{LP}. For $n\ge3$ it is open. (The preprints \cite{OA,Go1,Go2,Go3,Go4,Go5,Go6,LP}
+have not been refereed, as far as we know; of them we use only \cite{Go6}, in
+Section~\ref{sec:diag}.)
+
+A convex body is \emph{unconditional} if it is symmetric with respect to
+every coordinate hyperplane, that is, $(x_1,\dots,x_n)\in K$ implies
+$(\pm x_1,\dots,\pm x_n)\in K$. Its covariance matrix is diagonal, and
+everything is determined by the positive part $K_+=K\cap[0,\infty)^n$, a
+convex body that contains, with every point $x$, the box $[0,x_1]\times\dots
+\times[0,x_n]$. For such bodies \eqref{sharp} reads
+\begin{equation}\label{U}
+ \prod_{i=1}^n\Bigl(3\int_{K_+}x_i^2\dd x\Bigr)\ \le\ |K_+|^{\,n+2}.
+\end{equation}
+For unconditional bodies the boundedness of $L_K$ was observed by Bourgain, see
+\cite{MP} and also \cite{BN}; the Loomis--Whitney inequality \cite{LW},
+together with the classical fact that an even log-concave density $\varphi$ on
+$\R$ has variance at most $1/(2\varphi(0)^2)$, gives $L_K\le1/\sqrt2$. Goel proved the sharp bound
+\eqref{U} for some classes of unconditional bodies, among them those whose non-empty
+coordinate sections contain $[-1,1]$ and each of whose coordinates is at most
+$17/16$ or rarely exceeds $1$ \cite{Go4}, and those defined by constraints on the sup-norms of sufficiently
+large coordinate blocks \cite{Go5}, and he noted that the unconditional case
+was not settled \cite{Go5}. The situation differs from that of the volume
+product, where Saint-Raymond proved Mahler's conjecture for all
+unconditional bodies long ago \cite{SR}.
+
+\subsection*{Results}
+\begin{theorem}\label{main3}
+Let $K\subset\R^3$ be an unconditional convex body. Then
+$\det\Cov K\le12^{-3}|K|^2$, with equality if and only if $K$ is a
+parallelepiped, that is, up to the order of the coordinates, a box or
+$[-a,a]\times\{(y,z):|y|/b+|z|/c\le1\}$ with $a,b,c>0$.
+\end{theorem}
+
+\begin{theorem}\label{mainsym}
+Let $n\ge2$ and let $K\subset\R^n$ be an unconditional convex body which,
+after a linear map $\diag(c_1,\dots,c_n)$ with all $c_i>0$, is invariant under all
+permutations of the first $n-1$ coordinates. Then $\det\Cov K\le12^{-n}|K|^2$.
+For $n\ge4$ equality holds only for boxes.
+\end{theorem}
+
+\begin{corollary}\label{norms}
+Let $\|\cdot\|$ be a norm on $\R^n$ that is invariant under permutations and
+sign changes of the coordinates, and $K$ its unit ball. Then
+$L_K\le1/\sqrt{12}$; for $n\ge3$ equality holds only for the cubes $[-a,a]^n$.
+\end{corollary}
+
+Theorem~\ref{mainsym} is a special case of a statement about groups of
+coordinate permutations (Theorem~\ref{groups}). Its most natural
+consequence: if an unconditional body has, after a positive diagonal map, all the
+coordinate permutation symmetries of a product of segments $[-1,1]$ and rhombi
+$|y|+|z|\le1$, which is an equality case of \eqref{sharp}, then it satisfies
+\eqref{sharp}.
+
+\begin{theorem}\label{mainpar}
+Let $n=m+2k\ge1$ with $m,k\ge0$, and $P=[-1,1]^m\times B\times\dots\times B$ with $k$ factors
+$B=\{(y,z):|y|+|z|\le1\}$. Let $K\subset\R^n$ be an unconditional convex body
+which, after a positive diagonal linear map, is invariant under every permutation of
+the coordinates that maps $P$ onto itself. Then $\det\Cov K\le12^{-n}|K|^2$,
+with equality only for parallelepipeds.
+\end{theorem}
+
+The last class is defined through one-dimensional families of sections.
+
+\begin{theorem}\label{mainballs}
+For every $n\ge1$, all $a_i>0$ and all $p_1,\dots,p_n\ge1$ the body
+$K=\{x\in\R^n:\sum_i|x_i/a_i|^{p_i}\le1\}$ satisfies
+$\det\Cov K\le12^{-n}|K|^2$, with equality only if $n=1$, or $n=2$ and
+$p_1=p_2=1$.
+\end{theorem}
+
+Theorem~\ref{mainballs} follows from Theorem~\ref{diagsec}: if the sections
+of an unconditional body across one coordinate axis are diagonal images
+$\diag(\lambda_1(|t|),\dots,\lambda_m(|t|))Q$ of one body $Q$ satisfying
+\eqref{sharp}, with concave nonincreasing profiles $\lambda_i$, then the body satisfies
+\eqref{sharp}. For boxes $Q$ this is a special case of Goel's theorem on
+bodies with parallelepiped sections \cite{Go6}, which we use; the extension
+to arbitrary $Q$ is a product formula. For equal exponents \eqref{sharp} is classical: it
+follows from the formulas for the volume and the second moments of the balls of
+$\ell_p^n$. With at most two distinct exponents
+the balls of Theorem~\ref{mainballs} are covered by Theorem~\ref{groups},
+and for $n=3$ by Theorem~\ref{main3}; with three or more distinct exponents
+and $n\ge4$ they are, to our knowledge, new. To our knowledge
+Theorem~\ref{main3} and Corollary~\ref{norms} are new as well; we searched
+arXiv and Zenodo on 2 January 2027.
+
+\subsection*{Why the triangle makes the problem delicate}
+In the positive orthant it is tempting to argue coordinate by coordinate:
+by induction over coordinate sections, by symmetrizations that keep the body
+unconditional, or by Loomis--Whitney type inequalities. Such arguments are
+naturally sharp for boxes. But the positive part of a parallelogram can be a
+right triangle, and the planar inequality $9\int_Px^2\int_Py^2\le|P|^4$ is an
+equality both for the square and for the triangle $\{x+y\le1\}$. These two
+bodies sit at the two ends of the range $[\frac12,1]$ of the ratio between
+the area and the product of the two intercepts, and the sharp planar bound
+of Lemma~\ref{planar}, $3\int x^2+3\int y^2\le2\eta^2-2(1-\eta)(\eta-\frac12)^2$ for
+intercepts $1$ and area $\eta$, reaches the value $2\eta^2$ needed for the
+inequality exactly at these two ends. In dimension
+three this has two consequences. First, the extremal bodies of the class are
+not all boxes: $[0,1]\times\{x+y\le1\}$ is extremal and is a cylinder in one
+coordinate direction only. Second, bodies built from triangles come very
+close to the bound without being extremal. The simplex
+$\operatorname{conv}(0,e_1,e_2,e_3)$, the positive part of the
+cross-polytope, has three coordinate sections that are right triangles,
+hence extremal in dimension two; its isotropic constant is only $0.47\%$
+below the cube's (Table~\ref{tab}), and it is a critical point of the basic
+first variation of the problem, the translation of a coordinate wall
+(Lemma~\ref{stat}). So an argument has to be exact at the box and at the
+prism over a triangle, and still find a margin at the simplex and at the
+square pyramid, whose value of the functional is the same. This is why our
+proof of Theorem~\ref{main3} ends with a finite computation, and why its
+margin is small: about $0.007$ in an inequality between numbers of size $5$.
+
+\subsection*{Method}
+We work with the positive part $K_+$ and the scale-invariant functional
+$F(K_+)=\sum_i\log(3\int x_i^2)-(n+2)\log|K_+|$. A maximizer exists, and
+translating one coordinate wall inwards or outwards gives one equation for
+each coordinate (Lemma~\ref{stat}). An exact identity compares $F(K)$ with
+$F(K_j)$ for the section $K_j=K\cap\{x_j=0\}$; it involves the chord lengths
+of $K$ in the direction $e_j$ over $K_j$, and the planar case of \eqref{U}
+makes $F(K_j)\le0$. For $n=3$ the chord lengths form a concave function of two
+variables, whose law we reduce to a two-parameter family by classical
+comparison arguments. If one coordinate has a nearly constant chord
+length, a Cauchy--Schwarz inequality shows that $F(K)\le F(K_j)$
+(Lemma~\ref{nearcyl}). Otherwise the three stationarity equations, combined
+with a sharp planar bound for the second moments of the sections by their
+area fraction, lead to a finite system of inequalities in six real
+parameters, which has no solution (Proposition~\ref{finite}). In the
+symmetric class of Theorem~\ref{mainsym} the second moments of the section
+$K_n$ are all equal, and the same identity with a sharp bound for the law of
+the chord lengths closes the argument by hand in every dimension; for
+Theorem~\ref{mainpar} we symmetrize one block of coordinates and then vary
+the profile of the resulting body.
+
+\subsection*{Human and computer parts}
+Everything is proved by hand except Proposition~\ref{finite}, a finite
+statement checked by interval arithmetic with outward rounding, and some
+polynomial identities and root isolations, checked in exact rational
+arithmetic. The programs are in the folder \texttt{code}; one command runs all
+of them in about a minute (Section~\ref{sec:comp}). Theorems~\ref{mainsym},
+\ref{mainpar} and Corollary~\ref{norms} are proved by hand, apart from a
+check in rational arithmetic of one explicit inequality for small values of
+a parameter (Lemma~\ref{law}); Theorem~\ref{mainballs} uses \cite{Go6}.
+
+\subsection*{Provenance}
+The results and proofs were found with the help of AI systems, in several
+independent attempts; two of them produced complete proofs of
+Theorem~\ref{main3}. We present the one that is easier to check by hand, and
+use the other as an independent check (Remark~\ref{second}). An AI referee
+checked the notes line by line, rederived the computer algebra and wrote the
+interval-arithmetic verifier of Proposition~\ref{finite} from its
+mathematical statement. A model of another family then read the paper section
+by section; the corrections it asked for are included. No human has refereed the
+proofs yet.
+
+\section{The functional and its first variation}\label{sec:var}
+
+\subsection{Down-closed bodies} Let $\cC_n$ be the class of convex bodies
+$K\subset[0,\infty)^n$ such that $0\le y\le x\in K$ (coordinatewise) implies
+$y\in K$. The positive parts of unconditional convex bodies are exactly the
+members of $\cC_n$: if $K\in\cC_n$ then $\tilde K=\{x:(|x_1|,\dots,|x_n|)\in
+K\}$ is convex and unconditional. For $K\in\cC_n$ put
+\[
+ F(K)=\sum_{i=1}^n\log\Bigl(3\int_Kx_i^2\dd x\Bigr)-(n+2)\log|K| .
+\]
+Since $\Cov\tilde K$ is diagonal with entries $\int_Kx_i^2/|K|$, and
+$|\tilde K|=2^n|K|$, one has
+\[
+ \frac{12^n\det\Cov\tilde K}{|\tilde K|^2}=e^{F(K)},\qquad\text{that is}\qquad
+ F(K)=2n\log\bigl(\sqrt{12}\,L_{\tilde K}\bigr).
+\]
+So \eqref{sharp} for $\tilde K$ is $F(K)\le0$. The functional is invariant under $x\mapsto Dx$ for positive
+diagonal $D$, additive under products, $F(K\times K')=F(K)+F(K')$, and
+vanishes for a segment $[0,a]$ and for a right triangle
+$T=\{x,y\ge0:x/a+y/b\le1\}$.
+
+\begin{lemma}\label{eqbodies}
+An unconditional convex body $\tilde K$ is a parallelepiped if and only if,
+up to the order of the coordinates, its positive part is a product of
+segments and right triangles lying in coordinate planes.
+\end{lemma}
+
+\begin{proof}
+A product of segments and right triangles is the positive part of a product
+of segments and rhombi, a parallelepiped. Conversely let $\tilde K$ be a
+parallelepiped with facet normals $\pm u_1,\dots,\pm u_n$. Each reflection
+$x_i\mapsto-x_i$ maps $\tilde K$ to itself, hence permutes the $n$ lines
+$\R u_k$. Let $S_k$ be the support of $u_k$. The images of $u_k$ under all sign
+changes of coordinates give $2^{|S_k|-1}$ different lines, which span
+$\R^{S_k}$ (the difference of $u_k$ and its mirror image in $x_i$ is a multiple of
+$e_i$) and are among the $n$ linearly independent normal lines; so
+$2^{|S_k|-1}\le|S_k|$, that is $|S_k|\le2$, and then the orbit of $\R u_k$
+consists of exactly $|S_k|$ lines. The orbits partition the $n$ independent
+lines, so the coordinate subspaces they span form a direct sum, and the
+supports of different orbits are disjoint. Reflections preserve the distance of
+a facet from the origin. An orbit with $|S_k|=1$ gives a pair of facets
+$x_i=\pm a$; an orbit with $|S_k|=2$ gives four facets $\pm x_i/b\pm x_l/c=1$.
+\end{proof}
+
+\subsection{Sections and chord functions} For $K\in\cC_n$, $n\ge2$, and a coordinate
+$j$ let $K_j=K\cap\{x_j=0\}$, regarded as a member of $\cC_{n-1}$. As $K$ is
+down-closed, $K_j$ is also the projection of $K$ along $e_j$. The chord
+function $\ell_j(y)=\max\{s:y+se_j\in K\}$ on $K_j$ is concave, nonincreasing
+in each variable, positive in the relative interior, and upper semicontinuous
+because $K$ is closed; so it is constant if it is constant almost everywhere.
+We put $a_j=\max\ell_j=
+\max_Kx_j$, and write $\E_K$, $\E_{K_j}$ for uniform averages. We say that $K$
+is in \emph{normal position} if $3\E_Kx_i^2=1$ for all $i$; every body can be
+brought into normal position by a diagonal map, and then $F(K)=-2\log|K|$. In
+normal position put $V=|K|$ and
+\[
+ p_j=\frac{|K_j|}V=\frac1{\E_{K_j}\ell_j},\quad
+ y_{ij}=3\E_{K_j}x_i^2\ (i\ne j),\quad
+ z_j=3\E_{K_j}\ell_j^2,\quad
+ g_j=\sum_{i\ne j}y_{ij}+z_j-(n+2).
+\]
+Since $3\int_Kx_j^2=\int_{K_j}\ell_j^3$ and $|K|=\int_{K_j}\ell_j$, normal
+position gives $\E_{K_j}\ell_j^3=\E_{K_j}\ell_j$. For a non-negative concave
+function $\ell\not\equiv0$ on a convex body we write $\rho_k=\E\ell^k/(\E\ell)^k$ and
+\begin{equation}\label{XvS}
+ X=\rho_3-1,\qquad v=\rho_2-1,\qquad S=3\Bigl(1-\frac{\rho_2}{\rho_3}\Bigr)=\frac{3(X-v)}{1+X}.
+\end{equation}
+By Chebyshev's integral inequality $\rho_3\ge\rho_2\ge1$, so $X,v,S\ge0$. For
+$\ell=\ell_j$ in normal position, $p_j^2=\rho_3$ and $z_j=3\rho_2/\rho_3=3-S$.
+
+\begin{lemma}[Section identity]\label{ident}
+In normal position,
+$F(K)-F(K_j)=\log p_j^2-\sum_{i\ne j}\log y_{ij}$.
+\end{lemma}
+
+\begin{proof}
+$3\int_{K_j}x_i^2=y_{ij}|K_j|$ and $|K_j|=p_jV$, so
+$F(K_j)=\sum_{i\ne j}\log y_{ij}-2\log(p_jV)$, while $F(K)=-2\log V$.
+\end{proof}
+
+\begin{lemma}[Maximizers are stationary]\label{stat}
+Let $\cK\subset\cC_n$ be a non-empty class which is invariant under positive
+diagonal maps and closed in $\cC_n$ for the Hausdorff metric, and which contains, with every $K$
+and every small $s>0$, the bodies $K+[0,se_j]$ and
+$(K-se_j)\cap[0,\infty)^n$. Then $F$ attains its maximum on $\cK$, and a
+maximizer in normal position has $g_j=0$. In particular this holds for
+$\cK=\cC_n$ and every $j$.
+\end{lemma}
+
+\begin{proof}
+Scale so that $\max_Kx_i=1$ for all $i$. Then
+$\operatorname{conv}(0,e_1,\dots,e_n)\subset K\subset[0,1]^n$; these bodies
+form a compact set on which $F$ is continuous, since $|K|$ and the $\int_Kx_i^2$
+are continuous and at least as large as for the simplex. Write
+$K=\{y+te_j:y\in K_j,\ 0\le t\le\ell_j(y)\}$. The two moves give bodies of
+$\cC_n$ and replace $\ell_j$ by $\ell_j+s$ and by $(\ell_j-s)_+$ over the same
+base $K_j$. At $s=0+$ the derivatives of $|K|$, $3\int_Kx_i^2$ $(i\ne j)$
+and $3\int_Kx_j^2=\int_{K_j}\ell_j^3$ are $\pm|K_j|$,
+$\pm3\int_{K_j}x_i^2$ and $\pm3\int_{K_j}\ell_j^2$, that is $\pm Vp_j$,
+$\pm Vp_jy_{ij}$ and $\pm Vp_jz_j$ (for the inward move use that
+$\int_{\{\ell_j\le s\}}(s-\ell_j)\le s\,|\{\ell_j\le s\}|=o(s)$). So the two
+one-sided derivatives of $F$ are $\pm p_jg_j$ with $p_j>0$, and at a maximizer
+neither is positive.
+\end{proof}
+
+\section{Laws of concave functions}\label{sec:laws}
+
+Let $\ell\ge0$ be a concave function on a convex body $A\subset\R^m$, positive
+in the interior, with maximum $a$. Put $\hat G(t)=|\{\ell>t\}|/|A|$ for $t\ge0$
+and $G(u)=\hat G(au)$ for $0\le u<1$. By the Brunn--Minkowski inequality
+\cite{Sch} $G^{1/m}$ is concave on $[0,1)$; $G$ is nonincreasing and $G(0)=1$.
+By Fubini,
+\[
+ \E\ell^k=\int_0^\infty kt^{k-1}\hat G(t)\dd t=a^kg_k,\qquad
+ g_k=g_k(G)=\int_0^1ku^{k-1}G(u)\dd u .
+\]
+All comparisons below use one principle. If a function $\varphi$ on an
+interval has, from left to right, the signs $+,-,+$ with changes at
+$s_1\le s_2$, then $\int(u-s_1)(u-s_2)\varphi\ge0$; with
+$\int\varphi=\int u\varphi=0$ this gives $\int u^2\varphi\ge0$. If there is at
+most one sign change, then $\int\varphi=\int u\varphi=0$ gives $\varphi=0$ almost
+everywhere, and on an interval in $[0,\infty)$ the equation $\int\varphi=0$ alone gives
+$\int u^2\varphi\le0$ for the signs $+,-$ and $\int u^2\varphi\ge0$ for $-,+$.
+The sign of $G-G'$ is that of $G^{1/m}-G'^{1/m}$, which is concave on every
+interval where $G'^{1/m}$ is affine. A concave function has at most two sign
+changes, in the order $-,+,-$; at most one, in the order $+,-$, if it vanishes at
+the left end point; and at most one, in the order $-,+$, if its limit at the
+right end point is $\ge0$.
+
+\begin{lemma}[Berwald \cite{Be}]\label{berwald}
+$\rho_2\le\frac{2(m+1)}{m+2}$ and $\rho_3\le\frac{6(m+1)^2}{(m+2)(m+3)}$, with
+equality for cones, $G(u)=(1-u)^m$.
+\end{lemma}
+
+From now on $m=2$. Then $\rho_2\le\frac32$ and $\rho_3\le\frac{27}{10}$. The
+\emph{truncated cones} are the laws $G_\theta(u)=(1-\theta u)^2$ on $[0,1)$,
+$0\le\theta\le1$; for them
+\[
+ g_1=1-\theta+\tfrac{\theta^2}3,\quad g_2=1-\tfrac{4\theta}3+\tfrac{\theta^2}2,\quad
+ g_3=1-\tfrac{3\theta}2+\tfrac{3\theta^2}5,
+\]
+and with $X(\theta)$, $v(\theta)$ defined by \eqref{XvS} a direct computation gives
+\begin{equation}\label{Xvmono}
+ X'(\theta)=\frac{81(1-\theta)^2(15-8\theta)}{10(\theta^2-3\theta+3)^4},\qquad
+ v'(\theta)=\frac{9(1-\theta)^2(2-\theta)}{(\theta^2-3\theta+3)^3}.
+\end{equation}
+So $X$ and $v$ increase from $0$ to $X(1)=\frac{17}{10}$, $v(1)=\frac12$.
+
+\begin{lemma}[Smallest third moment]\label{trunc}
+Let $m=2$ and let $\theta\in[0,1]$ be such that $v(\theta)=\rho_2(\ell)-1$.
+Then $\rho_3(\ell)\ge1+X(\theta)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{berwald} $\theta$ exists. Let $H(t)=(1-\theta t/c)^2$ on $[0,c)$
+and $H=0$ beyond, with $c$ chosen so that $\int H=\int\hat G$; as $\rho_2$ is
+the same, also $\int tH=\int t\hat G$. On $[0,\min(a,c))$ the difference
+$\hat G^{1/2}-H^{1/2}$ is concave and vanishes at $0$: signs $+,-$. If $a<c$,
+then $\hat G-H=-H<0$ on $[a,c)$ and the whole difference has at most one sign
+change, so $\hat G=H$, a contradiction. So $a\ge c$, $\hat G-H=\hat G\ge0$ on
+$[c,a)$, and the signs are at most $+,-,+$; hence $\int t^2(\hat G-H)\ge0$, that is
+$\E\ell^3\ge\int3t^2H$, and $\rho_3(\ell)\ge\rho_3(H)=1+X(\theta)$.
+\end{proof}
+
+\subsection{A two-parameter family} For $(\theta,c)\in[0,1]^2$ let $G^*_{\theta,c}$
+be the law with $\sqrt{G^*}=1-\theta u$ on $[0,c]$ and $\sqrt{G^*}$ linear from
+$1-\theta c$ at $u=c$ to $0$ at $u=1$. Its square root is concave (for $c<1$ the slopes
+are $-\theta\ge-(1-\theta c)/(1-c)$), pointwise nonincreasing in $\theta$ and
+nondecreasing in $c$. With $y=1-\theta c$ and $w=1-c$ its moments are
+\begin{equation}\label{gfam}
+\begin{aligned}
+ g_1&=c-\theta c^2+\tfrac13\theta^2c^3+\tfrac13y^2w,\\
+ g_2&=c^2-\tfrac43\theta c^3+\tfrac12\theta^2c^4+2y^2w\bigl(\tfrac13-\tfrac w4\bigr),\\
+ g_3&=c^3-\tfrac32\theta c^4+\tfrac35\theta^2c^5+3y^2w\bigl(\tfrac13-\tfrac w2+\tfrac{w^2}5\bigr),
+\end{aligned}
+\end{equation}
+and each $g_k$ is nonincreasing in $\theta$ and nondecreasing in $c$.
+
+\begin{lemma}[Largest second moment]\label{family}
+Let $m=2$ and let $G$ be the law of $\ell$. There is $(\theta,c)\in[0,1]^2$ with
+$g_1(G^*_{\theta,c})=g_1(G)$, $g_3(G^*_{\theta,c})=g_3(G)$ and
+$g_2(G^*_{\theta,c})\ge g_2(G)$.
+\end{lemma}
+
+\begin{proof}
+We have $\frac13\le g_1(G)\le1$, since $\sqrt G\ge1-u$ by concavity, and
+$g_1(G)=\frac13$ only if $G=(1-u)^2=G^*_{1,1}$. Let $g_1(G)>\frac13$. For
+$c\in(0,1]$ the function $\theta\mapsto g_1(G^*_{\theta,c})$ decreases strictly
+from $\frac{1+2c}3$ to $\frac13$. So the set $\{g_1(G^*)=g_1(G)\}$ contains an arc,
+given by one $\theta=\theta(c)$ for every $c\in[c_0,1]$, from a plateau
+$Q=G^*_{0,c_0}$, $c_0=\frac{3g_1(G)-1}2>0$, to a truncated cone
+$T=G^*_{\theta_0,1}$. The difference $G-T$ has the signs $+,-$ ($\sqrt
+G-\sqrt T$ is concave and vanishes at $0$), and $G-Q$ has the signs $-,+$
+($G\le1$ on $[0,c_0]$, and on $[c_0,1)$ the difference of square roots is
+concave with a limit $\ge0$ at $1$). Hence $g_3(Q)\le g_3(G)\le g_3(T)$, and by
+continuity some $G^*$ on the arc has $g_3(G^*)=g_3(G)$. Now
+$D=\sqrt G-\sqrt{G^*}$ is concave on $[0,c]$ with $D(0)=0$, signs $+,-$, and
+concave on $[c,1)$ with a limit $\ge0$ at $1$, signs $-,+$. So $G-G^*$ has at
+most the signs $+,-,+$, with changes $s_1\le c\le s_2\le1$, and since the integrals of
+$G-G^*$ against $1$ and $u^2$ vanish,
+\[
+ 0\ \le\ \int_0^1(u-s_1)(u-s_2)(G-G^*)\dd u\ =\ -\frac{s_1+s_2}2\,\bigl(g_2(G)-g_2(G^*)\bigr).
+\]
+As $s_1+s_2\ge c\ge c_0>0$, this gives $g_2(G^*)\ge g_2(G)$.
+\end{proof}
+
+\subsection{Normal position} Let $K\in\cC_3$ be in normal position and $G$ the
+law of $\ell_j$. Then $\E\ell_j^3=\E\ell_j$ reads $a_j^3g_3=a_jg_1$, so
+\begin{equation}\label{apz}
+ \alpha_j:=a_j^2=\frac{g_1}{g_3},\qquad p_j^2=\rho_3=\frac{g_3}{g_1^3},\qquad
+ z_j=3a_j^2g_2=\frac{3g_1g_2}{g_3},\qquad1\le\alpha_j\le\frac{10}3 .
+\end{equation}
+Here $\alpha_j\ge1$ because $G$ is nonincreasing (Chebyshev's integral
+inequality), and $\alpha_j\le\frac{10}3$ by the same inequality for the measure
+$(1-u)^2\dd u$, because $\sqrt G/(1-u)$ is nondecreasing ($\sqrt G$ is concave with a
+limit $\ge0$ at $1$) and $\int3u^2(1-u)^2/\int(1-u)^2=\frac3{10}$.
+For every $(\theta,c)\in[0,1]^2$ we define $\alpha$, $p>0$ and $z$ by the same formulas
+from the moments \eqref{gfam} of $G^*_{\theta,c}$.
+
+\section{The planar lemma}\label{sec:planar}
+
+\begin{lemma}\label{planar}
+Let $P\in\cC_2$ have intercepts $\max_Px=\max_Py=1$ and area $\eta$. Then
+$\frac12\le\eta\le1$, and $\mu=3\int_Px^2$, $\tau=3\int_Py^2$ satisfy
+\[
+ \mu,\tau\le S_0(\eta):=\frac{3\eta-1}2,\qquad
+ \mu+\tau\le P_0(\eta)+S_0(\eta)=2\eta^2-2(1-\eta)\bigl(\eta-\tfrac12\bigr)^2,
+\]
+where $P_0(\eta)=\eta(1-2\eta+2\eta^2)$.
+\end{lemma}
+
+\begin{proof}
+$P$ contains the triangle and lies in the square, so $\frac12\le\eta\le1$.
+Write $P=\{0\le x\le1,\ 0\le y\le\lambda(x)\}$ with $\lambda$ concave, continuous
+and nonincreasing on $[0,1]$, $\lambda(0)=1$, $\lambda(1)\ge0$. The linear function
+$1-(2-2\eta)x$ has the same integral as $\lambda$, and $\lambda$ minus it has at
+most the signs $+,-$, so
+$\mu=3\int x^2\lambda\le3\int x^2(1-(2-2\eta)x)=S_0$; $\tau\le S_0$ by
+symmetry. For the sum, $-\lambda'$ is nonnegative and nondecreasing, that is,
+$-\lambda'(1-t)=\int_{(t,1]}c^{-1}\dd\nu(c)$ for a measure $\nu$ on $(0,1]$ of mass
+$1-\lambda(1)$. With $\nu(\{0\})=\lambda(1)$ this gives
+$\lambda=\int\lambda_c\dd\nu(c)$, where $\lambda_c(x)=\min(1,(1-x)/c)$,
+$\lambda_0=1$, and $\nu$ is a probability measure on $[0,1]$. As
+$\int\lambda_c=1-c/2$, the mean of $\nu$ is $2(1-\eta)$. The function
+$J(\nu)=\int\lambda^3+3\int x^2\lambda=\tau+\mu$ is convex in $\nu$, and weakly
+continuous by dominated convergence, as $\lambda_c(x)$ is continuous in $c$ for
+$x<1$. So its maximum over the probability measures with a given mean is attained
+at an extreme point of this set, a measure with at most two atoms. For atoms at
+$kd\le d$, $0\le k,d\le1$, with weights $p$ and $q=1-p$ put $m=pk+q\in[k,1]$; then $\eta=1-md/2$ and direct
+integration gives the identity
+\[
+ P_0(\eta)+S_0(\eta)-J=\tfrac14\,pq(1-k)^2d\,B,\qquad B=3-(m-k)-4d+d^2(1+k+m).
+\]
+If $k+m\le1$, then $B$ decreases in $d\in[0,1]$ and $B(1)=2k\ge0$. If
+$w=k+m>1$, then $k\ge w-1$, and minimizing over $d$,
+$B\ge3-m+k-\frac4{1+w}\ge(1+w)-\frac4{1+w}>0$. So $J\le P_0+S_0$.
+\end{proof}
+
+\begin{corollary}\label{planarcor}
+\textup{(i)} $F(P)\le0$ for every $P\in\cC_2$, with equality only for
+rectangles and right triangles.
+\textup{(ii)} Let $A\in\cC_2$ have intercepts $a_1,a_2$ and area $\eta a_1a_2$,
+and $\alpha_i=a_i^2$. Then
+\[
+ 3\E_Ax_1^2+3\E_Ax_2^2\ \le\ \Phi(\alpha_1,\alpha_2;\eta):=\min(\alpha_1,\alpha_2)(1-2\eta+2\eta^2)
+ +\max(\alpha_1,\alpha_2)\,\frac{3-1/\eta}2 ,
+\]
+and $\Phi$ increases in $\eta\in[\frac12,1]$ and in its first two arguments.
+\end{corollary}
+
+\begin{proof}
+(i) After scaling the intercepts are $1$; then $4\mu\tau\le(\mu+\tau)^2\le4\eta^4$,
+which is $F(P)\le0$, and equality forces $\eta\in\{\frac12,1\}$, that is, $P$ is the
+triangle or the square.
+(ii) Scaling, $3\E_Ax_1^2=\alpha_1\mu/\eta$ and $3\E_Ax_2^2=\alpha_2\tau/\eta$. If
+$\alpha_1\le\alpha_2$, then $\alpha_1\mu+\alpha_2\tau=\alpha_1(\mu+\tau)+(\alpha_2-\alpha_1)\tau
+\le\alpha_1P_0+\alpha_2S_0$; the other case is symmetric. The monotonicity is
+$\partial_\eta\Phi=\min(\cdot)(4\eta-2)+\max(\cdot)/(2\eta^2)>0$ and positivity of
+both coefficients.
+\end{proof}
+
+\begin{lemma}\label{fourth}
+For $A\in\cC_2$ and either coordinate, $\E_Ax^4\le\frac{12}5(\E_Ax^2)^2$.
+\end{lemma}
+
+\begin{proof}
+The density $f$ of $x$ is concave on its support $[0,b_0]$. Let $T$ be the
+triangular density $\frac2b(1-\frac xb)$ on $[0,b]$ with the same second moment
+$b^2/6$ as $f$; its fourth moment is $b^4/15=\frac{12}5(b^2/6)^2$. Let $T_0$ be the
+triangular density on $[0,b_0]$. The difference $f-T_0$ is concave on $[0,b_0]$
+and $\ge0$ at $b_0$, so it has at most the signs $-,+$, and $\E_fx^2\ge b_0^2/6$,
+that is, $b\ge b_0$. So $f-T$ is concave on $[0,b_0]$ and $\le0$ on $(b_0,b]$, and
+has at most the signs $-,+,-$. As $\int(f-T)=\int x^2(f-T)=0$, the principle of
+Section~\ref{sec:laws} for $T-f$ in the variable $x^2$ gives
+$\int x^4(f-T)\le0$.
+\end{proof}
+
+\section{Dimension three}\label{sec:three}
+
+\begin{lemma}[Near a cylinder]\label{nearcyl}
+Let $K\in\cC_3$ be in normal position with $g_j=0$ and $X_j\le0.09$, where $X_j$ is
+the number $X$ of $\ell_j$ in \eqref{XvS}. Then
+$F(K)\le F(K_j)$, with equality only if $\ell_j$ is constant.
+\end{lemma}
+
+\begin{proof}
+Let $A=K_j$, $\ell=\ell_j$, $\hat\ell=\ell/\E_A\ell$, call the two other coordinates
+$x_1,x_2$ and the two numbers $y_{ij}$ accordingly $y_1,y_2$, and write $X,v,S$ for the quantities \eqref{XvS} of $\ell$.
+If $X=0$, then $\ell$ is constant. Let $X>0$ and suppose $F(K)\ge F(K_j)$.
+Stationarity gives $y_1+y_2=5-z_j=2+S$, and Lemma~\ref{ident} gives
+$y_1y_2\le p_j^2=1+X$, so $(y_1-y_2)^2\ge(2+S)^2-4(1+X)$. With
+$\xi_i=x_i^2/\E_Ax_i^2$, normal position says $\E_A[\hat\ell\xi_i]=1/y_i$, so
+$1/y_1-1/y_2=\E_A[(\hat\ell-1)(\xi_1-\xi_2)]$ and by Cauchy--Schwarz,
+$\xi_1\xi_2\ge0$ and Lemma~\ref{fourth},
+$(1/y_1-1/y_2)^2\le v(\E\xi_1^2+\E\xi_2^2)\le\frac{24}5v$. Multiplying by
+$(y_1y_2)^2\le(1+X)^2$,
+\begin{equation}\label{cs}
+ (2+S)^2-4(1+X)\ \le\ \tfrac{24}5\,v\,(1+X)^2 .
+\end{equation}
+For fixed $X$ the left side decreases in $v\in[0,X]$, where $S\ge0$, and the right
+side increases. By Lemma~\ref{trunc} and \eqref{Xvmono}, $v\le v(\theta')\le X$
+where $X(\theta')=X$. So \eqref{cs} holds for the truncated cone $G_{\theta'}$. For
+truncated cones the left side of \eqref{cs} minus the right side is
+\[
+ \Delta(\theta)=\frac{\theta\,q(\theta)}{1125\,(\theta^2-3\theta+3)^8(6\theta^2-15\theta+10)^2},
+\]
+where $q$ is a polynomial of degree $23$ with integer coefficients and
+$q(0)=590490000$. Exact root isolation (\texttt{code/exact\_algebra.py}, which also prints $q$) shows that $q$ has
+exactly one root $\theta^*=0.05839\ldots$ in $(0,1]$ and that
+$X(\theta^*)=0.0913\ldots$; so $\Delta>0$ on $(0,\theta^*)$. As
+$0<X(\theta')\le0.09$, $0<\theta'<\theta^*$ and $\Delta(\theta')>0$, a
+contradiction. So $F(K)<F(K_j)$ if $0<X\le0.09$, and $F(K)=F(K_j)$ if $X=0$.
+\end{proof}
+
+\begin{lemma}[Necessary conditions]\label{necessary}
+Let $K$ maximize $F$ on $\cC_3$, in normal position, with $F(K)\ge0$. For
+$j=1,2,3$ there are $(\theta_j,c_j)\in[0,1]^2$ such that the numbers
+$\alpha_j,p_j,z_j$ of $G^*_{\theta_j,c_j}$ (Section~\ref{sec:laws}) satisfy: $\alpha_j=a_j^2$
+and $p_j$ are those of $K$, and for every $j$, with $\{i,k\}$ the other two
+indices,
+\begin{equation}\label{Bj}
+ 2p_j\ \ge\ \sqrt{\alpha_i\alpha_k}\qquad\text{and}\qquad
+ \Phi\Bigl(\alpha_i,\alpha_k;\min\Bigl\{1,\frac{p_j}{\sqrt{\alpha_i\alpha_k}}\Bigr\}\Bigr)+z_j\ \ge\ 5 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$F(K)=-2\log V\ge0$ gives $V\le1$. The section $K_j$ has intercepts $a_i,a_k$;
+let $|K_j|=\eta_ja_ia_k$. Then $\frac12\le\eta_j\le1$ and $\eta_j=p_jV/(a_ia_k)\le
+p_j/\sqrt{\alpha_i\alpha_k}$, which gives the first condition. By
+Lemma~\ref{stat}, $y_{ij}+y_{kj}=5-z_j$, and by Corollary~\ref{planarcor}(ii) and
+the monotonicity of $\Phi$ in $\eta$ the second condition holds with the $z_j$
+of $K$. By Lemma~\ref{family} and \eqref{apz} there is $(\theta_j,c_j)$ whose
+$\alpha$ and $p$ are those of $K$ and whose $z$ is at least the $z_j$ of $K$; this
+keeps the second condition.
+\end{proof}
+
+\begin{proposition}\label{finite}
+There are no $(\theta_j,c_j)\in[0,1]^2$, $j=1,2,3$, whose numbers
+$\alpha_j,p_j,z_j$ satisfy \eqref{Bj} for $j=1,2,3$ and $p_j^2\ge1.08$ for
+$j=1,2,3$.
+\end{proposition}
+
+This is a finite statement; its proof is the computation of
+Section~\ref{sec:comp}. The cut $p_j^2\ge1.08$ cannot be dropped. The body
+$[0,1]\times T$, $T$ a right triangle with legs $\sqrt2$, is in normal position, has
+$F=0$ and is stationary in every direction, and the proof of Lemma~\ref{necessary}
+uses no more than this; so it provides three points that satisfy \eqref{Bj}, and for
+the cylinder axis $p_j^2=1$.
+
+\begin{proof}[Proof of Theorem~\ref{main3}]
+Let $K$ maximize $F$ on $\cC_3$ (Lemma~\ref{stat}), in normal position. Then
+$F(K)\ge F([0,1]^3)=0$. By Lemma~\ref{necessary} and
+Proposition~\ref{finite}, $p_j^2<1.08$, that is $X_j<0.08$, for some $j$. Since $g_j=0$
+(Lemma~\ref{stat}), Lemma~\ref{nearcyl} and Corollary~\ref{planarcor}(i) give
+$F(K)\le F(K_j)\le0$. So $F\le0$ on $\cC_3$, which is the inequality. If
+$F(K)=0$ for some $K$, then $K$ is a maximizer, which we may bring into normal
+position, and both inequalities in the chain are equalities: $\ell_j$ is constant,
+$K=K_j\times[0,a_j]$ up to the order of the coordinates, and $K_j$ is a rectangle
+or a right triangle. By Lemma~\ref{eqbodies} these are the
+parallelepipeds.
+\end{proof}
+
+\begin{remark}[A second proof]\label{second}
+An independent proof, found in a separate attempt, shares
+Lemmas~\ref{ident}, \ref{stat} and the inequality \eqref{cs}, which it
+writes as $\frac{24}5(\rho_2-1)\rho_3^2+4\rho_3-(5-3\rho_2/\rho_3)^2\ge0$. It
+scales $K$ so that $\max_Kx_i=1$ for all $i$, parametrizes the laws by the
+maximum $T_j=|K_j|/|K|$ of the normalized chord function $\ell_j/\E\ell_j$ and the
+height $h$ of a kink, shows by a
+polynomial inequality with non-negative Bernstein coefficients that a
+maximizer with $F\ge0$ and no constant chord function has $\rho_3>1.043$ on
+every axis, and replaces Corollary~\ref{planarcor}(ii) by cruder planar bounds
+together with $F(K_j)\le0$ and the inclusion $(1-t)K_j+te_j\subset K\cap\{x_j=t\}$, $0\le t\le1$.
+Its finite statement has different variables and constraints; its
+certificate (interval arithmetic with outward rounding in $(T,h)$, then a
+branch and bound over the three numbers $3\E_Kx_i^2$ with a relative padding
+of floating-point results, so not a strict enclosure) is in
+\texttt{code/second\_proof}. We use it only as a check. We re-ran it: it
+certifies with grids $1000\times2000$ and $600\times600$, and it fails, as it
+must, when the near-cylinder exclusion is removed.
+\end{remark}
+
+\section{Symmetric classes in every dimension}\label{sec:sym}
+
+\begin{lemma}\label{law}
+Let $\ell\ge0$, $\ell\not\equiv0$, be concave on a convex body in $\R^m$, $m\ge2$,
+and $S$ as in \eqref{XvS}. Then $\rho_3\le(1+S/m)^m$, with equality only if $\ell$
+is constant in the interior.
+\end{lemma}
+
+\begin{proof}
+Let $y=\sqrt{\rho_3}$, $b=\frac{2(m+1)}{m+2}$ and $R=\frac{6(m+1)^2}{(m+2)(m+3)}$;
+then $b^2\le R$. Cauchy--Schwarz gives $\rho_2^2\le\rho_3$, and with
+Lemma~\ref{berwald}, $\rho_2/\rho_3\le\min(1/y,b/y^2)$ and $y^2\le R$. It
+suffices that $h\ge0$, where
+$h(y)=m\log(1+\frac3m(1-\frac1y))-2\log y$ on $[1,b]$ and
+$h(y)=m\log(1+\frac3m(1-\frac b{y^2}))-2\log y$ on $[b,\sqrt R]$. On $[1,b]$ the
+derivative $h'$ has the sign of $(3+\frac6m)/y-2-\frac6m$, a decreasing function
+which is positive at $1$ and negative at $b$; so $h$ first increases and then
+decreases. On $[b,\sqrt R]$ it has the sign of $3b(1+\frac1m)/y^2-1-\frac3m$, a
+decreasing function which vanishes at $\sqrt R$; so $h$ increases. Since $h(1)=0$,
+it suffices that $h(b)\ge0$, that is,
+\[
+ \Bigl(1+\frac3{2(m+1)}\Bigr)^m\ge\frac{4(m+1)^2}{(m+2)^2}.
+\]
+The left side increases with $m$, because $\log(1+x)\ge x/(1+x)$, and exceeds $4$
+for $m\ge25$; the right side is below $4$. For $2\le m\le24$ the inequality is checked in
+rational arithmetic, with equality only for $m=2$. So $h=0$ only at $y=1$ and, if
+$m=2$, at $y=b$. In the first case $\rho_3=1$ and $\ell$ is constant in the
+interior. In the second case equality $\rho_3=(1+S/m)^m$ needs $\rho_2/\rho_3=1/y$,
+equality in Cauchy--Schwarz; as $\ell>0$ in the interior, $\ell$ is constant there and
+$\rho_3=1\ne b^2$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mainsym}]
+Let $\cK_n$ be the class of $K\in\cC_n$ which, after a positive diagonal map,
+are invariant under all permutations of the first $n-1$ coordinates; these are the
+positive parts of the bodies of the theorem. The class satisfies the hypotheses of
+Lemma~\ref{stat} for $j=n$; to see that it is closed in $\cC_n$, choose the diagonal
+maps so that all intercepts of the images are $1$. We show $F\le0$ on
+$\cK_n$ by induction; $n=2$ is Corollary~\ref{planarcor}(i). Let $n\ge3$ and
+let $K$ be a maximizer on $\cK_n$, in normal position, which we may take
+invariant under the permutations (scale $x_1,\dots,x_{n-1}$ by one factor).
+Then $g_n=0$, and by symmetry the numbers $y_{in}$, $i<n$, are equal, hence
+equal to $1+S_n/(n-1)$. By Lemma~\ref{ident} and Lemma~\ref{law} with
+$m=n-1$, $F(K)-F(K_n)=\log\rho_3-m\log(1+S_n/m)\le0$, with equality only if
+$\ell_n$ is constant. As $K_n\in\cK_{n-1}$, $F(K_n)\le0$. So $F\le0$ on
+$\cK_n$. Equality: if $F(K)=0$, then $K$ is a maximizer, which we may again take in
+normal position and invariant; so $K=K_n\times[0,a_n]$
+with $F(K_n)=0$, where $K_n$ is invariant under all permutations of its $n-1$
+coordinates. For $n=3$, $K_3$ is a rectangle or the triangle
+$\{x_1/b+x_2/b\le1\}$. For $n=4$, $K_4$ is an equality case in $\cK_3$, hence a
+box or $\{x_1/b+x_2/b\le1\}\times[0,a]$; the latter is not invariant under the
+transposition of $x_1$ and $x_3$, even after a diagonal map, so $K_4$ and $K$
+are boxes. For $n\ge5$ induction gives the same.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{norms}]
+Let $n\ge2$. The unit ball is unconditional and invariant under all permutations, so
+Theorem~\ref{mainsym} applies. In the equality case its positive part is, by
+the proof above, a box, or for $n=3$ possibly a prism over a triangle; the
+prism is not invariant under all permutations (one of its coordinate sections is a
+triangle and two are rectangles), and an invariant box is a cube.
+\end{proof}
+
+\begin{remark}
+The same argument gives \eqref{U} in dimension $n\ge3$ for bodies which, after a
+positive diagonal map, are invariant under a group of permutations that fixes $x_n$
+and acts transitively on the other coordinates, as soon as \eqref{U} holds in dimension $n-1$. With
+Theorem~\ref{main3} this covers $K\in\cC_4$ invariant under a cyclic
+permutation of three coordinates; equality holds only for boxes, because after no
+diagonal map is a prism over a triangle invariant under a cyclic permutation.
+\end{remark}
+
+\subsection{Products of symmetry groups}
+
+\begin{definition}
+A group $H$ of permutations of $\{1,\dots,m\}$ is \emph{good} if $F(K)\le0$
+for every $K\in\cC_m$ that is invariant under $H$ after a positive diagonal
+map, with equality only for products of segments and right triangles.
+\end{definition}
+
+A group that contains a good group is good, and every group on one or two
+points is good (Corollary~\ref{planarcor}).
+
+\begin{theorem}\label{groups}
+Let $r,s\ge1$. If $H_1$ on $r$ points and $H_2$ on $s$ points are transitive and good, then
+$H_1\times H_2$, acting on $r+s$ points, is good. In particular the
+symmetric groups $S_n$, the groups $S_r\times S_s$ and $S_m\times(S_2\wr S_k)$
+are good.
+\end{theorem}
+
+For the wreath product: $S_2\wr S_k$, the symmetry group of $k$ pairs of
+coordinates, contains $S_2\times(S_2\wr S_{k-1})$, and both factors are
+transitive. Theorem~\ref{mainpar} is the case $S_m\times(S_2\wr S_k)$, and
+Theorem~\ref{mainsym} the case $S_{n-1}\times S_1$.
+
+\begin{lemma}\label{borell}
+Let $c\not\equiv0$ be a non-negative concave function on a convex body $R\subset\R^s$, and
+$J_k=\int_Rc^k$. Then for $k\ge1$
+\[
+ \frac{J_{k+1}J_{k-1}}{J_k^2}\ \le\ R_k:=\frac{(k+s)(k+1)}{k(k+s+1)} .
+\]
+\end{lemma}
+
+This says that $k\mapsto\binom{k+s}sJ_k$ is log-concave, a special case of a
+theorem of Borell \cite{Bo}; we include the short proof.
+
+\begin{proof}
+The function $c$ is bounded, and positive in the interior. Let
+$G(u)=|\{c>u\}|/|R|$, so that $G^{1/s}$ is concave on its support $[0,a)$,
+$G(0)=1$ and $J_k/|R|=\int ku^{k-1}G$ for $k\ge1$. For $H(u)=\beta(1-u/\sigma)_+^s$ these
+integrals are $\beta\sigma^k/\binom{k+s}s$, and the ratio in question is exactly
+$R_k$. Choose $\beta,\sigma$ so that $H$ and $G$ have the same $J_{k-1}$ and $J_k$
+(for $k=1$ this means $\beta=1=G(0)$ and the same $J_1$). If $\sigma<a$, then $G^{1/s}-H^{1/s}$ is concave on
+$[0,\sigma]$ and positive at $\sigma$, and $G-H=G\ge0$ beyond $\sigma$; so $G-H$
+has at most the signs $-,+$, with a change at some $u_0$ (for $k=1$ it is $\ge0$);
+integrating it against $u^{k-2}(u-u_0)$ (for $k=1$: against $1$) contradicts the equal
+integrals. So $\sigma\ge a$, and $G-H$ has at most the signs $-,+,-$
+(for $k=1$: $+,-$) with changes $u_1\le u_2$. Integrating against
+$u^{k-2}(u-u_1)(u-u_2)$ (for $k=1$: $u-u_1$) gives $J_{k+1}(G)\le J_{k+1}(H)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{groups}]
+We prove by induction on $n=r+s$ that the theorem holds and that $S_n$ is
+good; $n=2$ is Corollary~\ref{planarcor}. Let $n\ge3$; exchanging the blocks
+we may assume $r\ge2$. Write points as $(x,y)$, $x\in\R^r$, $y\in\R^s$.
+
+\emph{Step 1: symmetrize one block.} Let $K$ be invariant under
+$H_1\times H_2$, $R=\{y:(0,y)\in K\}$, $S(y)=\{x:(x,y)\in K\}$,
+$c(y)=|S(y)|^{1/r}$ and $Q=\{(x,y):y\in R,\ 0\le x_i\le c(y)\text{ for all }i\}$. By
+Brunn--Minkowski $c$ is concave; it is upper semicontinuous because $K$ is compact,
+nonincreasing in each $y_i$ and $H_2$-invariant, so $Q\in\cC_n$ is invariant under $S_r\times H_2$. The fibres
+over $y$ have the same volume, so $|Q|=|K|$ and $\int_Qy_i^2=\int_Ky_i^2$. For
+$y$ in the interior of $R$, $c(y)>0$ and $S(y)\in\cC_r$ is $H_1$-invariant; $H_1$ is transitive, so its
+second moments $\int_{S(y)}x_i^2$ have a common value, and $H_1$ is good, so
+$3\int_{S(y)}x_i^2\le|S(y)|^{(r+2)/r}=c(y)^{r+2}$, the value for the cube
+$[0,c(y)]^r$. Hence $F(K)\le F(Q)$.
+
+\emph{Step 2: one equation.} Put $J_k=\int_Rc^k$ and $N_k=3\int_Ry_1^2c^k$;
+by transitivity of $H_2$ the index $1$ may be replaced by any $i$. Then
+$|Q|=J_r$, $3\int_Qx_i^2=J_{r+2}$, $3\int_Qy_i^2=N_r$ and
+$F(Q)=r\log J_{r+2}+s\log N_r-(n+2)\log J_r$. The bodies of this form, with
+$R$ and $c$ invariant under $H_2$ and all intercepts equal to $1$, contain the simplex
+$\operatorname{conv}(0,e_1,\dots,e_n)$ and lie in $[0,1]^n$; they form a compact
+class $\mathcal Q$ on which $F$ is continuous. Scaling the two blocks of coordinates
+by two factors turns the body built from $K$ into some $Q\in\mathcal Q$ with the same
+value of $F$, so $F(K)\le F(Q)$. It suffices to show $F\le0$ on $\mathcal Q$, with equality only
+if $c$ is constant. Let now $Q$ be a maximizer of $F$ on $\mathcal Q$. The profiles $c+\epsilon$ on $R$ and $c-\epsilon$
+on $\{c\ge\epsilon\}$ give, after such a scaling, members of $\mathcal Q$, and as
+$r\ge2$ (the set $\{c<\epsilon\}$ contributes $O(\epsilon^r)=o(\epsilon)$) the
+derivatives of $J_r,J_{r+2},N_r$ at $\epsilon=0+$ are $\pm rJ_{r-1}$, $\pm(r+2)J_{r+1}$,
+$\pm rN_{r-1}$. So both one-sided derivatives of $F$ vanish, which gives
+\begin{equation}\label{onegq}
+ (r+2)t+sb=n+2,\qquad t=\frac{J_{r+1}J_r}{J_{r+2}J_{r-1}},\quad b=\frac{N_{r-1}J_r}{N_rJ_{r-1}} .
+\end{equation}
+The section $Q_1=Q\cap\{x_1=0\}$ is the same construction with $r-1$ in place
+of $r$, and with $\kappa=J_{r+2}J_{r-1}^2/J_r^3$ one checks
+\begin{equation}\label{identq}
+ F(Q)=F(Q_1)+\log\kappa-(r-1)\log t-s\log b .
+\end{equation}
+$Q_1$ is invariant under $S_{r-1}\times H_2$, which is good by the induction
+hypothesis, so $F(Q_1)\le0$.
+
+\emph{Step 3: bounds.} Let $R_k$ be as in Lemma~\ref{borell}, so
+$R_r=\frac{n(r+1)}{r(n+1)}$. Cauchy--Schwarz, $J_{r+1}^2\le J_rJ_{r+2}$, gives
+$\kappa t^2\le1$; Lemma~\ref{borell} with $k=r$ gives $\kappa t\le R_r$; and
+since $1/t$ is the product of the ratios of Lemma~\ref{borell} for $k=r$ and
+$k=r+1$, $t\ge t_0:=1/(R_rR_{r+1})=\frac{r(n+2)}{(r+2)n}$. Also $t\le1$, as
+$k\mapsto\log J_k$ is convex. So $\kappa\le\min(t^{-2},R_r/t)$ with
+$t_0\le t\le1$.
+
+\emph{Step 4.} By \eqref{onegq}, $b=1+(r+2)(1-t)/s$. We claim
+$\kappa\le t^{r-1}b^s$, strictly unless $t=1$; by \eqref{identq} this gives
+$F(Q)\le F(Q_1)\le0$. Let $f(t)=(r+1)\log t+s\log b(t)$ and
+$h(t)=r\log t+s\log b(t)-\log R_r$; it suffices that $f>0$ or $h>0$ for $t<1$. They
+agree at $t_1=1/R_r$, and $t_0\le t_1<1$. The derivative $f'$ has the sign of
+$(r+1)(n+2)-(r+2)(n+1)t$, so $f$ increases and then decreases, with $f(1)=0$;
+$h'$ has the sign of $r(n+2)-(r+2)nt$, so $h$ decreases on $[t_0,1]$. So
+$f>0$ on $[t_1,1)$ and $h>0$ on $[t_0,t_1]$ both follow from $f(t_1)>0$, which
+is Lemma~\ref{ft1} below.
+
+\emph{Step 5: equality.} If $F(K)=0$, then the body $Q\in\mathcal Q$ built
+from $K$ has $F(Q)=0$, so it is a maximizer and all inequalities are
+equalities: $t=1$, $\kappa=1$, equality in
+Cauchy--Schwarz. So $c$ is constant almost everywhere, hence on $R$, as it is concave
+and upper semicontinuous, and
+$F(R)=F(Q)=0$. For $y\in R$ the convex bodies $S(y)\subset S(0)$ then have the same
+volume, so $S(y)=S(0)$, and $K=S(0)\times R$ with
+$F(S(0))=F(R)=0$; as $H_1$ and $H_2$ are good, both factors are products of
+segments and right triangles. Finally $S_n\supset S_{n-1}\times S_1$, so $S_n$
+is good.
+\end{proof}
+
+\begin{lemma}\label{ft1}
+For $r\ge2$, $s\ge1$, $n=r+s$, $x=\frac s{n(r+1)}$ and $y=\frac{r+2}{n(r+1)}$,
+\[
+ f(t_1)=(r+1)\log(1-x)+s\log(1+y)>0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Here $1-t_1=x$ and $b(t_1)=1+y$. Let $\mu=r+1$; then $sy=(\mu+1)x$. Using
+$\log(1-x)\ge-x-\frac{x^2}2-\frac{x^3}{3(1-x)}$ and $\log(1+y)\ge y-\frac{y^2}2$,
+\[
+ \frac{f(t_1)}x\ \ge\ A-\frac{\mu x^2}{3(1-x)},\qquad
+ A=1-\frac x2\Bigl(\mu+\frac{(\mu+1)^2}s\Bigr)=\frac{\mu^2+\mu s-4\mu-1}{2\mu n}.
+\]
+If $\mu\ge4$, then $1-x\ge\frac34$ and $s\le n$, so the last term is at most
+$\frac49\frac{s}{\mu n}$, and $\mu^2+\mu s-4\mu-1-\frac89s>0$, as it increases in
+$s$ and $\mu$ and exceeds $2$ at $\mu=4$, $s=1$. If $\mu=3$ and $s\ge2$, then
+$1-x\ge\frac23$, the last term is at most $s^2/(6n^2)$, $A=(3s-4)/(6n)$, and
+$(3s-4)(s+2)-s^2=2s^2+2s-8>0$. If $\mu=3$, $s=1$, then
+$e^{f(t_1)}=(\frac89)^3\frac{13}9=\frac{6656}{6561}>1$.
+\end{proof}
+
+\begin{remark}
+Products and $\ell_p$-sums preserve \eqref{U}: $F$ is additive under products,
+and the $\ell_p$-sum of two unconditional bodies is unconditional, so the
+theorem of \cite{LP} applies. With $r=1$ in Step~4 the number $f(t_1)$ would be
+negative for $n=2$ and zero for $n=3$; this is why a block with $r\ge2$ is
+symmetrized.
+\end{remark}
+
+\section{Sections that are diagonal images}\label{sec:diag}
+
+\begin{theorem}\label{diagsec}
+Let $m\ge1$, $Z>0$, and let $\lambda_1,\dots,\lambda_m:[0,Z]\to[0,\infty)$ be
+continuous, concave and nonincreasing, and positive on $[0,Z)$. Let $Q\in\cC_m$ and
+\begin{align*}
+ K&=\{(x,z)\in\R^m\times\R:0\le z\le Z,\ x\in\diag(\lambda_1(z),\dots,\lambda_m(z))\,Q\},\\
+ K^\square&=\{(x,z)\in\R^m\times\R:0\le z\le Z,\ 0\le x_i\le\lambda_i(z)\ \text{for all }i\}.
+\end{align*}
+Then $F(K)=F(Q)+F(K^\square)$, where $F(K)$ is given by the same formula also if $K$
+is not convex, and $F(K^\square)\le0$, with equality only if all $\lambda_i$ are
+constant, or all but one are constant and the remaining one is
+$\lambda_i(0)(1-z/Z)$. Hence $F(Q)\le0$ implies $F(K)\le0$, and then
+$F(K)=0$ only if $F(Q)=0$ and the $\lambda_i$ are as described.
+\end{theorem}
+
+When $K$ is convex, it belongs to $\cC_{m+1}$, because $Q\in\cC_m$ and the $\lambda_i$
+are continuous and nonincreasing. It is then the positive part of an unconditional
+body $\tilde K$ whose sections across the last axis are the diagonal images
+$\diag(\lambda_1(|z|),\dots,\lambda_m(|z|))\tilde Q$, in the notation of
+Section~\ref{sec:var}. $K$ is convex, for example, when $Q=Q_1\times\dots\times Q_r$ is
+a product and the $\lambda_i$ coincide within each block, because
+$\{(x,z):0\le z\le Z,\ x\in\mu(z)Q_k\}$ is convex for a concave $\mu\ge0$ and a convex $Q_k$ that
+contains $0$.
+
+\begin{proof}
+Put $f=\prod_i\lambda_i$. Then $|K|=|Q|\int_0^Zf$,
+$3\int_Kz^2=|Q|\cdot3\int_0^Zz^2f$ and
+$3\int_Kx_i^2=\bigl(3\int_Qu_i^2\bigr)\int_0^Z\lambda_i^2f$, while $|K^\square|=\int
+f$, $3\int_{K^\square}z^2=3\int z^2f$ and $3\int_{K^\square}x_i^2=\int\lambda_i^3
+\prod_{k\ne i}\lambda_k=\int\lambda_i^2f$. Collecting logarithms gives
+$F(K)=F(Q)+F(K^\square)$. The body $\tilde K^\square$ is origin-symmetric and
+convex, because the functions $\lambda_i(|z|)$ are concave on $[-Z,Z]$, and its sections perpendicular to the $z$-axis are boxes centred on
+that axis, of full dimension for $|z|<Z$. By Goel's theorem \cite[Theorem~1.1(a)]{Go6},
+whose hypothesis concerns almost every section, it satisfies
+\eqref{sharp}, with equality only if it is a parallelepiped. By
+Lemma~\ref{eqbodies} and because the section $z=0$ of $K^\square$ is a box of
+dimension $m$, this means that $K^\square$ is a box or a box times a right
+triangle in the variables $(x_i,z)$, which is the stated condition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{mainballs}]
+By a diagonal map we may take $a_i=1$; we write $K=\{x\ge0:\sum x_i^{p_i}\le1\}$ for
+the positive part. If $n=1$, then $K=[0,1]$ and $F(K)=0$. Let $n\ge2$. The section of $K$ at $x_n=z$ is
+$\diag(\lambda_i(z))Q$ with $Q$ the same kind of body in $\R^{n-1}$ and
+$\lambda_i(z)=(1-z^{p_n})^{1/p_i}$, a concave nondecreasing function of a
+concave nonincreasing one. By induction on $n$ and Theorem~\ref{diagsec},
+$F(K)\le F(Q)\le0$. For $n\ge3$ at least two $\lambda_i$ are not constant, so
+$F(K)<0$. For $n=2$, $\lambda_1$ is not constant, and
+$(1-z^{p_2})^{1/p_1}=1-z$ only if $p_1=p_2=1$ (let $z\to0$).
+\end{proof}
+
+\begin{remark}[What is new here]
+Goel proved \eqref{sharp} for symmetric bodies whose sections perpendicular to
+one axis are parallelepipeds with centres on one line \cite{Go6}; for
+unconditional bodies this is the case of boxes $Q$ in Theorem~\ref{diagsec}.
+If $Q$ is not a product of segments and right triangles, then the sections are not
+parallelepipeds, and \cite{Go6} does not apply to $\tilde K$ itself. The new part is the product formula, which lets $Q$ be any body satisfying
+\eqref{U}: for instance any unconditional body of $\R^3$ by
+Theorem~\ref{main3}, any body of Theorem~\ref{groups}, or a body produced by
+Theorem~\ref{diagsec} itself. Theorem~\ref{diagsec} and
+Theorem~\ref{mainballs} rest on \cite{Go6}, which we have not refereed.
+\end{remark}
+
+\section{The computations, checks and examples}\label{sec:comp}
+
+\subsection{Proposition~\ref{finite}} The program
+\texttt{prop\_finite\_check.py} was written from the statement of the
+proposition, independently of the programs of the original notes. It uses
+only that the moments \eqref{gfam} are monotone in $\theta$ and $c$, and that
+$\Phi$ increases in $\eta$ and in its first two arguments.
+\begin{enumerate}
+\item On the dyadic grid $\theta,c\in\{i/2048\}$ the values $g_1,g_2,g_3$ are
+enclosed by interval arithmetic in double precision with outward rounding
+after every operation (this uses the IEEE standard for $+,-,\times,/$ and the square
+root, nothing else). On each grid rectangle each $g_k$ lies between its
+values at two opposite corners, which gives an interval for $\alpha$ and upper
+bounds for $p$ and $z$ by \eqref{apz}; rectangles on which $p^2<1.08$ are
+dropped, and $p^2\le\frac{27}{10}$ (Lemma~\ref{berwald}) caps $p$. Of
+$2048^2$ rectangles $4\,112\,990$ remain.
+\item The interval $[1,\frac{10}3]$ of $\alpha$ is cut into $4096$ cells and the
+range of $p$ into $2000$ bins. For each cell and bin the largest upper bound
+of $z$ over the rectangles meeting them is stored; coarser dyadic cells take
+the maximum, and only the pairs (upper bound of $p$, upper bound of $z$) that
+are not dominated are kept.
+\item A branch and bound over triples of cells
+$\alpha_1\le\alpha_2\le\alpha_3$ (the statement is symmetric) discards a triple
+if, for some $j$, every stored pair of the cell of $\alpha_j$ violates
+\eqref{Bj}, with $\Phi$ bounded above by its value at the upper ends of the
+cells of $\alpha_i,\alpha_k$ and at the largest possible $\eta$.
+\end{enumerate}
+All $86\,171$ boxes are discarded, the deepest at level $11$ of $12$. Before
+the run the program checks its enclosures against exact rational values at
+$3000$ random grid points. As controls, with $5$ replaced by $4.99$ in
+\eqref{Bj}, or without the cut $p_j^2\ge1.08$, it answers NOT CERTIFIED. The
+original notes contain two more programs for the same proposition, a C
+program that also uses a monotonicity property of $\Phi$ in $(\alpha_i,\alpha_k)$
+and a numpy program with the plain bound; both pad floating-point results by
+$10^{-9}$ instead of rounding outward. We re-ran them: the C program
+certifies with grids $4000$ and $2000$, the numpy program with $2000$, and
+neither with $1000$. Two floating-point optimizers, the one of the notes and one written for
+this check, put the largest value of $\min_j(\Phi+z_j)$ under the constraints
+at $5-0.0070$, near $\alpha=(1.41,1.92,\frac{10}3)$; this is the margin.
+
+\subsection{Exact algebra} The program \texttt{exact\_algebra.py} (sympy)
+derives the two-atom identity of Lemma~\ref{planar} from the piecewise linear
+profile,
+isolates the roots of the numerator of $\Delta$ in Lemma~\ref{nearcyl},
+computes \eqref{Xvmono} and \eqref{gfam}, and checks the rational
+inequalities of Lemmas~\ref{law} and~\ref{ft1} for small parameters.
+
+\subsection{Numerical tests} \texttt{random\_bodies.py} computes $F$ exactly
+for polytopes given by their vertices. On random bodies of $\cC_3$ and on
+perturbations of the box, of the prism over a triangle and of the simplex it
+finds $\max F=10^{-15}$ (rounding at box-like bodies); it checks
+Lemmas~\ref{ident} and~\ref{law} on the same bodies and Lemmas~\ref{planar}
+and~\ref{fourth} on random planar bodies. It also tests random bodies of
+$\cC_4$, $\cC_5$ and $\cC_6$ invariant under $S_{n-1}$, the balls of
+Theorem~\ref{mainballs} with random exponents in dimensions up to $12$ (by
+Dirichlet's formula), and bodies with box sections. It found no
+violation. This is evidence only; the proofs do not use it.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcc}
+\toprule
+unconditional body in $\R^3$ & $F(K_+)$ & $L_K/L_{\rm cube}$\\
+\midrule
+cube, or $[-1,1]\times\{|y|+|z|\le1\}$ & $0$ & $1$\\
+cross-polytope; $\ell_1$-sum of a square and a segment & $5\log6-3\log20\approx-0.02840$ & $0.99528$\\
+cylinder $[-1,1]\times$ disc & $2\log(3/\pi)\approx-0.09224$ & $0.98475$\\
+double cone ($\ell_1$-sum of a disc and a segment) & $-0.12064$ & $0.98010$\\
+$\{|x|+|y|+z^2\le1\}$ & $-0.13395$ & $0.97792$\\
+unit ball of $\ell_4^3$ & $-0.16538$ & $0.97281$\\
+$\{|x|+y^2+|z|^3\le1\}$ & $-0.21438$ & $0.96490$\\
+Euclidean ball & $-0.23842$ & $0.96104$\\
+\bottomrule
+\end{tabular}
+\caption{Examples ($L_K/L_{\rm cube}=e^{F/6}$), computed by
+\texttt{examples.py}.}\label{tab}
+\end{table}
+
+\subsection{What remains open} To our knowledge \eqref{sharp} for
+unconditional bodies is open for $n\ge4$, and for general origin-symmetric
+bodies it is open for $n\ge3$.
+
+\begin{thebibliography}{SR}
+
+\bibitem[Ba88]{Ba88} K.~Ball, \emph{Logarithmically concave functions and
+sections of convex sets in $\R^n$}, Studia Math. \textbf{88} (1988), 69--84.
+
+\bibitem[BB]{BB} T.~Bisztriczky and K.~B\"or\"oczky Jr., \emph{About the centroid
+body and the ellipsoid of inertia}, Mathematika \textbf{48} (2001), 1--13.
+
+\bibitem[Be]{Be} L.~Berwald, \emph{Verallgemeinerung eines
+Mittelwertsatzes von J.~Favard f\"ur positive konkave Funktionen}, Acta Math.
+\textbf{79} (1947), 17--37.
+
+\bibitem[BN]{BN} S.~G.~Bobkov and F.~L.~Nazarov, \emph{On convex bodies and
+log-concave probability measures with unconditional basis}, in: Geometric
+Aspects of Functional Analysis, Lecture Notes in Math. 1807, Springer,
+Berlin, 2003, 53--69.
+
+\bibitem[Bo]{Bo} C.~Borell, \emph{Complements of Lyapunov's inequality}, Math.
+Ann. \textbf{205} (1973), 323--331.
+
+\bibitem[CCG]{CCG} S.~Campi, A.~Colesanti and P.~Gronchi, \emph{A note on
+Sylvester's problem for random polytopes in a convex body}, Rend. Istit. Mat.
+Univ. Trieste \textbf{31} (1999), 79--94.
+
+\bibitem[CG]{CG} S.~Campi and P.~Gronchi, \emph{On the reverse
+$L^p$-Busemann--Petty centroid inequality}, Mathematika \textbf{49} (2002), 1--11.
+
+\bibitem[FMS]{FMS} M.~Fradelizi and F.~Mar\'in Sola, \emph{Entropy, slicing
+problem and functional Mahler's conjecture}, Indiana Univ. Math. J.
+\textbf{75} (2026), 825--843;
+\href{https://arxiv.org/abs/2406.07406}{arXiv:2406.07406} (2024).
+
+\bibitem[Go1]{Go1} D.~Goel, \emph{The sharp slicing conjecture for symmetric
+convex bodies and its entropy form stand or fall together, equality cases
+included}, preprint, Zenodo, 27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25697686}{doi:10.5281/zenodo.25697686}.
+
+\bibitem[Go2]{Go2} D.~Goel, \emph{The sharp slicing conjecture for symmetric
+convex bodies holds near the cube in every dimension}, preprint, Zenodo,
+29 December 2026,
+\href{https://doi.org/10.5281/zenodo.25748298}{doi:10.5281/zenodo.25748298}.
+
+\bibitem[Go3]{Go3} D.~Goel, \emph{Symmetric convex bodies within a small
+dimension-free total variation distance of the cube satisfy the sharp slicing
+conjecture}, preprint, Zenodo, 27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25678434}{doi:10.5281/zenodo.25678434}.
+
+\bibitem[Go4]{Go4} D.~Goel, \emph{Coordinate boxes uniquely maximize the
+isotropic constant among unconditional bodies with long sections and small or
+rare excess}, preprint, Zenodo, 27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25695673}{doi:10.5281/zenodo.25695673}.
+
+\bibitem[Go5]{Go5} D.~Goel, \emph{Products of cubes uniquely maximize the
+isotropic constant among convex bodies determined by sup norms of
+sufficiently large coordinate blocks}, preprint, Zenodo, 27 December 2026,
+\href{https://doi.org/10.5281/zenodo.25696097}{doi:10.5281/zenodo.25696097}.
+
+\bibitem[Go6]{Go6} D.~Goel, \emph{No symmetric convex body with parallel box
+or ellipsoid sections centered on a line beats the cube's isotropic constant},
+preprint, Zenodo, 28 December 2026,
+\href{https://doi.org/10.5281/zenodo.25707035}{doi:10.5281/zenodo.25707035}.
+
+\bibitem[Ki1]{Ki1} C.~Kipp, \emph{Isotropic constants and regular polytopes},
+Adv. Math. \textbf{476} (2025), 110361;
+\href{https://arxiv.org/abs/2407.01353}{arXiv:2407.01353}.
+
+\bibitem[Ki2]{Ki2} C.~Kipp, \emph{Shadow systems, decomposability and isotropic
+constants}, Discrete Comput. Geom. \textbf{76} (2026), 1391--1425;
+\href{https://arxiv.org/abs/2411.08722}{arXiv:2411.08722}.
+
+\bibitem[KL]{KL} B.~Klartag and J.~Lehec, \emph{Affirmative resolution of
+Bourgain's slicing problem using Guan's bound}, Geom. Funct. Anal. \textbf{35}
+(2025), 1147--1168; \href{https://arxiv.org/abs/2412.15044}{arXiv:2412.15044}.
+
+\bibitem[LP]{LP} BIOS $\times$ Delirium Research Lab, \emph{The isotropic
+constant of an $\ell_p$-sum of symmetric convex bodies}, note, 2 January 2027,
+\url{https://github.com/BIOSxDELIRIUM/records-and-proofs}, folder
+\texttt{lp-sums-isotropic-constant}.
+
+\bibitem[LW]{LW} L.~H.~Loomis and H.~Whitney, \emph{An inequality related to
+the isoperimetric inequality}, Bull. Amer. Math. Soc. \textbf{55} (1949),
+961--962.
+
+\bibitem[Me]{Me} M.~W.~Meckes, \emph{Sylvester's problem for symmetric
+convex bodies and related problems}, Monatsh. Math. \textbf{145} (2005), 307--319.
+
+\bibitem[MP]{MP} V.~D.~Milman and A.~Pajor, \emph{Isotropic position and
+inertia ellipsoids and zonoids of the unit ball of a normed
+$n$-dimensional space}, in: Geometric Aspects of Functional Analysis
+(1987--88), Lecture Notes in Math. 1376, Springer, Berlin, 1989, 64--104.
+
+\bibitem[OA]{OA} OpenAI, \emph{A sharp entropy bound and the simplex
+inequality for isotropic constants}, preprint, 5 October 2026,
+\url{https://github.com/openai/math}.
+
+\bibitem[Ra]{Ra} L.~Rademacher, \emph{A simplicial polytope that maximizes the
+isotropic constant must be a simplex}, Mathematika \textbf{62} (2016), 307--320.
+
+\bibitem[Sa]{Sa} C.~Saroglou, \emph{Characterizations of extremals for some
+functionals on convex bodies}, Canad. J. Math. \textbf{62} (2010), 1404--1418.
+
+\bibitem[Sch]{Sch} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski
+Theory}, second expanded edition, Cambridge University Press, Cambridge, 2014.
+
+\bibitem[SR]{SR} J.~Saint-Raymond, \emph{Sur le volume des corps convexes
+sym\'etriques}, S\'eminaire d'Initiation \`a l'Analyse, 20e ann\'ee
+(1980/81), Exp. No.~11, 25 pp., Publ. Math. Univ. Pierre et Marie Curie,
+Paris, 1981.
+
+\end{thebibliography}
+\end{document}
