@@ -1,0 +1,180 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,textwidth=6.1in,textheight=8.9in,centering]{geometry}
+\usepackage{amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Cov}{Cov}
+\title[Isotropic constant of $\ell_p$-sums]{The isotropic constant of an $\ell_p$-sum\\ of symmetric convex bodies}
+\author{BIOS $\times$ Delirium Research Lab}
+\date{2 January 2027}
+
+\begin{document}
+\begin{abstract}
+For origin-symmetric convex bodies $K_1\subset\R^a$, $K_2\subset\R^b$ and
+every $1\le p\le\infty$ we prove
+$L_{K_1\oplus_pK_2}^{a+b}\le L_{K_1}^{a}L_{K_2}^{b}$, where $L_K$ is the
+isotropic constant, with equality only if $p=\infty$, or $p=1$ and
+$a=b=1$. Consequently the conjecture that the cube has the largest
+isotropic constant among symmetric convex bodies is preserved under
+$\ell_p$-sums.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+
+A \emph{body} is a compact convex set $K\subset\R^m$ with non-empty
+interior and $K=-K$. Let $|K|$ be its volume, $\Cov K$ the covariance
+matrix of the uniform probability on $K$, and $L_K$ its isotropic constant,
+$L_K^{2m}=\det\Cov K/|K|^{2}$. It is a linear invariant. The sharp
+symmetric slicing conjecture says that $L_K\le 1/\sqrt{12}$, the value for
+the cube, that is
+\begin{equation}\label{conj}
+  G(K):=\log|K|-\tfrac12\log\det\Cov K-\tfrac m2\log 12
+  =-m\log\bigl(\sqrt{12}\,L_K\bigr)\ \ge 0 ,
+\end{equation}
+with equality only for parallelotopes. For $m=2$ this is known (T.~Bisztriczky
+and K.~B\"or\"oczky, Mathematika 2001; for the equality case see S.~Campi and
+P.~Gronchi, Mathematika 2002, and C.~Saroglou, Canad.\ J.\ Math.\ 2010); in
+general it is open.
+
+Let $\|y\|_{K}$ be the norm with unit ball $K$. The $\ell_p$-sum is
+\[
+  K_1\oplus_pK_2=\{(y_1,y_2):
+  \|(\|y_1\|_{K_1},\|y_2\|_{K_2})\|_p\le1\}.
+\]
+
+\begin{theorem}
+Let $K_1\subset\R^a$ and $K_2\subset\R^b$ be bodies and $1\le p\le\infty$. Then
+\[
+  G(K_1\oplus_pK_2)-G(K_1)-G(K_2)=Z_{a,b}(1/p)\ \ge 0,
+\]
+where $Z_{a,b}$ depends only on $a,b,p$. Equivalently,
+$L_{K_1\oplus_pK_2}^{a+b}\le L_{K_1}^{a}L_{K_2}^{b}$. Equality holds if and
+only if $p=\infty$, or $p=1$ and $a=b=1$.
+\end{theorem}
+
+\begin{corollary}
+If $K_1$ and $K_2$ satisfy \eqref{conj}, so does $K_1\oplus_pK_2$, for every
+$p\in[1,\infty]$. Hence \eqref{conj}, with equality only for parallelotopes,
+holds for every body obtained from segments and symmetric planar convex
+bodies by repeatedly taking $\ell_p$-sums (with any $p\in[1,\infty]$ at each
+step) and invertible linear images, in particular for all Hanner polytopes and all mixed-norm
+balls. A counterexample to \eqref{conj} of smallest dimension is not an
+invertible linear image of an $\ell_p$-sum of two bodies.
+\end{corollary}
+
+\begin{proof}
+The first and last claims are immediate from the theorem. For the equality
+case argue by induction: equality in \eqref{conj} for the sum forces equality
+for both summands and either $p=\infty$, a product of parallelotopes, or
+$p=1$ and two segments, a parallelogram. Planar bodies are covered by the
+results quoted above.
+\end{proof}
+
+For $\ell_p^m$ balls themselves the inequality can be checked directly from
+classical formulas; the point of the theorem is that the summands are
+arbitrary. We have not found it stated before.
+
+\section{Proof}
+
+Put $m=a+b$. For $p=\infty$ the sum is $K_1\times K_2$ and both $\log|K|$ and
+$\log\det\Cov K$ are additive, so $G$ is additive. Let $p<\infty$, $s=1/p$,
+$K=K_1\oplus_pK_2$ and $A=\{(u,v)\in\R_+^2:u^p+v^p\le1\}$.
+
+\subsection*{Reduction to two numbers}
+Let $n_1=a$, $n_2=b$ and write $y_i=r_iw_i$ with $r_i=\|y_i\|_{K_i}$. Then
+\[
+  dy_i=n_i\,|K_i|\,r_i^{n_i-1}dr_i\,d\sigma_i(w_i),\qquad
+  \int w_iw_i^{T}d\sigma_i=\frac{n_i+2}{n_i}\,\Cov K_i ,
+\]
+where $\sigma_i$ is the cone probability measure on $\partial K_i$. Set
+\begin{align*}
+M_0&=ab\int_Au^{a-1}v^{b-1},\\
+M_1&=(a+2)\,b\int_Au^{a+1}v^{b-1},\qquad M_2=a\,(b+2)\int_Au^{a-1}v^{b+1}.
+\end{align*}
+Then $|K|=|K_1|\,|K_2|\,M_0$. By symmetry the means and the cross-covariance
+vanish, and $\Cov K$ is the block sum of $(M_1/M_0)\Cov K_1$ and
+$(M_2/M_0)\Cov K_2$. Hence
+\[
+  2G(K)-2G(K_1)-2G(K_2)=(m+2)\log M_0-a\log M_1-b\log M_2 .
+\]
+
+\subsection*{Dirichlet's integral}
+Let $g(x)=\log\Gamma(1+x)$. Dirichlet's formula gives
+$\log M_0=g(as)+g(bs)-g(ms)$,
+$\log M_1=g((a+2)s)+g(bs)-g((m+2)s)$, and symmetrically for $M_2$.
+Substituting, the right-hand side equals $2\bigl(H_a+H_b-H_m\bigr)$ with
+\[
+  H_k(s)=\Bigl(1+\frac k2\Bigr)g(ks)-\frac k2\,g\bigl((k+2)s\bigr).
+\]
+So $Z_{a,b}(s)=H_a(s)+H_b(s)-H_m(s)$, and it remains to show $Z_{a,b}(s)\ge0$.
+
+\subsection*{An integral with one change of sign}
+By Malmst\'en's formula
+$g(x)=\int_0^\infty\bigl(xe^{-t}-\frac{1-e^{-xt}}{e^t-1}\bigr)\frac{dt}t$.
+The linear terms cancel in $H_k$, and with
+$\varphi_k(v)=1-(1+\frac k2)v^k+\frac k2v^{k+2}$ one gets
+\[
+  Z_{a,b}(s)=\int_0^\infty D(e^{-st})\,\frac{dt}{t\,(e^t-1)},
+  \qquad D=\varphi_m-\varphi_a-\varphi_b .
+\]
+Now $D(0)=-1$, $D(1)=0$ and
+\[
+  D'(v)=\frac{1-v^2}{2v}\,\bigl[a(a+2)v^a+b(b+2)v^b-m(m+2)v^m\bigr].
+\]
+The bracket divided by $v^m$, that is
+$a(a+2)v^{-b}+b(b+2)v^{-a}-m(m+2)$, decreases on $(0,1]$ from $+\infty$ to
+$-2ab<0$. Hence $D$ increases and then decreases; it ends at $D(1)=0$, so it
+is negative before some $v_0\in(0,1)$ and positive on $(v_0,1)$. As
+$D(v)=O\bigl((1-v)^2\bigr)$ at $v=1$, all integrals here converge.
+
+\subsection*{Only $p=1$ matters}
+Let $0<s<1$ and substitute $x=st$:
+\[
+  Z_{a,b}(s)=\int_0^\infty D(e^{-x})\,R_s(x)\,\frac{dx}{x\,(e^x-1)},\qquad
+  R_s(x)=\frac{e^x-1}{e^{x/s}-1}.
+\]
+$R_s$ is strictly decreasing: $x\,(\log R_s)'(x)=h(x)-h(x/s)<0$ for the
+increasing function $h(x)=x/(1-e^{-x})$. Put $x_0=-\log v_0$. Then
+$D(e^{-x})$ is positive for $x<x_0$ and negative for $x>x_0$, so
+$D(e^{-x})\,(R_s(x)-R_s(x_0))>0$ for $x\ne x_0$. Integrating,
+\[
+  Z_{a,b}(s)>R_s(x_0)\,Z_{a,b}(1),\qquad R_s(x_0)>0.
+\]
+
+\subsection*{The case $p=1$}
+Here $H_k(1)=-c_k$ with $c_k=\frac k2\log\bigl((k+1)(k+2)\bigr)-\log k!$, so
+$Z_{a,b}(1)=c_m-c_a-c_b$ and $c_0=0$. Let $d_k=c_{k+1}-c_k$. With $x=k+2$,
+\[
+  d_k=\tfrac12\log x+\tfrac{x-1}2\log(x+1)-\tfrac x2\log(x-1),
+\]
+and $d_0=d_1=\frac12\log6$. The derivative of the right-hand side in $x$ is
+\[
+  \frac12\log\frac{x+1}{x-1}+\frac{-2x^2+x-1}{2x(x^2-1)}
+  \ \ge\ \frac{x-3}{2x(x^2-1)}+\frac1{3x^3}\ >0\qquad(x\ge3),
+\]
+since $\frac12\log\frac{x+1}{x-1}\ge\frac1x+\frac1{3x^3}$. So
+$d_0=d_1<d_2<\dots$, and
+\[
+  Z_{a,b}(1)=\sum_{j=0}^{b-1}\bigl(d_{a+j}-d_j\bigr)\ \ge 0
+\]
+(recall $a\ge1$), with equality if and only if $a=b=1$. Together with the
+previous step this gives $Z_{a,b}(s)>0$ for $0<s<1$ and proves the theorem,
+including the cases of equality. \qed
+
+\begin{remark}
+Symmetry of $K_1$ and $K_2$ is used only to make the means and the
+cross-covariance vanish.
+\end{remark}
+
+\subsection*{How this was made}
+The theorem was found and proved by an AI model (Anthropic's Claude Opus
+5.6). Another Claude instance checked the proof line by line, and a model of a
+different family (Google's Gemini) refereed it independently and recomputed
+the identities numerically. No mathematician has refereed it.
+\end{document}
