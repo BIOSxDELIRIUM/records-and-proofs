@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this note or its program, please cite it as below."
+title: "Antipodal covers of complete graphs and sums of two squares"
+abstract: "Replace the lattice Z^(rn), on which the relations of an antipodal distance-regular r-fold cover of the complete graph K_n act, by an arbitrary positive definite unimodular lattice, and keep the identities of the association scheme and the parities. For admissible parameters (n,r,c) with integral eigenvalues a > 0 > b we determine when such a lattice exists. There is none (and then there is no cover) if and only if for z = a or z = b the numbers a-b and gcd(z+1,r) are sums of two coprime squares and one of four simple congruences for this z holds. For all other admissible parameters such a lattice exists. This contains the 101 exclusions of Plummer and Koval with n <= 1300 and four known infinite families; the closed form for all n and the converse are new to our knowledge."
+type: software
+authors:
+  - name: "BIOS × Delirium Research Lab"
+repository-code: "https://github.com/BIOSxDELIRIUM/records-and-proofs"
+# the program; the text is under CC BY 4.0, see README.md
+license: "MIT"
+version: "1.0.0"
+date-released: "2027-01-02"
+keywords:
+  - distance-regular graph
+  - antipodal cover
+  - integral lattice
+  - Hasse invariant
+  - local-global principle

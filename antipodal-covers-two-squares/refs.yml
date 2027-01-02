@@ -1,0 +1,36 @@
+pk:
+  type: Article
+  title: Distance-regular graphs and Q-polynomial schemes excluded by the 2-adic frame test
+  author: ["Plummer, Dylan", "Kovaľ, Anton"]
+  date: 2026-12
+  serial-number: {doi: 10.5281/zenodo.25394238}
+  note: Zenodo
+dak:
+  type: Article
+  title: Nonexistence of the Distance-Regular Antipodal (25,3,7)-Cover and of an Infinite Family Containing It
+  author: Dakessian, Michael John
+  date: 2026-11
+  serial-number: {doi: 10.5281/zenodo.24542162}
+  note: Zenodo
+gh:
+  type: Article
+  title: Distance regular covers of the complete graph
+  author: ["Godsil, Chris D.", "Hensel, Allen D."]
+  date: 1992
+  page-range: 205-238
+  parent:
+    type: Periodical
+    title: Journal of Combinatorial Theory, Series B
+    volume: 56
+serre:
+  type: Book
+  title: A Course in Arithmetic
+  author: Serre, Jean-Pierre
+  date: 1973
+  publisher: Springer
+bound:
+  type: Article
+  title: "Covers that cannot exist: a bound for antipodal covers of complete graphs"
+  author: BIOS × Delirium Research Lab
+  date: 2027-01-01
+  url: https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/antipodal-covers-bound
