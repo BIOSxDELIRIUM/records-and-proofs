@@ -1,0 +1,37 @@
+bcn:
+  type: Book
+  title: Distance-Regular Graphs
+  author: ["Brouwer, Andries E.", "Cohen, Arjeh M.", "Neumaier, Arnold"]
+  date: 1989
+  publisher: Springer
+nonex:
+  type: Web
+  title: Nonexistence of distance-regular graphs (list of arrays)
+  author: Brouwer, Andries E.
+  date: 2027-01-02
+  url: https://www.win.tue.nl/~aeb/drg/nonex_list.html
+pk:
+  type: Article
+  title: Distance-regular graphs and Q-polynomial schemes excluded by the 2-adic frame test
+  author: ["Plummer, Dylan", "Kovaľ, Anton"]
+  date: 2026-12
+  serial-number: {doi: 10.5281/zenodo.25394238}
+  note: Zenodo
+reach:
+  type: Article
+  title: The exact reach of arithmetic conditions for strongly regular graphs
+  author: BIOS × Delirium Research Lab
+  date: 2027-01-01
+  url: https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/srg-arithmetic-exact-reach
+covers:
+  type: Article
+  title: Antipodal covers of complete graphs and sums of two squares
+  author: BIOS × Delirium Research Lab
+  date: 2027-01-02
+  url: https://github.com/BIOSxDELIRIUM/records-and-proofs/tree/main/antipodal-covers-two-squares
+btab:
+  type: Web
+  title: Parameters of strongly regular graphs
+  author: Brouwer, Andries E.
+  date: 2027-01-01
+  url: https://aeb.win.tue.nl/graphs/srg/srgtab.html
